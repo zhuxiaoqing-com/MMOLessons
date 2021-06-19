@@ -1,22 +1,16 @@
-#过滤数据库文件、sln解决方案文件、配置文件  
-*.mdb
-*.ldb
-*.config
- 
 #过滤文件夹Debug,Release,obj  
 Debug/
 Release/
 obj/
 Bin/
+WebRes/
 .vscode/
 
-# unity files #  
-######################
-Library/
-Packages/
-ResLibrary/
-Temp/
-ResLibrary.meta
+#过滤数据库文件、sln解决方案文件、配置文件  
+*.mdb
+*.ldb
+*.config
+
 # Packages #  
 ############  
 # it's better to unpack these files and commit the raw source  
