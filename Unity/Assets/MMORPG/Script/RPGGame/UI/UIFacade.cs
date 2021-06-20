@@ -32,6 +32,13 @@ public class UIFacade
         ExitScene();
     }
 
+    // 离开当前场景的方法
+    public void ExitScene()
+    {
+        lastScene.ExitScene();
+        currentScene.EnterScene();
+    }
+
     public IBasePanel GetUIPanel(string pName){
         return mUIManager.GetUIPanel(pName);
     }
@@ -58,13 +65,6 @@ public class UIFacade
     public void ClearUIPanelDict()
     {
         mUIManager.ClearUIPanelDict();
-    }
-
-    // 离开当前场景的方法
-    public void ExitScene()
-    {
-        lastScene.ExitScene();
-        currentScene.EnterScene();
     }
 
     // 获取游戏物体的方法

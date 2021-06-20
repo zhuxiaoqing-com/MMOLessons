@@ -7,20 +7,27 @@ using UnityEngine;
 public class UIManager
 {
     public UIFacade mUIFacade;
+
     // UI面板GameObject容器
     public Dictionary<string, GameObject> currentScenePanelGoDict;
     //UIPanel对象容器(当前场景状态下的UIPanel脚本对象)
     public Dictionary<string, IBasePanel> currentScenePanelDict;
+
     private RPGManager mGameManager;
     public Transform canvas; // UIPanel放置的容器
 
     public UIManager()
     {
         mGameManager = RPGManager.Instance;
+
+        // 初始UI容器
         currentScenePanelGoDict = new Dictionary<string, GameObject>();
         currentScenePanelDict = new Dictionary<string, IBasePanel>();
+
+        // 获得Canvas
         canvas = GameObject.Find("Canvas").transform;
 
+        // 创建UIFacade
         mUIFacade = new UIFacade(this);
         mUIFacade.currentScene = new AccountScene(mUIFacade);
     }
@@ -47,11 +54,11 @@ public class UIManager
             item.Value.transform.localPosition = Vector3.zero;
             item.Value.transform.localScale = Vector3.one;
             item.Value.SetActive(false); // 初始时先取消Panel的激活状态
+
             IBasePanel basePanel = item.Value.GetComponent<IBasePanel>();
             if (basePanel == null)
-            {
                 Debug.LogWarning(string.Format("{0}上的IBasePanel脚本丢失!", item.Key));
-            }
+            
             basePanel.InitPanel();  // UIPanel初始化UI
             currentScenePanelDict.Add(item.Key, basePanel); // 将该场景下的UIPanel身上的Panel脚本添加进字典中
         }

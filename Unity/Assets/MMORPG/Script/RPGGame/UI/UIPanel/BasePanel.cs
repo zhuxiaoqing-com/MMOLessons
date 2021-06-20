@@ -9,17 +9,16 @@ public class BasePanel : MonoBehaviour, IBasePanel
 
     // 局部lastPanel
     protected PanelType lastPanel = PanelType.Null;
-    protected PanelType thisPanel;
+    protected PanelType thisPanel = PanelType.Null;
 
     protected virtual void Awake()
     {
+        // 获得UIFacade
         mUIFacade = RPGManager.Instance.UIManager.mUIFacade;
     }
 
-    public virtual void InitPanel()
-    {
-        
-    }
+    public virtual void InitPanel(){}
+    public virtual void UpdatePanel(){}
 
     public virtual void EnterPanel()
     {
@@ -31,11 +30,6 @@ public class BasePanel : MonoBehaviour, IBasePanel
         gameObject.SetActive(false);
         // 更新全局lastPanel
         mUIFacade.lastPanel = thisPanel;
-    }
-
-    public virtual void UpdatePanel()
-    {
-        
     }
 
     public virtual void BackToPanel()
@@ -50,6 +44,7 @@ public class BasePanel : MonoBehaviour, IBasePanel
             return;
         }
 
+        // 执行全局lastPanel
         if(mUIFacade.lastPanel != PanelType.Null){
             mUIFacade.BackToPanel(mUIFacade.lastPanel);
         }
