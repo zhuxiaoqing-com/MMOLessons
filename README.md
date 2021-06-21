@@ -24,7 +24,9 @@
 2 需要单独编译Server/Hotfix/Server.Hotfix.csproj　(用命令行或用visaul studio单独编译都可以)  
 
 ### ET5.0 MMO网络游戏开发课程地址
-https://www.taikr.com/course/1196
+基础版：https://www.taikr.com/course/1196
+专业版：https://www.taikr.com/course/1202
+
 
 ## 交流与讨论：  
 [肉饼学习交流网站：](http://www.taikr.com) http://www.taikr.com  
