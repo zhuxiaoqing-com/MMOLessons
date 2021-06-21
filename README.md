@@ -27,7 +27,6 @@
 基础版：https://www.taikr.com/course/1196
 专业版：https://www.taikr.com/course/1202
 
-
 ## 交流与讨论：  
 [肉饼学习交流网站：](http://www.taikr.com) http://www.taikr.com  
 __讨论QQ群 : 695494071__  
