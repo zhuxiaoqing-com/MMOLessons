@@ -14,4 +14,8 @@ public class FactoryManager
         factoryDict.Add(FactoryType.UI, new UIFactory());
         factoryDict.Add(FactoryType.GameObject, new GameFactory());
     }
+
+    public IBaseFactory GetFactory(FactoryType type){
+        return factoryDict[type];
+    }
 }
