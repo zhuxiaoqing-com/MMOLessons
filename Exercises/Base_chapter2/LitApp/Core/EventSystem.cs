@@ -14,6 +14,8 @@ namespace Core{
 			}
 		}
         private readonly UnOrderMultiMap<Type,IStartSystem> startSystems = new UnOrderMultiMap<Type,IStartSystem>();
+        
+        // 扫描添加的程序集中的ObjectSystemAttribute对象
         public void Add(Assembly assembly)
 		{
 			
@@ -37,6 +39,7 @@ namespace Core{
 			
         }
 
+        // 调用组件的Start方法
         public void Start(Component component)
 		{
 			if(startSystems.Count==0){

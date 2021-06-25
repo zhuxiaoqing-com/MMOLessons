@@ -12,6 +12,7 @@ namespace App
             try{
                 Parser.Default.ParseArguments<Options>(args).WithParsed(Start);
 
+                //加载hotfix程序集
                 EventSystem.instance.Add(DllHelper.GetHotfixAssembly());
 
                 MMOComponent mmoCom = new MMOComponent();
