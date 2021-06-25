@@ -6,6 +6,7 @@ namespace Hotfix{
     {
         public override void Start(MMOComponent self)
         {
+            Console.WriteLine($"准备开工了！.....................{self.comName} ");
             self.Start();
         }
     }

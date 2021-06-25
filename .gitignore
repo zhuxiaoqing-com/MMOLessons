@@ -8,7 +8,8 @@ Debug/
 Release/
 obj/
 Bin/
-solution-explorer/
+.vs/
+.vscode/
 
 # unity files #  
 ######################

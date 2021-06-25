@@ -56,7 +56,7 @@ namespace Core{
                 try
                 {
                     iStartSystem.Run(component);
-                    
+                    // startSystems.Remove(component.GetType());
                 }
                 catch (Exception e)
                 {
