@@ -1,0 +1,68 @@
+using System;
+using System.Collections.Generic;
+using System.Reflection;
+namespace Core{
+    
+    public sealed class EventSystem
+	{
+        private static EventSystem _instance;
+        public static EventSystem instance
+		{
+			get
+			{
+				return _instance ?? (_instance = new EventSystem());
+			}
+		}
+        private readonly UnOrderMultiMap<Type,IStartSystem> startSystems = new UnOrderMultiMap<Type,IStartSystem>();
+        public void Add(Assembly assembly)
+		{
+			
+            foreach (Type type in assembly.GetTypes())
+            {
+                object[] objects = type.GetCustomAttributes(typeof(ObjectSystemAttribute), false);
+                if (objects.Length == 0)
+                {
+                    continue;
+                }
+
+                object obj = Activator.CreateInstance(type);
+
+				switch (obj)
+				{
+					case IStartSystem startSystem:
+						this.startSystems.Add(startSystem.Type(),startSystem);
+						break;
+				}
+            }
+			
+        }
+
+        public void Start(Component component)
+		{
+			if(startSystems.Count==0){
+                return;
+            }
+            List<IStartSystem> iStartSystems = this.startSystems[component.GetType()];
+            if (iStartSystems == null)
+            {
+                return;
+            }
+            
+            foreach (IStartSystem iStartSystem in iStartSystems)
+            {
+                try
+                {
+                    iStartSystem.Run(component);
+                    
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e);
+                }
+            }
+
+            startSystems.Remove(component.GetType());
+			
+		}
+    }
+}
