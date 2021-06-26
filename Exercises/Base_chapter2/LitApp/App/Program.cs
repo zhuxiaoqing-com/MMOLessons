@@ -13,7 +13,7 @@ namespace App
                 Parser.Default.ParseArguments<Options>(args).WithParsed(Start);
 
                 // 扫描Core程序集
-                // EventSystem.instance.Add(typeof(GameCore).Assembly);
+                EventSystem.instance.Add(typeof(GameCore).Assembly);
 
                 //加载hotfix程序集
                 EventSystem.instance.Add(DllHelper.GetHotfixAssembly());
