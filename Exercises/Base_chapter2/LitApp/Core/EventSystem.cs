@@ -27,14 +27,14 @@ namespace Core{
                     continue;
                 }
 
-                object obj = Activator.CreateInstance(type);
-
-				switch (obj)
-				{
-					case IStartSystem startSystem:
-						this.startSystems.Add(startSystem.Type(),startSystem);
-						break;
-				}
+                IStartSystem startSystem = Activator.CreateInstance(type) as IStartSystem;
+                this.startSystems.Add(startSystem.Type(),startSystem);
+				// switch (obj)
+				// {
+				// 	case IStartSystem startSystem:
+				// 		this.startSystems.Add(startSystem.Type(),startSystem);
+				// 		break;
+				// }
             }
 			
         }
