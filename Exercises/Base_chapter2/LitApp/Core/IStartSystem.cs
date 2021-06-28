@@ -4,6 +4,8 @@ namespace Core{
     public interface IStartSystem
 	{
         Type Type();
+
+        // 通过Run接口传入组件的实例，不就可以调用组件扩展方法了
 		void Run(object o);
 	}
 

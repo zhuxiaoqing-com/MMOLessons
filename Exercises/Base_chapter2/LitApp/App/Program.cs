@@ -12,12 +12,13 @@ namespace App
             try{
                 Parser.Default.ParseArguments<Options>(args).WithParsed(Start);
 
-                // 扫描Core程序集
+                // 扫描引用程序集Core程序集
                 EventSystem.instance.Add(typeof(GameCore).Assembly);
 
-                //加载hotfix程序集
+                // 加载hotfix程序集并扫描加载程序集
                 EventSystem.instance.Add(DllHelper.GetHotfixAssembly());
 
+                // 执行创建MMOComponent的实例时，会把所在程序集或引用或加载程序集中的，他的扩展方法聚合一起实例化
                 MMOComponent mmoCom = new MMOComponent();
                 EventSystem.instance.Start(mmoCom);
 
@@ -38,6 +39,7 @@ namespace App
                     item.Atk();
                 }
                 // 所有子类都执行了父类构造方法（复制了父类成员方法：特殊成员）
+                // 思考：对变量用GetType，对类型用typeof
                 foreach (var item in Entity.entities)
                 {
                     Console.WriteLine(item.GetType());
