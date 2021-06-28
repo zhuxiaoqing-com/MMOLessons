@@ -23,26 +23,20 @@ namespace App
                 EventSystem.instance.Start(mmoCom);
 
 
-                // 理解继承,理解实例成员与静态成员
-                // 继承的静态成员，在对象实例化前就产生了，是同指针调用，所以不实例化也能调用
-                // 继承的实例成员，是复制了父类成员,实例化后产生
+                // 练习2 理解继承,理解实例成员与静态成员
+                // 静态成员，不随对象实例化而创建，在对象类加载时就产生了
+                // 子类= 父子成员 + 父子静态成员
                 Boss b1 = new Boss();
                 Elite e1 = new Elite();
-                People p1 = new People();
+                Elite e2 = new Elite();
 
-                foreach (var item in People.entities)
+                foreach (var item in Monster.list)
                 {
                     item.Atk();
                 }
-                foreach (var item in Monster.entities)
+                // 子父类构造方法都会执行
+                foreach (var item in Elite.list)
                 {
-                    item.Atk();
-                }
-                // 所有子类都执行了父类构造方法（复制了父类成员方法：特殊成员）
-                // 思考：对变量用GetType，对类型用typeof
-                foreach (var item in Entity.entities)
-                {
-                    Console.WriteLine(item.GetType());
                     item.Atk();
                 }
                 
