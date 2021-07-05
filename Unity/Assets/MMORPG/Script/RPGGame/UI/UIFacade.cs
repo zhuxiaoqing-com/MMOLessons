@@ -39,6 +39,7 @@ public class UIFacade
         currentScene.EnterScene();
     }
 
+    // 获取UIPanel
     public IBasePanel GetUIPanel(string pName){
         return mUIManager.GetUIPanel(pName);
     }

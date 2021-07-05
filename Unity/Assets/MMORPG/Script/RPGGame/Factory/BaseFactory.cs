@@ -74,6 +74,10 @@ public class BaseFactory : IBaseFactory
     }
 
     // 取资源的方法
+    //**********************************************************************//
+    // ** 整个对象池的实现有一个明显待完善的地方，就是这个获取资源的方式
+    // ** 这里判断池中没有时，就直接从Resources资源目录中加载资源了，
+    // ** 但其实资源加载是有多种方式的
     private GameObject GetResource(string itemName)
     {
         GameObject itemGO = null;
