@@ -6,4 +6,6 @@ public class UIAbilitySlot : MonoBehaviour
     public Text text;
     public Image slider;
 
+    [HideInInspector] public BaseAbility ability;
+
 }

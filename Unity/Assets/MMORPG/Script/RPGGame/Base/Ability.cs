@@ -5,7 +5,9 @@ using Mirror;
 //角色能力基类
 public abstract class Ability : NetworkBehaviour
 {
-    // 能力值的UI预制体组件
+    // 能力条的类型
+    public string aName;
+    // 能力条的UI预制体组件
     public UIAbilitySlot abilitySlot;
 
     int _current = 0;

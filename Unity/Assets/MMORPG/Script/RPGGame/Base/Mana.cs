@@ -2,7 +2,7 @@
 
 // 角色蓝量组件
 [DisallowMultipleComponent]
-public class Mana : ExAbility
+public class Mana : BaseAbility
 {
     public int perMana;
 

@@ -37,6 +37,10 @@ public partial class Player : Entity
         set { _nextTarget = value != null ? value.gameObject : null; }
     }
 
+    void Awake(){
+        abilitys = GetComponents<BaseAbility>();
+    }
+
 
     void Start()
     {

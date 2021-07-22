@@ -24,14 +24,11 @@ public abstract partial class Entity : NetworkBehaviour
     /// 角色等级  
     /// </summary>
     public Level level;
+
     /// <summary>
-    /// 角色主能力（生命）
+    /// 角色能力组件
     /// </summary>
-    public MainAbility ability;
-    /// <summary>
-    /// 角色扩展能力（蓝，怒气，能量，护甲生命）  
-    /// </summary>
-    public ExAbility exAbility;  
+    public BaseAbility[] abilitys;
 
     /// <summary>
     /// 角色战斗或脱战状态  

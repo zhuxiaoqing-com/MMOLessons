@@ -2,11 +2,11 @@
 
 // 角色生命组件
 [DisallowMultipleComponent]
-public class Health : MainAbility
+public class Health : BaseAbility
 {
     public int perHealth;
 
-    // 计算总蓝量
+    // 计算总血量
     // 这里定每点耐力30生命
     public override int max
     {

@@ -1996,8 +1996,7 @@ MonoBehaviour:
   audioSource: {fileID: 4795102938355519398}
   movement: {fileID: 0}
   level: {fileID: 8493809564649588764}
-  ability: {fileID: 3726898310097864317}
-  exAbility: {fileID: -237357777909123624}
+  abilitys: []
   inbattle: 0
   _gold: 0
   _state: IDLE
@@ -2019,10 +2018,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f1b242a98ced694881cdae6a66028c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  aName: "\u751F\u547D"
   abilitySlot: {fileID: 5401048321281281341, guid: b177bf0115354cb4ca238a63730da37d,
     type: 3}
-  spawnFull: 1
   canRecover: 1
+  spawnFull: 1
   timeRate: 2
   battleTimeRate: 5
   reduce: 0
@@ -2044,10 +2044,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5254235fd06d674d9b1e5cb38849602, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  aName: "\u84DD"
   abilitySlot: {fileID: 5401048321281281341, guid: 5e3d04b53e8c1f347a7ec85c0ed22966,
     type: 3}
-  spawnFull: 1
   canRecover: 1
+  spawnFull: 1
   timeRate: 2
   battleTimeRate: 5
   reduce: 0
