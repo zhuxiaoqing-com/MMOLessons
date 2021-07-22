@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// 能量组件
+// 角色能量组件
 [DisallowMultipleComponent]
 public class Energy : ExAbility
 {

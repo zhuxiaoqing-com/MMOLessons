@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// 怒气组件
+// 角色怒气组件
 [DisallowMultipleComponent]
 public class Rage : ExAbility
 {

@@ -1,8 +1,4 @@
-// 生命能力 全系
-// 蓝量能力 法系
-// 能量能力 盗贼 Rogue energy
-// 怒气能力 战士 Warrior rage
-
+// 各模块提供额外能力值的IAbility接口
 public interface IAbility
 {
     int GetHealthBonus(int baseHealth);

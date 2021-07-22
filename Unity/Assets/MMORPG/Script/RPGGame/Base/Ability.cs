@@ -2,9 +2,10 @@
 using System;
 using Mirror;
 
-//角色能力基本类，派生类有Mana,Health,Combat等
+//角色能力基类
 public abstract class Ability : NetworkBehaviour
 {
+    // 能力值的UI预制体组件
     public UIAbilitySlot abilitySlot;
 
     int _current = 0;
@@ -19,49 +20,32 @@ public abstract class Ability : NetworkBehaviour
             _current = Mathf.Clamp(value, 0, max);
         }
     }
-    /// <summary>
-    /// 角色重生后,能力值是否立即为满值
-    /// </summary>
-    public bool spawnFull = true;
-    /// <summary>
-    /// 能力值的最大值,基类定义为抽象属性
-    /// </summary>
-    public abstract int max { get; }
 
-    /// <summary>
-    /// 能力组件中获取所属角色Entity组件
-    /// </summary>
+    // 可否自动恢复
+    public bool canRecover = false;
+    // 角色重生后,能力值是否立即为满值
+    public bool spawnFull = true;
+
+    // 能力值的最大值,基类定义为抽象属性
+    public abstract int max { get; }
+    // 单位时间恢复数量，基类定义为抽象属性
+    public abstract int recovery { get; }
+
+    // 相关的组件实例
     Entity entity;
-    /// <summary>
-    /// 获取所属角色的Health组件,public但不序列化
-    /// </summary>
     [NonSerialized]
     public Health health;
-    /// <summary>
-    /// 获取所属角色的Level组件,public但不序列化
-    /// </summary>
     [NonSerialized]
     public Level level;
 
-    /// <summary>
-    /// 可否自动恢复
-    /// </summary>
-    public bool canRecover = false;
-    /// <summary>
-    /// 单位时间恢复数量，基类定义为抽象属性
-    /// </summary>
-    public abstract int recovery { get; }
-    /// <summary>
-    /// 脱战恢复间隔
-    /// </summary>
+
+    // 脱战恢复间隔
     public int timeRate = 2;
-    /// <summary>
-    /// 战斗恢复间隔
-    /// </summary>
+
+    // 战斗恢复间隔
     public int battleTimeRate = 5;
-    /// <summary>
-    /// 用于比较角色战斗状态
-    /// </summary>
+
+    // 用于比较角色战斗状态
     bool sts = true;
 
     void Awake(){
