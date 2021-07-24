@@ -5,15 +5,13 @@ using Mirror;
 //角色能力基类
 public abstract class Ability : NetworkBehaviour
 {
-    // 能力条的类型
-    public string aName;
-    // 能力条的UI预制体组件
-    public UIAbilitySlot abilitySlot;
-
+    // 可否自动恢复
+    public bool canRecover = false;
+    // 角色重生后,能力值是否立即为满值
+    public bool spawnFull = true;
+    
     int _current = 0;
-    /// <summary>
-    /// 能力值的当前数值
-    /// </summary>
+    // 能力值的当前数值
     public int current
     {
         get { return Mathf.Min(_current, max); }
@@ -23,11 +21,6 @@ public abstract class Ability : NetworkBehaviour
         }
     }
 
-    // 可否自动恢复
-    public bool canRecover = false;
-    // 角色重生后,能力值是否立即为满值
-    public bool spawnFull = true;
-
     // 能力值的最大值,基类定义为抽象属性
     public abstract int max { get; }
     // 单位时间恢复数量，基类定义为抽象属性
@@ -35,10 +28,8 @@ public abstract class Ability : NetworkBehaviour
 
     // 相关的组件实例
     Entity entity;
-    [NonSerialized]
-    public Health health;
-    [NonSerialized]
-    public Level level;
+    [HideInInspector] public Health health;
+    [HideInInspector] public Level level;
 
 
     // 脱战恢复间隔

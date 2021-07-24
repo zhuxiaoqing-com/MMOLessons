@@ -20,9 +20,7 @@ public abstract partial class Entity : NetworkBehaviour
     public AudioSource audioSource;
     public Movement movement;
 
-    /// <summary>
-    /// 角色等级  
-    /// </summary>
+    // 角色等级
     public Level level;
 
     /// <summary>
@@ -30,9 +28,7 @@ public abstract partial class Entity : NetworkBehaviour
     /// </summary>
     public BaseAbility[] abilitys;
 
-    /// <summary>
-    /// 角色战斗或脱战状态  
-    /// </summary>
+    // 角色战斗或脱战状态  
     public bool inbattle = false; 
 
     [SerializeField] long _gold = 0;

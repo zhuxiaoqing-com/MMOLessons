@@ -32,6 +32,17 @@ public class Mana : BaseAbility
         }
     }
 
+    public override int recovery
+    {
+        get
+        {
+            int bonus = 0;
+            foreach (IAbility bonusComponent in bonusComponents)
+                bonus += bonusComponent.GetManaRecoveryBonus();
+            if(reduce) return -baseRecovery + bonus;
+            else return baseRecovery + bonus;
+        }
+    }
 
     // 如果设置为非重生满能力值，这里设置重生蓝量为10
     void Start(){

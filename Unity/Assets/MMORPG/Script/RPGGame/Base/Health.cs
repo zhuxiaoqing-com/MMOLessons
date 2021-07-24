@@ -31,7 +31,17 @@ public class Health : BaseAbility
             return bonus;
         }
     }
-    
+    public override int recovery
+    {
+        get
+        {
+            int bonus = 0;
+            foreach (IAbility bonusComponent in bonusComponents)
+                bonus += bonusComponent.GetHealthRecoveryBonus();
+            if(reduce) return -baseRecovery + bonus;
+            else return baseRecovery + bonus;
+        }
+    }
 
     // 如果设置为非重生满能力值，这里设置重生血量为20
     void Start(){
