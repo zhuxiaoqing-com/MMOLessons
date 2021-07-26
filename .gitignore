@@ -9,6 +9,7 @@ obj/
 Bin/
 WebRes/
 .vscode/
+.idea/
 
 # Packages #  
 ############  
