@@ -9,19 +9,30 @@ public partial class UIChat : MonoBehaviour
     public Button sendButton;
     public Transform content;
     public ScrollRect scrollRect;
+    public GameObject defTextPrefab;
 
     [Header("Channels")]
-    public ChannelInfo worldChannel = new ChannelInfo("/g", "", "[世界]", null);
-    public ChannelInfo miChannel = new ChannelInfo("/m", "", "[私聊]", null);
-    public ChannelInfo teamChannel = new ChannelInfo("/t", "", "[队伍]", null);
-    public ChannelInfo partyChannel = new ChannelInfo("/p", "", "[公会]", null);
-    public Transform tab;
-    public ChannelInfo localChannel;
+    public ChannelInfo worldChannel = new ChannelInfo("/g", "", "[世界]");
+    public ChannelInfo miChannel = new ChannelInfo("/m", "", "[私聊]");
+    public ChannelInfo teamChannel = new ChannelInfo("/t", "", "[队伍]");
+    public ChannelInfo partyChannel = new ChannelInfo("/p", "", "[公会]");
+
+    [HideInInspector]public ChannelInfo currentChannel;
 
     public KeyCode[] activationKeys = {KeyCode.Return, KeyCode.KeypadEnter};
     public int keepHistory = 100; 
 
     bool eatActivation;
+
+    // 额外练习任务：请实现，当用户输入空格，即分析之前输入的内容可有合法的聊天指令，然后执行，如切换频道，或执行某种动作。
+
+    // 知识点：Canvas.ForceUpdateCanvases
+    // ScrollRect.verticalNormalizedPosition
+    // LayoutRebuilder.ForceRebuildLayoutImmediate
+    // InputField.MoveTextEnd
+    // InputField.textComponent
+    // InputField.characterLimit
+    // InputField.Select()
 
     public UIChat()
     {
@@ -29,37 +40,60 @@ public partial class UIChat : MonoBehaviour
     }
 
     void Start(){
-        localChannel = worldChannel;
+        currentChannel = worldChannel;
         SwitchChannel("W");
-        messageInput.textComponent.color = localChannel.textColor;
+        messageInput.textComponent.color = currentChannel.textColor;
 
+        // 切换频道的UITab
         UITab uiTab = GetComponent<UITab>();
         uiTab.action = SwitchChannel;
         uiTab.RefreshTab();
 
-        //系统欢迎消息
+        // 系统欢迎消息
         string wel = "欢迎来到MMORPG游戏的黎明镇！\n愿你有一个美好的游戏体验，快乐游戏，文明游戏。";
-        AddMessage(new ChatMessage("系统", localChannel.identifierOut, wel,  localChannel.textPrefab));
+        AddMessage(new ChatMessage("系统", currentChannel.identifierOut, wel,  currentChannel.textPrefab));
+    }
+
+    // 发送消息到聊天界面的方法
+    public void AddMessage(ChatMessage message)
+    {
+        if (content.childCount >= keepHistory) {
+            for (int i = 0; i < content.childCount / 2; ++i)
+                Destroy(content.GetChild(i).gameObject);
+        }
+
+        // 创建text prefab
+        // 没有指定特别textPrefab预制体时，使用默认defTextPrefab
+        GameObject go = Instantiate(message.textPrefab==null?defTextPrefab:message.textPrefab, content.transform, false);
+        if(message.textPrefab==null) go.GetComponent<Text>().color = currentChannel.textColor;
+
+        go.GetComponent<Text>().text = message.Construct();
+        go.GetComponent<UIMessageSlot>().message = message;
+        LayoutRebuilder.ForceRebuildLayoutImmediate((content)as RectTransform);
+
+        AutoScroll();
     }
     
-    void SwitchChannel(string chl){
+    // 切换聊天频道的方法
+    public void SwitchChannel(string chl){
         switch(chl){
             case "W" :
-                localChannel = worldChannel;
+                currentChannel = worldChannel;
             break;
             case "M" :
-                localChannel = miChannel;
+                currentChannel = miChannel;
             break;
             case "T" :
-                localChannel = teamChannel;
+                currentChannel = teamChannel;
             break;
             case "P" :
-                localChannel = partyChannel;
+                currentChannel = partyChannel;
             break;
         }
         // 刷新输入区文字颜色
-        messageInput.textComponent.color = localChannel.textColor;
+        messageInput.textComponent.color = currentChannel.textColor;
     }
+
     void Update()
     {
         Player player = Player.localPlayer;
@@ -77,7 +111,7 @@ public partial class UIChat : MonoBehaviour
             messageInput.onEndEdit.SetListener((value) => {
                 if (Utils.AnyKeyDown(activationKeys)) {
                     //发送聊天消息
-                    AddMessage(new ChatMessage(player.nickName, localChannel.identifierOut, value,  localChannel.textPrefab));
+                    AddMessage(new ChatMessage(player.nickName, currentChannel.identifierOut, value,  currentChannel.textPrefab));
                     messageInput.text = "";
                     messageInput.MoveTextEnd(false);
                     eatActivation = true;
@@ -93,22 +127,6 @@ public partial class UIChat : MonoBehaviour
     {
         Canvas.ForceUpdateCanvases();
         scrollRect.verticalNormalizedPosition = 0;
-    }
-
-    public void AddMessage(ChatMessage message)
-    {
-        if (content.childCount >= keepHistory) {
-            for (int i = 0; i < content.childCount / 2; ++i)
-                Destroy(content.GetChild(i).gameObject);
-        }
-
-        // instantiate and initialize text prefab with parent
-        GameObject go = Instantiate(message.textPrefab, content.transform, false);
-        go.GetComponent<Text>().text = message.Construct();
-        go.GetComponent<UIMessageSlot>().message = message;
-        LayoutRebuilder.ForceRebuildLayoutImmediate((content)as RectTransform);
-
-        AutoScroll();
     }
 
     void MoveTextEnd()

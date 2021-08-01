@@ -777,6 +777,7 @@ GameObject:
   - component: {fileID: 7508223603349190974}
   - component: {fileID: 3991816361030091984}
   - component: {fileID: 4169201726320020340}
+  - component: {fileID: 8194340608106516262}
   m_Layer: 5
   m_Name: CreateRole
   m_TagString: Untagged
@@ -829,11 +830,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   btn_Submit: {fileID: 8330289041352314996}
   btn_back: {fileID: 1631654919515768699}
-  content: {fileID: 3086486126343912377}
   info: {fileID: 3615943923442466609}
+  inputName: {fileID: 3214120514423069922}
+  classViewer: {fileID: 8194340608106516262}
+  content: {fileID: 3086486126343912377}
   slotPrefab: {fileID: 4329192690054250913, guid: e01fa347ee2317841880144841867384,
     type: 3}
-  inputName: {fileID: 3214120514423069922}
 --- !u!114 &4169201726320020340
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -851,6 +853,19 @@ MonoBehaviour:
   normalSprite: {fileID: 0}
   downColor: {r: 0.8490566, g: 0.44313726, b: 0.31764707, a: 1}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
+--- !u!114 &8194340608106516262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7508223603349190971}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb69a6aaac746014b9f492dbb73c910a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  current: {fileID: 0}
 --- !u!1 &7865544867290113159
 GameObject:
   m_ObjectHideFlags: 0

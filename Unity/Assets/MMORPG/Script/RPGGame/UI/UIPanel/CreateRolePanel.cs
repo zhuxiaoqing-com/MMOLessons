@@ -9,17 +9,19 @@ public class CreateRolePanel : BasePanel
 {
     public Button btn_Submit;
     public Button btn_back;
-    public Transform content;
     public Text info;
-    public UIRoleClassSlot slotPrefab;
     public InputField inputName;
-    private Transform viewRoot;
-    private GameObject preGo;
-    private string preName;
-    private UIRoleClassSlot defaultSlot;
+
 
     // 玩家职业player类
     private Player[] classes;
+
+    public RoleClassViewer classViewer;
+
+    // uitab
+    public Transform content;
+    public UIRoleClassSlot slotPrefab;
+    private UIRoleClassSlot defaultSlot;
 
     protected override void Awake()
     {
@@ -27,8 +29,6 @@ public class CreateRolePanel : BasePanel
         thisPanel = PanelType.CreateRole;
 
         classes = RPGManager.Instance.playerClasses.ToArray();
-
-        viewRoot = GameObject.Find("PreViewRoot").transform;
     }
 
     void Start(){
@@ -38,23 +38,18 @@ public class CreateRolePanel : BasePanel
         btn_Submit.onClick.SetListener(() => {
             string nickName = Regex.Replace(inputName.text, @"\s", "");
             if(nickName =="") return;
-            Player player = classes.ToList().Find(p => p.ClassName == preName);
+            Player player = classViewer.current.GetComponent<Player>();
+            RPGManager.Instance.playerList.Add(new RPlayer{nickName = nickName,player = player});
+
             RPGManager.Instance.selectName = inputName.text;
-            RPGManager.Instance.playerList.Add(player);
-            RPGManager.Instance.playerNicks.Add(nickName);
+            RPGManager.Instance.selectClass = player.ClassName;
 
             inputName.text = "";
             base.BackToPanel();
         });
     }
 
-    void PreviewRole(string className){
-        if(preGo!=null) preGo.SetActive(false);
-        preGo = viewRoot.Find(className).gameObject;
-        preName = className;
-        info.text = preGo.GetComponent<Player>().toolTip;
-        preGo.SetActive(true);
-    }
+    
 
     public override void EnterPanel()
     {
@@ -62,55 +57,57 @@ public class CreateRolePanel : BasePanel
         GetComponent<RectTransform>().offsetMax = new Vector2(0.0f, 0.0f);
         base.EnterPanel();
 
-        // 动态生成内容不放在Start方法中，要放在EnterPanel方法中
-        InitPreview();
+        // 显示职业角色预览
+        classViewer.StartPreview();
+        PreviewRole(classes[0].ClassName);
+        
+        // tab list
+        CreateTablist();
         UITab uiTab = GetComponent<UITab>();
         uiTab.action = PreviewRole;
         uiTab.RefreshTab();
+        
         // 默认预览职业与预览相机位置
         RPGManager.Instance.CamLocation(RPGManager.Instance.create_camLoaction);
-        PreviewRole(classes[0].ClassName);
     }
 
     public override void ExitPanel()
     {
         base.ExitPanel();
         // 移除动态内容
-        ClearPreview();
+        classViewer.ClearPreview();
+        ClearTablist();
     }
 
-    void InitPreview(){
+    private void CreateTablist(){
         // 生成可选职业列表
         float copy = 0;
         foreach(Player player in classes){
-            GameObject go = GameObject.Instantiate(slotPrefab.gameObject, content, false);
+            string slotName = player.ClassName+"Slot";
+            GameObject go = RPGManager.Instance.GetItem(FactoryType.UI,slotName,slotPrefab.gameObject);
+            go.name = slotName;
+            go.transform.SetParent(content.transform);
             UIRoleClassSlot slot = go.GetComponent<UIRoleClassSlot>();
             slot.nameText.text = player.CNName;
             slot.image.sprite = player.portraitIcon;
-            go.name = player.ClassName;
 
             if(copy==0) defaultSlot = slot;
             // posY位置
             go.GetComponent<RectTransform>().anchoredPosition = new Vector2(0.0f, -copy);
             copy += 55;
-
-            // 缓存职业角色
-            GameObject preGo =  RPGManager.Instance.CreateItem(player.gameObject);
-            preGo.transform.parent = viewRoot;
-            preGo.transform.position = RPGManager.Instance.create_spawnLoaction.position;
-            preGo.transform.rotation = RPGManager.Instance.create_spawnLoaction.rotation;
-            CharacterMovement movement = preGo.GetComponent<CharacterMovement>();
-            if(movement!=null)movement.enabled = false;
-            preGo.name = player.ClassName;
-            preGo.SetActive(false);
+        }
+    }
+    private void ClearTablist(){
+        for (int i = content.transform.childCount - 1; i >= 0; i--) {
+            GameObject go = content.transform.GetChild(i).gameObject;
+            RPGManager.Instance.PushItem(FactoryType.UI,go.name,go);
         }
     }
 
-    void ClearPreview(){
-        for (int i = viewRoot.childCount - 1; i >= 0; i--) {
-            Destroy(viewRoot.GetChild(i).gameObject);
-            Destroy(content.GetChild(i).gameObject);
-        }
+    private void PreviewRole(string btName){
+        string className = btName.Replace("Slot","");
+        classViewer.PreviewRole(className);
+        info.text = classViewer.current.gameObject.GetComponent<Player>().toolTip;
     }
 
 }

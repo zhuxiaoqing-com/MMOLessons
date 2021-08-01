@@ -59,7 +59,7 @@ public class ChannelInfo
     public GameObject textPrefab;
     public Color textColor;
 
-    public ChannelInfo(string command, string identifierOut, string identifierIn, GameObject textPrefab)
+    public ChannelInfo(string command, string identifierOut, string identifierIn, GameObject textPrefab=null)
     {
         this.command = command;
         this.identifierOut = identifierOut;
@@ -71,6 +71,11 @@ public class ChannelInfo
 public struct Account{
     public long accountId {get;set;}
     public string password {get;set;}
+}
+[Serializable]
+public struct RPlayer{
+    public string nickName {get;set;}
+    public Player player {get;set;}
 }
 
 // 道具信息结构

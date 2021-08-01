@@ -40,8 +40,7 @@ public partial class Player : Entity
     void Awake(){
         abilitys = GetComponents<BaseAbility>();
     }
-
-
+    
     void Start()
     {
         // 暂时就一个角色放在场景里，localPlayer就是当前对象

@@ -28399,7 +28399,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 9
+  m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &857765826
 PrefabInstance:
@@ -34210,7 +34210,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 6
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1019189943
 PrefabInstance:
@@ -44962,7 +44962,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 8
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1312071696
 PrefabInstance:
@@ -45645,7 +45645,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 7
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1336140958
 PrefabInstance:
@@ -48072,7 +48072,7 @@ Transform:
   - {fileID: 499309779}
   - {fileID: 192501583}
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1404984536
 PrefabInstance:
@@ -63743,7 +63743,7 @@ Transform:
   - {fileID: 411336847}
   - {fileID: 13532647}
   m_Father: {fileID: 0}
-  m_RootOrder: 10
+  m_RootOrder: 11
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1866596627
 PrefabInstance:
@@ -64688,7 +64688,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 50.000004, y: -131.98201, z: 0}
 --- !u!1001 &1891953474
 PrefabInstance:
@@ -68771,8 +68771,8 @@ RectTransform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_Children: []
-  m_Father: {fileID: 2121701863}
-  m_RootOrder: 1
+  m_Father: {fileID: 0}
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -73693,9 +73693,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 1642660769}
-  - {fileID: 2030624736}
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2121701864
 MonoBehaviour:
@@ -73721,14 +73720,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92a9687ce4f8faf43838e229030da776, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Item: {fileID: 1017845628}
+  ItemPool: {fileID: 0}
   select_camLocation: {fileID: 833825605}
   create_spawnLoaction: {fileID: 456850249}
   create_camLoaction: {fileID: 1188445396}
   select_spawnLoaction: {fileID: 536996840}
   playerClasses: []
   playerList: []
-  playerNicks: []
   selectClass: 
   selectName: 
 --- !u!114 &2121701866
@@ -77156,7 +77154,7 @@ Transform:
   - {fileID: 4083919014275196647}
   - {fileID: 296510781073808646}
   m_Father: {fileID: 0}
-  m_RootOrder: 1
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &6970650555608153789
 Transform:

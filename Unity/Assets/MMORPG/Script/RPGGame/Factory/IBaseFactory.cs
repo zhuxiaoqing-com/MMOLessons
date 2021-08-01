@@ -5,6 +5,6 @@
 /// </summary>
 public interface IBaseFactory
 {
-    GameObject GetItem(string itemName);
+    GameObject GetItem(string itemName,GameObject prefab=null);
     void PushItem(string itemName, GameObject item);
 }
