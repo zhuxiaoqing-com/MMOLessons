@@ -1,0 +1,9 @@
+{
+  "profiles": {
+    "App": {
+      "commandName": "Project",
+      "commandLineArgs": "--appId=2 --config=../Config/StartConfig/LocalAllServer.txt",
+      "workingDirectory": "../../Bin"
+    }
+  }
+}
