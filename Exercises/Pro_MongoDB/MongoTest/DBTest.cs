@@ -4,6 +4,8 @@ using MongoDB.Driver;
 using System.Threading;
 using System.Collections.Generic;
 using ETModel;
+using System.Linq.Expressions;
+using System.Text.RegularExpressions;
 
 namespace App
 {
@@ -16,18 +18,15 @@ namespace App
             // var database = client.GetDatabase("MMOGame01");
             // var collection = database.GetCollection<BsonDocument>("inventory");
 
+
             //===>使用DBConnect单例连接数据库,直接插入BsonDocument数据
-            // var collection = Con.db.GetCollection<BsonDocument>("Inventory");
-            // InsertTestDoc(collection);
-            // var filter = Builders<BsonDocument>.Filter.Eq("status", "D");
-            // var result = collection.Find(filter).ToList();
-            // foreach (var doc in result) {
-            //     Console.WriteLine(doc.ToJson());
-            // }
+            var collection = Con.db.GetCollection<BsonDocument>("Inventory");
+            SaveTestDoc(collection);
+
 
             //===>创建Inventory数据对象(非BsonDocument)，使用异步保存到数据库
-            var collection = Con.db.GetCollection<Inventory>("Inventory");
-            SaveTestDateAsync<Inventory>(collection).Coroutine();
+            // var collection = Con.db.GetCollection<Inventory>("Inventory");
+            // SaveTestDateAsync(collection).Coroutine();
 
             // 进程长驻
             while (true)
@@ -44,22 +43,56 @@ namespace App
             }
         }
 
-        private static async ETVoid SaveTestDateAsync<T>(IMongoCollection<Inventory> collection)
+        private static void SaveTestDoc(IMongoCollection<BsonDocument> collection){
+            if(collection.EstimatedDocumentCount()==0){
+                BsonDocument[] documents = InitTestDoc();
+                collection.InsertMany(documents);
+            }
+
+            // 等于，小于，小于等于，大于，大于等于过滤
+            // var filter = Builders<BsonDocument>.Filter.Eq("status", "D");
+            // var filter = Builders<BsonDocument>.Filter.Lt("size.h", 15);
+            // var filter = Builders<BsonDocument>.Filter.Lte("size.h", 15);
+            // var filter = Builders<BsonDocument>.Filter.Gt("size.h", 15);
+            // var filter = Builders<BsonDocument>.Filter.Gte("size.h", 15);
+            // 联合过滤
+            // var builder = Builders<BsonDocument>.Filter;
+            // var filter = builder.And(builder.Eq("status", "A"), builder.Lt("qty", 30));
+            // var filter = builder.Or(builder.Eq("status", "A"), builder.Lt("qty", 30));
+            // var filter = builder.And(
+            //        builder.Eq("status", "A"),
+            //        builder.Or(builder.Lt("qty", 30), builder.Regex("item", new BsonRegularExpression("^p")))
+            // );
+            // json过滤
+            var filter = new JsonFilterDefinition<BsonDocument>("{'status':{$eq:'A'}, 'qty':{$lt:30}}");
+
+            var result = collection.Find(filter).ToList();
+            foreach (BsonDocument doc in result) {
+                Console.WriteLine(doc.ToJson());
+            }
+        }
+
+        private static async ETVoid SaveTestDateAsync(IMongoCollection<Inventory> collection)
 		{
             if(collection.EstimatedDocumentCount()==0){
-                Inventory[] data = InitTestData();
-                foreach(Inventory inventory in data){
-                    await Con.db.Save<Inventory>(inventory);
-                }
+                List<Inventory> data = InitTestData();
+                await Con.db.Save<Inventory>(data);
             }
+
+            // Lambda表达式过滤
+            // Expression<Func<Inventory, bool>> filter = (s => s.status == "A");
+            // Expression<Func<Inventory, bool>> filter = (s => s.status == "A" && s.size.height <= 30);
+            // Expression<Func<Inventory, bool>> filter = (s => s.status == "D" && Regex.IsMatch(s.item,"^p"));
 			
-            List<Inventory> result = collection.Find(d => d.status == "D").ToList();
+            var filter = new JsonFilterDefinition<Inventory>("{'status':{$eq:'A'}, 'qty':{$lt:30}}");
+
+            List<Inventory> result = collection.Find(filter).ToList();
             foreach (Inventory doc in result) {
                 Console.WriteLine(doc.ToJson());
             }
 		}
 
-        private static Inventory[] InitTestData(){
+        private static List<Inventory> InitTestData(){
             List<Inventory> data = new List<Inventory>();
             Inventory i0 = EntityFactory.Create<Inventory>();
             i0.item = "journal";
@@ -91,14 +124,15 @@ namespace App
             data.Add(i2);
             data.Add(i3);
             data.Add(i4);
-            return data.ToArray();
+            return data;
         }
 
-        private static void InsertTestDoc(IMongoCollection<BsonDocument> collection){
-            var documents = new[]
+        private static BsonDocument[] InitTestDoc(){
+            BsonDocument[] documents = new[]
             {
                 new BsonDocument
                 {
+                    { "_id" , (long)106789316853761},
                     { "item", "journal" },
                     { "qty", 25 },
                     { "size", new BsonDocument { { "h", 14.0 }, { "w", 21.0 }, { "uom", "cm" } } },
@@ -106,6 +140,7 @@ namespace App
                 },
                 new BsonDocument
                 {
+                    { "_id" , (long)106789316853762},
                     { "item", "notebook" },
                     { "qty", 50 },
                     { "size", new BsonDocument { { "h", 8.5 }, { "w", 11.0 }, { "uom", "in" } } },
@@ -113,6 +148,7 @@ namespace App
                 },
                 new BsonDocument
                 {
+                    { "_id" , (long)106789316853763},
                     { "item", "paper" },
                     { "qty", 100 },
                     { "size", new BsonDocument { { "h", 8.5 }, { "w", 11.0 }, { "uom", "in" } } },
@@ -120,6 +156,7 @@ namespace App
                 },
                 new BsonDocument
                 {
+                    { "_id" , (long)106789316853764},
                     { "item", "planner" },
                     { "qty", 75 },
                     { "size", new BsonDocument { { "h", 22.85 }, { "w", 30.0 }, { "uom", "cm" } } },
@@ -127,14 +164,14 @@ namespace App
                 },
                 new BsonDocument
                 {
+                    { "_id" , (long)106789316853765},
                     { "item", "postcard" },
                     { "qty", 45 },
                     { "size", new BsonDocument { { "h", 10.0 }, { "w", 15.25 }, { "uom", "cm" } } },
                     { "status", "A" } },
             };
 
-            if(collection.EstimatedDocumentCount()==0)
-                collection.InsertMany(documents);
+            return documents;
         }
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using MongoDB.Bson;
 using MongoDB.Driver;
 
 namespace App
@@ -35,17 +36,29 @@ namespace App
 			return database.GetCollection<T>(name);
 		}
 
+        public async Task<List<T>> QueryJson<T>(string json)
+	    {
+            FilterDefinition<T> filterDefinition = new JsonFilterDefinition<T>(json);
+            IAsyncCursor<T> cursor = await database.GetCollection<T>(typeof(T).Name).FindAsync(filterDefinition);
+            return await cursor.ToListAsync();
+	    }
+
+		// 保存更新数据对象
 		public async Task Save<T>(T entity) where T : Entity
 	    {
-		    if (entity == null)
-		    {
-			    Console.WriteLine($"save entity is null: {typeof (T).Name}");
-			    return;
-		    }
-
+			if (entity == null) return;
 			await database.GetCollection<T>(entity.GetType().Name)
 						.ReplaceOneAsync(d => d.Id == entity.Id, entity, new UpdateOptions { IsUpsert = true });
-		    
+	    }
+		public async Task Save<T>(List<T> entities) where T : Entity
+	    {
+			foreach (T entity in entities)
+			{
+				if (entity == null) continue;
+
+				await database.GetCollection<T>(entity.GetType().Name)
+						.ReplaceOneAsync(d => d.Id == entity.Id, entity, new UpdateOptions { IsUpsert = true });
+			}
 	    }
         
     }
