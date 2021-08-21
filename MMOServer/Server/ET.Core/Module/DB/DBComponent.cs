@@ -27,6 +27,11 @@ namespace ETModel
             this.database = this.mongoClient.GetDatabase(config.DBName);
         }
 
+		public IMongoCollection<T> GetCollection<T>(string name)
+		{
+			return database.GetCollection<T>(name);
+		} 
+
 		public IMongoCollection<ComponentWithId> GetCollection(string name)
 		{
 			return this.database.GetCollection<ComponentWithId>(name);

@@ -20,13 +20,13 @@ namespace App
 
 
             //===>使用DBConnect单例连接数据库,直接插入BsonDocument数据
-            var collection = Con.db.GetCollection<BsonDocument>("Inventory");
-            SaveTestDoc(collection);
+            // var collection = Con.db.GetCollection<BsonDocument>("Inventory");
+            // SaveTestDoc(collection);
 
 
             //===>创建Inventory数据对象(非BsonDocument)，使用异步保存到数据库
-            // var collection = Con.db.GetCollection<Inventory>("Inventory");
-            // SaveTestDateAsync(collection).Coroutine();
+            var collection = Con.db.GetCollection<Inventory>("Inventory");
+            SaveTestDateAsync(collection).Coroutine();
 
             // 进程长驻
             while (true)
@@ -83,7 +83,7 @@ namespace App
             // Expression<Func<Inventory, bool>> filter = (s => s.status == "A");
             // Expression<Func<Inventory, bool>> filter = (s => s.status == "A" && s.size.height <= 30);
             // Expression<Func<Inventory, bool>> filter = (s => s.status == "D" && Regex.IsMatch(s.item,"^p"));
-			
+			// json过滤
             var filter = new JsonFilterDefinition<Inventory>("{'status':{$eq:'A'}, 'qty':{$lt:30}}");
 
             List<Inventory> result = collection.Find(filter).ToList();
