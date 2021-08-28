@@ -1,6 +1,7 @@
 using System;
 using MongoDB.Bson;
 using MongoDB.Driver;
+using MongoDB.Bson.Serialization;
 using System.Threading;
 using System.Collections.Generic;
 using ETModel;
@@ -49,23 +50,21 @@ namespace App
                 collection.InsertMany(documents);
             }
 
-            // 等于，小于，小于等于，大于，大于等于过滤
+            // 等于，小于，小于等于，大于，大于等于操作符过滤
             // var filter = Builders<BsonDocument>.Filter.Eq("status", "D");
             // var filter = Builders<BsonDocument>.Filter.Lt("size.h", 15);
             // var filter = Builders<BsonDocument>.Filter.Lte("size.h", 15);
             // var filter = Builders<BsonDocument>.Filter.Gt("size.h", 15);
             // var filter = Builders<BsonDocument>.Filter.Gte("size.h", 15);
-            // 联合过滤
-            // var builder = Builders<BsonDocument>.Filter;
+            // 联合操作符过滤
+            var builder = Builders<BsonDocument>.Filter;
             // var filter = builder.And(builder.Eq("status", "A"), builder.Lt("qty", 30));
             // var filter = builder.Or(builder.Eq("status", "A"), builder.Lt("qty", 30));
-            // var filter = builder.And(
-            //        builder.Eq("status", "A"),
-            //        builder.Or(builder.Lt("qty", 30), builder.Regex("item", new BsonRegularExpression("^p")))
-            // );
-            // json过滤
-            var filter = new JsonFilterDefinition<BsonDocument>("{'status':{$eq:'A'}, 'qty':{$lt:30}}");
-
+            var filter = builder.And(
+                   builder.Eq("status", "A"),
+                   builder.Or(builder.Lt("qty", 30), builder.Regex("item", new BsonRegularExpression("^p")))
+            );
+            
             var result = collection.Find(filter).ToList();
             foreach (BsonDocument doc in result) {
                 Console.WriteLine(doc.ToJson());
@@ -79,11 +78,20 @@ namespace App
                 await Con.db.Save<Inventory>(data);
             }
 
-            // Lambda表达式过滤
+            // 反序列化练习
+            var json = "{'_id' : NumberLong(106826107781198), 'status' : 'C','item' : 'Sixjournal', 'qty' : NumberInt(85), 'size' : {'h' : 14.0, 'w' : 21.0, 'uom' : 'cm'}}";
+            Inventory inventory = BsonSerializer.Deserialize<Inventory>(json);
+            // 序列化练习
+            Console.WriteLine("BsonSerializer:"+inventory.ToJson());
+
+            // 之前节用到的操作符过滤查询
+
+            // Lambda表达式过滤查询
             // Expression<Func<Inventory, bool>> filter = (s => s.status == "A");
             // Expression<Func<Inventory, bool>> filter = (s => s.status == "A" && s.size.height <= 30);
-            // Expression<Func<Inventory, bool>> filter = (s => s.status == "D" && Regex.IsMatch(s.item,"^p"));
-			// json过滤
+            // Expression<Func<Inventory, bool>> filter = (s => s.status == "D" && ( Regex.IsMatch(s.item,"^p") || s.qty < 30));
+
+			// json过滤查询
             var filter = new JsonFilterDefinition<Inventory>("{'status':{$eq:'A'}, 'qty':{$lt:30}}");
 
             List<Inventory> result = collection.Find(filter).ToList();

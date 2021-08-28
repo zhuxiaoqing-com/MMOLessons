@@ -5,7 +5,7 @@ using MongoDB.Bson;
 
 namespace App
 {
-	[BsonIgnoreExtraElements]
+	[BsonIgnoreExtraElements] //支持特定字段即便匹配不到也能完成反序列化
 	public partial class Entity 
 	{
         // [BsonId]

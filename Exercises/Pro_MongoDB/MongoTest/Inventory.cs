@@ -9,7 +9,6 @@ namespace App
 
         public int qty { get; set; }
 
-        [BsonElement("size")]
 		[BsonIgnoreIfNull]
         public Size size { get; set; }
 
