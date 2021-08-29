@@ -3,6 +3,8 @@ using System.Threading;
 using System.Collections.Generic;
 using ETModel;
 using NLog;
+using MongoDB.Driver;
+using MongoDB.Bson;
 
 namespace App
 {
@@ -52,8 +54,6 @@ namespace App
 
 				// db组件
 				Game.Scene.AddComponent<DBComponent>();
-				Game.Scene.AddComponent<DBCacheComponent>();
-				Game.Scene.AddComponent<DBProxyComponent>();
 					
 				// location server需要的组件
 				Game.Scene.AddComponent<LocationComponent>();
@@ -80,6 +80,15 @@ namespace App
 				// 配置管理
 				Game.Scene.AddComponent<ConfigComponent>();
 				Game.Scene.AddComponent<ConsoleComponent>();
+
+				//MMOComponent组件
+				Game.Scene.AddComponent<MMOComponent>();
+
+
+				// DBComponent组件练习
+				// DBComponent db = Game.Scene.GetComponent<DBComponent>();
+				// SaveTestDateAsync(db).Coroutine();
+
 				
 				long fixedUpdateInterval = (long)(EventSystem.FixedUpdateTime * 1000);
                 long timing = TimeHelper.ClientNow();
@@ -107,5 +116,13 @@ namespace App
 				Log.Error(e);
 			}
 		}
+
+		// private static async ETVoid SaveTestDateAsync(DBComponent db)
+		// {
+        //     IAsyncCursor<GlobalInfo> cursor = await db.GetCollection<GlobalInfo>("GlobalInfo").FindAsync("{'Type':'SkeletonWarriorEquip'}");
+		// 	foreach(GlobalInfo info in cursor.ToList()){
+		// 		Log.Info(info.ToJson());
+		// 	}
+		// }
 	}
 }
