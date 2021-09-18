@@ -5,12 +5,12 @@
     "version": "0.2.0",
     "configurations": [
          {
-             "name": "Tii (APP)",
+             "name": "Tii6.0 (APP)",
              "type": "coreclr",
              "request": "launch",
              "preLaunchTask": "build",
              // If you have changed target frameworks, make sure to update the program path.
-             "program": "${workspaceFolder}/Bin/App.dll",
+             "program": "${workspaceFolder}/Bin/Server.App.dll",
              "args": [],
              "cwd": "${workspaceFolder}/Bin",
              // For more information about the 'console' field, see https://aka.ms/VSCode-CS-LaunchJson-Console

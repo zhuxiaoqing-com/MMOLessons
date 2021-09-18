@@ -4,7 +4,7 @@
     "Type" : "SkeletonWarriorEquip", 
     "Equipments" : [
         {
-            "ItemID" : NumberInt(20006), 
+            "ItemId" : NumberInt(20006), 
             "CatType" : "Head", 
             "Name" : "战斗头盔", 
             "Endurance" : NumberInt(5), 
@@ -14,7 +14,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20008), 
+            "ItemId" : NumberInt(20008), 
             "CatType" : "Shoulder", 
             "Name" : "战士肩甲", 
             "Endurance" : NumberInt(5), 
@@ -24,7 +24,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20004), 
+            "ItemId" : NumberInt(20004), 
             "CatType" : "Chest", 
             "Name" : "战士胸甲", 
             "Endurance" : NumberInt(5), 
@@ -34,7 +34,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20009), 
+            "ItemId" : NumberInt(20009), 
             "CatType" : "Wrist", 
             "Name" : "战士手腕", 
             "Endurance" : NumberInt(5), 
@@ -44,7 +44,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20007), 
+            "ItemId" : NumberInt(20007), 
             "CatType" : "Leg", 
             "Name" : "战士腿甲", 
             "Endurance" : NumberInt(5), 
@@ -54,7 +54,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20005), 
+            "ItemId" : NumberInt(20005), 
             "CatType" : "Foot", 
             "Name" : "战士鞋子", 
             "Endurance" : NumberInt(5), 
@@ -64,7 +64,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20003), 
+            "ItemId" : NumberInt(20003), 
             "CatType" : "Weapon", 
             "Name" : "月神之剑", 
             "Endurance" : NumberInt(5), 
@@ -74,7 +74,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20008), 
+            "ItemId" : NumberInt(20008), 
             "CatType" : "Offhand", 
             "Name" : "史密斯之盾", 
             "Endurance" : NumberInt(15), 
@@ -91,7 +91,7 @@
     "Type" : "GoblinArcherEquip", 
     "Equipments" : [
         {
-            "ItemID" : NumberInt(20006), 
+            "ItemId" : NumberInt(20006), 
             "CatType" : "Head", 
             "Name" : "战斗头盔", 
             "Endurance" : NumberInt(5), 
@@ -101,7 +101,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20008), 
+            "ItemId" : NumberInt(20008), 
             "CatType" : "Shoulder", 
             "Name" : "战士肩甲", 
             "Endurance" : NumberInt(5), 
@@ -111,7 +111,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20004), 
+            "ItemId" : NumberInt(20004), 
             "CatType" : "Chest", 
             "Name" : "战士胸甲", 
             "Endurance" : NumberInt(5), 
@@ -121,7 +121,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20009), 
+            "ItemId" : NumberInt(20009), 
             "CatType" : "Wrist", 
             "Name" : "战士手腕", 
             "Endurance" : NumberInt(5), 
@@ -131,7 +131,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20007), 
+            "ItemId" : NumberInt(20007), 
             "CatType" : "Leg", 
             "Name" : "战士腿甲", 
             "Endurance" : NumberInt(5), 
@@ -141,7 +141,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20005), 
+            "ItemId" : NumberInt(20005), 
             "CatType" : "Foot", 
             "Name" : "战士鞋子", 
             "Endurance" : NumberInt(5), 
@@ -151,7 +151,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(10010), 
+            "ItemId" : NumberInt(10010), 
             "CatType" : "Weapon", 
             "Name" : "弓箭", 
             "Endurance" : NumberInt(5), 
@@ -161,7 +161,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(10011), 
+            "ItemId" : NumberInt(10011), 
             "CatType" : "Ammo", 
             "Name" : "箭矢", 
             "Endurance" : NumberInt(15), 
@@ -178,7 +178,7 @@
     "Type" : "MageEquip", 
     "Equipments" : [
         {
-            "ItemID" : NumberInt(20006), 
+            "ItemId" : NumberInt(20006), 
             "CatType" : "Head", 
             "Name" : "战斗头盔", 
             "Endurance" : NumberInt(5), 
@@ -188,7 +188,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20008), 
+            "ItemId" : NumberInt(20008), 
             "CatType" : "Shoulder", 
             "Name" : "战士肩甲", 
             "Endurance" : NumberInt(5), 
@@ -198,7 +198,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20004), 
+            "ItemId" : NumberInt(20004), 
             "CatType" : "Chest", 
             "Name" : "战士胸甲", 
             "Endurance" : NumberInt(5), 
@@ -208,7 +208,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20009), 
+            "ItemId" : NumberInt(20009), 
             "CatType" : "Wrist", 
             "Name" : "战士手腕", 
             "Endurance" : NumberInt(5), 
@@ -218,7 +218,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20007), 
+            "ItemId" : NumberInt(20007), 
             "CatType" : "Leg", 
             "Name" : "战士腿甲", 
             "Endurance" : NumberInt(5), 
@@ -228,7 +228,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(20005), 
+            "ItemId" : NumberInt(20005), 
             "CatType" : "Foot", 
             "Name" : "战士鞋子", 
             "Endurance" : NumberInt(5), 
@@ -238,7 +238,7 @@
             "Amount" : NumberInt(1)
         }, 
         {
-            "ItemID" : NumberInt(30010), 
+            "ItemId" : NumberInt(30010), 
             "CatType" : "Weapon", 
             "Name" : "法杖", 
             "Endurance" : NumberInt(5), 
