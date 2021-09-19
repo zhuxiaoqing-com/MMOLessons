@@ -1,0 +1,15 @@
+{
+    "name": "ET.Model.Core",
+    "references": [
+        "GUID:697829dd4b8c44a4dae2f2eba59c35bf"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

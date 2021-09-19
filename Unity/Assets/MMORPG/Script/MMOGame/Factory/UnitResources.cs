@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using ETModel;
+using ET;
 namespace MMOGame
 {
     public static class UnitResources

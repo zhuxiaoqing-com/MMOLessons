@@ -1,0 +1,51 @@
+using System;
+using ProtoBuf;
+using System.IO;
+using System.Collections.Generic;
+using ET;
+using EventType = ET.EventType;
+// AppStart_Init对象，决定ET前端程序的全局场景 Game.Scene 添加哪些组件
+// 也在这里创建ET程序的局部 zoneScene
+// SceneFactory.CreateZoneScene方法中，决定zoneScene添加哪些组件
+namespace MMOGame
+{
+    public class AppStart_Init: AEvent<EventType.AppStart>
+    {
+        protected override async ETTask Run(EventType.AppStart args)
+        {
+            Game.Scene.AddComponent<TimerComponent>();
+            Game.Scene.AddComponent<CoroutineLockComponent>();
+
+            // 加载配置
+            Game.Scene.AddComponent<ResourcesComponent>();
+            ResourcesComponent.Instance.LoadBundle("config.unity3d");
+            Game.Scene.AddComponent<ConfigComponent>();
+            await ConfigComponent.Instance.LoadAsync();
+            ResourcesComponent.Instance.UnloadBundle("config.unity3d");
+            
+            Game.Scene.AddComponent<OpcodeTypeComponent>();
+            Game.Scene.AddComponent<MessageDispatcherComponent>();
+            
+            Game.Scene.AddComponent<NetThreadComponent>();
+            Game.Scene.AddComponent<ZoneSceneManagerComponent>();
+            Game.Scene.AddComponent<GlobalComponent>();
+            // Game.Scene.AddComponent<AIDispatcherComponent>();
+
+            
+            UnitConfig unitConfig = UnitConfigCategory.Instance.Get(1001);
+			Log.Debug($"config {JsonHelper.ToJson(unitConfig)}");
+
+            // 创建zoneScene
+            Scene zoneScene = await SceneFactory.CreateZoneScene(1, "Game", Game.Scene);
+            NetMgr.zoneScene = zoneScene;
+
+            // 向服务端发送TestMessage消息测试
+            TestMessage_R2C serverMessage = (TestMessage_R2C)await NetMgr.CallRealm(
+                new TestMessage_C2R(){  Message = "初次见面，你好Server..."});
+            Log.Info(serverMessage.Message);
+
+            // await Game.EventSystem.Publish(new EventType.AppStartInitFinish() { ZoneScene = zoneScene });
+        }
+    }
+    enum  Ptype{HOME = 1,WORK = 2}
+}

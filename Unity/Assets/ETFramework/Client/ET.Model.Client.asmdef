@@ -1,0 +1,16 @@
+{
+    "name": "ET.Model.Client",
+    "references": [
+        "Unity.ThirdParty",
+        "ET.Model.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

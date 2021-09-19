@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using MMOGame;
-using ETModel;
+using ET;
 // MMOManager单例，对网络层的管理与调用
 namespace Mirror
 {
