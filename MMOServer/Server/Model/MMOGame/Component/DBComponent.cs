@@ -5,9 +5,6 @@ using MongoDB.Driver;
 using ET;
 namespace MMOGame
 {
-	/// <summary>
-	/// 用来缓存数据
-	/// </summary>
 	public class DBComponent : Entity
 	{
 		public static DBComponent Instance;
