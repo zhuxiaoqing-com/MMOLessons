@@ -3,6 +3,93 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
+	[ResponseType(typeof(TestMessage_S2C))]
+	[Message(TestOpcode.TestMessage_C2S)]
+	[ProtoContract]
+	public partial class TestMessage_C2S: Object, IRequest
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(1)]
+		public string Info { get; set; }
+
+		[ProtoMember(2)]
+		public byte[] Route { get; set; }
+
+		[ProtoMember(3)]
+		public List<PhoneNumber> Phones = new List<PhoneNumber>();
+
+		[ProtoMember(4)]
+		public IDictionary<string, string> Attributes { get; set; }
+
+	}
+
+	[Message(TestOpcode.TestMessage_S2C)]
+	[ProtoContract]
+	public partial class TestMessage_S2C: Object, IResponse
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(91)]
+		public int Error { get; set; }
+
+		[ProtoMember(1)]
+		public string Message { get; set; }
+
+	}
+
+	[Message(TestOpcode.PhoneNumber)]
+	[ProtoContract]
+	public partial class PhoneNumber: Object
+	{
+		[ProtoMember(1)]
+		public string Number { get; set; }
+
+		[ProtoMember(2)]
+		public PhoneType Type { get; set; }
+
+	}
+
+	[ProtoContract]
+	public enum PhoneType: int
+	{ MOBILE = 1, HOME = 2, WORK = 3, }
+
+	[ResponseType(typeof(TestCharacter_G2C))]
+	[Message(TestOpcode.TestGetCharacter_C2G)]
+	[ProtoContract]
+	public partial class TestGetCharacter_C2G: Object, IRequest
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(1)]
+		public long UserId { get; set; }
+
+		[ProtoMember(2)]
+		public long CharaId { get; set; }
+
+	}
+
+	[Message(TestOpcode.TestCharacter_G2C)]
+	[ProtoContract]
+	public partial class TestCharacter_G2C: Object, IResponse
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(91)]
+		public int Error { get; set; }
+
+		[ProtoMember(92)]
+		public string Message { get; set; }
+
+		[ProtoMember(1)]
+		public CharacterInfo Character { get; set; }
+
+	}
+
 	[Message(TestOpcode.CharacterInfo)]
 	[ProtoContract]
 	public partial class CharacterInfo: Object
@@ -101,4 +188,5 @@ namespace ET
 		public int Amount { get; set; }
 
 	}
+
 }
