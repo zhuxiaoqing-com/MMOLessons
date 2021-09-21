@@ -44,6 +44,15 @@ namespace MMOGame
                 new TestMessage_C2R(){  Message = "初次见面，你好Server..."});
             Log.Info(serverMessage.Message);
 
+            // 向服务端发送获取指定用户id，角色id的角色信息数据
+            TestCharacter_G2C charaMsg = (TestCharacter_G2C)await NetMgr.CallRealm(
+                new TestGetCharacter_C2G(){
+                    UserId = 101631490427,
+                    CharaId = 101631492570
+                }
+            );
+            Log.Info(JsonHelper.ToJson(charaMsg.Character));
+
             // await Game.EventSystem.Publish(new EventType.AppStartInitFinish() { ZoneScene = zoneScene });
         }
     }

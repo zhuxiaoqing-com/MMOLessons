@@ -1,0 +1,86 @@
+syntax = "proto3";
+package ET;
+
+
+//ResponseType TestMessage_S2C
+message TestMessage_C2S  // IRequest
+{
+	int32 RpcId = 90;
+	string Info = 1;
+	bytes Route = 2;
+	repeated PhoneNumber Phones = 3;
+	map<string,string> Attributes = 4;
+}
+	
+message TestMessage_S2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 1;
+}
+
+message PhoneNumber 
+{
+	string Number = 1;
+	PhoneType Type = 2;
+}
+
+enum PhoneType // int
+{
+	MOBILE = 1;
+	HOME = 2;
+	WORK = 3;
+}
+
+//ResponseType TestCharacter_G2C
+message TestGetCharacter_C2G // IRequest
+{
+	int32 RpcId = 90;
+	int64 UserId = 1;
+	int64 CharaId = 2;
+}
+message TestCharacter_G2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	CharacterInfo Character = 1;
+}
+
+message CharacterInfo
+{
+	int64 Id = 1;
+	int64 UserId = 2;
+	int32 Zone = 3;
+	string Name = 4;
+	string Sex = 5;
+	string Class = 6;
+	string Race = 7;
+	int32 Level = 8;
+	int64 Experience = 9;
+	int32 Money = 10;
+	int32 Mail = 11;
+	string Title = 12;
+	int64 Map = 13;
+	int64 Region = 14;
+	float X = 15;
+	float Y = 16;
+	float Z = 17;
+	int64 SkillExperience = 18;
+	int32 Health = 19;
+	int32 Mana = 20;
+	repeated EquipInfo Equipments = 21;
+}
+
+message EquipInfo
+{
+	int32 ItemId = 1;
+	string CatType = 2;
+	string Name = 3;
+	int32 Endurance = 4;
+	int32 Strength = 5;
+	int32 Intellect = 6;
+	int32 Agility = 7;
+	int32 Amount = 8;
+}
+
