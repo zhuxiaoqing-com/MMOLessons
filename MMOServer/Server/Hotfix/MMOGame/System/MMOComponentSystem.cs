@@ -34,7 +34,7 @@ namespace MMOGame
 			}
 
             // 创建一个角色数据对象保存到数据库
-            // string json = "'_id' : NumberLong(101631492570),'_t' : 'CharacterInfo','Name' : 'baobao', 'X' : 0.0, 'Y' : 0.0, 'Z' : 0.0, 'UserId' : NumberLong(101609861601), 'Zone' : NumberInt(1), 'Sex' : null, 'Class' : 'SkeletonWarrior', 'Race' : null, 'Level' : NumberInt(1), 'Experience' : NumberLong(0), 'Money' : NumberInt(0), 'Mail' : NumberInt(0), 'Title' : null, 'Map' : NumberLong(1001), 'Region' : NumberLong(3), 'SkillExperience' : NumberLong(0), 'Health' : NumberInt(0), 'Mana' : NumberInt(0), 'Equipments' : null}";
+            // string json = "{'_id' : NumberLong(101631493434), '_t' : 'CharacterInfo','Name' : 'baobao2', 'X' : 0.0, 'Y' : 0.0, 'Z' : 0.0, 'UserId' : NumberLong(101631490427), 'Zone' : NumberInt(1), 'Class' : 'SkeletonWarrior', 'Money' : NumberInt(0), 'Mail' : NumberInt(0), 'Map' : NumberLong(1001), 'Region' : NumberLong(3)}";
             // CharacterInfo sk = BsonSerializer.Deserialize<CharacterInfo>(json);
             // sk.Equipments = infos[0].Equipments;
             // //Log.Info(sk.ToJson());
@@ -43,8 +43,8 @@ namespace MMOGame
 
 
             // Character数据对象查询,j2,j3两种写法都可以
-            string j2  = $"{{'UserId':{(long)101609861601}}}";
-            string j3 = @"{'UserId':101609861601}";
+            string j2  = $"{{'UserId':{(long)101631490427}}}";
+            string j3 = @"{'UserId':101631490427}";
             List<CharacterInfo> charas = await db.QueryJson<CharacterInfo>(j3);
             foreach(CharacterInfo chara in charas){
 				Log.Info(chara.ToJson());

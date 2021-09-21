@@ -48,7 +48,7 @@ namespace MMOGame
             TestCharacter_G2C charaMsg = (TestCharacter_G2C)await NetMgr.CallRealm(
                 new TestGetCharacter_C2G(){
                     UserId = 101631490427,
-                    CharaId = 101631492570
+                    CharaId = 101631493434
                 }
             );
             Log.Info(JsonHelper.ToJson(charaMsg.Character));
