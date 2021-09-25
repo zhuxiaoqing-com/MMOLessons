@@ -40,18 +40,41 @@ namespace MMOGame
             NetMgr.zoneScene = zoneScene;
 
             // 向服务端发送TestMessage消息测试
-            TestMessage_R2C serverMessage = (TestMessage_R2C)await NetMgr.CallRealm(
-                new TestMessage_C2R(){  Message = "初次见面，你好Server..."});
+            // 练习C#的 byte,array,enum 转 protobuf的 ByteString,RepeatedField,enum
+            byte route = 1;
+            var attributes = new Dictionary<string, string>
+            {
+                ["created_by"] = "Roubing",
+                ["last_sended"] = DateTime.UtcNow.ToString(),
+            };
+            TestMessage_C2S callMessage = new TestMessage_C2S(){
+                Info = "初次见面，你好Server...",
+                Route = new byte[]{route},                       				// C# byte  -> netbuf bytes(byte[])
+                Attributes = attributes                          				// C# Dictionary -> netbuf map(IDictionary)
+            };
+
+            // Phones,Attributes两个字段是Repeated与Map类型，
+            // 这两种没有公共setter，不能像Info,Route这样直接赋值
+            PhoneNumber[] phones = new PhoneNumber[]{           				// enum类型强转
+                new PhoneNumber{ Number= "1231231",Type = (PhoneType)Ptype.HOME},
+                new PhoneNumber{ Number = "1277231",Type = (PhoneType)Ptype.WORK},
+            };
+            
+            MemoryStream ms = new MemoryStream();
+            Serializer.Serialize(ms, phones);
+            callMessage.Phones.Add(Serializer.Deserialize<PhoneNumber>(ms));   // C# array -> netbuf repeated(List<T>)
+            
+            TestMessage_S2C serverMessage = (TestMessage_S2C)await NetMgr.CallRealm(callMessage);
             Log.Info(serverMessage.Message);
 
             // 向服务端发送获取指定用户id，角色id的角色信息数据
-            TestCharacter_G2C charaMsg = (TestCharacter_G2C)await NetMgr.CallRealm(
-                new TestGetCharacter_C2G(){
-                    UserId = 101631490427,
-                    CharaId = 101631493434
-                }
-            );
-            Log.Info(JsonHelper.ToJson(charaMsg.Character));
+            // TestCharacter_G2C charaMsg = (TestCharacter_G2C)await NetMgr.CallRealm(
+            //     new TestGetCharacter_C2G(){
+            //         UserId = 101631490427,
+            //         CharaId = 101631493434
+            //     }
+            // );
+            // Log.Info(JsonHelper.ToJson(charaMsg.Character));
 
             // await Game.EventSystem.Publish(new EventType.AppStartInitFinish() { ZoneScene = zoneScene });
         }
