@@ -26,7 +26,6 @@ namespace ET
                     scene.AddComponent<NetInnerComponent>();
                     Entity kcpRealm = scene.AddComponent<NetKcpComponent, IPEndPoint>(startSceneConfig.OuterIPPort);
                     NetMgr.NetComponents.Add(name,kcpRealm);
-                    scene.AddComponent<ZoneSceneFlagComponent>();
                     break;
                 case SceneType.Gate:
                     scene.AddComponent<NetInnerComponent>();

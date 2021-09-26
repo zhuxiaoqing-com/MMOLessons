@@ -9,7 +9,7 @@ namespace ET
 		protected override async ETTask Run(Session session, C2G_Ping request, G2C_Ping response, Action reply)
 		{
 			response.Time = TimeHelper.ServerNow();
-			Log.Info($"ping....session zonescene:{session.ZoneScene().Name}");
+			Log.Info($"ping....session DomainScene:{session.DomainScene().Name}");
 			reply();
 			await ETTask.CompletedTask;
 		}

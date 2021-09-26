@@ -29,7 +29,6 @@ namespace ET
             Game.Scene.AddComponent<NumericWatcherComponent>();
             
             Game.Scene.AddComponent<NetThreadComponent>();
-            Game.Scene.AddComponent<ZoneSceneManagerComponent>();
 
             int zone = 1;
             // 练习从SceneConfig查区编号的所有网关，及外网端口
