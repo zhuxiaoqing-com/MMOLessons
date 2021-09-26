@@ -31,6 +31,30 @@ namespace ET
             Game.Scene.AddComponent<NetThreadComponent>();
             Game.Scene.AddComponent<ZoneSceneManagerComponent>();
 
+            int zone = 1;
+            // 练习从SceneConfig查区编号的所有网关，及外网端口
+            // 从SceneConfig查区编号的所有realm，及外网端口
+            var realmConfig = StartSceneConfigCategory.Instance.Realms[zone];
+            var gateConfig = StartSceneConfigCategory.Instance.Gates[zone];
+            foreach(StartSceneConfig realm in realmConfig){
+                Log.Info($"Realm Name:{realm.Name}..........OuterPort: {realm.OuterPort}");
+            }
+            foreach(StartSceneConfig gate in gateConfig){
+                Log.Info($"Realm Name:{gate.Name}...........OuterPort: {gate.OuterPort}");
+            }
+
+            // 从ZoneConfig查区编号的数据库地址与库名
+            var zoneConfig = StartZoneConfigCategory.Instance.Get(zone);
+            Log.Info($"Zone DB:{zoneConfig.DBConnection}........... {zoneConfig.DBName}");
+
+            var proccesConfig = StartProcessConfigCategory.Instance.Get(gateConfig[0].Process);
+            // 拿到进程号，从ProccesConfig查出内网端口
+            Log.Info($"procces InnerPort............... {proccesConfig.InnerPort}");
+
+            // 拿到进程号，从ProccesConfig查出主机号，从StartMachineConfig查出内外网ip地址
+            var machineConfig = StartMachineConfigCategory.Instance.Get(proccesConfig.MachineId);
+            Log.Info($"Machine InnerIP:{machineConfig.InnerIP}........OuterIP {machineConfig.OuterIP}");
+
             switch (Game.Options.AppType)
             {
                 case AppType.Server:
@@ -45,10 +69,6 @@ namespace ET
                             startConfig.Type, startConfig);
                         NetMgr.Scenes.Add(scene);
                     }
-                    
-                    var processScene = startConfigs[0];
-                    Log.Info($"server InnerIP........................ {processConfig.InnerIPPort}");
-
                     break;
                 }
                 case AppType.Watcher:
