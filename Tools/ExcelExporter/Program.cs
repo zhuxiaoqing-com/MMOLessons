@@ -41,8 +41,8 @@ namespace ET
     {
         private static string template;
 
-        private const string clientClassDir = "../Out/Client/Generate";
-        private const string serverClassDir = "../Out/Server/Generate";
+        private const string clientClassDir = "../Out/Generate";
+        private const string serverClassDir = "../Out/Generate";
         
         private const string excelDir = "../Excel";
         
