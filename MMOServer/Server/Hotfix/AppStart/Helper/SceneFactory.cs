@@ -35,6 +35,7 @@ namespace ET
                     break;
                 case SceneType.Map:
                     scene.AddComponent<NetInnerComponent>();
+                    scene.AddComponent<UnitComponent>();
                     //scene.AddComponent<RecastPathComponent>();
                     break;
                 case SceneType.Location:

@@ -10,6 +10,7 @@
     <PropertyGroup>
         <OutputType>Exe</OutputType>
         <TargetFramework>net5.0</TargetFramework>
+        <AssemblyName>ExcelExporter</AssemblyName>
     </PropertyGroup>
     
     <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
@@ -35,19 +36,7 @@
     </ItemGroup>
     
     <ItemGroup>
-      <Compile Include="..\..\Unity\Assets\Model\Core\Object\BaseAttribute.cs">
-        <Link>BaseAttribute.cs</Link>
-      </Compile>
-      <Compile Include="..\..\Unity\Assets\Model\Module\Config\ConfigAttribute.cs">
-        <Link>ConfigAttribute.cs</Link>
-      </Compile>
-      <Compile Include="..\..\Unity\Assets\Model\Module\Config\IConfig.cs">
-        <Link>IConfig.cs</Link>
-      </Compile>
-    </ItemGroup>
-    
-    <ItemGroup>
-      <ProjectReference Include="..\..\ThirdParty\protobuf-net\protobuf-net.csproj" />
+      <ProjectReference Include="..\..\MMOServer\ThirdParty\protobuf-net\protobuf-net.csproj" />
     </ItemGroup>
 
 </Project>

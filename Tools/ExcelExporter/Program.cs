@@ -41,15 +41,15 @@ namespace ET
     {
         private static string template;
 
-        private const string clientClassDir = "../../../Unity/Assets/Model/Generate/Config";
-        private const string serverClassDir = "../../../Server/Model/Generate/Config";
+        private const string clientClassDir = "../Out/Client/Generate";
+        private const string serverClassDir = "../Out/Server/Generate";
         
-        private const string excelDir = "../../../Excel";
+        private const string excelDir = "../Excel";
         
-        private const string jsonDir = "./{0}/Json";
+        private const string jsonDir = "../Out/{0}/Json";
         
-        private const string clientProtoDir = "../../../Unity/Assets/Bundles/Config";
-        private const string serverProtoDir = "../../../Config";
+        private const string clientProtoDir = "../Out/Client";
+        private const string serverProtoDir = "../Out/Server";
 
         private static string GetProtoDir(ConfigType configType)
         {
