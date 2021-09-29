@@ -86,11 +86,11 @@ namespace ET
                     ExportExcelClass(p, name, ConfigType.Client);
                     ExportExcelClass(p, name, ConfigType.Server);
                 
-                    // ExportExcelJson(p, name, ConfigType.Client);
+                    ExportExcelJson(p, name, ConfigType.Client);
                     ExportExcelJson(p, name, ConfigType.Server);
                 }
             
-                // ExportExcelProtobuf(ConfigType.Client);
+                ExportExcelProtobuf(ConfigType.Client);
                 ExportExcelProtobuf(ConfigType.Server);
                 
                 Console.WriteLine("导表成功!");
@@ -279,7 +279,7 @@ namespace ET
         // 根据生成的类，动态编译把json转成protobuf
         private static void ExportExcelProtobuf(ConfigType configType)
         {
-            string classPath = GetClassDir(configType);
+            string classPath = serverClassDir; // 前端输出的配置对象不支持Mongo，所以统一用服务端的配置对象来生成字节文件
             List<SyntaxTree> syntaxTrees = new List<SyntaxTree>();
             List<string> protoNames = new List<string>();
             foreach (string classFile in Directory.GetFiles(classPath, "*.cs"))
