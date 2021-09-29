@@ -34,6 +34,7 @@
       <None Update="Template.txt">
         <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       </None>
+      <Compile Remove="Out\**" />
     </ItemGroup>
     
     </Project>

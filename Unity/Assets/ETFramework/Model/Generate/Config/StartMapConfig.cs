@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using MongoDB.Bson.Serialization.Attributes;
 using ProtoBuf;
 
 namespace ET
@@ -12,10 +11,8 @@ namespace ET
         public static StartMapConfigCategory Instance;
 		
         [ProtoIgnore]
-        [BsonIgnore]
         private Dictionary<int, StartMapConfig> dict = new Dictionary<int, StartMapConfig>();
-		
-        [BsonElement]
+
         [ProtoMember(1)]
         private List<StartMapConfig> list = new List<StartMapConfig>();
 		
@@ -70,7 +67,7 @@ namespace ET
     [ProtoContract]
 	public partial class StartMapConfig: ProtoObject, IConfig
 	{
-		[ProtoMember(1, IsRequired  = true)]
+        		[ProtoMember(1, IsRequired  = true)]
 		public int Id { get; set; }
 		[ProtoMember(2, IsRequired  = true)]
 		public int Process { get; set; }

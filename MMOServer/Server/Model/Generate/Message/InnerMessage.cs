@@ -15,7 +15,7 @@ namespace ET
 		public long ActorId { get; set; }
 
 		[ProtoMember(1)]
-		public MMOGame.Unit Unit { get; set; }
+		public Unit Unit { get; set; }
 
 	}
 

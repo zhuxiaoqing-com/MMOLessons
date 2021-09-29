@@ -47,6 +47,104 @@ message TestCharacter_G2C // IResponse
 	CharacterInfo Character = 1;
 }
 
+//ResponseType Login_R2C
+message Login_C2R // IRequest
+{
+	int32 RpcId = 90;
+	string Account = 1; 
+	string Password = 2; 
+}
+message Login_R2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	string Address = 1;
+	int64 Key = 2;
+	string GateApp = 3;
+}
+
+//ResponseType GetLoginKey_G2R
+message GetLoginKey_R2G // IActorRequest
+{
+	int32 RpcId = 90;
+	int64 Account = 1;
+}
+
+message GetLoginKey_G2R // IActorResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	int64 Key = 1;
+	string GateApp = 2;
+}
+
+//ResponseType EnterMap_G2C
+message EnterMap_C2G // IRequest
+{
+	int32 RpcId = 90;
+	int64 UserId = 1;
+	int64 CharaId = 2;
+	int32 MapId = 3;
+}
+message EnterMap_G2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	int64 UnitId = 1;
+}
+
+//ResponseType CreateUnit_M2G
+message CreateUnit_G2M // IActorRequest
+{
+    int32 RpcId = 90;
+    int64 ActorId = 93;
+    int64 GateSessionId = 1;
+}
+
+message CreateUnit_M2G // IActorResponse
+{
+    int32 RpcId = 90;
+    int32 Error = 91;
+    string Message = 92;
+    int64 UnitId = 1;
+    repeated UnitInfo Units = 2;
+}
+
+//ResponseType Actor_TransferResponse_M2C
+message Actor_TransferRequest_C2M // IActorLocationRequest
+{
+	int32 RpcId = 90;
+	int64 ActorId = 93;
+	int32 MapId = 1;
+}
+
+message Actor_TransferResponse_M2C // IActorLocationResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+}
+
+//ResponseType TrasferUnitResponse_M2M
+message TrasferUnitRequest_M2M // IActorRequest
+{
+    int32 RpcId = 90;
+    int64 ActorId = 93;
+    MMOGame.Unit Unit = 1;
+}
+
+message TrasferUnitResponse_M2M // IActorResponse
+{
+    int32 RpcId = 90;
+    int32 Error = 91;
+    string Message = 92;
+
+    int64 InstanceId = 1;
+}
+
 message CharacterInfo
 {
 	int64 Id = 1;

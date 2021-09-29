@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using MongoDB.Bson.Serialization.Attributes;
 using ProtoBuf;
 
 namespace ET
@@ -12,10 +11,8 @@ namespace ET
         public static (ConfigName)Category Instance;
 		
         [ProtoIgnore]
-        [BsonIgnore]
         private Dictionary<int, (ConfigName)> dict = new Dictionary<int, (ConfigName)>();
-		
-        [BsonElement]
+
         [ProtoMember(1)]
         private List<(ConfigName)> list = new List<(ConfigName)>();
 		
@@ -70,7 +67,7 @@ namespace ET
     [ProtoContract]
 	public partial class (ConfigName): ProtoObject, IConfig
 	{
-(Fields)
+        (Fields)
 
 		[ProtoAfterDeserialization]
         public void AfterDeserialization()

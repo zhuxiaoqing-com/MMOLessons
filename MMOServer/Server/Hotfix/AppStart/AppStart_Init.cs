@@ -33,26 +33,37 @@ namespace ET
             int zone = 1;
             // 练习从SceneConfig查区编号的所有网关，及外网端口
             // 从SceneConfig查区编号的所有realm，及外网端口
-            var realmConfig = StartSceneConfigCategory.Instance.Realms[zone];
-            var gateConfig = StartSceneConfigCategory.Instance.Gates[zone];
-            foreach(StartSceneConfig realm in realmConfig){
-                Log.Info($"Realm Name:{realm.Name}..........OuterPort: {realm.OuterPort}");
+            // var realmConfig = StartSceneConfigCategory.Instance.Realms[zone];
+            // var gateConfig = StartSceneConfigCategory.Instance.Gates[zone];
+            // foreach(StartSceneConfig realm in realmConfig){
+            //     Log.Info($"Realm Name:{realm.Name}..........OuterPort: {realm.OuterPort}");
+            // }
+            // foreach(StartSceneConfig gate in gateConfig){
+            //     Log.Info($"Realm Name:{gate.Name}...........OuterPort: {gate.OuterPort}");
+            // }
+
+            // 练习从SceneConfig查区编号的所有Map，及外网端口
+            var mapSceneConfig = StartSceneConfigCategory.Instance.Maps[zone];
+            foreach(StartSceneConfig mapScene in mapSceneConfig){
+                Log.Info($"Map Name:{mapScene.Name}...........OuterPort: {mapScene.OuterPort}");
             }
-            foreach(StartSceneConfig gate in gateConfig){
-                Log.Info($"Realm Name:{gate.Name}...........OuterPort: {gate.OuterPort}");
-            }
+
+            // 练习从MapConfig查地图区域的MapIndex,获取目标mapSceneConfig
+            var mapConfig = StartMapConfigCategory.Instance.Get(1002);
+            var tarMapSceneConfig = mapSceneConfig[mapConfig.MapIndex];
+            Log.Info($"Map Name:{tarMapSceneConfig.Name}...........InnerIPOutPort: {tarMapSceneConfig.InnerIPOutPort}");
 
             // 从ZoneConfig查区编号的数据库地址与库名
-            var zoneConfig = StartZoneConfigCategory.Instance.Get(zone);
-            Log.Info($"Zone DB:{zoneConfig.DBConnection}........... {zoneConfig.DBName}");
+            // var zoneConfig = StartZoneConfigCategory.Instance.Get(zone);
+            // Log.Info($"Zone DB:{zoneConfig.DBConnection}........... {zoneConfig.DBName}");
 
-            var proccesConfig = StartProcessConfigCategory.Instance.Get(gateConfig[0].Process);
+            // var proccesConfig = StartProcessConfigCategory.Instance.Get(gateConfig[0].Process);
             // 拿到进程号，从ProccesConfig查出内网端口
-            Log.Info($"procces InnerPort............... {proccesConfig.InnerPort}");
+            //Log.Info($"procces InnerPort............... {proccesConfig.InnerPort}");
 
             // 拿到进程号，从ProccesConfig查出主机号，从StartMachineConfig查出内外网ip地址
-            var machineConfig = StartMachineConfigCategory.Instance.Get(proccesConfig.MachineId);
-            Log.Info($"Machine InnerIP:{machineConfig.InnerIP}........OuterIP {machineConfig.OuterIP}");
+            // var machineConfig = StartMachineConfigCategory.Instance.Get(proccesConfig.MachineId);
+            // Log.Info($"Machine InnerIP:{machineConfig.InnerIP}........OuterIP {machineConfig.OuterIP}");
 
             switch (Game.Options.AppType)
             {

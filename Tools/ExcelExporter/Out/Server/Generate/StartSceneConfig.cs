@@ -7,19 +7,19 @@ namespace ET
 {
     [ProtoContract]
     [Config]
-    public partial class UnitConfigCategory : ProtoObject
+    public partial class StartSceneConfigCategory : ProtoObject
     {
-        public static UnitConfigCategory Instance;
+        public static StartSceneConfigCategory Instance;
 		
         [ProtoIgnore]
         [BsonIgnore]
-        private Dictionary<int, UnitConfig> dict = new Dictionary<int, UnitConfig>();
+        private Dictionary<int, StartSceneConfig> dict = new Dictionary<int, StartSceneConfig>();
 		
         [BsonElement]
         [ProtoMember(1)]
-        private List<UnitConfig> list = new List<UnitConfig>();
+        private List<StartSceneConfig> list = new List<StartSceneConfig>();
 		
-        public UnitConfigCategory()
+        public StartSceneConfigCategory()
         {
             Instance = this;
         }
@@ -27,7 +27,7 @@ namespace ET
 		[ProtoAfterDeserialization]
         public void AfterDeserialization()
         {
-            foreach (UnitConfig config in list)
+            foreach (StartSceneConfig config in list)
             {
                 this.dict.Add(config.Id, config);
             }
@@ -35,13 +35,13 @@ namespace ET
             this.EndInit();
         }
 		
-        public UnitConfig Get(int id)
+        public StartSceneConfig Get(int id)
         {
-            this.dict.TryGetValue(id, out UnitConfig item);
+            this.dict.TryGetValue(id, out StartSceneConfig item);
 
             if (item == null)
             {
-                throw new Exception($"配置找不到，配置表名: {nameof (UnitConfig)}，配置id: {id}");
+                throw new Exception($"配置找不到，配置表名: {nameof (StartSceneConfig)}，配置id: {id}");
             }
 
             return item;
@@ -52,12 +52,12 @@ namespace ET
             return this.dict.ContainsKey(id);
         }
 
-        public Dictionary<int, UnitConfig> GetAll()
+        public Dictionary<int, StartSceneConfig> GetAll()
         {
             return this.dict;
         }
 
-        public UnitConfig GetOne()
+        public StartSceneConfig GetOne()
         {
             if (this.dict == null || this.dict.Count <= 0)
             {
@@ -68,20 +68,20 @@ namespace ET
     }
 
     [ProtoContract]
-	public partial class UnitConfig: ProtoObject, IConfig
+	public partial class StartSceneConfig: ProtoObject, IConfig
 	{
-		[ProtoMember(1, IsRequired  = true)]
+        		[ProtoMember(1, IsRequired  = true)]
 		public int Id { get; set; }
 		[ProtoMember(2, IsRequired  = true)]
-		public string Name { get; set; }
+		public int Process { get; set; }
 		[ProtoMember(3, IsRequired  = true)]
-		public string Desc { get; set; }
+		public int Zone { get; set; }
 		[ProtoMember(4, IsRequired  = true)]
-		public int Position { get; set; }
+		public string SceneType { get; set; }
 		[ProtoMember(5, IsRequired  = true)]
-		public int Height { get; set; }
+		public string Name { get; set; }
 		[ProtoMember(6, IsRequired  = true)]
-		public int Weight { get; set; }
+		public int OuterPort { get; set; }
 
 
 		[ProtoAfterDeserialization]

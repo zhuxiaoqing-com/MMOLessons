@@ -9,6 +9,7 @@ namespace ET
         public MultiMap<int, StartSceneConfig> Gates = new MultiMap<int, StartSceneConfig>();
 
         public MultiMap<int, StartSceneConfig> Realms = new MultiMap<int, StartSceneConfig>();
+        public MultiMap<int, StartSceneConfig> Maps = new MultiMap<int, StartSceneConfig>();
         
         public MultiMap<int, StartSceneConfig> ProcessScenes = new MultiMap<int, StartSceneConfig>();
         
@@ -50,6 +51,9 @@ namespace ET
                         break;
                     case SceneType.Realm:
                         this.Realms.Add(startSceneConfig.Zone,startSceneConfig); // realm服务器可多个
+                        break;
+                    case SceneType.Map:
+                        this.Maps.Add(startSceneConfig.Zone,startSceneConfig); // map服务器可多个
                         break;
                     case SceneType.Robot:
                         this.Robots.Add(startSceneConfig);

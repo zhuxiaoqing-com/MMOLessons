@@ -3,9 +3,9 @@ using ET;
 namespace MMOGame
 {
 	[ActorMessageHandler]
-	public class M2M_TrasferUnitRequestHandler : AMActorRpcHandler<Scene, M2M_TrasferUnitRequest, M2M_TrasferUnitResponse>
+	public class M2M_TrasferUnitRequestHandler : AMActorRpcHandler<Scene, TrasferUnitRequest_M2M, TrasferUnitResponse_M2M>
 	{
-		protected override async ETTask Run(Scene scene, M2M_TrasferUnitRequest request, M2M_TrasferUnitResponse response, Action reply)
+		protected override async ETTask Run(Scene scene, TrasferUnitRequest_M2M request, TrasferUnitResponse_M2M response, Action reply)
 		{
 			Unit unit = request.Unit;
 			// 将unit加入事件系统

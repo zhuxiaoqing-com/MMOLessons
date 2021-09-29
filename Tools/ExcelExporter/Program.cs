@@ -39,10 +39,11 @@ namespace ET
     
     class Program
     {
-        private static string template;
+        private static string serverTemp;
+        private static string clientTemp;
 
-        private const string clientClassDir = "../Out/Generate";
-        private const string serverClassDir = "../Out/Generate";
+        private const string clientClassDir = "../Out/Client/Generate";
+        private const string serverClassDir = "../Out/Server/Generate";
         
         private const string excelDir = "../Excel";
         
@@ -73,7 +74,8 @@ namespace ET
         {
             try
             {
-                template = File.ReadAllText("Template.txt");
+                serverTemp = File.ReadAllText("../Template_server.txt");
+                clientTemp = File.ReadAllText("../Template_client.txt");
                 ExcelPackage.LicenseContext = LicenseContext.NonCommercial;
                 foreach (string path in Directory.GetFiles(excelDir, "*.xlsx"))
                 {
@@ -84,11 +86,11 @@ namespace ET
                     ExportExcelClass(p, name, ConfigType.Client);
                     ExportExcelClass(p, name, ConfigType.Server);
                 
-                    ExportExcelJson(p, name, ConfigType.Client);
+                    // ExportExcelJson(p, name, ConfigType.Client);
                     ExportExcelJson(p, name, ConfigType.Server);
                 }
             
-                ExportExcelProtobuf(ConfigType.Client);
+                // ExportExcelProtobuf(ConfigType.Client);
                 ExportExcelProtobuf(ConfigType.Server);
                 
                 Console.WriteLine("导表成功!");
@@ -156,7 +158,11 @@ namespace ET
                 sb.Append($"\t\t[ProtoMember({i + 1}, IsRequired  = true)]\n");
                 sb.Append($"\t\tpublic {headInfo.FieldType} {headInfo.FieldName} {{ get; set; }}\n");
             }
-            string content = template.Replace("(ConfigName)", protoName).Replace(("(Fields)"), sb.ToString());
+            string content = "";
+            if(configType == ConfigType.Client)
+                content = clientTemp.Replace("(ConfigName)", protoName).Replace(("(Fields)"), sb.ToString());
+            else content = serverTemp.Replace("(ConfigName)", protoName).Replace(("(Fields)"), sb.ToString());
+
             sw.Write(content);
         }
 #endregion

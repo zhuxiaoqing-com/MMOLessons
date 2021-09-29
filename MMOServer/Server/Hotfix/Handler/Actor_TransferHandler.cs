@@ -4,9 +4,9 @@ using ET;
 namespace MMOGame
 {
 	[ActorMessageHandler]
-	public class Actor_TransferHandler : AMActorLocationRpcHandler<Unit, Actor_TransferRequest, Actor_TransferResponse>
+	public class Actor_TransferHandler : AMActorLocationRpcHandler<Unit, Actor_TransferRequest_C2M, Actor_TransferResponse_M2C>
 	{
-		protected override async ETTask Run(Unit unit, Actor_TransferRequest request, Actor_TransferResponse response, Action reply)
+		protected override async ETTask Run(Unit unit, Actor_TransferRequest_C2M request, Actor_TransferResponse_M2C response, Action reply)
 		{
 			long unitId = unit.Id;
 
@@ -17,19 +17,16 @@ namespace MMOGame
 			Game.EventSystem.Remove(unitId);
 			
 			long instanceId = unit.InstanceId;
-			int mapIndex = request.MapIndex;
 
 			// 传送到map
-			// StartConfigComponent startConfigComponent = StartConfigComponent.Instance;
-			// StartConfig mapConfig = startConfigComponent.MapConfigs[mapIndex];
-			// IPEndPoint address = mapConfig.GetComponent<InnerConfig>().IPEndPoint;
-			var actorSender = ActorMessageSenderComponent.Instance;
-			long mapInstanceId = NetMgr.GetScene("Map").InstanceId;
+			var mapSceneConfig = StartSceneConfigCategory.Instance.Maps[Game.Scene.Zone];
+			var mapConfig = StartMapConfigCategory.Instance.Get(request.MapId);
+            var tarMapSceneConfig = mapSceneConfig[mapConfig.MapIndex];
 
 			// 只删除不disponse否则M2M_TrasferUnitRequest无法序列化Unit
-			NetMgr.GetScene("Map").GetComponent<UnitComponent>().RemoveNoDispose(unitId);
-			M2M_TrasferUnitResponse m2m_TrasferUnitResponse = (M2M_TrasferUnitResponse)await actorSender.Call(
-				mapInstanceId,new M2M_TrasferUnitRequest() { Unit = unit });
+			unit.DomainScene().GetComponent<UnitComponent>().RemoveNoDispose(unitId);
+			TrasferUnitResponse_M2M m2m_TrasferUnitResponse = (TrasferUnitResponse_M2M)await MessageHelper.CallActor(
+				tarMapSceneConfig.InstanceId,new TrasferUnitRequest_M2M() { Unit = unit });
 			unit.Dispose();
 
 			// 解锁unit的地址,并且更新unit的instanceId

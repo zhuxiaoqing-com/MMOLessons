@@ -76,6 +76,12 @@ namespace MMOGame
             // );
             // Log.Info(JsonHelper.ToJson(charaMsg.Character));
 
+
+            // 向realm 获取LoginKey的练习,只是通信练习服务端也不验证用户名密码的，随便账号，密码
+            Login_R2C messageRealm = (Login_R2C)await NetMgr.CallRealm(
+                new Login_C2R { Account = "xxx", Password = "111" });
+            Log.Info($"gateAddress:{messageRealm.Address}..............gateKey:{messageRealm.Key}");
+            
             // await Game.EventSystem.Publish(new EventType.AppStartInitFinish() { ZoneScene = zoneScene });
         }
     }

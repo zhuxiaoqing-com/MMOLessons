@@ -31,6 +31,7 @@ namespace ET
                     scene.AddComponent<NetInnerComponent>();
                     Entity kcpGate = scene.AddComponent<NetKcpComponent, IPEndPoint>(startSceneConfig.OuterIPPort);
                     NetMgr.NetComponents.Add(name,kcpGate);
+                    scene.AddComponent<SessionKeyComponent>();
                     //scene.AddComponent<MMOComponent>();
                     break;
                 case SceneType.Map:

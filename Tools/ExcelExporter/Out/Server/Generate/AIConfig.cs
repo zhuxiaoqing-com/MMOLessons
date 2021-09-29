@@ -7,19 +7,19 @@ namespace ET
 {
     [ProtoContract]
     [Config]
-    public partial class StartMachineConfigCategory : ProtoObject
+    public partial class AIConfigCategory : ProtoObject
     {
-        public static StartMachineConfigCategory Instance;
+        public static AIConfigCategory Instance;
 		
         [ProtoIgnore]
         [BsonIgnore]
-        private Dictionary<int, StartMachineConfig> dict = new Dictionary<int, StartMachineConfig>();
+        private Dictionary<int, AIConfig> dict = new Dictionary<int, AIConfig>();
 		
         [BsonElement]
         [ProtoMember(1)]
-        private List<StartMachineConfig> list = new List<StartMachineConfig>();
+        private List<AIConfig> list = new List<AIConfig>();
 		
-        public StartMachineConfigCategory()
+        public AIConfigCategory()
         {
             Instance = this;
         }
@@ -27,7 +27,7 @@ namespace ET
 		[ProtoAfterDeserialization]
         public void AfterDeserialization()
         {
-            foreach (StartMachineConfig config in list)
+            foreach (AIConfig config in list)
             {
                 this.dict.Add(config.Id, config);
             }
@@ -35,13 +35,13 @@ namespace ET
             this.EndInit();
         }
 		
-        public StartMachineConfig Get(int id)
+        public AIConfig Get(int id)
         {
-            this.dict.TryGetValue(id, out StartMachineConfig item);
+            this.dict.TryGetValue(id, out AIConfig item);
 
             if (item == null)
             {
-                throw new Exception($"配置找不到，配置表名: {nameof (StartMachineConfig)}，配置id: {id}");
+                throw new Exception($"配置找不到，配置表名: {nameof (AIConfig)}，配置id: {id}");
             }
 
             return item;
@@ -52,12 +52,12 @@ namespace ET
             return this.dict.ContainsKey(id);
         }
 
-        public Dictionary<int, StartMachineConfig> GetAll()
+        public Dictionary<int, AIConfig> GetAll()
         {
             return this.dict;
         }
 
-        public StartMachineConfig GetOne()
+        public AIConfig GetOne()
         {
             if (this.dict == null || this.dict.Count <= 0)
             {
@@ -68,16 +68,18 @@ namespace ET
     }
 
     [ProtoContract]
-	public partial class StartMachineConfig: ProtoObject, IConfig
+	public partial class AIConfig: ProtoObject, IConfig
 	{
-		[ProtoMember(1, IsRequired  = true)]
+        		[ProtoMember(1, IsRequired  = true)]
 		public int Id { get; set; }
 		[ProtoMember(2, IsRequired  = true)]
-		public string InnerIP { get; set; }
+		public int AIConfigId { get; set; }
 		[ProtoMember(3, IsRequired  = true)]
-		public string OuterIP { get; set; }
+		public int Order { get; set; }
 		[ProtoMember(4, IsRequired  = true)]
-		public string WatcherPort { get; set; }
+		public string Name { get; set; }
+		[ProtoMember(5, IsRequired  = true)]
+		public int[] NodeParams { get; set; }
 
 
 		[ProtoAfterDeserialization]

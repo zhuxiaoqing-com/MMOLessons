@@ -7,19 +7,19 @@ namespace ET
 {
     [ProtoContract]
     [Config]
-    public partial class StartProcessConfigCategory : ProtoObject
+    public partial class StartZoneConfigCategory : ProtoObject
     {
-        public static StartProcessConfigCategory Instance;
+        public static StartZoneConfigCategory Instance;
 		
         [ProtoIgnore]
         [BsonIgnore]
-        private Dictionary<int, StartProcessConfig> dict = new Dictionary<int, StartProcessConfig>();
+        private Dictionary<int, StartZoneConfig> dict = new Dictionary<int, StartZoneConfig>();
 		
         [BsonElement]
         [ProtoMember(1)]
-        private List<StartProcessConfig> list = new List<StartProcessConfig>();
+        private List<StartZoneConfig> list = new List<StartZoneConfig>();
 		
-        public StartProcessConfigCategory()
+        public StartZoneConfigCategory()
         {
             Instance = this;
         }
@@ -27,7 +27,7 @@ namespace ET
 		[ProtoAfterDeserialization]
         public void AfterDeserialization()
         {
-            foreach (StartProcessConfig config in list)
+            foreach (StartZoneConfig config in list)
             {
                 this.dict.Add(config.Id, config);
             }
@@ -35,13 +35,13 @@ namespace ET
             this.EndInit();
         }
 		
-        public StartProcessConfig Get(int id)
+        public StartZoneConfig Get(int id)
         {
-            this.dict.TryGetValue(id, out StartProcessConfig item);
+            this.dict.TryGetValue(id, out StartZoneConfig item);
 
             if (item == null)
             {
-                throw new Exception($"配置找不到，配置表名: {nameof (StartProcessConfig)}，配置id: {id}");
+                throw new Exception($"配置找不到，配置表名: {nameof (StartZoneConfig)}，配置id: {id}");
             }
 
             return item;
@@ -52,12 +52,12 @@ namespace ET
             return this.dict.ContainsKey(id);
         }
 
-        public Dictionary<int, StartProcessConfig> GetAll()
+        public Dictionary<int, StartZoneConfig> GetAll()
         {
             return this.dict;
         }
 
-        public StartProcessConfig GetOne()
+        public StartZoneConfig GetOne()
         {
             if (this.dict == null || this.dict.Count <= 0)
             {
@@ -68,16 +68,14 @@ namespace ET
     }
 
     [ProtoContract]
-	public partial class StartProcessConfig: ProtoObject, IConfig
+	public partial class StartZoneConfig: ProtoObject, IConfig
 	{
-		[ProtoMember(1, IsRequired  = true)]
+        		[ProtoMember(1, IsRequired  = true)]
 		public int Id { get; set; }
 		[ProtoMember(2, IsRequired  = true)]
-		public int MachineId { get; set; }
+		public string DBConnection { get; set; }
 		[ProtoMember(3, IsRequired  = true)]
-		public int InnerPort { get; set; }
-		[ProtoMember(4, IsRequired  = true)]
-		public string AppName { get; set; }
+		public string DBName { get; set; }
 
 
 		[ProtoAfterDeserialization]

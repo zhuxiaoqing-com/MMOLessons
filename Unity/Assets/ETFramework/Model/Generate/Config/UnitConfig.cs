@@ -1,8 +1,5 @@
 using System;
 using System.Collections.Generic;
-#if SERVER
-using MongoDB.Bson.Serialization.Attributes;
-#endif
 using ProtoBuf;
 
 namespace ET
@@ -14,13 +11,8 @@ namespace ET
         public static UnitConfigCategory Instance;
 		
         [ProtoIgnore]
-#if SERVER
-        [BsonIgnore]
-#endif
         private Dictionary<int, UnitConfig> dict = new Dictionary<int, UnitConfig>();
-#if SERVER
-        [BsonElement]
-#endif
+
         [ProtoMember(1)]
         private List<UnitConfig> list = new List<UnitConfig>();
 		
@@ -75,7 +67,7 @@ namespace ET
     [ProtoContract]
 	public partial class UnitConfig: ProtoObject, IConfig
 	{
-		[ProtoMember(1, IsRequired  = true)]
+        		[ProtoMember(1, IsRequired  = true)]
 		public int Id { get; set; }
 		[ProtoMember(2, IsRequired  = true)]
 		public string Name { get; set; }

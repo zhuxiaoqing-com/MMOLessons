@@ -7,19 +7,19 @@ namespace ET
 {
     [ProtoContract]
     [Config]
-    public partial class AIConfigCategory : ProtoObject
+    public partial class StartMapConfigCategory : ProtoObject
     {
-        public static AIConfigCategory Instance;
+        public static StartMapConfigCategory Instance;
 		
         [ProtoIgnore]
         [BsonIgnore]
-        private Dictionary<int, AIConfig> dict = new Dictionary<int, AIConfig>();
+        private Dictionary<int, StartMapConfig> dict = new Dictionary<int, StartMapConfig>();
 		
         [BsonElement]
         [ProtoMember(1)]
-        private List<AIConfig> list = new List<AIConfig>();
+        private List<StartMapConfig> list = new List<StartMapConfig>();
 		
-        public AIConfigCategory()
+        public StartMapConfigCategory()
         {
             Instance = this;
         }
@@ -27,7 +27,7 @@ namespace ET
 		[ProtoAfterDeserialization]
         public void AfterDeserialization()
         {
-            foreach (AIConfig config in list)
+            foreach (StartMapConfig config in list)
             {
                 this.dict.Add(config.Id, config);
             }
@@ -35,13 +35,13 @@ namespace ET
             this.EndInit();
         }
 		
-        public AIConfig Get(int id)
+        public StartMapConfig Get(int id)
         {
-            this.dict.TryGetValue(id, out AIConfig item);
+            this.dict.TryGetValue(id, out StartMapConfig item);
 
             if (item == null)
             {
-                throw new Exception($"配置找不到，配置表名: {nameof (AIConfig)}，配置id: {id}");
+                throw new Exception($"配置找不到，配置表名: {nameof (StartMapConfig)}，配置id: {id}");
             }
 
             return item;
@@ -52,12 +52,12 @@ namespace ET
             return this.dict.ContainsKey(id);
         }
 
-        public Dictionary<int, AIConfig> GetAll()
+        public Dictionary<int, StartMapConfig> GetAll()
         {
             return this.dict;
         }
 
-        public AIConfig GetOne()
+        public StartMapConfig GetOne()
         {
             if (this.dict == null || this.dict.Count <= 0)
             {
@@ -68,18 +68,16 @@ namespace ET
     }
 
     [ProtoContract]
-	public partial class AIConfig: ProtoObject, IConfig
+	public partial class StartMapConfig: ProtoObject, IConfig
 	{
-		[ProtoMember(1, IsRequired  = true)]
+        		[ProtoMember(1, IsRequired  = true)]
 		public int Id { get; set; }
 		[ProtoMember(2, IsRequired  = true)]
-		public int AIConfigId { get; set; }
+		public int Process { get; set; }
 		[ProtoMember(3, IsRequired  = true)]
-		public int Order { get; set; }
+		public int MapIndex { get; set; }
 		[ProtoMember(4, IsRequired  = true)]
-		public string Name { get; set; }
-		[ProtoMember(5, IsRequired  = true)]
-		public int[] NodeParams { get; set; }
+		public string MapName { get; set; }
 
 
 		[ProtoAfterDeserialization]

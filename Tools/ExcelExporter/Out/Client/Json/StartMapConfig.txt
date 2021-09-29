@@ -1,4 +1,0 @@
-{"list":[
-{"_id":1001,"Process":1,"MapIndex":0,"MapName":"黎明镇"},
-{"_id":1002,"Process":1,"MapIndex":1,"MapName":"地狱火大陆"},
-]}
