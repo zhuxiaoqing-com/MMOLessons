@@ -9,12 +9,13 @@ namespace MMOGame
     {
         protected override async ETTask Run(Session session, EnterMap_C2G request,EnterMap_G2C response,Action reply)
         {
-			// 在map服务器上创建战斗Unit
+			// 查询request.MapId号地图所在的地图服务器
 			var actorSender = ActorMessageSenderComponent.Instance;
-			var mapSceneConfig = StartSceneConfigCategory.Instance.Maps[Game.Scene.Zone];
+			var mapSceneConfig = StartSceneConfigCategory.Instance.Maps[session.DomainZone()];
 			var mapConfig = StartMapConfigCategory.Instance.Get(request.MapId);
             var tarMapSceneConfig = mapSceneConfig[mapConfig.MapIndex];
 			
+			// 向map请求创建unit
 			CreateUnit_M2G createUnit = (CreateUnit_M2G)await actorSender.Call(
 				tarMapSceneConfig.InstanceId, new CreateUnit_G2M() { GateSessionId = session.InstanceId });
 			

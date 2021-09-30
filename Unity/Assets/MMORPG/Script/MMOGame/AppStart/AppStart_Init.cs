@@ -77,10 +77,17 @@ namespace MMOGame
             // Log.Info(JsonHelper.ToJson(charaMsg.Character));
 
 
-            // 向realm 获取LoginKey的练习,只是通信练习服务端也不验证用户名密码的，随便账号，密码
+            // 通信练习1 向realm 获取LoginKey的练习,只是通信练习服务端也不验证用户名密码的，随便账号，密码
             Login_R2C messageRealm = (Login_R2C)await NetMgr.CallRealm(
                 new Login_C2R { Account = "xxx", Password = "111" });
             Log.Info($"gateAddress:{messageRealm.Address}..............gateKey:{messageRealm.Key}");
+            
+            // 通信练习2 向网关请求进入1001地图并在1001所在的地图服务器上创建unit的练习
+            // 创建与保存网关session
+            NetMgr.gateAddress = messageRealm.Address;
+            EnterMap_G2C g2cEntmap = (EnterMap_G2C)await NetMgr.NewGate.Call(
+                 new EnterMap_C2G(){MapId = 1001});
+            Log.Info($"creat unit on map..............unitId:{g2cEntmap.UnitId}");
             
             // await Game.EventSystem.Publish(new EventType.AppStartInitFinish() { ZoneScene = zoneScene });
         }
