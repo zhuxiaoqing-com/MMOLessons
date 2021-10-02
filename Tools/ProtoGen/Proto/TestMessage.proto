@@ -102,6 +102,7 @@ message CreateUnit_G2M // IActorRequest
     int32 RpcId = 90;
     int64 ActorId = 93;
     int64 GateSessionId = 1;
+	int32 MapId = 2;
 }
 
 message CreateUnit_M2G // IActorResponse
@@ -110,7 +111,7 @@ message CreateUnit_M2G // IActorResponse
     int32 Error = 91;
     string Message = 92;
     int64 UnitId = 1;
-    repeated UnitInfo Units = 2;
+    int64 InstanceId = 2;
 }
 
 //ResponseType Actor_TransferResponse_M2C
@@ -133,7 +134,10 @@ message TrasferUnitRequest_M2M // IActorRequest
 {
     int32 RpcId = 90;
     int64 ActorId = 93;
-    MMOGame.Unit Unit = 1;
+    int64 UnitId = 1;
+	int64 InstanceId = 2;
+	int64 GateSessionId = 3;
+	int32 MapId = 4;
 }
 
 message TrasferUnitResponse_M2M // IActorResponse

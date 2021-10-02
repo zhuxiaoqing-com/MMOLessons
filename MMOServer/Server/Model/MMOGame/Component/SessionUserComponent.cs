@@ -11,5 +11,6 @@ namespace MMOGame
     {
         //Gate服务器上 Session绑定的User对象
         public User User { get; set; }
+        public long UnitId { get; set; }
     }
 }

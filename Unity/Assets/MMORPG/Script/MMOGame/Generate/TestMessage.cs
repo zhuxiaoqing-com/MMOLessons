@@ -215,6 +215,9 @@ namespace ET
 		[ProtoMember(1)]
 		public long GateSessionId { get; set; }
 
+		[ProtoMember(2)]
+		public int MapId { get; set; }
+
 	}
 
 	[Message(TestOpcode.CreateUnit_M2G)]
@@ -234,7 +237,7 @@ namespace ET
 		public long UnitId { get; set; }
 
 		[ProtoMember(2)]
-		public List<UnitInfo> Units = new List<UnitInfo>();
+		public long InstanceId { get; set; }
 
 	}
 
@@ -281,7 +284,16 @@ namespace ET
 		public long ActorId { get; set; }
 
 		[ProtoMember(1)]
-		public MMOGame.Unit Unit { get; set; }
+		public long UnitId { get; set; }
+
+		[ProtoMember(2)]
+		public long InstanceId { get; set; }
+
+		[ProtoMember(3)]
+		public long GateSessionId { get; set; }
+
+		[ProtoMember(4)]
+		public int MapId { get; set; }
 
 	}
 

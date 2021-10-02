@@ -7,13 +7,17 @@ namespace MMOGame
 	{
 		protected override async ETTask Run(Scene scene, TrasferUnitRequest_M2M request, TrasferUnitResponse_M2M response, Action reply)
 		{
-			Unit unit = request.Unit;
-			// 将unit加入事件系统
-			Log.Debug(MongoHelper.ToJson(request.Unit));
-			// 这里不需要注册location，因为unlock会更新位置
+			// 创建新的unit
+			Unit unit = EntityFactory.CreateWithId<Unit,int>(scene,request.UnitId, request.MapId);
+			
+			// unit添加到UnitComponet，添加MailBoxComponent
+			// 不再需要AddLocation,UnLock会更新instanceId
 			unit.AddComponent<MailBoxComponent>();
+			unit.AddComponent<UnitGateComponent, long>(request.GateSessionId);
 			scene.GetComponent<UnitComponent>().Add(unit);
+
 			response.InstanceId = unit.InstanceId;
+
 			reply();
 			await ETTask.CompletedTask;
 		}
