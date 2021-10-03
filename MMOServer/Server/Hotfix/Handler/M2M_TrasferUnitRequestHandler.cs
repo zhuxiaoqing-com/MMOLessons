@@ -13,7 +13,6 @@ namespace MMOGame
 			// unit添加到UnitComponet，添加MailBoxComponent
 			// 不再需要AddLocation,UnLock会更新instanceId
 			unit.AddComponent<MailBoxComponent>();
-			unit.AddComponent<UnitGateComponent, long>(request.GateSessionId);
 			scene.GetComponent<UnitComponent>().Add(unit);
 
 			response.InstanceId = unit.InstanceId;

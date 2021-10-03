@@ -28,8 +28,7 @@ namespace MMOGame
 				tarMapSceneConfig.InstanceId,new TrasferUnitRequest_M2M() { 
 					UnitId = unitId,
 					InstanceId = instanceId,
-					MapId = request.MapId,
-					GateSessionId = unit.GetComponent<UnitGateComponent>().GateSessionActorId
+					MapId = request.MapId
 				});
 			unit.Dispose();
 

@@ -14,7 +14,6 @@ namespace MMOGame
 			// unit添加到UnitComponet，添加MailBoxComponent
 			unit.AddComponent<MailBoxComponent>();
 			await unit.AddLocation();
-			unit.AddComponent<UnitGateComponent, long>(request.GateSessionId);
 			scene.GetComponent<UnitComponent>().Add(unit);
 			
 			response.UnitId = unit.Id;
