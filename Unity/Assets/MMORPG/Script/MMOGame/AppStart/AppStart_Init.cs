@@ -55,7 +55,7 @@ namespace MMOGame
 
             // Phones,Attributes两个字段是Repeated与Map类型，
             // 这两种没有公共setter，不能像Info,Route这样直接赋值
-            // PhoneNumber[] phones = new PhoneNumber[]{           				// enum类型强转
+            // PhoneNumber[] phones = new PhoneNumber[]{           				  // enum类型强转
             //     new PhoneNumber{ Number= "1231231",Type = (PhoneType)Ptype.HOME},
             //     new PhoneNumber{ Number = "1277231",Type = (PhoneType)Ptype.WORK},
             // };
