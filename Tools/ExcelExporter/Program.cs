@@ -12,7 +12,7 @@ using MongoDB.Bson.Serialization.Attributes;
 using OfficeOpenXml;
 using ProtoBuf;
 using LicenseContext = OfficeOpenXml.LicenseContext;
-
+using McMaster.Extensions.CommandLineUtils;
 namespace ET
 {
     public enum ConfigType
@@ -39,18 +39,31 @@ namespace ET
     
     class Program
     {
+        [Option("-g|--clientGen", "配置对象输出目录,绝对路径要带\"\"",CommandOptionType.SingleValue)]
+		public string cClassDir { get; set; } = "../Out/Client/Generate";
+
+		[Option("-h|--serverGen", "配置对象输出输出目录,绝对路径要带\"\"",CommandOptionType.SingleValue)]
+		public string sClassDir { get; set; } = "../Out/Server/Generate";
+
+        [Option("-o|--clientOut", "配置文件输出目录,绝对路径要带\"\"",CommandOptionType.SingleValue)]
+		public string cProtoDir { get; set; } = "../Out/Client";
+
+		[Option("-p|--serverOut", "配置文件输出输出目录,绝对路径要带\"\"",CommandOptionType.SingleValue)]
+		public string sProtoDir { get; set; } = "../Out/Server";
+
         private static string serverTemp;
         private static string clientTemp;
 
-        private const string clientClassDir = "../Out/Client/Generate";
-        private const string serverClassDir = "../Out/Server/Generate";
+        private static string clientClassDir;
+        private static string serverClassDir;
+        private static string clientProtoDir;
+        private static string serverProtoDir;
         
         private const string excelDir = "../Excel";
         
         private const string jsonDir = "../Out/{0}/Json";
         
-        private const string clientProtoDir = "../Out/Client";
-        private const string serverProtoDir = "../Out/Server";
+        
 
         private static string GetProtoDir(ConfigType configType)
         {
@@ -69,9 +82,17 @@ namespace ET
             }
             return serverClassDir;
         }
+
+        public static void Main(string[] args)
+            => CommandLineApplication.Execute<Program>(args);
         
-        static void Main(string[] args)
+        private void OnExecute()
         {
+            clientClassDir = cClassDir;
+            serverClassDir = sClassDir;
+            clientProtoDir = cProtoDir;
+            serverProtoDir = sProtoDir;
+
             try
             {
                 serverTemp = File.ReadAllText("../Template_server.txt");
