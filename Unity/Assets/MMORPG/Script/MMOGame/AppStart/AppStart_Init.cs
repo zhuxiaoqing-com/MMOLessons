@@ -77,22 +77,22 @@ namespace MMOGame
             // Log.Info(JsonHelper.ToJson(charaMsg.Character));
 
 
-            // 通信练习1 向realm 获取LoginKey的练习,只是通信练习服务端也不验证用户名密码的，随便账号，密码
-            Login_R2C messageRealm = (Login_R2C)await NetMgr.CallRealm(
-                new Login_C2R { Account = "xxx", Password = "111" });
-            Log.Info($"gateAddress:{messageRealm.Address}..............gateKey:{messageRealm.Key}");
+            // // 通信练习1 向realm 获取LoginKey的练习,只是通信练习服务端也不验证用户名密码的，随便账号，密码
+            // Login_R2C messageRealm = (Login_R2C)await NetMgr.CallRealm(
+            //     new Login_C2R { Account = "xxx", Password = "111" });
+            // Log.Info($"gateAddress:{messageRealm.Address}..............gateKey:{messageRealm.Key}");
             
-            // 通信练习2 向网关请求进入1001地图并在1001所在的地图服务器上创建unit的练习
-            // 创建与保存网关session
-            NetMgr.gateAddress = messageRealm.Address;
-            EnterMap_G2C g2cEntermap = (EnterMap_G2C)await NetMgr.NewGate.Call(
-                 new EnterMap_C2G(){MapId = 1001});
-            Log.Info($"{g2cEntermap.Message}");
+            // // 通信练习2 向网关请求进入1001地图并在1001所在的地图服务器上创建unit的练习
+            // // 创建与保存网关session
+            // NetMgr.gateAddress = messageRealm.Address;
+            // EnterMap_G2C g2cEntermap = (EnterMap_G2C)await NetMgr.NewGate.Call(
+            //      new EnterMap_C2G(){MapId = 1001});
+            // Log.Info($"{g2cEntermap.Message}");
 
-            // 通信练习3 向网关请求将unit转换到地图1002
-            Actor_TransferResponse_M2C transer = (Actor_TransferResponse_M2C)await NetMgr.Gate.Call(
-                new Actor_TransferRequest_C2M(){MapId = 1002});
-            Log.Info($"{transer.Message}");
+            // // 通信练习3 向网关请求将unit转换到地图1002
+            // Actor_TransferResponse_M2C transer = (Actor_TransferResponse_M2C)await NetMgr.Gate.Call(
+            //     new Actor_TransferRequest_C2M(){MapId = 1002});
+            // Log.Info($"{transer.Message}");
             
             // await Game.EventSystem.Publish(new EventType.AppStartInitFinish() { ZoneScene = zoneScene });
         }
