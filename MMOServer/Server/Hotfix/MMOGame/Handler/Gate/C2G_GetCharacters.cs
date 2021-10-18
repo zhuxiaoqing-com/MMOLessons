@@ -12,7 +12,7 @@ namespace MMOGame
         {
              User user = session.GetComponent<SessionUserComponent>().User;
             // 验证Session
-            if (!GateHelper.SignSession(session.DomainScene(),user.UserId))
+            if (!GateHelper.SignSession(session.DomainScene(),user.Id))
             {
                 response.Error = ErrorCode.ERR_UserNotOnline;
                 reply();
@@ -20,7 +20,7 @@ namespace MMOGame
             }
 
             DBComponent db = NetMgr.db(session);
-            List<CharacterInfo> characters = await db.QueryJson<CharacterInfo>($"{{UserId:{user.UserId}}}");
+            List<CharacterInfo> characters = await db.QueryJson<CharacterInfo>($"{{UserId:{user.Id}}}");
             foreach(CharacterInfo character in characters)
             {
                 response.Characters.Add(DataHelper.CharacterMsgByData(character));

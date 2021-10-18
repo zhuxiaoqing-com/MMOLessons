@@ -34,10 +34,10 @@ namespace MMOGame
                 //通知realm，玩家下线
                 StartSceneConfig config = RealmGateAddressHelper.GetRealm(scene.Zone);
                 MessageHelper.SendActor(config.InstanceId,
-                    new PlayerOffline_G2R() { UserId = user.UserId, GateApp = scene.Name });
+                    new PlayerOffline_G2R() { UserId = user.Id, GateApp = scene.Name });
                 
                 //移除old user
-                userComponent.Remove(user.UserId);
+                userComponent.Remove(user.Id);
                 Log.Info($"完成旧的组件和对象移除.........|||");
             }
             reply();

@@ -9,8 +9,8 @@ namespace MMOGame
     /// </summary>
     public static class NetMgr
     {
-        /// 登录后可调用
-        public static User MyUser;
+        public static User localUser { get; set;}
+
         // zoneScene
         public static Scene zoneScene;
 

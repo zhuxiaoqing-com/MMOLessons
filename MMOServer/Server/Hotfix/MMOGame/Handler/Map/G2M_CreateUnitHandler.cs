@@ -17,6 +17,7 @@ namespace MMOGame
 			unit.GActorId = request.GActorId;
 			unit.CActorId = request.CActorId;
 			unit.UserId = request.UserId;
+			unit.CharaId = request.CharaId;
 
 			// unit添加unit状态组件与角色移动组件
 			// unit.AddComponent<UnitStateComponent>();
@@ -57,10 +58,6 @@ namespace MMOGame
 
 			// 广播创建的units
 			CreateUnits_M2C createUnits_M2C = new CreateUnits_M2C();
-			MessageHelper.Broadcast(unit, createUnits_M2C);
-			
-			// 把周围的人通知给自己
-			createUnits_M2C.Units.Clear();
 			Unit[] units = scene.GetComponent<UnitComponent>().GetAll();
 			foreach (Unit u in units)
 			{
@@ -73,8 +70,9 @@ namespace MMOGame
 				unitInfo.CharaId = u.CharaId;
 				createUnits_M2C.Units.Add(unitInfo);
 			}
-			MessageHelper.SendActor(unit.CActorId, createUnits_M2C);
-			//room.Broadcast(createUnits_M2C);
+			MessageHelper.Broadcast(unit, createUnits_M2C);
+			// MessageHelper.SendActor(unit.CActorId, createUnits_M2C);
+			// room.Broadcast(createUnits_M2C);
 
 			response.UnitId = unit.Id;
 			response.InstanceId = unit.InstanceId;

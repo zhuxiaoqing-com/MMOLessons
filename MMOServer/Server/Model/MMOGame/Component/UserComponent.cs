@@ -17,9 +17,9 @@ namespace MMOGame
         /// <param name="user"></param>
         public void Add(User user)
         {
-            if(Get(user.UserId) == null)
+            if(Get(user.Id) == null)
             {
-                this.idUsers.Add(user.UserId, user);
+                this.idUsers.Add(user.Id, user);
             }
             else
             {

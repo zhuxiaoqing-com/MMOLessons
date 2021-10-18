@@ -10,6 +10,7 @@ namespace MMOGame
 		{	
 			UnitComponent unitComponent = Game.Scene.GetComponent<UnitComponent>();
 
+			if(message.Units == null) return;
 			foreach (UnitInfo unitInfo in message.Units)
 			{
 				// 如果是已经存在的角色，跳过
@@ -33,7 +34,7 @@ namespace MMOGame
 				go.GetComponent<Player>().UnitId = unit.Id;
 
 				// 调用本地角色进入场景方法
-				if(NetMgr.MyUser.GamerId == unitInfo.UserId){
+				if(NetMgr.localUser.Id == unitInfo.UserId){
 					UnitComponent.Instance.MyUnit = unit;
 					Manager.RPG.LocalPlayerToScene(go);
 				}else{
@@ -41,8 +42,6 @@ namespace MMOGame
 				}
 
 			}
-			
-			await ETTask.CompletedTask;
 		}
 	}
 }

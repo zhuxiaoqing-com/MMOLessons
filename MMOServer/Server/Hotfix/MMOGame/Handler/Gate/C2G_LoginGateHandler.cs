@@ -54,7 +54,7 @@ namespace MMOGame
             // 构建realmSession通知Realm服务器 玩家已上线
             StartSceneConfig config = RealmGateAddressHelper.GetRealm(session.DomainZone());
             MessageHelper.SendActor(config.InstanceId,
-                new PlayerOnline_G2R() { UserId = user.UserId, GateApp = session.DomainScene().Name });
+                new PlayerOnline_G2R() { UserId = user.Id, GateApp = session.DomainScene().Name });
             
             // 设置User的参数
             user.GateApp = session.DomainScene().Name; // 网关name,可以直接找到网关所在的scene
@@ -65,7 +65,7 @@ namespace MMOGame
             // session.Send(new G2C_TestHotfixMessage() { Info = "recv hotfix message success" });
 
             // 回复客户端
-            response.UserId = user.UserId;
+            response.UserId = user.Id;
             reply();
 
             await ETTask.CompletedTask;

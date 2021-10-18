@@ -27,7 +27,7 @@ namespace MMOGame
             }
             
             AccountInfo account = (AccountInfo)result[0];
-            GamerInfo gamerInfo = await db.Query<GamerInfo>(account.Id);
+            UserInfo userInfo = await db.Query<UserInfo>(account.Id);
 
             // realm 分配网关
             StartSceneConfig config = RealmGateAddressHelper.GetGate(session.DomainZone());

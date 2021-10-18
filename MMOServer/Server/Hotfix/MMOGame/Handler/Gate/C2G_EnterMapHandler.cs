@@ -20,7 +20,7 @@ namespace MMOGame
 			// 向map请求创建unit
 			CreateUnit_M2G result = (CreateUnit_M2G)await actorSender.Call(
 				tarMapSceneConfig.InstanceId,new CreateUnit_G2M() { 
-					UserId = user.UserId, 
+					UserId = user.Id, 
 					CharaId = request.CharaId,
 					GActorId = user.InstanceId,
 					CActorId = user.GateSessionInsId,

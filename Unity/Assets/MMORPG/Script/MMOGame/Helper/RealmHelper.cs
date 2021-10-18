@@ -43,7 +43,7 @@ namespace MMOGame
         
             // 保存登录user
             User user = EntityFactory.CreateWithId<User, long>(messageGate.UserId);
-            NetMgr.MyUser = user;
+            NetMgr.localUser = user;
 
             //加载选角大厅界面
             login.ToRoleScene();

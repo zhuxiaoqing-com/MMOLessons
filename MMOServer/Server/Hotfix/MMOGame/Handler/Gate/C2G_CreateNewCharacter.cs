@@ -14,7 +14,7 @@ namespace MMOGame
             User user = session.GetComponent<SessionUserComponent>().User;
             // Log.Info($"Create chara sessionId:................{session.InstanceId}");
             //验证Session
-            if (!GateHelper.SignSession(session.DomainScene(),user.UserId))
+            if (!GateHelper.SignSession(session.DomainScene(),user.Id))
             {
                 response.Error = ErrorCode.ERR_UserNotOnline;
                 reply();
@@ -30,7 +30,7 @@ namespace MMOGame
             // }
             
             DBComponent db = NetMgr.db(session);
-            GamerInfo gamerInfo = await db.Query<GamerInfo>(user.UserId);
+            UserInfo gamerInfo = await db.Query<UserInfo>(user.Id);
             int zone = session.DomainZone();
 
             //检查角色名是否可用

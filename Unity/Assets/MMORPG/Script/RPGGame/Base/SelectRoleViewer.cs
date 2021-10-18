@@ -13,10 +13,6 @@ public class SelectRoleViewer :MonoBehaviour
     [HideInInspector]
     public GameObject current;
 
-    public void Awake(){
-        viewRoot = new GameObject("RoleViewRoot");
-    }
-
     public void RefreshPreview(GameObject go=null){
         if(viewRoot==null) viewRoot = new GameObject("RoleViewRoot");
         if(go!=null) go.transform.parent = viewRoot.transform;

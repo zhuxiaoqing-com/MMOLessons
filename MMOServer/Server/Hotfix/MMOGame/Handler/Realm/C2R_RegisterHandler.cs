@@ -30,9 +30,9 @@ namespace MMOGame
             await db.Save(newAccount);
 
             // 生成玩家的用户信息
-            GamerInfo newGamer = DataFactory.CreateWithId<GamerInfo>(newAccount.Id, request.Account);
+            UserInfo newUser = DataFactory.CreateWithId<UserInfo>(newAccount.Id, request.Account);
 
-            await db.Save(newGamer);
+            await db.Save(newUser);
             Log.Info($"realm:注册账号成功！..................{newAccount.Account}");
 
             reply();

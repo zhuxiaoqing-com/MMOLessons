@@ -30,6 +30,7 @@ namespace MMOGame
             Game.Scene.AddComponent<NetThreadComponent>();
             Game.Scene.AddComponent<ZoneSceneManagerComponent>();
             Game.Scene.AddComponent<GlobalComponent>();
+            Game.Scene.AddComponent<UnitComponent>();
             // Game.Scene.AddComponent<AIDispatcherComponent>();
 
             // 初始NetMgr

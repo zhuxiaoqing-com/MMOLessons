@@ -15,7 +15,7 @@ namespace MMOGame
         public static async ETVoid Logout()
         {
             Manager.RPG.ClearPlayerList();
-            NetMgr.Gate.Send(new Logout_C2G(){UserId = NetMgr.MyUser.GamerId});
+            NetMgr.Gate.Send(new Logout_C2G(){UserId = NetMgr.localUser.Id});
             await ETTask.CompletedTask;
         }
 
@@ -42,7 +42,7 @@ namespace MMOGame
             CreateRolePanel create = Manager.RPG.mUIFacade.GetUIPanel(StringManager.CreateRolePanel) as CreateRolePanel;
             // Max表示希望限制创建多少个角色，如果不传Max值最多可以创建100角色
             CharacterMessage_G2C message = (CharacterMessage_G2C)await NetMgr.Gate.Call(new CreateNewCharacter_C2G(){
-                UserId = NetMgr.MyUser.GamerId,Class = className,Name = name,Max = 5});
+                UserId = NetMgr.localUser.Id,Class = className,Name = name,Max = 5});
             
             if (message.Error == ErrorCode.ERR_CharacterAlreadyRegisted)
             {

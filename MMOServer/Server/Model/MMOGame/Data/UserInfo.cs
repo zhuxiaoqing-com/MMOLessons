@@ -8,7 +8,7 @@ namespace MMOGame
     /// <summary>
     /// 用户信息
     /// </summary>
-    public class GamerInfo : Data
+    public class UserInfo : Data
     {
         //电话
         public long Phone { get; set; }
