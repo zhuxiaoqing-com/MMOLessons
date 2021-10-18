@@ -14,7 +14,6 @@ namespace MMOGame
 		}
 	}
 	
-	[HideInHierarchy]
 	public sealed class Unit: Entity
 	{
 		public long UserId { get; set;}

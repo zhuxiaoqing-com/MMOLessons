@@ -14,14 +14,19 @@ namespace MMOGame
 		}
 	}
 	
-	[HideInHierarchy]
 	public sealed class Unit: Entity
 	{
 		public long UserId { get; set;}
         public long CharaId { get; set; }
 
-		public Player player {get;set;}
-		public Room room {get;set;}
+		// 玩家GateActorId,是网关User的实例id
+        public long GActorId { get; set; }
+
+        // 玩家ClientActorId,是网关session的实例id
+        public long CActorId { get; set; }
+
+		// public Player player {get;set;}
+		// public Room room {get;set;}
 
 		public int ConfigId{get; set;}
 
