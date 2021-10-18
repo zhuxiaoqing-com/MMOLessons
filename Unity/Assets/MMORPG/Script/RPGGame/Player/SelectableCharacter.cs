@@ -1,24 +1,17 @@
 ﻿using UnityEngine;
-
+using Mirror;
 [DisallowMultipleComponent]
 public class SelectableCharacter : MonoBehaviour
 {
-    public  bool selected ;
+    public  bool selected = false;
     private Player player;
     void Awake(){
         player = GetComponent<Player>();
-
-        RPGManager.Instance.NoneSelectd();
-        RPGManager.Instance.selectClass = player.ClassName;
-        selected  = true;
     }
     void OnMouseDown()
     {
         if(Utils.IsCursorOverUserInterface()) return;
-        RPGManager.Instance.NoneSelectd();
-        RPGManager.Instance.selectClass = player.ClassName;
-        RPGManager.Instance.selectName = player.nickName;
-        selected  = true;
+        Manager.RPG.CharaId = player.CharaId;
         
         Debug.Log(player.nickName);
     }
@@ -26,6 +19,9 @@ public class SelectableCharacter : MonoBehaviour
     void Update()
     {
         // 移除选中标识
-        // ...
+        // if ( Mgr.RPG.selection != index)
+        // {
+        //     GetComponent<PlayerIndicator>().Clear();
+        // }
     }
 }

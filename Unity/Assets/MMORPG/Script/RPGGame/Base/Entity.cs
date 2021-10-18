@@ -18,15 +18,27 @@ public abstract partial class Entity : NetworkBehaviour
     public Animator animator;
     new public Collider collider;
     public AudioSource audioSource;
+
+    // /// 基类绑定背包组件  
+    // public Inventory baseInventory;
+
+    // /// 基类绑定装备组件  
+    // public Equipment baseEquipment;
+
+    // /// 基类绑定技能组件
+    // public SkillComponent skillComponent;
+
     public Movement movement;
 
     // 角色等级
-    public Level level;
+    [HideInInspector]public Level level;
+    // 角色生命
+    [HideInInspector]public Health health;
+    // SkillAbility
+    [HideInInspector]public BaseAbility sAbility;
 
-    /// <summary>
     /// 角色能力组件
-    /// </summary>
-    public BaseAbility[] abilitys;
+    [HideInInspector]public BaseAbility[] abilitys;
 
     // 角色战斗或脱战状态  
     public bool inbattle = false; 
@@ -52,6 +64,20 @@ public abstract partial class Entity : NetworkBehaviour
     {
         get { return _target != null  ? _target.GetComponent<Entity>() : null; }
         set { _target = value != null ? value.gameObject : null; }
+    }
+
+    void Awake()
+    {
+        level = GetComponent<Level>();
+        health = GetComponent<Health>();
+
+        if(GetComponent<Movement>()!=null) movement = GetComponent<Movement>();
+
+        abilitys = GetComponents<BaseAbility>();
+        
+        if(GetComponent<Mana>()!=null) sAbility = GetComponent<Mana>();
+        else if(GetComponent<Rage>()!=null) sAbility = GetComponent<Rage>();
+        else if(GetComponent<Energy>()!=null) sAbility = GetComponent<Energy>();
     }
 
     void Update()

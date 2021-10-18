@@ -1,7 +1,3 @@
-syntax = "proto3";
-package ET;
-
-
 //ResponseType TestMessage_S2C
 message TestMessage_C2S  // IRequest
 {
@@ -47,6 +43,21 @@ message TestCharacter_G2C // IResponse
 	CharacterInfo Character = 1;
 }
 
+	
+//ResponseType LoginGate_G2C
+message LoginGate_C2G // IRequest
+{
+	int32 RpcId = 90;
+	int64 Key = 1;
+}
+message LoginGate_G2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	int64 UserId = 1;
+}
+
 //ResponseType Login_R2C
 message Login_C2R // IRequest
 {
@@ -64,20 +75,68 @@ message Login_R2C // IResponse
 	string GateApp = 3;
 }
 
-//ResponseType GetLoginKey_G2R
-message GetLoginKey_R2G // IActorRequest
+message Logout_C2G // IMessage
 {
 	int32 RpcId = 90;
-	int64 Account = 1;
+	int64 UserId = 1;
 }
-
-message GetLoginKey_G2R // IActorResponse
+message KickOutPlayer_R2C // IMessage
 {
 	int32 RpcId = 90;
 	int32 Error = 91;
 	string Message = 92;
-	int64 Key = 1;
-	string GateApp = 2;
+}
+
+//ResponseType Register_R2C
+message Register_C2R // IRequest
+{
+	int32 RpcId = 90;
+	string Account = 1; 
+	string Password = 2; 
+	int32 Partition = 3;
+}
+message Register_R2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+}
+
+//ResponseType GetGamerInfo_G2C
+message GetGamerInfo_C2G // IRequest
+{
+	int32 RpcId = 90;
+}
+message GetGamerInfo_G2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	string UserName = 1;
+	int64 Phone = 2;
+	string Email = 3;
+	string Sex = 4;
+	string Title = 5;
+}
+
+//ResponseType SetGamerInfo_G2C
+message SetGamerInfo_C2G // IRequest
+{
+	int32 RpcId = 90;
+	int64 Phone = 1;
+	string Email = 2;
+	string Sex = 3;
+	string Title = 4;
+}
+message SetGamerInfo_G2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	int64 Phone = 1;
+	string Email = 2;
+	string Sex = 3;
+	string Title = 4;
 }
 
 //ResponseType EnterMap_G2C
@@ -94,60 +153,176 @@ message EnterMap_G2C // IResponse
 	int32 Error = 91;
 	string Message = 92;
 	int64 UnitId = 1;
-}
-
-//ResponseType CreateUnit_M2G
-message CreateUnit_G2M // IActorRequest
-{
-    int32 RpcId = 90;
-    int64 ActorId = 93;
-    int64 GateSessionId = 1;
 	int32 MapId = 2;
 }
 
-message CreateUnit_M2G // IActorResponse
-{
-    int32 RpcId = 90;
-    int32 Error = 91;
-    string Message = 92;
-    int64 UnitId = 1;
-    int64 InstanceId = 2;
-}
-
-//ResponseType Actor_TransferResponse_M2C
-message Actor_TransferRequest_C2M // IActorLocationRequest
+message CreateUnits_M2C // IActorMessage
 {
 	int32 RpcId = 90;
 	int64 ActorId = 93;
-	int32 MapId = 1;
+	repeated UnitInfo Units = 1;
 }
 
-message Actor_TransferResponse_M2C // IActorLocationResponse
+message SelectTarget_C2M // IActorLocationMessage
+{
+    int32 RpcId = 90;
+	int64 ActorId = 93;
+	int64 Id = 94;
+
+	int32 TargetNetId = 1;
+}
+message SelectTarget_M2C // IActorMessage
+{
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	int64 UnitId = 1;
+	int32 TargetNetId = 2;
+}
+message CreateSprites_M2C // IActorMessage
+{
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	repeated SpriteInfo SpriteInfos = 1;
+}
+message InputMove_C2M // IActorLocationMessage
+{
+    int32 RpcId = 90;
+	int64 ActorId = 91;
+	int64 Id = 92;
+
+	int64 UnitId = 1;
+	int32 Frame = 2;
+	StateInfo State = 3;
+	Vector3Info MovePosition = 4; 
+	float YRotation = 5;
+	float JumpLeg = 6;
+	float NSpeed = 7;
+}
+message ResultMove_M2C // IActorMessage
+{
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	int64 UnitId = 1;
+	int32 Frame = 2;
+	StateInfo State = 3;
+	Vector3Info MovePosition = 4; 
+	float YRotation = 5;
+	float JumpLeg = 6;
+	float NSpeed = 7;
+}
+message Input_UseSkill_C2M // IActorLocationMessage
+{
+    int32 RpcId = 90;
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	int64 UnitId = 1;
+	int64 TargetId = 2;
+	int32 Frame = 3; 
+	int32 SkillId = 4;
+	Vector3Info Direction = 5;
+}
+message Result_UseSkill_M2C // IActorMessage
+{
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	int64 UnitId = 1;
+	int32 SkillId = 2;
+	int64 TargetId = 3;
+	int32 Frame = 4; 
+	bool Success = 5;
+}
+message StartSkill_M2C // IActorMessage
+{
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	int64 UnitId = 1;
+	int32 SkillId = 2;
+	int64 TargetId = 3;
+	int32 Frame = 4; 
+	Vector3Info Direction = 5;
+	string State = 6;
+}
+message FinishSkill_M2C // IActorMessage
+{
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	int64 UnitId = 1;
+	int32 Frame = 2; 
+	int32 SkillId = 3;
+	int32 Damage = 4;
+	string State = 5;
+}
+
+//ResponseType GetGamerInfo_InLobby_G2C
+message GetGamerInfo_InLobby_C2G // IRequest
+{
+	int32 RpcId = 90;
+	int64 UserId = 1;
+}
+message GetGamerInfo_InLobby_G2C // IResponse
 {
 	int32 RpcId = 90;
 	int32 Error = 91;
 	string Message = 92;
+	string NickName = 1;
+	int32 Wins = 2;
+	int32 Loses = 3;
+	int64 Money = 4;
 }
 
-//ResponseType TrasferUnitResponse_M2M
-message TrasferUnitRequest_M2M // IActorRequest
+//ResponseType CharacterMessage_G2C
+message CreateNewCharacter_C2G // IRequest
 {
-    int32 RpcId = 90;
-    int64 ActorId = 93;
-    int64 UnitId = 1;
-	int64 InstanceId = 2;
-	int64 GateSessionId = 3;
-	int32 MapId = 4;
+	int32 RpcId = 90;
+	int64 UserId = 1;
+	string Class = 2;
+	string Race = 3;
+	string Name = 4;
+	int32 Index = 5;
+	string Sex = 6;
+	int32 Max = 7;
+	float X = 8;
+	float Y = 9;
+	float Z = 10;
+	string Region = 11;
 }
-
-message TrasferUnitResponse_M2M // IActorResponse
+message CharacterMessage_G2C // IResponse
 {
-    int32 RpcId = 90;
-    int32 Error = 91;
-    string Message = 92;
-
-    int64 InstanceId = 1;
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	CharacterInfo Character = 1;
 }
+
+//ResponseType GetCharacters_G2C
+message GetCharacters_C2G // IRequest
+{
+	int32 RpcId = 90;
+}
+message GetCharacters_G2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	repeated CharacterInfo Characters = 1;
+}
+
+//ResponseType CharacterInfo
+message GetCharacter_C2G // IRequest
+{
+	int32 RpcId = 90;
+	int64 UserId = 1;
+	int64 CharaId = 2;
+}
+
+
 
 message CharacterInfo
 {
@@ -186,3 +361,39 @@ message EquipInfo
 	int32 Amount = 8;
 }
 
+message GamerInfo
+{
+	int64 UserId = 1; 
+}
+
+message SpriteInfo
+{
+	string Class = 1;
+	string Name = 2;
+	string Type = 3;
+	Vector3Info Position = 4;
+	float Rotation = 5;
+	int32 MapId = 6;
+	int32 TaskId = 7;
+	int32 BattleState = 8;
+	int64 PickingsId = 9;
+	int32 NetId = 10;
+}
+message Vector3Info
+{
+    float X = 1;
+	float Y = 2;
+	float Z = 3;
+}
+
+enum StateInfo // ushort
+{
+	IDLE = 0;
+	RUNNING = 1;
+	AIRBORNE = 2;
+	SWIMMING = 3;
+	MOUNTED = 4;
+	MOUNTED_AIRBORNE = 5;
+	MOUNTED_SWIMMING = 6;
+	DEAD = 7;
+}

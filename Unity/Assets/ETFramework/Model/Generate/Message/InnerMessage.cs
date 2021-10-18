@@ -3,6 +3,165 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
+	[Message(InnerOpcode.EnterMapSucess_M2G)]
+	[ProtoContract]
+	public partial class EnterMapSucess_M2G: Object, IActorMessage
+	{
+		[ProtoMember(94)]
+		public long ActorId { get; set; }
+
+		[ProtoMember(1)]
+		public long PlayerActorId { get; set; }
+
+		[ProtoMember(2)]
+		public long UnitId { get; set; }
+
+	}
+
+	[ResponseType(typeof(GetLoginKey_G2R))]
+	[Message(InnerOpcode.GetLoginKey_R2G)]
+	[ProtoContract]
+	public partial class GetLoginKey_R2G: Object, IActorRequest
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(1)]
+		public long Account { get; set; }
+
+	}
+
+	[Message(InnerOpcode.GetLoginKey_G2R)]
+	[ProtoContract]
+	public partial class GetLoginKey_G2R: Object, IActorResponse
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(91)]
+		public int Error { get; set; }
+
+		[ProtoMember(92)]
+		public string Message { get; set; }
+
+		[ProtoMember(1)]
+		public long Key { get; set; }
+
+		[ProtoMember(2)]
+		public string GateApp { get; set; }
+
+	}
+
+	[Message(InnerOpcode.PlayerOnline_G2R)]
+	[ProtoContract]
+	public partial class PlayerOnline_G2R: Object, IActorMessage
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(1)]
+		public long UserId { get; set; }
+
+		[ProtoMember(2)]
+		public string GateApp { get; set; }
+
+	}
+
+	[Message(InnerOpcode.PlayerOffline_G2R)]
+	[ProtoContract]
+	public partial class PlayerOffline_G2R: Object, IActorMessage
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(1)]
+		public long UserId { get; set; }
+
+		[ProtoMember(2)]
+		public string GateApp { get; set; }
+
+	}
+
+	[ResponseType(typeof(KickOutPlayer_G2R))]
+	[Message(InnerOpcode.KickOutPlayer_R2G)]
+	[ProtoContract]
+	public partial class KickOutPlayer_R2G: Object, IActorRequest
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(1)]
+		public long UserId { get; set; }
+
+	}
+
+	[Message(InnerOpcode.KickOutPlayer_G2R)]
+	[ProtoContract]
+	public partial class KickOutPlayer_G2R: Object, IActorResponse
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(91)]
+		public int Error { get; set; }
+
+		[ProtoMember(92)]
+		public string Message { get; set; }
+
+		[ProtoMember(1)]
+		public long UserId { get; set; }
+
+	}
+
+	[ResponseType(typeof(CreateUnit_M2G))]
+	[Message(InnerOpcode.CreateUnit_G2M)]
+	[ProtoContract]
+	public partial class CreateUnit_G2M: Object, IActorRequest
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(1)]
+		public long UserId { get; set; }
+
+		[ProtoMember(2)]
+		public long CharaId { get; set; }
+
+		[ProtoMember(3)]
+		public long GActorId { get; set; }
+
+		[ProtoMember(4)]
+		public long CActorId { get; set; }
+
+		[ProtoMember(5)]
+		public string GateApp { get; set; }
+
+		[ProtoMember(6)]
+		public int MapId { get; set; }
+
+	}
+
+	[Message(InnerOpcode.CreateUnit_M2G)]
+	[ProtoContract]
+	public partial class CreateUnit_M2G: Object, IActorResponse
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(91)]
+		public int Error { get; set; }
+
+		[ProtoMember(92)]
+		public string Message { get; set; }
+
+		[ProtoMember(1)]
+		public long UnitId { get; set; }
+
+		[ProtoMember(2)]
+		public long InstanceId { get; set; }
+
+	}
+
 	[ResponseType(typeof(M2M_TrasferUnitResponse))]
 	[Message(InnerOpcode.M2M_TrasferUnitRequest)]
 	[ProtoContract]

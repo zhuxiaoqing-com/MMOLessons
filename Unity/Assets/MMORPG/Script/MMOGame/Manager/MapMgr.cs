@@ -9,25 +9,12 @@ namespace Mirror
     public partial class MMOManager : MonoBehaviour
     {
         public void EnterMap(){
-            //MapHelper.EnterMapAsync().Coroutine();
+            MapHelper.EnterMapAsync().Coroutine();
         }
 
         public void QuitWorld(){
-            //MapHelper.Back2LobbyAsync().Coroutine();
+            MapHelper.Back2LobbyAsync().Coroutine();
         }
 
-        public void SendMoveToServer(Move move)
-        {
-            //MapHelper.SendMoveMessage(move).Coroutine();
-        }
-
-        public void SendSkillToServer(UseSkillInfo useSkill)
-        {
-            //MapHelper.SendSkillMessage(useSkill).Coroutine();
-        }
-
-        public void SendTargetToServer(uint netId){
-            //MapHelper.SendTargetMessage(netId).Coroutine();
-        }
     }
 }

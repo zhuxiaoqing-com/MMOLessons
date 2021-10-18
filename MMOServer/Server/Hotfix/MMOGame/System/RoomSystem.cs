@@ -1,0 +1,64 @@
+﻿
+using System.Linq;
+using System.Collections.Generic;
+using ET;
+namespace MMOGame
+{
+    public static class RoomSystem
+    {
+        public static void InitRoom(this Room self)
+        {
+            // 添加一些组件
+            // ...
+        }
+
+        public static void Add(this Room self, Unit unit)
+        {
+            if (!self.units.TryGetValue(unit.Id, out Unit _unit))
+            {
+                self.units.Add(unit.Id,unit);
+                // self.BroadcastSprits();
+            }
+            else
+            {
+                Log.Error("玩家已存在");
+            }
+        }
+        public static void Remove(this Room self, Unit unit)
+        {
+            Log.Info($"将{unit.UserId}玩家从房间移除");
+            if (self.units.TryGetValue(unit.Id, out Unit _unit))
+            {
+                self.units.Remove(unit.Id);
+            }
+        }
+
+        /// <summary>
+        /// 广播消息
+        /// </summary>
+        /// <param name="message"></param>
+        public static void Broadcast(this Room self, IActorMessage message)
+        {
+            foreach (KeyValuePair<long,Unit> kp in self.units)
+            {
+                Unit unit = kp.Value;
+                //如果玩家不存在或者不在线
+                if (unit == null) continue;
+                
+                //向客户端User发送Actor消息
+                MessageHelper.SendActor(unit.CActorId,message);
+            }
+        }
+
+        public static void ClearRoom(this Room self){
+            // RoomComponent roomComponet = Game.Scene.GetComponent<RoomComponent>();
+            for(int i=0;i<self.units.Count;i++)
+            {
+                Entity entity = self.units[i];
+                // roomComponet.rooms.Remove(rooms.roomId);
+                entity.Dispose();
+                self.Dispose();
+            }
+        }
+    }
+}

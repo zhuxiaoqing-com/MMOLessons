@@ -42,7 +42,6 @@ public class MapUIFramePanel : BasePanel
         GetComponent<RectTransform>().offsetMax = new Vector2(0.0f, 0.0f);
         base.EnterPanel();
 
-        RPGManager.Instance.CreateLocalPlayer();
         if(uIAbility!=null) uIAbility.RefreshAbility();
     }
 

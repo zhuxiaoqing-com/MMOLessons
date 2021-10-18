@@ -27,9 +27,6 @@ namespace ET
 		public long UserId { get; set;}
         public long CharaId { get; set; }
 
-		// public Player player {get;set;}
-		// public Room room {get;set;}
-
 		public override void Dispose()
 		{
 			if (this.IsDisposed)

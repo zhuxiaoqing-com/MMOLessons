@@ -19,36 +19,12 @@ namespace MMOGame
             if(characters.Count>0){
                 CharacterInfo character = characters[0] as CharacterInfo;
                 // 数据对象转消息对象
-                response.Character = CharacterMsgByData(character);
+                response.Character = DataHelper.CharacterMsgByData(character);
             }
             
             
             reply();
             await ETTask.CompletedTask;
-        }
-
-        public static ET.CharacterInfo CharacterMsgByData(CharacterInfo character){
-            ET.CharacterInfo charaMsg = new ET.CharacterInfo(){
-                Name = character.Name,
-                UserId = character.UserId,
-                Class = character.Class,
-                Level = character.Level,
-                Experience = character.Experience,
-                Money = character.Money,
-                Mail = character.Mail,
-                Title = character.Title,
-                Map = character.Map,
-                Region = character.Region,
-                X = character.X,
-                Y = character.Y,
-                Z = character.Z,
-            };
-            if(character.Equipments!=null) {
-                MemoryStream ms = new MemoryStream();
-            	Serializer.Serialize(ms, character.Equipments);
-                charaMsg.Equipments.Add(Serializer.Deserialize<EquipInfo>(ms));
-            }
-            return charaMsg;
         }
     }
 }

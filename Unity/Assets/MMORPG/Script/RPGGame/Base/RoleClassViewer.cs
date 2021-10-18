@@ -14,12 +14,12 @@ public class RoleClassViewer :MonoBehaviour
     public GameObject current;
 
     public void StartPreview(){
-        viewRoot = new GameObject();
-        viewRoot.name = "ClassViewRoot";
+        viewRoot = new GameObject("ClassViewRoot");
         classes = RPGManager.Instance.playerClasses.ToArray();
     }
 
     public void PreviewRole(string className){
+        if(viewRoot==null) viewRoot = new GameObject("ClassViewRoot");
         if(current!=null){
             RPGManager.Instance.PushItem(FactoryType.GameObject,current.name,current);
         }

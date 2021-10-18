@@ -13,28 +13,27 @@ public class SelectRoleViewer :MonoBehaviour
     [HideInInspector]
     public GameObject current;
 
-    public void StartPreview(){
-        viewRoot = new GameObject();
-        viewRoot.name = "RoleViewRoot";
-        players = RPGManager.Instance.playerList.ToArray();
+    public void Awake(){
+        viewRoot = new GameObject("RoleViewRoot");
+    }
 
+    public void RefreshPreview(GameObject go=null){
+        if(viewRoot==null) viewRoot = new GameObject("RoleViewRoot");
+        if(go!=null) go.transform.parent = viewRoot.transform;
+        
+        RefreshLoaction();
+    }
+
+    private void RefreshLoaction(){
         Vector3 sp = RPGManager.Instance.select_spawnLoaction.position;
-        if(players.Length>0){
-            
-            // 生成创建角色列表
-            for(int i=0;i<players.Length;++i){
-                Player player = players[i].player;
-                string nickName = players[i].nickName;
-
-                GameObject go =  RPGManager.Instance.GetItem(FactoryType.GameObject,nickName,player.gameObject);
-                go.transform.parent = viewRoot.transform;
-                go.transform.position = sp+=Vector3.left*1.2f;
-                go.transform.rotation = RPGManager.Instance.select_spawnLoaction.rotation;
-                go.GetComponent<CharacterMovement>().enabled = false;
-                go.name = nickName;
-                go.GetComponent<Player>().nickName = nickName;
-            }
-        } 
+        // 刷新角色位置
+        for(int i=0;i<viewRoot.transform.childCount;++i){
+            GameObject go =  viewRoot.transform.GetChild(i).gameObject;
+            go.transform.parent = viewRoot.transform;
+            go.transform.position = sp+=Vector3.left*1.2f;
+            go.transform.rotation = RPGManager.Instance.select_spawnLoaction.rotation;
+            go.GetComponent<CharacterMovement>().enabled = false;
+        }
     }
     
     public void ClearPreview(){

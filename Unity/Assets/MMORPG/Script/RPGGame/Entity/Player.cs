@@ -9,10 +9,17 @@ public partial class Player : Entity
     public long CharaId;
     public string nickName;
 
-    /// <summary>
     /// 绑定经验组件
-    /// </summary>
     public Experience experience;
+
+    /// 获取基类绑定的背包组件
+    // public PlayerInventory inventory => baseInventory as PlayerInventory;
+
+    /// 获取基类绑定的装备组件
+    // public PlayerEquipment equipment => baseEquipment as PlayerEquipment;
+
+    /// 获取绑定的技能工具条组件
+    // public PlayerSkillbar skillbar;
     
     /// <summary>
     /// 角色职业图标
@@ -35,10 +42,6 @@ public partial class Player : Entity
     {
         get { return _nextTarget != null  ? _nextTarget.GetComponent<Entity>() : null; }
         set { _nextTarget = value != null ? value.gameObject : null; }
-    }
-
-    void Awake(){
-        abilitys = GetComponents<BaseAbility>();
     }
     
     void Start()

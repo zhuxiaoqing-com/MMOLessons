@@ -2,6 +2,7 @@ using System;
 using ProtoBuf;
 using System.IO;
 using System.Collections.Generic;
+using Mirror;
 using ET;
 using EventType = ET.EventType;
 // AppStart_Init对象，决定ET前端程序的全局场景 Game.Scene 添加哪些组件
@@ -30,6 +31,12 @@ namespace MMOGame
             Game.Scene.AddComponent<ZoneSceneManagerComponent>();
             Game.Scene.AddComponent<GlobalComponent>();
             // Game.Scene.AddComponent<AIDispatcherComponent>();
+
+            // 初始NetMgr
+            Manager.Init();
+            // 加载角色unit资源
+            Manager.RPG.playerClasses = Manager.MMO.FindPlayerClasses();
+            // Manager.RPG.entityClasses = Manager.MMO.FindEntityClasses();
 
             
             UnitConfig unitConfig = UnitConfigCategory.Instance.Get(1001);

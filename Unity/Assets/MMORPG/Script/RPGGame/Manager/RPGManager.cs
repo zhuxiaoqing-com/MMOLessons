@@ -2,21 +2,19 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 using MTAssets.EasyMinimapSystem;
+using Mirror;
 /// <summary>
 /// 游戏总管理,负责管理其他所有的管理者
 /// </summary>
-
-
-public class RPGManager : MonoBehaviour
+public class RPGManager : MonoBehaviour,IManager
 {
-    [HideInInspector]
-    public GameObject ItemPool;
+    [HideInInspector]public GameObject ItemPool;
     public static GameObject Global;
     public static RPGManager Instance { get; private set; } // RPGManager单例
     public FactoryManager FactoryManager { get; private set; }
     public UIManager UIManager { get; private set; }
+    public UIFacade mUIFacade { get; private set; }
 
-    // 几个场景特定的相机位置
     public Transform select_camLocation;
     public Transform create_spawnLoaction;
     public Transform create_camLoaction;
@@ -24,20 +22,30 @@ public class RPGManager : MonoBehaviour
 
     // 可选角色类集
     [HideInInspector] public List<Player> playerClasses = new List<Player>(); 
-    // 创建的角色集
-    public List<RPlayer> playerList = new List<RPlayer>();
+    [HideInInspector] public List<Entity> entityClasses = new List<Entity>(); 
     
-    // 选角界面选中的角色的预制体类名与昵称
-    [HideInInspector] public string selectClass;
-    [HideInInspector] public string selectName;
+    // 创建的角色集
+    [HideInInspector] public List<RPlayer> playerList = new List<RPlayer>();
 
     // 选中的进入游戏地图场景的本地角色
     private GameObject localPlayer;
+    
+    // 进入场景的角色CharaId
+    public long CharaId = 0;
+    public static NetworkIdentity localIdentity { get; private set; }
+
+    // [HideInInspector] public string selectClass;
+    // [HideInInspector] public string selectName;
+    [HideInInspector] public SelectRoleViewer roleViewer;
+    [HideInInspector] public RoleClassViewer classViewer;
+
+    // 网关状态
+    public GateState gateState = GateState.Offline;
 
     private void Awake()
     {
         if (Instance == null) Instance = this;
-        if (Application.isPlaying) DontDestroyOnLoad(gameObject);
+        Manager.RegisterManager(Instance.GetType().ToString(),Instance);
 
         // ItemPool
         Global = GameObject.Find("/Global");
@@ -47,26 +55,49 @@ public class RPGManager : MonoBehaviour
 
         UIManager = new UIManager();
         FactoryManager = new FactoryManager();
+        mUIFacade = UIManager.mUIFacade;
+        mUIFacade.currentScene.EnterScene();
 
-        // 起始UI场景
-        UIManager.mUIFacade.ChangeScene(new AccountScene(UIManager.mUIFacade));
+        // 职业与角色预览器初始
+        roleViewer = gameObject.AddComponent<SelectRoleViewer>();
+        classViewer = gameObject.AddComponent<RoleClassViewer>();
     }
 
-    public void CreateLocalPlayer(){
-        Player player = playerClasses.ToList().Find(p => p.ClassName == selectClass);
-        localPlayer =  RPGManager.Instance.GetItem(FactoryType.GameObject,player.nickName,player.gameObject);
+    // 被网络层调用，创建新角色后，刷新选角预览
+    public void RefreshPreview(CharacterInfo chara){
+        GameObject playerObj = NetData.LoadNetPlayer(chara, playerClasses,true);
+
+        // 刷新选角预览器
+        roleViewer.RefreshPreview(playerObj);
+    }
+
+    // 被网络层调用，登录后加载所有创建的角色进行预览
+    public void LoadAllPreview(CharacterInfo[] characters)
+    {
+        foreach (CharacterInfo chara in characters)
+        {
+            GameObject playerObj = NetData.LoadNetPlayer(chara, playerClasses,true);
+            
+            // 选角预览器
+            roleViewer.RefreshPreview(playerObj);
+        }
+    }
+
+    public void LocalPlayerToScene(GameObject playerObj=null){
+        //localPlayer =  playerObj;
+        Player player = playerObj.GetComponent<Player>();
+        localPlayer =  playerObj;
         
         // location
         localPlayer.transform.position = select_spawnLoaction.position;
         localPlayer.transform.rotation = select_spawnLoaction.rotation;
 
-        // nickName and movement
-        localPlayer.name = selectName;
-        localPlayer.GetComponent<Player>().nickName = selectName;
+        // movement
         localPlayer.GetComponent<CharacterMovement>().enabled = true;
-        
+
         // localPlayer
         Player.localPlayer = localPlayer.GetComponent<Player>();
+        localIdentity =  localPlayer.GetComponent<NetworkIdentity>(); 
         
         // camera
         CameraMMO cameraMMO = Camera.main.GetComponent<CameraMMO>();
@@ -74,10 +105,18 @@ public class RPGManager : MonoBehaviour
         cameraMMO.target = localPlayer.transform;
 
         // minimap
-        MapUIFramePanel mapUI = (MapUIFramePanel)UIManager.mUIFacade.GetUIPanel(StringManager.MapUIFramePanel);
-       
-        mapUI.minimapRenderer.minimapCameraToShow = cameraMMO.minimapCamera.GetComponent<MinimapCamera>();
-        mapUI.bigmapRenderer.minimapCameraToShow = cameraMMO.bigmapCamera.GetComponent<MinimapCamera>();
+        SelectRolePanel select = Manager.RPG.mUIFacade.GetUIPanel(StringManager.SelectRolePanel) as SelectRolePanel;
+        select.ToMapScene();
+        MapUIFramePanel map = (MapUIFramePanel)UIManager.mUIFacade.GetUIPanel(StringManager.MapUIFramePanel);
+        map.minimapRenderer.minimapCameraToShow = cameraMMO.minimapCamera.GetComponent<MinimapCamera>();
+        map.bigmapRenderer.minimapCameraToShow = cameraMMO.bigmapCamera.GetComponent<MinimapCamera>();
+    }
+
+    public void OthersToScene(GameObject playerObj=null){
+        playerObj.transform.position = select_spawnLoaction.position;
+        playerObj.transform.rotation = select_spawnLoaction.rotation;
+        // 激活角色的移动控制组件
+        playerObj.GetComponent<CharacterMovement>().enabled = true;
     }
 
     public void ClearLoaclPlayer(){
@@ -91,6 +130,20 @@ public class RPGManager : MonoBehaviour
         playerList.Clear();
     }
 
+    // 创建赋值网络数据的角色对象
+    public GameObject CreateNetPlayer(CharacterInfo chara){
+        return NetData.LoadNetPlayer(chara, playerClasses);
+    }
+
+    public GameObject CreateNetSprite(string　className){
+        Entity prefab = entityClasses.Find(p => p.name == className);
+        if (prefab != null)
+        {
+            GameObject go =  RPGManager.Instance.GetItem(FactoryType.GameObject,className,prefab.gameObject);
+            return go;
+        }else return null;
+    }
+
     // 将游戏物体放回对象池的方法
     public void PushItem(FactoryType factoryType, string itemName, GameObject item)
     {
@@ -99,7 +152,7 @@ public class RPGManager : MonoBehaviour
 
     // 获取游戏物体的方法
     public GameObject GetItem(FactoryType factoryType, string itemName,GameObject prefab=null)
-    {   
+    {
         if(prefab!=null) return FactoryManager.factoryDict[factoryType].GetItem(itemName,prefab);
         else return FactoryManager.factoryDict[factoryType].GetItem(itemName);
     }
@@ -107,14 +160,6 @@ public class RPGManager : MonoBehaviour
     public void CamLocation(Transform location){
         Camera.main.transform.position = location.position;
         Camera.main.transform.rotation = location.rotation;
-    }
-
-    public void NoneSelectd(){
-        foreach(RPlayer rPlayer in playerList){
-            Player player = rPlayer.player;
-            selectClass = "";
-            player.GetComponent<SelectableCharacter>().selected = false;
-        }  
     }
 
     // 实例化游戏物体的方法

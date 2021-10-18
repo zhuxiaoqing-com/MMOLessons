@@ -9,6 +9,8 @@ namespace MMOGame
     /// </summary>
     public static class NetMgr
     {
+        /// 登录后可调用
+        public static User MyUser;
         // zoneScene
         public static Scene zoneScene;
 
@@ -48,7 +50,6 @@ namespace MMOGame
                 return await session.Call(request);
             }
         }
-
 
         // 可以有多个Entry入口对象，这样就可以找到不同的程序集进入不同的入口对象
         public static Assembly GetEntry(string target){

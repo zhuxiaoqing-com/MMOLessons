@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Mirror;
 /// <summary>
 /// 新建角色面板
 /// </summary>
@@ -9,26 +11,23 @@ public class CreateRolePanel : BasePanel
 {
     public Button btn_Submit;
     public Button btn_back;
-    public Text info;
     public InputField inputName;
-
+    public Text prompt;
 
     // 玩家职业player类
     private Player[] classes;
 
-    public RoleClassViewer classViewer;
+    [HideInInspector]public RoleClassViewer classViewer;
 
-    // uitab
-    public Transform content;
-    public UIRoleClassSlot slotPrefab;
-    private UIRoleClassSlot defaultSlot;
+
 
     protected override void Awake()
     {
         base.Awake();
         thisPanel = PanelType.CreateRole;
+        classViewer = Manager.RPG.classViewer;
 
-        classes = RPGManager.Instance.playerClasses.ToArray();
+        classes = Manager.RPG.playerClasses.ToArray();
     }
 
     void Start(){
@@ -37,19 +36,22 @@ public class CreateRolePanel : BasePanel
         });
         btn_Submit.onClick.SetListener(() => {
             string nickName = Regex.Replace(inputName.text, @"\s", "");
-            if(nickName =="") return;
+            if(nickName =="") {
+                // 提示，角色用户名已存在    
+                return;
+            }
+
             Player player = classViewer.current.GetComponent<Player>();
-            RPGManager.Instance.playerList.Add(new RPlayer{nickName = nickName,player = player});
 
-            RPGManager.Instance.selectName = inputName.text;
-            RPGManager.Instance.selectClass = player.ClassName;
-
-            inputName.text = "";
-            base.BackToPanel();
+            // 请求网络层创建角色
+            Manager.MMO.CreateCharacter(nickName,player.ClassName);
         });
     }
 
-    
+    public void ResetCreate(){
+        inputName.text = "";
+        prompt.text = "";
+    }
 
     public override void EnterPanel()
     {
@@ -59,55 +61,48 @@ public class CreateRolePanel : BasePanel
 
         // 显示职业角色预览
         classViewer.StartPreview();
-        PreviewRole(classes[0].ClassName);
         
-        // tab list
-        CreateTablist();
+        // 职业列表的思路
+        // 1 创建按钮列表，每个按钮定位
+        // 2 当前按钮效果，切换当前按钮
+        // 3 按钮事件
+        // 4 赋值按钮职业头像，职业名称
+
+        // UITab组件创建职业列表
         UITab uiTab = GetComponent<UITab>();
-        uiTab.action = PreviewRole;
-        uiTab.RefreshTab();
-        
+        GameObject[] list = uiTab.CreateTabList(classes.Length,Vector2.down,55f,
+                                                GetClassNames(),PreviewRole);
+        // 自定义tab属性
+        for(int i=0;i<list.Length;i++){
+            UIRoleClassSlot slot = list[i].GetComponent<UIRoleClassSlot>();
+            slot.nameText.text = classes[i].CNName;
+            slot.image.sprite = classes[i].portraitIcon;
+        }
+
         // 默认预览职业与预览相机位置
         RPGManager.Instance.CamLocation(RPGManager.Instance.create_camLoaction);
+        PreviewRole(classes[0].ClassName);
     }
 
     public override void ExitPanel()
     {
         base.ExitPanel();
+        
         // 移除动态内容
         classViewer.ClearPreview();
-        ClearTablist();
     }
 
-    private void CreateTablist(){
-        // 生成可选职业列表
-        float copy = 0;
-        foreach(Player player in classes){
-            string slotName = player.ClassName+"Slot";
-            GameObject go = RPGManager.Instance.GetItem(FactoryType.UI,slotName,slotPrefab.gameObject);
-            go.name = slotName;
-            go.transform.SetParent(content.transform);
-            UIRoleClassSlot slot = go.GetComponent<UIRoleClassSlot>();
-            slot.nameText.text = player.CNName;
-            slot.image.sprite = player.portraitIcon;
-
-            if(copy==0) defaultSlot = slot;
-            // posY位置
-            go.GetComponent<RectTransform>().anchoredPosition = new Vector2(0.0f, -copy);
-            copy += 55;
-        }
-    }
-    private void ClearTablist(){
-        for (int i = content.transform.childCount - 1; i >= 0; i--) {
-            GameObject go = content.transform.GetChild(i).gameObject;
-            RPGManager.Instance.PushItem(FactoryType.UI,go.name,go);
-        }
-    }
-
-    private void PreviewRole(string btName){
-        string className = btName.Replace("Slot","");
+    void PreviewRole(string className){
         classViewer.PreviewRole(className);
-        info.text = classViewer.current.gameObject.GetComponent<Player>().toolTip;
+        //info.text = classViewer.current.gameObject.GetComponent<Player>().toolTip;
+    }
+
+    string[] GetClassNames(){
+        List<string> list = new List<string>();
+        foreach(Player player in classes){
+            list.Add(player.ClassName);
+        }
+        return list.ToArray();
     }
 
 }

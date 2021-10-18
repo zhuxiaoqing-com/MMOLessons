@@ -15,9 +15,9 @@ namespace MMOGame
     public sealed class User : Entity
     {
         /// <summary>
-        /// GamerId，也是Account id
+        /// UserId，也是Account id
         /// </summary>
-        public long GamerId { get; private set; }
+        public long UserId { get; private set; }
  
         /// <summary>
         /// Gate name
@@ -33,12 +33,12 @@ namespace MMOGame
 
         // unit实例id
         public long UnitId { get; set; }
-        // gamer实例id
+        // unit实例id
 		public long ActorId { get; set; }
         
         public void Awake(long id)
         {
-            this.GamerId = id;
+            this.UserId = id;
         }
 
         public override void Dispose()
@@ -50,7 +50,7 @@ namespace MMOGame
 
             base.Dispose();
             
-            this.GamerId = 0;
+            this.UserId = 0;
             this.GateApp = "";
             this.GateSessionInsId = 0;
             this.ActorId = 0;

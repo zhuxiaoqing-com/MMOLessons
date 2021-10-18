@@ -1,4 +1,5 @@
-﻿namespace ET
+﻿using Unit = MMOGame.Unit;
+namespace ET
 {
     namespace EventType
     {

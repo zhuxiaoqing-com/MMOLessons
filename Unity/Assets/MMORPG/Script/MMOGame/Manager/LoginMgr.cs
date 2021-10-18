@@ -9,19 +9,19 @@ namespace Mirror
     public partial class MMOManager : MonoBehaviour
     {
         public void Login(string account, string password){
-            //RealmHelper.Login(account,password).Coroutine();
+            RealmHelper.Login(account,password).Coroutine();
         }
 
         public void Register(string account, string password){
-            //RealmHelper.Register(account,password).Coroutine();
+            RealmHelper.Register(account,password).Coroutine();
         }
 
         public void LoadCharacters(){
-            //GateHelper.GetCharacters().Coroutine();
+            GateHelper.GetCharacters().Coroutine();
         }
 
         public void CreateCharacter(string name,string className){
-            //GateHelper.CreateCharacter(name,className).Coroutine();
+            GateHelper.CreateCharacter(name,className).Coroutine();
         }
     }
 }

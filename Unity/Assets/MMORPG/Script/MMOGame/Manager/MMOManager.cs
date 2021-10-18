@@ -5,17 +5,14 @@ using MMOGame;
 namespace Mirror
 {
     
-    public partial class MMOManager : MonoBehaviour
+    public partial class MMOManager : MonoBehaviour,IMMOManager
     {
         public static MMOManager Instance { get; private set; }
         
         public void Awake()
         {
             if (Instance == null) Instance = this;
-        }
-
-        public void Start(){
-            
+            Manager.RegisterManager(typeof(IMMOManager).ToString(),Instance);
         }
 
         /// 从资源中取得玩家,怪物等角色预制对象

@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using Mirror;
 /// <summary>
 /// 选角面板
 /// </summary>
@@ -10,13 +11,14 @@ public class SelectRolePanel : BasePanel
     public Button btn_Create;
     public Button btn_back;
 
-    public SelectRoleViewer roleViewer;
+    [HideInInspector]public SelectRoleViewer roleViewer;
 
 
     protected override void Awake()
     {
         base.Awake();
         thisPanel = PanelType.SelectRole;
+        roleViewer = Manager.RPG.roleViewer;
     }
 
     void Start(){
@@ -26,8 +28,7 @@ public class SelectRolePanel : BasePanel
         });
 
         btn_enterMap.onClick.SetListener(() => {
-            ExitPanel();
-            mUIFacade.ChangeScene(new MapScene(mUIFacade));
+            Manager.MMO.EnterMap();
         });
 
         btn_back.onClick.SetListener(() => {
@@ -38,14 +39,19 @@ public class SelectRolePanel : BasePanel
         });
     }
 
+    public void ToMapScene(){
+        ExitPanel();
+        mUIFacade.ChangeScene(new MapScene(mUIFacade));
+    }
+
     public override void EnterPanel()
     {
         GetComponent<RectTransform>().offsetMin = new Vector2(0.0f, 0.0f);
         GetComponent<RectTransform>().offsetMax = new Vector2(0.0f, 0.0f);
         base.EnterPanel();
 
-        // 
-        roleViewer.StartPreview();
+        // 请求网络层加载账号下创建的角色
+        Manager.MMO.LoadCharacters();
 
         // 默认选角相机位置
         RPGManager.Instance.CamLocation(RPGManager.Instance.select_camLocation);
