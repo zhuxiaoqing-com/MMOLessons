@@ -46,7 +46,7 @@ namespace MMOGame
             if(sessionUser!=null) sessionUser.User = user;
             else session.AddComponent<SessionUserComponent>().User = user;
 
-            // session挂MailBox组件可以通过MailBox进行actor通信
+            // 很关键：session挂MailBox组件可以通过MailBox进行actor通信
             MailBoxComponent mailBox = session.GetComponent<MailBoxComponent>();
             if(mailBox==null) session.AddComponent<MailBoxComponent, MailboxType>(MailboxType.GateSession);
             Log.Info($"logined sessionId:................{session.InstanceId}");

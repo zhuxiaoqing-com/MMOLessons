@@ -56,7 +56,7 @@ namespace MMOGame
 	}
 	
 	[HideInHierarchy]
-	public sealed class Unit: ET.Entity
+	public sealed class Unit: Entity
 	{
 		public GameObject GameObject;
 		public long UserId { get; set;}
