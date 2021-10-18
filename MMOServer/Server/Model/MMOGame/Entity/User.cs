@@ -3,21 +3,15 @@ namespace MMOGame
 {
     public sealed class User : Entity
     {
-        /// <summary>
         /// Gate name
-        /// </summary>    
         public string GateApp { get; set; }
 
-        /// <summary>
-        /// gate session的实例id与id
-        /// </summary>
+        // gate session的实例id与id
         public long GateSessionInsId { get; set; }
         public long GateSessionId { get;set; }
         
-
-        // unit实例id
+        // unit 的实例id与id
         public long UnitId { get; set; }
-        // unit实例id
 		public long ActorId { get; set; }
 
         public override void Dispose()
