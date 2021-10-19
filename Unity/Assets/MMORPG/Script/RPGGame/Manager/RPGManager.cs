@@ -58,7 +58,7 @@ public class RPGManager : MonoBehaviour,IManager
         mUIFacade = UIManager.mUIFacade;
         mUIFacade.currentScene.EnterScene();
 
-        // 职业与角色预览器初始
+        // 角色与职业预览器
         roleViewer = gameObject.AddComponent<SelectRoleViewer>();
         classViewer = gameObject.AddComponent<RoleClassViewer>();
     }
@@ -107,9 +107,7 @@ public class RPGManager : MonoBehaviour,IManager
         // minimap
         SelectRolePanel select = Manager.RPG.mUIFacade.GetUIPanel(StringManager.SelectRolePanel) as SelectRolePanel;
         select.ToMapScene();
-        MapUIFramePanel map = (MapUIFramePanel)UIManager.mUIFacade.GetUIPanel(StringManager.MapUIFramePanel);
-        map.minimapRenderer.minimapCameraToShow = cameraMMO.minimapCamera.GetComponent<MinimapCamera>();
-        map.bigmapRenderer.minimapCameraToShow = cameraMMO.bigmapCamera.GetComponent<MinimapCamera>();
+        
     }
 
     public void OthersToScene(GameObject playerObj=null){

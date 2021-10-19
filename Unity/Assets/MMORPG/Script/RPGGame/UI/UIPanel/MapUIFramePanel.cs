@@ -20,10 +20,15 @@ public class MapUIFramePanel : BasePanel
     {
         base.Awake();
         thisPanel = PanelType.MapUIFrame;
+
+        CameraMMO cameraMMO = Camera.main.GetComponent<CameraMMO>();
+        minimapRenderer.minimapCameraToShow = cameraMMO.minimapCamera.GetComponent<MinimapCamera>();
+        bigmapRenderer.minimapCameraToShow = cameraMMO.bigmapCamera.GetComponent<MinimapCamera>();
     }
 
     void Start(){
         
+
         btn_setting.onClick.SetListener(() => {
             mUIFacade.GetUIPanel(StringManager.SettingPanel).EnterPanel();     
         });

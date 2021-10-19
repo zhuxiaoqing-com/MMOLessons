@@ -30,7 +30,7 @@ namespace MMOGame
             // }
             
             DBComponent db = NetMgr.db(session);
-            UserInfo gamerInfo = await db.Query<UserInfo>(user.Id);
+            UserInfo userInfo = await db.Query<UserInfo>(user.Id);
             int zone = session.DomainZone();
 
             //检查角色名是否可用
@@ -49,7 +49,7 @@ namespace MMOGame
 
             //新建角色数据 
             CharacterInfo character = DataFactory.CreateWithId<CharacterInfo>(request.Name);
-            character.UserId = gamerInfo.Id;
+            character.UserId = userInfo.Id;
             character.Id = character.Id;
             character.Zone = zone;
             character.Race = request.Race;
@@ -75,12 +75,12 @@ namespace MMOGame
             }
 
             // 更新用户数据,最近一次在玩角色，所在区所
-            gamerInfo.LastZone = zone;
-            gamerInfo.LastChrara = character.Id;
+            userInfo.LastZone = zone;
+            userInfo.LastChrara = character.Id;
 
             //存储数据
             await db.Save(character);
-            await db.Save(gamerInfo);
+            await db.Save(userInfo);
 
             reply();
             await ETTask.CompletedTask;

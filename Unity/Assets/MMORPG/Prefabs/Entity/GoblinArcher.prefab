@@ -1932,6 +1932,7 @@ GameObject:
   - component: {fileID: 8188789827248509266}
   - component: {fileID: 348847531651252120}
   - component: {fileID: 4795102938355519398}
+  - component: {fileID: 5930595239937899986}
   m_Layer: 0
   m_Name: GoblinArcher
   m_TagString: Untagged
@@ -1996,6 +1997,8 @@ MonoBehaviour:
   audioSource: {fileID: 4795102938355519398}
   movement: {fileID: 0}
   level: {fileID: 8493809564649588764}
+  health: {fileID: 0}
+  sAbility: {fileID: 0}
   abilitys: []
   inbattle: 0
   _gold: 0
@@ -2018,13 +2021,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f1b242a98ced694881cdae6a66028c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  aName: "\u751F\u547D"
-  abilitySlot: {fileID: 5401048321281281341, guid: b177bf0115354cb4ca238a63730da37d,
-    type: 3}
   canRecover: 1
   spawnFull: 1
+  health: {fileID: 0}
+  level: {fileID: 0}
   timeRate: 2
   battleTimeRate: 5
+  abilitySlot: {fileID: 5401048321281281341, guid: b177bf0115354cb4ca238a63730da37d,
+    type: 3}
   reduce: 0
   baseOnLevel: 1
   baseAbility:
@@ -2044,13 +2048,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5254235fd06d674d9b1e5cb38849602, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  aName: "\u84DD"
-  abilitySlot: {fileID: 5401048321281281341, guid: 5e3d04b53e8c1f347a7ec85c0ed22966,
-    type: 3}
   canRecover: 1
   spawnFull: 1
+  health: {fileID: 0}
+  level: {fileID: 0}
   timeRate: 2
   battleTimeRate: 5
+  abilitySlot: {fileID: 5401048321281281341, guid: 5e3d04b53e8c1f347a7ec85c0ed22966,
+    type: 3}
   reduce: 0
   baseOnLevel: 1
   baseAbility:
@@ -2313,6 +2318,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &5930595239937899986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5412984697602160155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ea886d0afcfc342bdec32261108560, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sceneId: 0
+  entity: {fileID: 0}
+  netId: 0
+  hasAuthority: 0
+  hasSpawned: 0
 --- !u!1 &5581099153243140364
 GameObject:
   m_ObjectHideFlags: 0

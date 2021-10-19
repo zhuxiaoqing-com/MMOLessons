@@ -30,6 +30,7 @@ public partial class UITab : MonoBehaviour
 
             //GameObject go = RPGManager.Instance.CreateItem(tabPrefab.gameObject,content,false);
             GameObject go = RPGManager.Instance.GetItem(FactoryType.UI,name,tabPrefab.gameObject);
+            go.transform.SetParent(content);
             go.name = name;
             // pos位置
             go.GetComponent<RectTransform>().anchoredPosition = i*dir*offset;

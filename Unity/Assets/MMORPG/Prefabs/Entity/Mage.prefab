@@ -2894,6 +2894,7 @@ GameObject:
   - component: {fileID: 7691534259300508876}
   - component: {fileID: 5276002778846474381}
   - component: {fileID: 832598038125338906}
+  - component: {fileID: 6341844862139829125}
   m_Layer: 0
   m_Name: Mage
   m_TagString: Untagged
@@ -2957,6 +2958,8 @@ MonoBehaviour:
   audioSource: {fileID: 832598038125338906}
   movement: {fileID: 0}
   level: {fileID: 2327987739784275762}
+  health: {fileID: 0}
+  sAbility: {fileID: 0}
   abilitys: []
   inbattle: 0
   _gold: 0
@@ -2979,13 +2982,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f1b242a98ced694881cdae6a66028c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  aName: "\u751F\u547D"
-  abilitySlot: {fileID: 5401048321281281341, guid: b177bf0115354cb4ca238a63730da37d,
-    type: 3}
   canRecover: 1
   spawnFull: 1
+  health: {fileID: 0}
+  level: {fileID: 0}
   timeRate: 2
   battleTimeRate: 5
+  abilitySlot: {fileID: 5401048321281281341, guid: b177bf0115354cb4ca238a63730da37d,
+    type: 3}
   reduce: 0
   baseOnLevel: 1
   baseAbility:
@@ -3005,13 +3009,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b5254235fd06d674d9b1e5cb38849602, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  aName: "\u84DD"
-  abilitySlot: {fileID: 5401048321281281341, guid: 5e3d04b53e8c1f347a7ec85c0ed22966,
-    type: 3}
   canRecover: 1
   spawnFull: 1
+  health: {fileID: 0}
+  level: {fileID: 0}
   timeRate: 2
   battleTimeRate: 5
+  abilitySlot: {fileID: 5401048321281281341, guid: 5e3d04b53e8c1f347a7ec85c0ed22966,
+    type: 3}
   reduce: 0
   baseOnLevel: 1
   baseAbility:
@@ -3274,6 +3279,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &6341844862139829125
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8025812999803196927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ea886d0afcfc342bdec32261108560, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sceneId: 0
+  entity: {fileID: 0}
+  netId: 0
+  hasAuthority: 0
+  hasSpawned: 0
 --- !u!1 &8059275347862543768
 GameObject:
   m_ObjectHideFlags: 0

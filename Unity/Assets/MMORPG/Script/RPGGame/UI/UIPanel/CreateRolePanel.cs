@@ -26,7 +26,6 @@ public class CreateRolePanel : BasePanel
         base.Awake();
         thisPanel = PanelType.CreateRole;
         classViewer = Manager.RPG.classViewer;
-
         classes = Manager.RPG.playerClasses.ToArray();
     }
 

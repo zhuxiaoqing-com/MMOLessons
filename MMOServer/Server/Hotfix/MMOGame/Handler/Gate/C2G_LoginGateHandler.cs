@@ -36,7 +36,7 @@ namespace MMOGame
 
             
             // gateUserID传参创建User
-            User user = EntityFactory.Create<User, long>(Game.Scene, gateUserId);
+            User user = EntityFactory.CreateWithId<User>(scene, gateUserId);
             // 将新上线的User添加到UserComponent容器中
             session.DomainScene().GetComponent<UserComponent>().Add(user);
             user.AddComponent<MailBoxComponent>();

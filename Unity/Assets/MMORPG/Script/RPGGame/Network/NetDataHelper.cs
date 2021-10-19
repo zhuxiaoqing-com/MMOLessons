@@ -22,9 +22,10 @@ namespace Mirror
             {
                 GameObject go =  RPGManager.Instance.GetItem(FactoryType.GameObject,row.Name,prefab.gameObject);
                 Player player = go.GetComponent<Player>();
+                go.name = row.Name;
                 // SelectableCharacter就能获得选中的角色的CharaId
                 player.CharaId                                = row.Id;
-                player.nickName = go.name                         = row.Name;
+                player.nickName                               = row.Name;
                 Vector3 position                              = new Vector3(row.X, row.Y, row.Z);
                 player.level.current                          = Mathf.Min(row.Level, player.level.max); // limit to max level in case we changed it
                 player.experience.current                     = row.Experience;

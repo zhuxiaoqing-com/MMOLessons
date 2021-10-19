@@ -2104,6 +2104,7 @@ GameObject:
   - component: {fileID: 4620877098605011025}
   - component: {fileID: 4290206573775157265}
   - component: {fileID: 7007157974107245349}
+  - component: {fileID: -8270293666125148763}
   m_Layer: 0
   m_Name: SkeletonWarrior
   m_TagString: Untagged
@@ -2167,6 +2168,8 @@ MonoBehaviour:
   audioSource: {fileID: 7007157974107245349}
   movement: {fileID: 0}
   level: {fileID: 7080113285787823481}
+  health: {fileID: 0}
+  sAbility: {fileID: 0}
   abilitys: []
   inbattle: 0
   _gold: 0
@@ -2204,13 +2207,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f1b242a98ced694881cdae6a66028c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  aName: "\u751F\u547D"
-  abilitySlot: {fileID: 5401048321281281341, guid: b177bf0115354cb4ca238a63730da37d,
-    type: 3}
   canRecover: 1
   spawnFull: 1
+  health: {fileID: 0}
+  level: {fileID: 0}
   timeRate: 2
   battleTimeRate: 5
+  abilitySlot: {fileID: 5401048321281281341, guid: b177bf0115354cb4ca238a63730da37d,
+    type: 3}
   reduce: 0
   baseOnLevel: 1
   baseAbility:
@@ -2230,13 +2234,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c052e61c55d0fe4b8f43a21e6dc908a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  aName: "\u6012\u6C14"
-  abilitySlot: {fileID: 5401048321281281341, guid: 24dcfb7c3b1aaff459af15444e7e717e,
-    type: 3}
   canRecover: 1
   spawnFull: 0
+  health: {fileID: 0}
+  level: {fileID: 0}
   timeRate: 2
   battleTimeRate: 5
+  abilitySlot: {fileID: 5401048321281281341, guid: 24dcfb7c3b1aaff459af15444e7e717e,
+    type: 3}
   reduce: 1
   baseOnLevel: 0
   baseAbility:
@@ -2535,6 +2540,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &-8270293666125148763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ea886d0afcfc342bdec32261108560, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sceneId: 0
+  entity: {fileID: 0}
+  netId: 0
+  hasAuthority: 0
+  hasSpawned: 0
 --- !u!1 &8026988193104672097
 GameObject:
   m_ObjectHideFlags: 0
