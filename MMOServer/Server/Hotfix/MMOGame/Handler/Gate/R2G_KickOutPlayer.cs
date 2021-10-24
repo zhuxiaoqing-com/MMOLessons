@@ -9,18 +9,18 @@ namespace MMOGame
     {
         protected override async ETTask Run(Scene scene, KickOutPlayer_R2G request, KickOutPlayer_G2R response,Action reply)
         {
-            //获取realm上的UserComponent
+            //获取UserComponent
             User user = null;
             var userComponent = scene.GetComponent<UserComponent>();
             if(userComponent!=null) user =  userComponent.Get(request.UserId);
 
-            // 移除旧的SessionUserComponent和Session
             if(user!=null) 
             {
-                // 获取网关上的 NetKcpComponent
+                // 获取网关上的 NetKcpComponent,客户端连接session
                 NetKcpComponent kcp = (NetKcpComponent)NetMgr.GetNetComponent(user.GateApp);
                 Session session = kcp.GetChild<Session>(user.GateSessionId);
 
+                // 移除旧的SessionUserComponent和Session
                 if(session!=null){
                     var old_sionUserCom = session.GetComponent<SessionUserComponent>();
 
@@ -38,6 +38,7 @@ namespace MMOGame
                 
                 //移除old user
                 userComponent.Remove(user.Id);
+                user.Dispose();
                 Log.Info($"完成旧的组件和对象移除.........|||");
             }
             reply();

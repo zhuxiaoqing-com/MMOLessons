@@ -10,8 +10,7 @@ namespace MMOGame
         protected override async ETTask Run(Scene scene, PlayerOnline_G2R message)
         {
             Log.Info($">>>>>>>>>>>>>>>>>>>>>{scene.Name}");
-            Scene gateScene = NetMgr.GetScene(message.GateApp);
-            OnlineComponent onlineComponent = gateScene.GetComponent<OnlineComponent>();
+            OnlineComponent onlineComponent = scene.GetComponent<OnlineComponent>();
             string gateApp = onlineComponent.GetGateApp(message.UserId);
 
             //检查玩家是否在线 如不在线则添加

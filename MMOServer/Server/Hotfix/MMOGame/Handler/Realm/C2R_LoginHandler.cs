@@ -34,11 +34,13 @@ namespace MMOGame
             Log.Info($"Gate OuterIPProt........................ {config.OuterIPPort}");
 
             // 已验证通过，可能存在其它地方有登录，要先踢下线
-            // 这里只对上面随机的单个网关进行处理了，在多个区服创建角色的情况，要查询所有网关
-            Scene scene = NetMgr.GetScene(config.Name);
-            await RealmHelper.KickOutPlayer(scene,account.Id); //User以account.Id为UserId
+            // 判断用户是否在线，在线则踢下线
+            string gateApp = session.DomainScene().GetComponent<OnlineComponent>().GetGateApp(account.Id);
+            if (!string.IsNullOrEmpty(gateApp)){
+                Scene scene = NetMgr.GetScene(config.Name);
+                await RealmHelper.KickOutPlayer(scene,account.Id); //User以account.Id为UserId
+            }
 
-            
             GetLoginKey_G2R message = (GetLoginKey_G2R) await MessageHelper.CallActor(config.InstanceId,
                 new GetLoginKey_R2G() { Account = account.Id });
             
