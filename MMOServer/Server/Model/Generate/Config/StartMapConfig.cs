@@ -70,7 +70,7 @@ namespace ET
     [ProtoContract]
 	public partial class StartMapConfig: ProtoObject, IConfig
 	{
-		[ProtoMember(1, IsRequired  = true)]
+        		[ProtoMember(1, IsRequired  = true)]
 		public int Id { get; set; }
 		[ProtoMember(2, IsRequired  = true)]
 		public int Process { get; set; }

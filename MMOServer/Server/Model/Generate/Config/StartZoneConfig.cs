@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-#if SERVER
 using MongoDB.Bson.Serialization.Attributes;
-#endif
 using ProtoBuf;
 
 namespace ET
@@ -14,14 +12,10 @@ namespace ET
         public static StartZoneConfigCategory Instance;
 		
         [ProtoIgnore]
-#if SERVER
         [BsonIgnore]
-#endif
         private Dictionary<int, StartZoneConfig> dict = new Dictionary<int, StartZoneConfig>();
 		
-#if SERVER
         [BsonElement]
-#endif
         [ProtoMember(1)]
         private List<StartZoneConfig> list = new List<StartZoneConfig>();
 		
@@ -76,7 +70,7 @@ namespace ET
     [ProtoContract]
 	public partial class StartZoneConfig: ProtoObject, IConfig
 	{
-		[ProtoMember(1, IsRequired  = true)]
+        		[ProtoMember(1, IsRequired  = true)]
 		public int Id { get; set; }
 		[ProtoMember(2, IsRequired  = true)]
 		public string DBConnection { get; set; }

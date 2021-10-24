@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
-#if SERVER
 using MongoDB.Bson.Serialization.Attributes;
-#endif
 using ProtoBuf;
 
 namespace ET
@@ -14,14 +12,10 @@ namespace ET
         public static StartProcessConfigCategory Instance;
 		
         [ProtoIgnore]
-#if SERVER
         [BsonIgnore]
-#endif
         private Dictionary<int, StartProcessConfig> dict = new Dictionary<int, StartProcessConfig>();
 		
-#if SERVER
         [BsonElement]
-#endif
         [ProtoMember(1)]
         private List<StartProcessConfig> list = new List<StartProcessConfig>();
 		
@@ -76,7 +70,7 @@ namespace ET
     [ProtoContract]
 	public partial class StartProcessConfig: ProtoObject, IConfig
 	{
-		[ProtoMember(1, IsRequired  = true)]
+        		[ProtoMember(1, IsRequired  = true)]
 		public int Id { get; set; }
 		[ProtoMember(2, IsRequired  = true)]
 		public int MachineId { get; set; }
