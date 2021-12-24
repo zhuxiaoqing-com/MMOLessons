@@ -39,14 +39,30 @@ namespace MMOGame
 			Instance = this;
 		}
 		
-		public Unit Get(long id)
-		{
-			this.idUnits.TryGetValue(id, out Unit unit);
-			return unit;
-		}
+		public void Add(Unit unit)
+        {
+            unit.Parent = this;
+            idUnits.Add(unit.Id, unit);
+        }
+
+        public Unit Get(long id)
+        {
+            idUnits.TryGetValue(id, out Unit unit);
+            return unit;
+        }
+
 		public Unit[] GetAll()
 		{
 			return this.idUnits.Values.ToArray();
 		}
+
+        public void Remove(long id)
+        {
+            Unit unit;
+            idUnits.TryGetValue(id, out unit);
+            idUnits.Remove(id);
+            unit?.Dispose();
+        }
+		
 	}
 }

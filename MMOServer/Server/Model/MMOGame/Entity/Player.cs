@@ -35,10 +35,9 @@ namespace MMOGame
         public void Awake(long userid)
         {
             this.UserId = userid;
-            this.Start();
         }
 
-        public void Start(){
+        public override void Start(){
             // this.movement = unit.GetComponent<CharacterMoveComponent>();
             // this.skillsCom = GetComponent<PlayerSkillsComponent>();
             // this.combat = GetComponent<CombatComponent>();

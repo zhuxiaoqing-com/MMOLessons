@@ -103,14 +103,5 @@ namespace MMOGame
         //     health.current = Mathf.RoundToInt(health.max * healthPercentage);
         //     mana.current = Mathf.RoundToInt(health.max * manaPercentage);
         // }
-
-        public K[] GetComponents<K>() where K : class 
-		{
-			List<K> list = new List<K>();
-			foreach(Component c in this.Components.Values){
-				if (c is K) list.Add(c as K);
-			}
-			return list.ToArray();
-		}
     }
 }
