@@ -170,7 +170,7 @@ namespace ET
             T component = (T) Entity.Create(type, isFromPool);
             component.Domain = domain;
             component.Id = id;
-            EventSystem.Instance.Awake(component);
+            EventSystem.Instance.Awake(component,id);
             return component;
         }
 

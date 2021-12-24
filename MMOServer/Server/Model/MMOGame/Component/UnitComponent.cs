@@ -10,24 +10,6 @@ namespace MMOGame
 {
 	public class UnitComponent: Component
 	{
-#if SERVER	
-	
-		[BsonElement]
-		[BsonDictionaryOptions(DictionaryRepresentation.ArrayOfArrays)]
-		public readonly Dictionary<long, Unit> idUnits = new Dictionary<long, Unit>();
-		public int Count
-		{
-			get
-			{
-				return this.idUnits.Count;
-			}
-		}
-		public Unit Get(long id)
-		{
-			this.idUnits.TryGetValue(id, out Unit unit);
-			return unit;
-		}
-#else 
 		[ObjectSystem]
 		public class UnitComponentSystem : AwakeSystem<UnitComponent>
 		{
@@ -36,12 +18,35 @@ namespace MMOGame
 				self.Awake();
 			}
 		}
+		
+#if SERVER	
+		[BsonElement]
+		[BsonDictionaryOptions(DictionaryRepresentation.ArrayOfArrays)]
+#endif
+		public readonly Dictionary<long, Unit> idUnits = new Dictionary<long, Unit>();
 		public static UnitComponent Instance { get; private set; }
-		//public Unit MyUnit;
+		public Unit MyUnit;
+		public int Count
+		{
+			get
+			{
+				return this.idUnits.Count;
+			}
+		}
+
 		public void Awake()
 		{
 			Instance = this;
 		}
-#endif
+		
+		public Unit Get(long id)
+		{
+			this.idUnits.TryGetValue(id, out Unit unit);
+			return unit;
+		}
+		public Unit[] GetAll()
+		{
+			return this.idUnits.Values.ToArray();
+		}
 	}
 }
