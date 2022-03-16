@@ -106,9 +106,6 @@ namespace ET
                 
                     ExportExcelClass(p, name, ConfigType.Client);
                     ExportExcelClass(p, name, ConfigType.Server);
-                
-                    ExportExcelJson(p, name, ConfigType.Client);
-                    ExportExcelJson(p, name, ConfigType.Server);
                 }
             
                 ExportExcelProtobuf(ConfigType.Client);
@@ -132,6 +129,7 @@ namespace ET
                 ExportSheetClass(worksheet, classField, uniqeField, configType);
             }
             ExportClass(name, classField, configType);
+            ExportExcelJson(p, name, configType);
         }
         
         static void ExportSheetClass(ExcelWorksheet worksheet, List<HeadInfo> classField, HashSet<string> uniqeField, ConfigType configType)

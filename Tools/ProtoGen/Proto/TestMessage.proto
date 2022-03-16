@@ -1,3 +1,27 @@
+syntax = "proto3";
+package ET;
+import "google/protobuf/struct.proto";
+
+//ResponseType ExitMap_M2C
+message ExitMap_C2M // IActorLocationRequest
+{
+	int32 RpcId = 90;
+	int64 ActorId = 93;
+}
+
+message ExitMap_M2C // IActorLocationResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+}
+
+message ExitMap_M2G // IActorMessage
+{
+	int32 RpcId = 90;
+	int64 ActorId = 93;
+}
+
 //ResponseType TestMessage_S2C
 message TestMessage_C2S  // IRequest
 {
@@ -156,11 +180,12 @@ message EnterMap_G2C // IResponse
 	int32 MapId = 2;
 }
 
+
 message CreateUnits_M2C // IActorMessage
 {
 	int32 RpcId = 90;
 	int64 ActorId = 93;
-	repeated UnitInfo Units = 1;
+	repeated Unit_Info Units = 1;
 }
 
 message SelectTarget_C2M // IActorLocationMessage
@@ -186,79 +211,7 @@ message CreateSprites_M2C // IActorMessage
 	
 	repeated SpriteInfo SpriteInfos = 1;
 }
-message InputMove_C2M // IActorLocationMessage
-{
-    int32 RpcId = 90;
-	int64 ActorId = 91;
-	int64 Id = 92;
 
-	int64 UnitId = 1;
-	int32 Frame = 2;
-	StateInfo State = 3;
-	Vector3Info MovePosition = 4; 
-	float YRotation = 5;
-	float JumpLeg = 6;
-	float NSpeed = 7;
-}
-message ResultMove_M2C // IActorMessage
-{
-	int64 ActorId = 93;
-	int64 Id = 94;
-	
-	int64 UnitId = 1;
-	int32 Frame = 2;
-	StateInfo State = 3;
-	Vector3Info MovePosition = 4; 
-	float YRotation = 5;
-	float JumpLeg = 6;
-	float NSpeed = 7;
-}
-message Input_UseSkill_C2M // IActorLocationMessage
-{
-    int32 RpcId = 90;
-	int64 ActorId = 93;
-	int64 Id = 94;
-	
-	int64 UnitId = 1;
-	int64 TargetId = 2;
-	int32 Frame = 3; 
-	int32 SkillId = 4;
-	Vector3Info Direction = 5;
-}
-message Result_UseSkill_M2C // IActorMessage
-{
-	int64 ActorId = 93;
-	int64 Id = 94;
-	
-	int64 UnitId = 1;
-	int32 SkillId = 2;
-	int64 TargetId = 3;
-	int32 Frame = 4; 
-	bool Success = 5;
-}
-message StartSkill_M2C // IActorMessage
-{
-	int64 ActorId = 93;
-	int64 Id = 94;
-	
-	int64 UnitId = 1;
-	int32 SkillId = 2;
-	int64 TargetId = 3;
-	int32 Frame = 4; 
-	Vector3Info Direction = 5;
-	string State = 6;
-}
-message FinishSkill_M2C // IActorMessage
-{
-	int64 ActorId = 93;
-	int64 Id = 94;
-	
-	int64 UnitId = 1;
-	int32 Frame = 2; 
-	int32 SkillId = 3;
-	int32 Damage = 4;
-	string State = 5;
-}
 
 //ResponseType GetGamerInfo_InLobby_G2C
 message GetGamerInfo_InLobby_C2G // IRequest
@@ -322,8 +275,6 @@ message GetCharacter_C2G // IRequest
 	int64 CharaId = 2;
 }
 
-
-
 message CharacterInfo
 {
 	int64 Id = 1;
@@ -379,21 +330,5 @@ message SpriteInfo
 	int64 PickingsId = 9;
 	int32 NetId = 10;
 }
-message Vector3Info
-{
-    float X = 1;
-	float Y = 2;
-	float Z = 3;
-}
 
-enum StateInfo // ushort
-{
-	IDLE = 0;
-	RUNNING = 1;
-	AIRBORNE = 2;
-	SWIMMING = 3;
-	MOUNTED = 4;
-	MOUNTED_AIRBORNE = 5;
-	MOUNTED_SWIMMING = 6;
-	DEAD = 7;
-}
+

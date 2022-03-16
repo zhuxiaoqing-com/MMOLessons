@@ -1,0 +1,449 @@
+syntax = "proto3";
+package ET;
+
+//ResponseType TestMessage_R2C
+message TestMessage_C2R  // IRequest
+{
+	int32 RpcId = 90;
+	string Message = 1;
+}
+message TestMessage_R2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 1;
+}
+
+//ResponseType TransferResponse_Actor
+message TransferRequest_Actor // IActorLocationRequest
+{
+	int32 RpcId = 90;
+	int64 ActorId = 93;
+	int32 MapIndex = 1;
+}
+
+message TransferResponse_Actor // IActorLocationResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+}
+
+message Unit_Info
+{
+	int64 UnitId  = 1;
+	int64 UserId = 2;
+	int64 CharaId = 3;
+	float X = 4;
+	float Y = 5;
+	float Z = 6;
+	repeated int32 Ks = 7;
+	repeated int64 Vs = 8;
+	int32 ConfigId = 9;
+	int32 NetId = 10;
+}
+
+message InputMove_C2M // IActorLocationMessage
+{
+    int32 RpcId = 90;
+	int64 ActorId = 91;
+	int64 Id = 92;
+
+	int64 UnitId = 1;
+	int32 Frame = 2;
+	StateInfo State = 3;
+	Vector3Info MovePosition = 4; 
+	float YRotation = 5;
+	float JumpLeg = 6;
+	float NSpeed = 7;
+}
+message ResultMove_M2C // IActorMessage
+{
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	int64 UnitId = 1;
+	int32 Frame = 2;
+	StateInfo State = 3;
+	Vector3Info MovePosition = 4; 
+	float YRotation = 5;
+	float JumpLeg = 6;
+	float NSpeed = 7;
+}
+message Input_UseSkill_C2M // IActorLocationMessage
+{
+    int32 RpcId = 90;
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	int64 UnitId = 1;
+	int64 TargetId = 2;
+	int32 Frame = 3; 
+	int32 SkillId = 4;
+	Vector3Info Direction = 5;
+}
+message Result_UseSkill_M2C // IActorMessage
+{
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	int64 UnitId = 1;
+	int32 SkillId = 2;
+	int64 TargetId = 3;
+	int32 Frame = 4; 
+	bool Success = 5;
+}
+message StartSkill_M2C // IActorMessage
+{
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	int64 UnitId = 1;
+	int32 SkillId = 2;
+	int64 TargetId = 3;
+	int32 Frame = 4; 
+	Vector3Info Direction = 5;
+	string State = 6;
+}
+message FinishSkill_M2C // IActorMessage
+{
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	int64 UnitId = 1;
+	int32 Frame = 2; 
+	int32 SkillId = 3;
+	int32 Damage = 4;
+	string State = 5;
+}
+
+enum StateInfo // ushort
+{
+	IDLE = 0;
+	RUNNING = 1;
+	AIRBORNE = 2;
+	SWIMMING = 3;
+	MOUNTED = 4;
+	MOUNTED_AIRBORNE = 5;
+	MOUNTED_SWIMMING = 6;
+	DEAD = 7;
+}
+
+//测试向服务器发送消息
+//ResponseType TestMessage_G2C
+message TestMessage_C2G  // IRequest
+{
+	int32 RpcId = 90;
+	string Info = 91;
+}
+//测试向服务器返回消息
+message TestMessage_G2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+}
+
+//获取用户信息
+//ResponseType GetUserInfo_G2C
+message GetUserInfo_C2G // IRequest
+{
+	int32 RpcId = 90;
+}
+
+//返回用户信息
+message GetUserInfo_G2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	string UserName = 1;
+	int64 Phone = 2;
+	string Email = 3;
+	string Sex = 4;
+	string Title = 5;
+}
+
+//设置用户信息
+//ResponseType SetUserInfo_G2C
+message SetUserInfo_C2G // IRequest
+{
+	int32 RpcId = 90;
+	int64 Phone = 1;
+	string Email = 2;
+	string Sex = 3;
+	string Title = 4;
+}
+
+//返回设置用户信息
+message SetUserInfo_G2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	int64 Phone = 1;
+	string Email = 2;
+	string Sex = 3;
+	string Title = 4;
+}
+
+//返回大厅
+message C2G_ReturnLobby // IMessage
+{
+	int32 RpcId = 90;
+}
+
+//进入地图(广播)
+message Actor_GamerEnterMap // IActorMessage
+{
+	int32 RpcId = 90;
+	int64 ActorId = 93;
+    repeated GamerInfo Gamers = 1;
+}
+message Actor_GamerExitMap // IActorMessage
+{
+	int32 RpcId = 90;
+	int64 ActorId = 93;
+    int64 UserId = 1;
+}
+
+
+//ET---
+//ResponseType M2C_TestResponse
+message C2M_TestRequest // IActorLocationRequest
+{
+	int32 RpcId = 90;
+	string request = 1;
+}
+
+message M2C_TestResponse // IActorLocationResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	string response = 1;
+}
+
+//ResponseType Actor_TransferResponse
+message Actor_TransferRequest // IActorLocationRequest
+{
+	int32 RpcId = 90;
+	int32 MapIndex = 1;
+}
+
+message Actor_TransferResponse // IActorLocationResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+}
+
+//ResponseType G2C_EnterMap
+message C2G_EnterMap // IRequest
+{
+	int32 RpcId = 1;
+}
+
+message G2C_EnterMap // IResponse
+{
+	int32 RpcId = 1;
+	int32 Error = 2;
+	string Message = 3;
+	// 自己unitId
+	int64 MyId = 4;
+}
+
+message MoveInfo
+{
+	repeated float X = 1;
+	repeated float Y = 2;
+	repeated float Z = 3;
+
+	float A = 4;
+	float B = 5;
+	float C = 6;
+	float W = 7;
+	int32 TurnSpeed = 8;
+}
+
+message UnitInfo
+{
+	int64 UnitId = 1;
+	int32 ConfigId = 2;
+	int32 Type = 3;
+	float X = 4;
+	float Y = 5;
+	float Z = 6;
+	float ForwardX = 7;
+	float ForwardY = 8;
+	float ForwardZ = 9;
+	repeated int32 Ks = 10;
+	repeated int64 Vs = 11;
+	MoveInfo MoveInfo = 12;
+}
+
+message M2C_CreateUnits // IActorMessage
+{
+	repeated UnitInfo Units = 2;
+}
+
+message M2C_CreateMyUnit // IActorMessage
+{
+	UnitInfo Unit = 1;
+}
+
+message M2C_StartSceneChange // IActorMessage
+{
+	int64 SceneInstanceId = 1;
+	string SceneName = 2;	
+}
+
+message M2C_RemoveUnits // IActorMessage
+{
+	repeated int64 Units = 2;
+}
+
+message C2M_PathfindingResult // IActorLocationMessage
+{
+	int32 RpcId = 90;
+
+	float X = 1;
+	float Y = 2;
+	float Z = 3;
+}
+
+message C2M_Stop // IActorLocationMessage
+{
+	int32 RpcId = 90;
+}
+
+message M2C_PathfindingResult // IActorMessage
+{
+	int64 Id = 1;
+
+	float X = 2;
+	float Y = 3;
+	float Z = 4;
+
+	repeated float Xs = 5;
+	repeated float Ys = 6;
+	repeated float Zs = 7;
+}
+
+message M2C_Stop // IActorMessage
+{
+	int32 Error = 1;
+
+	int64 Id = 2;
+	float X = 3;
+	float Y = 4;
+	float Z = 5;
+
+	float A = 6;
+	float B = 7;
+	float C = 8;
+	float W = 9;
+}
+
+//ResponseType G2C_Ping
+message C2G_Ping // IRequest
+{
+	int32 RpcId = 90;
+}
+
+message G2C_Ping // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+
+	int64 Time = 1;
+}
+
+
+message G2C_Test // IMessage
+{
+}
+
+//ResponseType M2C_Reload
+message C2M_Reload // IRequest
+{
+	int32 RpcId = 90;
+	string Account = 1;
+	string Password = 2;
+}
+
+message M2C_Reload // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+}
+
+//ResponseType R2C_Login
+message C2R_Login // IRequest
+{
+	int32 RpcId = 90;
+	string  Account = 1;  // 帐号
+	string  Password = 2;  // 密码
+}
+
+message R2C_Login // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	string Address = 1;
+	int64 Key = 2;
+	int64 GateId = 3;
+}
+
+//ResponseType G2C_LoginGate
+message C2G_LoginGate // IRequest
+{
+	int32 RpcId = 90;
+	int64 Key = 1;  // 帐号
+	int64 GateId = 2;
+}
+
+message G2C_LoginGate // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	int64 PlayerId = 1;
+}
+
+message G2C_TestHotfixMessage // IMessage
+{
+	string Info = 1;
+}
+
+//ResponseType M2C_TestRobotCase
+message C2M_TestRobotCase // IActorLocationRequest
+{
+	int32 RpcId = 90;
+	int32 N = 1;
+}
+
+message M2C_TestRobotCase // IActorLocationResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	int32 N = 1;
+}
+
+//ResponseType M2C_TransferMap
+message C2M_TransferMap // IActorLocationRequest
+{
+	int32 RpcId = 1;
+}
+
+message M2C_TransferMap // IActorLocationResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+}
+ 
