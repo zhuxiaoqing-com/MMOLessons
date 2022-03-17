@@ -40,12 +40,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 7727394589661580807}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f8206e08a8b770429e8c9fb6cc4c149, type: 3}
+  m_Script: {fileID: 11500000, guid: 502d8cafd6a5a0447ab1db9a24cdcb10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   data:
   - key: SkeletonWarrior
     gameObject: {fileID: 7701969063848976339, guid: 6292cdb26c234ca429ffdced06e4749b,
+      type: 3}
+  - key: PaladinWoman
+    gameObject: {fileID: 8954788711306741103, guid: 56b845cf6b9aaed4a94dba336042a683,
       type: 3}
   - key: Mage
     gameObject: {fileID: 8025812999803196927, guid: bb13e2b6312b3d242af712ee71b6dab3,
@@ -53,9 +56,6 @@ MonoBehaviour:
   - key: GoblinArcher
     gameObject: {fileID: 5412984697602160155, guid: faaa85d3e91f1fc4396c9d6f47ec6727,
       type: 3}
-  - key: PaladinWoman
-    gameObject: {fileID: 8954788711306741103, guid: 56b845cf6b9aaed4a94dba336042a683,
-      type: 3}
-  - key: Barbarian
+  - key: Bandit
     gameObject: {fileID: 6515859526209149746, guid: fe6459514e25b5e49807b4ba9af8ff01,
       type: 3}

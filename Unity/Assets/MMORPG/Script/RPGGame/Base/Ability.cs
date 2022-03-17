@@ -2,7 +2,8 @@
 using System;
 using Mirror;
 
-//角色能力基类
+// 角色能力基类
+// 角色能力的最大值，当前值，能力恢复
 public abstract class Ability : NetworkBehaviour
 {
     // 可否自动恢复
@@ -48,6 +49,10 @@ public abstract class Ability : NetworkBehaviour
 
         // 重生时满数值
         if (spawnFull) current = max;
+    }
+    void Start(){
+        if(!spawnFull) current = 10;
+        else current = max;
     }
 
     // Percent /////////////////////////////////////////////////////////////

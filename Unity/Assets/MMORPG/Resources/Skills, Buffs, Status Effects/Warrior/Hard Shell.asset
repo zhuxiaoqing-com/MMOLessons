@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caff8fc6cdf165b4db06f9de2acf0ac2, type: 3}
+  m_Name: Hard Shell
+  m_EditorClassIdentifier: 
+  followupDefaultAttack: 0
+  skillName: "\u8EAB\u624B\u77EB\u5065"
+  SkillId: 1005
+  isPassive: 1
+  attackType: 0
+  toolTip: "<b>{NAME} Lvl {LEVEL}</b>\n\u80CC\u52A8\u6280\u80FD\uFF0C\u95EA\u907F\u589E\u52A0
+    {DODGECHANCEBONUS}%\n\n<color=#00ff00ff>\u95EA\u907F: {DODGECHANCEBONUS}%</color>"
+  image: {fileID: 21300000, guid: d8ade5344d09b4aef8b314b3da25334b, type: 3}
+  learnDefault: 0
+  showCastBar: 0
+  cancelCastIfTargetDied: 0
+  allowMovement: 0
+  predecessor: {fileID: 0}
+  predecessorLevel: 1
+  requiredWeaponCategory: 
+  requiredLevel:
+    baseValue: 0
+    bonusPerLevel: 0
+  requiredSkillExperience:
+    baseValue: 0
+    bonusPerLevel: 0
+  maxLevel: 5
+  manaCosts:
+    baseValue: 0
+    bonusPerLevel: 0
+  castTime:
+    baseValue: 0
+    bonusPerLevel: 0
+  cooldown:
+    baseValue: 0
+    bonusPerLevel: 0
+  castRange:
+    baseValue: 0
+    bonusPerLevel: 0
+  castSound: {fileID: 0}
+  healthMaxBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  manaMaxBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  damageBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  armorBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  blockChanceBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  dodgeChanceBonus:
+    baseValue: 0.02
+    bonusPerLevel: 0.02
+  criticalChanceBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  healthPercentPerSecondBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  manaPercentPerSecondBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  speedBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  buffTime:
+    baseValue: 0
+    bonusPerLevel: 0
+  remainAfterDeath: 1
+  effect: {fileID: 8061350374314523789, guid: 5e7f1aa667930dc4d826b9d81a1b269d, type: 3}

@@ -45,7 +45,5 @@ public class Mana : BaseAbility
     }
 
     // 如果设置为非重生满能力值，这里设置重生蓝量为10
-    void Start(){
-        if(!spawnFull) current = 10;
-    }
+    
 }

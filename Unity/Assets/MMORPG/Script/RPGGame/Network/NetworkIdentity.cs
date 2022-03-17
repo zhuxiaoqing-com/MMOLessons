@@ -23,6 +23,19 @@ namespace Mirror
         public bool hasAuthority ;
         public static readonly Dictionary<uint, NetworkIdentity> spawned = new Dictionary<uint, NetworkIdentity>();
 
+        [SerializeField] bool hasSpawned;
+        public bool SpawnedFromInstantiate { get; private set; }
+
+        void Awake()
+        {
+            hasSpawned = true;
+
+            if (hasSpawned)
+            {
+                SpawnedFromInstantiate = true;
+            }
+        }
+
         public void Start()
         {
             entity = this.gameObject.GetComponent<Entity>();
@@ -37,21 +50,6 @@ namespace Mirror
             {
                 return null;
             }
-        }
-
-
-        [SerializeField] bool hasSpawned;
-        public bool SpawnedFromInstantiate { get; private set; }
-
-        void Awake()
-        {
-            // if (hasSpawned)
-            // {
-            //     SpawnedFromInstantiate = true;
-            //     Destroy(gameObject);
-            // }
-
-            hasSpawned = true;
         }
 
         public void OnSpawned(uint id)

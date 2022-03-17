@@ -1,4 +1,4 @@
-//角色能力父类，从其它组件获得的额外能力值
+// 从其它组件获得的额外能力值
 public abstract class BaseAbility : Ability
 {
     // 能力值的UI预制体组件

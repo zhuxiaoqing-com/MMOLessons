@@ -18,30 +18,28 @@ public class SelectRolePanel : BasePanel
     {
         base.Awake();
         thisPanel = PanelType.SelectRole;
-        roleViewer = Manager.RPG.roleViewer;
+        roleViewer = RPGManager.Instance.roleViewer;
     }
 
     void Start(){
         btn_Create.onClick.SetListener(() => {
             ExitPanel();
+
+            // >>process role  创建角色界面
             mUIFacade.GetUIPanel(StringManager.CreateRolePanel).EnterPanel();     
         });
 
         btn_enterMap.onClick.SetListener(() => {
-            Manager.MMO.EnterMap();
+            // >>process map  进入地图
+            Mgr.MMO.EnterMap();
         });
 
         btn_back.onClick.SetListener(() => {
             ExitPanel();
+
+            // >>process account 大厅返回登录界面
             mUIFacade.ChangeScene(new AccountScene(mUIFacade));
-
-            RPGManager.Instance.ClearPlayerList();
         });
-    }
-
-    public void ToMapScene(){
-        ExitPanel();
-        mUIFacade.ChangeScene(new MapScene(mUIFacade));
     }
 
     public override void EnterPanel()
@@ -50,8 +48,8 @@ public class SelectRolePanel : BasePanel
         GetComponent<RectTransform>().offsetMax = new Vector2(0.0f, 0.0f);
         base.EnterPanel();
 
-        // 请求网络层加载账号下创建的角色
-        Manager.MMO.LoadCharacters();
+        // >>process role 请求网络层加载账号下创建的角色
+        Mgr.MMO.LoadCharacters();
 
         // 默认选角相机位置
         RPGManager.Instance.CamLocation(RPGManager.Instance.select_camLocation);

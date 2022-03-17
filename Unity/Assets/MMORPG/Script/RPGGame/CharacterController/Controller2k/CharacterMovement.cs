@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using Controller2k;
+using MMOGame;
+using Mirror;
 [RequireComponent(typeof(AudioSource))]
 public class CharacterMovement : Movement
 {
@@ -20,8 +22,8 @@ public class CharacterMovement : Movement
     Move lastMove;
 
     [Header("State")]
-    public MoveState state = MoveState.IDLE;
-    MoveState lastState = MoveState.IDLE;
+    public StateInfo state = StateInfo.IDLE;
+    StateInfo lastState = StateInfo.IDLE;
     [HideInInspector] public Vector3 moveDir;
 
     // 支持movement (WASD) and rotations (QE)
@@ -71,7 +73,6 @@ public class CharacterMovement : Movement
     public float fallDamageMultiplier = 2;
     [HideInInspector] public Vector3 lastFall;
 
-
     [Header("Synchronization (Best not to modify)")]
     [Tooltip("在FixedUpdate中应用这些移动之前，至少缓冲这些移动。一个更大的最小缓冲区提供了更多的延迟容忍和额外的延迟成本。")]
     public int minMoveBuffer = 2;
@@ -93,11 +94,11 @@ public class CharacterMovement : Movement
     public Vector3 velocity { get; private set; }
     float lastClientSendTime;
 
-    // public NetworkScene networkScene = null;
+    public NetworkScene networkScene = null;
     void Start()
     {
-        //networkScene = NetworkScene.singleton;
-        //networkScene.StartNetwork();
+        networkScene = NetworkScene.singleton;
+        networkScene.StartNetwork();
 
         playerCamera = Camera.main.transform;
     }
@@ -152,13 +153,13 @@ public class CharacterMovement : Movement
             Debug.DrawLine(transform.position, transform.position + desiredDir, Color.cyan);
 
             // update 状态机
-            if      (state == MoveState.IDLE)             state = UpdateIDLE(inputDir, desiredDir);
-            else if (state == MoveState.RUNNING)          state = UpdateRUNNING(inputDir, desiredDir);
-            else if (state == MoveState.AIRBORNE)         state = UpdateAIRBORNE(inputDir, desiredDir);
-            else if (state == MoveState.SWIMMING)         state = UpdateSWIMMING(inputDir, desiredDir);
-            else if (state == MoveState.MOUNTED)          state = UpdateMOUNTED(inputDir, desiredDir);
-            else if (state == MoveState.MOUNTED_AIRBORNE) state = UpdateMOUNTED_AIRBORNE(inputDir, desiredDir);
-            else if (state == MoveState.MOUNTED_SWIMMING) state = UpdateMOUNTED_SWIMMING(inputDir, desiredDir);
+            if      (state == StateInfo.IDLE)             state = UpdateIDLE(inputDir, desiredDir);
+            else if (state == StateInfo.RUNNING)          state = UpdateRUNNING(inputDir, desiredDir);
+            else if (state == StateInfo.AIRBORNE)         state = UpdateAIRBORNE(inputDir, desiredDir);
+            else if (state == StateInfo.SWIMMING)         state = UpdateSWIMMING(inputDir, desiredDir);
+            else if (state == StateInfo.MOUNTED)          state = UpdateMOUNTED(inputDir, desiredDir);
+            else if (state == StateInfo.MOUNTED_AIRBORNE) state = UpdateMOUNTED_AIRBORNE(inputDir, desiredDir);
+            else if (state == StateInfo.MOUNTED_SWIMMING) state = UpdateMOUNTED_SWIMMING(inputDir, desiredDir);
             //else if (state == MoveState.DEAD)             state = UpdateDEAD(inputDir, desiredDir);
             else Debug.LogError("Unhandled Movement State: " + state);
 
@@ -175,12 +176,13 @@ public class CharacterMovement : Movement
             if (!controller.isGrounded) lastFall = controller.velocity;
 
             // 移动取决于最新的moveDir更改
+            lastMove = new Move(state, transform.position, transform.rotation.eulerAngles.y,speed,jumpLeg);
             controller.Move(moveDir * Time.fixedDeltaTime); // note: returns CollisionFlags if needed
             velocity = controller.velocity; // for animations and fall damage
 
             // 移动取决于//计算哪条腿在后面，以便在跳跃动画中留下那条腿在后面
             float runCycle = Mathf.Repeat(animator.GetCurrentAnimatorStateInfo(0).normalizedTime + runCycleLegOffset, 1);
-            jumpLeg = (runCycle < 0.5f ? 1 : -1); 
+            jumpLeg = 0; 
             // 不管发生什么，都要重置keys
             jumpKeyPressed = false;
 
@@ -256,7 +258,9 @@ public class CharacterMovement : Movement
     void CmdFixedMove(Move move)
     {
         // 调用网络层RpcSendMoveToServer方法,向附近所有玩家广播
-        // if(networkScene!=null) networkScene.NetworkMove(move);
+        // Debug.Log(velocity);
+        if(networkScene!=null&&IsValidMove(move.position)) networkScene.NetworkMove(move);
+        lastMove = move;
     }
 
     Queue<Move> pendingMoves = new Queue<Move>();
@@ -298,7 +302,7 @@ public class CharacterMovement : Movement
     {
         // ratio depends on state
         float ratio = 1;
-        if (state == MoveState.SWIMMING || state == MoveState.DEAD)
+        if (state == StateInfo.SWIMMING || state == StateInfo.DEAD)
             ratio = 0.25f;
 
         controller.TrySetHeight(controller.defaultHeight * ratio, true, true, false);
@@ -309,6 +313,7 @@ public class CharacterMovement : Movement
     // ('move' is a movement vector, NOT a position!)
     bool IsValidMove(Vector3 move)
     {
+        if (lastMove.Equals(move)) return false;
         // 玩家发送Vector3.Zero,包括空闲，施放、旋转、改变状态等。
         // ->这些应该总是被允许的。否则我们将发送无效的移动消息到控制台。
         if (move.magnitude <= epsilon)
@@ -408,7 +413,7 @@ public class CharacterMovement : Movement
     }
 
 
-    MoveState UpdateIDLE(Vector2 inputDir, Vector3 desiredDir)
+    StateInfo UpdateIDLE(Vector2 inputDir, Vector3 desiredDir)
     {
         // QE key rotation
         if (player.IsMovementAllowed())
@@ -422,35 +427,35 @@ public class CharacterMovement : Movement
         if (EventDied())
         {
             controller.TrySetHeight(controller.defaultHeight * 0.25f, true, true, false);
-            return MoveState.DEAD;
+            return StateInfo.DEAD;
         }
         else if (EventFalling())
         {
-            return MoveState.AIRBORNE;
+            return StateInfo.AIRBORNE;
         }
         else if (EventJumpRequested())
         {
             moveDir.y = jumpSpeed;
             PlayJumpSound();
-            return MoveState.AIRBORNE;
+            return StateInfo.AIRBORNE;
         }
         else if (EventUnderWater())
         {
             // rescale capsule
             if (controller.TrySetHeight(controller.defaultHeight * 0.25f, true, true, false))
             {
-                return MoveState.SWIMMING;
+                return StateInfo.SWIMMING;
             }
         }
         else if (inputDir != Vector2.zero)
         {
-            return MoveState.RUNNING;
+            return StateInfo.RUNNING;
         }
 
-        return MoveState.IDLE;
+        return StateInfo.IDLE;
     }
 
-    MoveState UpdateRUNNING(Vector2 inputDir, Vector3 desiredDir)
+    StateInfo UpdateRUNNING(Vector2 inputDir, Vector3 desiredDir)
     {
         // QE key rotation
         if (player.IsMovementAllowed())
@@ -464,36 +469,36 @@ public class CharacterMovement : Movement
         if (EventDied())
         {
             controller.TrySetHeight(controller.defaultHeight * 0.25f, true, true, false);
-            return MoveState.DEAD;
+            return StateInfo.DEAD;
         }
         else if (EventFalling())
         {
-            return MoveState.AIRBORNE;
+            return StateInfo.AIRBORNE;
         }
         else if (EventJumpRequested())
         {
             moveDir.y = jumpSpeed;
             PlayJumpSound();
-            return MoveState.AIRBORNE;
+            return StateInfo.AIRBORNE;
         }
         else if (EventUnderWater())
         {
             if (controller.TrySetHeight(controller.defaultHeight * 0.25f, true, true, false))
             {
-                return MoveState.SWIMMING;
+                return StateInfo.SWIMMING;
             }
         }
         // 完全减速后进入 idle (y无所谓)
         else if (moveDir.x == 0 && moveDir.z == 0)
         {
-            return MoveState.IDLE;
+            return StateInfo.IDLE;
         }
 
         ProgressStepCycle(inputDir, moveSpeed);
-        return MoveState.RUNNING;
+        return StateInfo.RUNNING;
     }
 
-    MoveState UpdateAIRBORNE(Vector2 inputDir, Vector3 desiredDir)
+    StateInfo UpdateAIRBORNE(Vector2 inputDir, Vector3 desiredDir)
     {
         if (airborneSteering)
         {
@@ -515,37 +520,37 @@ public class CharacterMovement : Movement
         if (EventDied())
         {
             controller.TrySetHeight(controller.defaultHeight * 0.25f, true, true, false);
-            return MoveState.DEAD;
+            return StateInfo.DEAD;
         }
         else if (EventLanded())
         {
             PlayLandingSound();
-            return MoveState.IDLE;
+            return StateInfo.IDLE;
         }
         else if (EventUnderWater())
         {
             if (controller.TrySetHeight(controller.defaultHeight * 0.25f, true, true, false))
             {
-                return MoveState.SWIMMING;
+                return StateInfo.SWIMMING;
             }
         }
 
-        return MoveState.AIRBORNE;
+        return StateInfo.AIRBORNE;
     }
 
-    MoveState UpdateSWIMMING(Vector2 inputDir, Vector3 desiredDir)
+    StateInfo UpdateSWIMMING(Vector2 inputDir, Vector3 desiredDir)
     {
         if (EventDied())
         {
             controller.TrySetHeight(controller.defaultHeight * 0.25f, true, true, false);
-            return MoveState.DEAD;
+            return StateInfo.DEAD;
         }
         // not under water anymore?
         else if (!EventUnderWater())
         {
             if (controller.TrySetHeight(controller.defaultHeight * 1f, true, true, false))
             {
-                return MoveState.IDLE;
+                return StateInfo.IDLE;
             }
         }
 
@@ -566,10 +571,10 @@ public class CharacterMovement : Movement
         }
         else moveDir.y = 0;
 
-        return MoveState.SWIMMING;
+        return StateInfo.SWIMMING;
     }
 
-    MoveState UpdateMOUNTED(Vector2 inputDir, Vector3 desiredDir)
+    StateInfo UpdateMOUNTED(Vector2 inputDir, Vector3 desiredDir)
     {
         // 忽略inputDir水平部分时重新计算所需方向
         desiredDir = GetDesiredDirection(new Vector2(0, inputDir.y));
@@ -589,27 +594,27 @@ public class CharacterMovement : Movement
         if (EventDied())
         {
             controller.TrySetHeight(controller.defaultHeight * 0.25f, true, true, false);
-            return MoveState.DEAD;
+            return StateInfo.DEAD;
         }
         else if (EventFalling())
         {
-            return MoveState.MOUNTED_AIRBORNE;
+            return StateInfo.MOUNTED_AIRBORNE;
         }
         else if (EventJumpRequested())
         {
             moveDir.y = jumpSpeed;
             PlayJumpSound();
-            return MoveState.MOUNTED_AIRBORNE;
+            return StateInfo.MOUNTED_AIRBORNE;
         }
         else if (EventUnderWater())
         {
-            return MoveState.MOUNTED_SWIMMING;
+            return StateInfo.MOUNTED_SWIMMING;
         }
 
-        return MoveState.MOUNTED;
+        return StateInfo.MOUNTED;
     }
 
-    MoveState UpdateMOUNTED_AIRBORNE(Vector2 inputDir, Vector3 desiredDir)
+    StateInfo UpdateMOUNTED_AIRBORNE(Vector2 inputDir, Vector3 desiredDir)
     {
         // 忽略inputDir水平部分时重新计算所需方向
         desiredDir = GetDesiredDirection(new Vector2(0, inputDir.y));
@@ -629,32 +634,32 @@ public class CharacterMovement : Movement
         if (EventDied())
         {
             controller.TrySetHeight(controller.defaultHeight * 0.25f, true, true, false);
-            return MoveState.DEAD;
+            return StateInfo.DEAD;
         }
         else if (EventLanded())
         {
             PlayLandingSound();
-            return MoveState.MOUNTED;
+            return StateInfo.MOUNTED;
         }
         else if (EventUnderWater())
         {
-            return MoveState.MOUNTED_SWIMMING;
+            return StateInfo.MOUNTED_SWIMMING;
         }
 
-        return MoveState.MOUNTED_AIRBORNE;
+        return StateInfo.MOUNTED_AIRBORNE;
     }
 
-    MoveState UpdateMOUNTED_SWIMMING(Vector2 inputDir, Vector3 desiredDir)
+    StateInfo UpdateMOUNTED_SWIMMING(Vector2 inputDir, Vector3 desiredDir)
     {
         if (EventDied())
         {
             controller.TrySetHeight(controller.defaultHeight * 0.25f, true, true, false);
-            return MoveState.DEAD;
+            return StateInfo.DEAD;
         }
         // not under water anymore?
         else if (!EventUnderWater())
         {
-            return MoveState.MOUNTED;
+            return StateInfo.MOUNTED;
         }
         
         // 忽略inputDir水平部分时重新计算所需方向
@@ -677,10 +682,10 @@ public class CharacterMovement : Movement
         }
         else moveDir.y = 0;
 
-        return MoveState.MOUNTED_SWIMMING;
+        return StateInfo.MOUNTED_SWIMMING;
     }
 
-    bool WasValidSpeed(Vector3 moveVelocity, MoveState previousState, MoveState nextState, bool combining)
+    bool WasValidSpeed(Vector3 moveVelocity, StateInfo previousState, StateInfo nextState, bool combining)
     {
         float speed = new Vector2(moveVelocity.x, moveVelocity.z).magnitude;
 
@@ -701,25 +706,25 @@ public class CharacterMovement : Movement
         return false;
     }
 
-    float GetMaximumSpeedForState(MoveState moveState)
+    float GetMaximumSpeedForState(StateInfo moveState)
     {
         switch (moveState)
         {
             // idle, running, mounted use runSpeed which is set by Entity
-            case MoveState.IDLE:
-            case MoveState.RUNNING:
-            case MoveState.MOUNTED:
+            case StateInfo.IDLE:
+            case StateInfo.RUNNING:
+            case StateInfo.MOUNTED:
                 return moveSpeed;
             // swimming uses swimSpeed
-            case MoveState.SWIMMING:
-            case MoveState.MOUNTED_SWIMMING:
+            case StateInfo.SWIMMING:
+            case StateInfo.MOUNTED_SWIMMING:
                 return swimSpeed;
             // airborne accelerates with gravity.
             // maybe check xz and y speed separately.
-            case MoveState.AIRBORNE:
-            case MoveState.MOUNTED_AIRBORNE:
+            case StateInfo.AIRBORNE:
+            case StateInfo.MOUNTED_AIRBORNE:
                 return float.MaxValue;
-            case MoveState.DEAD:
+            case StateInfo.DEAD:
                 return 0;
             default:
                 Debug.LogWarning("Don't know how to calculate max speed for state: " + moveState);

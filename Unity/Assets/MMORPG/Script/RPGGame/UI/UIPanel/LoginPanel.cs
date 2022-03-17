@@ -27,12 +27,15 @@ public class LoginPanel : BasePanel
                 prompt.text = CDesc.AccNull;
                 return;
             }
-            // 网络层判断登录
-            Manager.MMO.Login(account.text,password.text);
+            
+            // >>process account 网络层判断登录
+            Mgr.MMO.Login(account.text,password.text);
         });
 
         btn_register.onClick.SetListener(() => {
             ExitPanel();
+
+            // >>process account 从登录进入注册界面
             mUIFacade.GetUIPanel(StringManager.RegisterPanel).EnterPanel();     
         });
     }
@@ -46,11 +49,6 @@ public class LoginPanel : BasePanel
     {
         ResetLogin();
         base.ExitPanel();
-    }
-
-    public void ToRoleScene(){
-        ExitPanel();
-        mUIFacade.ChangeScene(new RoleScene(mUIFacade));
     }
 
     public void ResetLogin(){

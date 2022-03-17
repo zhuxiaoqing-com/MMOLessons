@@ -20,19 +20,20 @@ public class RoleClassViewer :MonoBehaviour
 
     public void PreviewRole(string className){
         if(viewRoot==null) viewRoot = new GameObject("ClassViewRoot");
-        if(current!=null){
-            RPGManager.Instance.PushItem(FactoryType.GameObject,current.name,current);
-        }
+        if(current!=null) RPGManager.Instance.PushItem(FactoryType.GameObject,current.name,current);
+        
         Player player = classes.ToList().Find(p => p.ClassName == className);
+
         // 缓存职业角色
         GameObject go =  RPGManager.Instance.GetItem(FactoryType.GameObject,className,player.gameObject);
         go.transform.parent = viewRoot.transform;
         go.transform.position = RPGManager.Instance.create_spawnLoaction.position;
         go.transform.rotation = RPGManager.Instance.create_spawnLoaction.rotation;
-        CharacterMovement movement = go.GetComponent<CharacterMovement>();
-        if(movement!=null)movement.enabled = false;
         go.name = className;
         current = go;
+
+        CharacterMovement movement = go.GetComponent<CharacterMovement>();
+        if(movement!=null)movement.enabled = false;
     }
     
     public void ClearPreview(){

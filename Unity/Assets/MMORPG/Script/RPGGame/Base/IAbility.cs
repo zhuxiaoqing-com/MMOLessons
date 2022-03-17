@@ -9,10 +9,10 @@ public interface IAbility
     int GetManaRecoveryBonus();
     int GetIntellectBonus();
 
-    int GetEnergyBonus(int baseHealth);
+    int GetEnergyBonus();
     int GetEnergyRecoveryBonus();
 
-    int GetRageBonus(int baseHealth);
+    int GetRageBonus();
     int GetRageRecoveryBonus();
 }
 

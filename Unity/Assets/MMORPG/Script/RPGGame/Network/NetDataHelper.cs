@@ -1,13 +1,13 @@
 using UnityEngine;
 using System.Collections.Generic;
-namespace Mirror
+namespace MMOGame
 {
 	public static class NetData
 	{
         public static void LoadEquipment(Player player,CharacterInfo chara){
         
-            // PlayerEquipment playerEquipment = player.equipment;
-            // EquipInfo[] equipDatas = chara.Equipments;
+            PlayerEquipment playerEquipment = player.equipment;
+            EquipInfo[] equipDatas = chara.Equipments;
 
             //playerEquipment.LoadPlayerEquipDatas(equipDatas);
         }
@@ -22,14 +22,13 @@ namespace Mirror
             {
                 GameObject go =  RPGManager.Instance.GetItem(FactoryType.GameObject,row.Name,prefab.gameObject);
                 Player player = go.GetComponent<Player>();
-                go.name = row.Name;
                 // SelectableCharacter就能获得选中的角色的CharaId
                 player.CharaId                                = row.Id;
-                player.nickName                               = row.Name;
+                player.nickName = go.name                         = row.Name;
                 Vector3 position                              = new Vector3(row.X, row.Y, row.Z);
                 player.level.current                          = Mathf.Min(row.Level, player.level.max); // limit to max level in case we changed it
                 player.experience.current                     = row.Experience;
-                //player.skillComponent.skillExperience         = row.SkillExperience;
+                player.skillComponent.skillExperience         = row.SkillExperience;
                 player.gold                                   = row.Money;
 
                 // 加载装备数据到角色装备组件中
@@ -42,9 +41,6 @@ namespace Mirror
                     //LoadBusf(player,row);
                     // ...
                 }
-            
-                player.health.current = row.Health;
-                player.sAbility.current = row.Mana;
 
                 return go;
             }

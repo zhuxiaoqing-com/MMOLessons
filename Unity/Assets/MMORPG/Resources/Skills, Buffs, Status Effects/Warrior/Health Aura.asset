@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61e35e882cb913f4db5b804453eb8241, type: 3}
+  m_Name: Health Aura
+  m_EditorClassIdentifier: 
+  followupDefaultAttack: 0
+  skillName: "\u751F\u547D\u795D\u798F"
+  SkillId: 1003
+  isPassive: 0
+  attackType: 0
+  toolTip: "<b>{NAME} Lvl {LEVEL}</b>\n\u589E\u52A0\u5C11\u91CF\u751F\u547D\u503C\n\nCast
+    Time: {CASTTIME}\nCooldown: {COOLDOWN}\nBuff Time: {BUFFTIME}\nBuffs max Health:
+    {HEALTHMAXBONUS}\nMana Costs: {MANACOSTS}"
+  image: {fileID: 21300000, guid: dfa13dde54e4e485592cc51f2ef08abf, type: 3}
+  learnDefault: 0
+  showCastBar: 1
+  cancelCastIfTargetDied: 1
+  allowMovement: 0
+  predecessor: {fileID: 0}
+  predecessorLevel: 1
+  requiredWeaponCategory: 
+  requiredLevel:
+    baseValue: 0
+    bonusPerLevel: 0
+  requiredSkillExperience:
+    baseValue: 0
+    bonusPerLevel: 0
+  maxLevel: 5
+  manaCosts:
+    baseValue: 0
+    bonusPerLevel: 0
+  castTime:
+    baseValue: 2.167
+    bonusPerLevel: 0
+  cooldown:
+    baseValue: 10
+    bonusPerLevel: 0
+  castRange:
+    baseValue: 0
+    bonusPerLevel: 0
+  castSound: {fileID: 0}
+  healthMaxBonus:
+    baseValue: 500
+    bonusPerLevel: 100
+  manaMaxBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  damageBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  armorBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  blockChanceBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  dodgeChanceBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  criticalChanceBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  healthPercentPerSecondBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  manaPercentPerSecondBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  speedBonus:
+    baseValue: 0
+    bonusPerLevel: 0
+  buffTime:
+    baseValue: 180
+    bonusPerLevel: 10
+  remainAfterDeath: 0
+  effect: {fileID: 8061350374314523789, guid: 2a38249c4a98efb4a93b21de28acc1cc, type: 3}
+  canBuffSelf: 1
+  canBuffOthers: 1
+  canBuffEnemies: 0

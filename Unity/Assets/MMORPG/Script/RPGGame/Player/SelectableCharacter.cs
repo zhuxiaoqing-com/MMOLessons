@@ -3,25 +3,30 @@ using Mirror;
 [DisallowMultipleComponent]
 public class SelectableCharacter : MonoBehaviour
 {
-    public  bool selected = false;
-    private Player player;
+    public static Entity lastSigned;
+    private Entity entity;
     void Awake(){
-        player = GetComponent<Player>();
+        entity = GetComponent<Entity>();
     }
     void OnMouseDown()
     {
         if(Utils.IsCursorOverUserInterface()) return;
-        Manager.RPG.CharaId = player.CharaId;
-        
-        Debug.Log(player.nickName);
-    }
 
-    void Update()
-    {
-        // 移除选中标识
-        // if ( Mgr.RPG.selection != index)
-        // {
-        //     GetComponent<PlayerIndicator>().Clear();
-        // }
+        if (lastSigned!=null) lastSigned.gameObject.GetComponent<PlayerIndicator>().Clear();
+
+        GetComponent<PlayerIndicator>().SetViaParent(transform);
+        if(RPGManager.Instance.gateState == GateState.World) 
+        {
+            Player.localPlayer.CmdSetTarget(entity.netIdentity);
+        }  
+        if(RPGManager.Instance.gateState == GateState.Lobby)
+        {
+            Player player = entity as Player;
+
+            // >>CharaId 鼠标选中当前角色
+            Mgr.MMO.CharaId = player.CharaId;
+        }
+
+        lastSigned = entity;
     }
 }

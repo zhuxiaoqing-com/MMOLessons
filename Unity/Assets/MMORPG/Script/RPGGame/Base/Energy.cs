@@ -12,7 +12,7 @@ public class Energy : BaseAbility
             int bonus = 0;
             int baseThisLevel = baseOnLevel? baseAbility.Get(level.current):baseAbility.Get();
             foreach (IAbility bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetEnergyBonus(baseThisLevel);
+                bonus += bonusComponent.GetEnergyBonus();
             return baseThisLevel + bonus;
         }
     }
@@ -27,11 +27,6 @@ public class Energy : BaseAbility
             if(reduce) return -baseRecovery + bonus;
             else return baseRecovery + bonus;
         }
-    }
-
-    // 如果设置为非重生满能力值，这里设置重生能量为20
-    void Start(){
-        if(!spawnFull) current = 20;
     }
 
 }

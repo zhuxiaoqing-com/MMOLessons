@@ -4,12 +4,6 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class Rage : BaseAbility
 {
-    
-    // 如果设置为非重生满能力值，这里设置重生怒气为20
-    void Start(){
-        if(!spawnFull) current = 20;
-    }
-
     // 计算总总能力值
     public override int max
     {
@@ -18,7 +12,7 @@ public class Rage : BaseAbility
             int bonus = 0;
             int baseThisLevel = baseOnLevel? baseAbility.Get(level.current):baseAbility.Get();
             foreach (IAbility bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetRageBonus(baseThisLevel);
+                bonus += bonusComponent.GetRageBonus();
             return baseThisLevel + bonus;
         }
     }

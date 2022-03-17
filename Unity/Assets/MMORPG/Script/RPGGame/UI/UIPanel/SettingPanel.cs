@@ -21,6 +21,7 @@ public class SettingPanel : BasePanel
             mUIFacade.ChangeScene(new RoleScene(mUIFacade));
         });
         btn_back.onClick.SetListener(() => {
+           // >>process map
            ExitPanel(); //局部界面返回只需要退出本界面
         });
     }

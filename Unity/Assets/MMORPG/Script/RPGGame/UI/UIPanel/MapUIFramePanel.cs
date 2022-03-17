@@ -20,15 +20,14 @@ public class MapUIFramePanel : BasePanel
     {
         base.Awake();
         thisPanel = PanelType.MapUIFrame;
-
-        CameraMMO cameraMMO = Camera.main.GetComponent<CameraMMO>();
-        minimapRenderer.minimapCameraToShow = cameraMMO.minimapCamera.GetComponent<MinimapCamera>();
-        bigmapRenderer.minimapCameraToShow = cameraMMO.bigmapCamera.GetComponent<MinimapCamera>();
     }
 
     void Start(){
+        // 为地图渲染器绑定地图显示相机
+        CameraMMO cameraMMO = Camera.main.GetComponent<CameraMMO>();
+        minimapRenderer.minimapCameraToShow = cameraMMO.minimapCamera.GetComponent<MinimapCamera>();
+        bigmapRenderer.minimapCameraToShow = cameraMMO.bigmapCamera.GetComponent<MinimapCamera>();
         
-
         btn_setting.onClick.SetListener(() => {
             mUIFacade.GetUIPanel(StringManager.SettingPanel).EnterPanel();     
         });
@@ -46,8 +45,6 @@ public class MapUIFramePanel : BasePanel
         GetComponent<RectTransform>().offsetMin = new Vector2(0.0f, 0.0f);
         GetComponent<RectTransform>().offsetMax = new Vector2(0.0f, 0.0f);
         base.EnterPanel();
-
-        if(uIAbility!=null) uIAbility.RefreshAbility();
     }
 
     public override void ExitPanel()

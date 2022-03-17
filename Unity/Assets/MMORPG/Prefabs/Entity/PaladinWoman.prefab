@@ -1761,7 +1761,6 @@ GameObject:
   - component: {fileID: 5104397001025371424}
   - component: {fileID: 9111270528006750520}
   - component: {fileID: 6616782063894952463}
-  - component: {fileID: 615839603325202328}
   m_Layer: 0
   m_Name: PaladinWoman
   m_TagString: Untagged
@@ -1824,7 +1823,11 @@ MonoBehaviour:
   animator: {fileID: 2444945091862742447}
   collider: {fileID: 5104397001025371424}
   audioSource: {fileID: 6616782063894952463}
+  baseInventory: {fileID: 0}
+  baseEquipment: {fileID: 0}
+  skillComponent: {fileID: 0}
   movement: {fileID: 0}
+  combat: {fileID: 0}
   level: {fileID: 3899589564617462139}
   health: {fileID: 0}
   sAbility: {fileID: 0}
@@ -1832,12 +1835,29 @@ MonoBehaviour:
   inbattle: 0
   _gold: 0
   _state: IDLE
+  networkScene: {fileID: 0}
+  onAggro:
+    m_PersistentCalls:
+      m_Calls: []
+  onSelect:
+    m_PersistentCalls:
+      m_Calls: []
+  onInteract:
+    m_PersistentCalls:
+      m_Calls: []
+  OnCancelAction:
+    m_PersistentCalls:
+      m_Calls: []
   CharaId: 0
   nickName: 
   experience: {fileID: 5333261793946711475}
+  indicator: {fileID: 0}
+  skillbar: {fileID: 0}
   classIcon: {fileID: 0}
   portraitIcon: {fileID: 21300000, guid: bf343ea033f224f4ba6f8fcfe6875e1c, type: 3}
   toolTip: "\u6218\u7532\u5305\u88F9\u4E0D\u4F4F\u90A3\u4EE4\u4EBA\u9050\u60F3\u7684\u66F2\u7EBF\uFF0C\u9ED1\u8272\u7684\u795E\u79D8\u4E0E\u8BE1\u5F02\u5374\u66F4\u7A81\u663E\u51FA\u5176\u4E3B\u4EBA\u7684\u4E0D\u51E1\uFF0C\u6CA1\u6709\u8FC7\u591A\u7684\u4FEE\u9970\u5374\u663E\u73B0\u51FA\u9AD8\u8D35\u3002\n\u5934\u76D4\u4E4B\u4E0B\u662F\u4E00\u53CC\u5982\u5927\u6D77\u822C\u6DF1\u9083\u773C\u775B\uFF0C\u8BA9\u4EBA\u5FCD\u4E0D\u4F4F\u6DF1\u9677\u5176\u4E2D\u3002\u51B0\u971C\u822C\u7684\u4FCF\u8138\u4F7F\u4EBA\uFF0C\u4E0D\u6562\u5BF9\u5176\u6000\u6709\u54EA\u6015\u4E00\u4E1D\u7684\u4EB5\u6E0E\u4E4B\u610F\u3002"
+  attackToMoveRangeRatio: 0.8
+  useSkillWhenCloser: -1
 --- !u!114 &6112271949567640752
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1914,11 +1934,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 8954788711306741103}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aebf648f7dcd2144ca9264a705193719, type: 3}
+  m_Script: {fileID: 11500000, guid: 5a0606d4803396f4cba91e68b80daf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  level: {fileID: 3899589564617462139}
-  _current: 700
+  level: {fileID: 0}
+  _current: 0
   _max:
     multiplier: 100
     baseValue: 1.13
@@ -2146,20 +2166,3 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &615839603325202328
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8954788711306741103}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 14ea886d0afcfc342bdec32261108560, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sceneId: 0
-  entity: {fileID: 0}
-  netId: 0
-  hasAuthority: 0
-  hasSpawned: 0

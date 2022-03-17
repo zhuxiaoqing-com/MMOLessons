@@ -5,37 +5,38 @@ using Mirror;
 
 public partial class Player : Entity
 {
-    
+    [Header("Player Property")]
     public long CharaId;
     public string nickName;
-
+    
     /// 绑定经验组件
     public Experience experience;
 
+    /// 玩家目标选择指示器
+    public PlayerIndicator indicator;
+
     /// 获取基类绑定的背包组件
-    // public PlayerInventory inventory => baseInventory as PlayerInventory;
+    public PlayerInventory inventory => baseInventory as PlayerInventory;
 
     /// 获取基类绑定的装备组件
-    // public PlayerEquipment equipment => baseEquipment as PlayerEquipment;
+    public PlayerEquipment equipment => baseEquipment as PlayerEquipment;
 
     /// 获取绑定的技能工具条组件
-    // public PlayerSkillbar skillbar;
-    
-    /// <summary>
+    public PlayerSkillbar skillbar;
+
+
     /// 角色职业图标
-    /// </summary>
     public Sprite classIcon; 
-    /// <summary>
+
     /// 角色头像
-    /// </summary>
     public Sprite portraitIcon;
 
-    /// <summary>
     /// 全局本地玩家
-    /// </summary>
     public static Player localPlayer;
-
     [TextArea(1, 30)] public string toolTip; 
+
+    /// 角色道具CD的数据容器，他是一个SyncDictionary<int, double>
+    SyncDictionaryIntDouble itemCooldowns = new SyncDictionaryIntDouble();
 
     GameObject _nextTarget;
     public Entity nextTarget
@@ -43,11 +44,16 @@ public partial class Player : Entity
         get { return _nextTarget != null  ? _nextTarget.GetComponent<Entity>() : null; }
         set { _nextTarget = value != null ? value.gameObject : null; }
     }
+
+    // 当移动到目标的攻击范围时，总是要移动
+    // 比需要的更近一点，以容忍延迟和目标可能已经又移动了一点。
+    [Header("Movement")]
+    [Range(0.1f, 1)] public float attackToMoveRangeRatio = 0.8f;
+    [HideInInspector] public int useSkillWhenCloser = -1;
     
     void Start()
     {
-        // 暂时就一个角色放在场景里，localPlayer就是当前对象
-        localPlayer = this;
+        networkScene = NetworkScene.singleton;
 
         // Animator ani = GetComponent<Animator>();
         // foreach(AnimatorControllerParameter p in ani.parameters){
@@ -55,7 +61,36 @@ public partial class Player : Entity
         // }
         
     }
+
+    public void CmdRespawn() { respawnRequested = true; }
+    internal bool respawnRequested;
+    public KeyCode cancelActionKey = KeyCode.Escape;
+    internal bool cancelActionRequested;
+    public void CmdCancelAction() { 
+        OnCancelAction.Invoke();
+        cancelActionRequested = true; 
+    }
+
+    // CmdSetTarget /////////////////////////////////////////////////////////////
+    /// -><summary> 切换设置角色目标的方法。</summary>
+    public void CmdSetTarget(NetworkIdentity ni)
+    {
+        // validate
+        if (ni != null)
+        {
+            // 可以直接改变，或在casting之后改变
+            if (state == "IDLE" || state == "MOVING" || state == "STUNNED")
+                target = ni.GetComponent<Entity>();
+            else if (state == "CASTING")
+                nextTarget = ni.GetComponent<Entity>();
+
+            // 向服务器发消息，选择目标
+            if(networkScene !=null) networkScene.NetworkTarget(ni.netId);
+        }
+    }
     
+    protected override void OnInteract(){}
+
     /// -><summary> 是否允许移动中释放技能</summary>
     public bool IsMovementAllowed()
     {
@@ -64,6 +99,32 @@ public partial class Player : Entity
         // 是否有任何输入
         return (state == "IDLE" || state == "MOVING") &&
                !UIUtils.AnyInputActive();
+    }
+
+    // item cooldowns /////////////////////////////////////////////////////
+    /// -><summary><c>GetItemCooldown</c> 获取道具的冷却时间</summary>
+    public float GetItemCooldown(string cooldownCategory)
+    {
+        // 获取稳定的哈希以减少带宽
+        int hash = cooldownCategory.GetStableHashCode();
+
+        // 查找同类物品冷确
+        if (itemCooldowns.TryGetValue(hash, out double cooldownEnd))
+        {
+            return NetworkTime.time >= cooldownEnd ? 0 : (float)(cooldownEnd - NetworkTime.time);
+        }
+
+        // none found
+        return 0;
+    }
+    /// -><summary><c>SetItemCooldown</c> 设置道具的冷却时间</summary>
+    public void SetItemCooldown(string cooldownCategory, float cooldown)
+    {
+        // 获取稳定的哈希以减少带宽
+        int hash = cooldownCategory.GetStableHashCode();
+
+        // save end time
+        itemCooldowns[hash] = NetworkTime.time + cooldown;
     }
 
     // death /////////////////////////////////////////////////////////////

@@ -7,7 +7,9 @@ public class UIUtils
     // 删除道具时,即使删除Cotent下的格子物体,还是会再创建新的格子实例
     public static void BalancePrefabs(GameObject prefab, int amount, Transform parent)
     {
+        
         //在父项下实例化直到达到amount数量
+        //体会为什么在这里必须int i = parent.childCount
         for (int i = parent.childCount; i < amount; ++i)
         {
             GameObject.Instantiate(prefab, parent, false);
@@ -18,6 +20,19 @@ public class UIUtils
         for (int i = parent.childCount-1; i >= amount; --i)
             GameObject.Destroy(parent.GetChild(i).gameObject);
     }
+    public static void BalancePrefabs(GameObject prefab, Transform location,Transform hideItems)
+    {
+        for (int i = hideItems.childCount; i < location.childCount; ++i)
+        {
+            //Debug.Log(location.childCount);
+            GameObject locGo = location.GetChild(i).gameObject;
+            GameObject go =  GameObject.Instantiate(prefab, locGo.transform, false);
+            GameObject goHide = new GameObject();
+            goHide.transform.SetParent(hideItems);
+        }
+
+    }
+    
 
     // 使用Selectable.all查找当前是否有任何输入处于活动状态
     public static bool AnyInputActive()

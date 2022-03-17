@@ -31,11 +31,12 @@ public class RegisterPanel : BasePanel
                 return;
             }
 
-            // 网络层判断登录
-            Manager.MMO.Register(account.text,password.text);
+            // >>process account 网络层请求注册
+            Mgr.MMO.Register(account.text,password.text);
         });
 
         btn_back.onClick.SetListener(() => {
+            // >>process account 从注册返回登录界面
             base.BackToPanel();
         });
     }
@@ -49,10 +50,6 @@ public class RegisterPanel : BasePanel
     {
         ResetRegister();
         base.ExitPanel();
-    }
-
-    public void BackToLogin(){
-        base.BackToPanel();
     }
 
     public void ResetRegister(){

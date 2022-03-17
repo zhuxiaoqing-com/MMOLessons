@@ -2,11 +2,12 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 using MTAssets.EasyMinimapSystem;
+using MMOGame;
 using Mirror;
 /// <summary>
 /// 游戏总管理,负责管理其他所有的管理者
 /// </summary>
-public class RPGManager : MonoBehaviour,IManager
+public partial class RPGManager : MonoBehaviour,IRPGManager
 {
     [HideInInspector]public GameObject ItemPool;
     public static GameObject Global;
@@ -23,9 +24,6 @@ public class RPGManager : MonoBehaviour,IManager
     // 可选角色类集
     [HideInInspector] public List<Player> playerClasses = new List<Player>(); 
     [HideInInspector] public List<Entity> entityClasses = new List<Entity>(); 
-    
-    // 创建的角色集
-    [HideInInspector] public List<RPlayer> playerList = new List<RPlayer>();
 
     // 选中的进入游戏地图场景的本地角色
     private GameObject localPlayer;
@@ -34,8 +32,6 @@ public class RPGManager : MonoBehaviour,IManager
     public long CharaId = 0;
     public static NetworkIdentity localIdentity { get; private set; }
 
-    // [HideInInspector] public string selectClass;
-    // [HideInInspector] public string selectName;
     [HideInInspector] public SelectRoleViewer roleViewer;
     [HideInInspector] public RoleClassViewer classViewer;
 
@@ -45,7 +41,7 @@ public class RPGManager : MonoBehaviour,IManager
     private void Awake()
     {
         if (Instance == null) Instance = this;
-        Manager.RegisterManager(Instance.GetType().ToString(),Instance);
+        Mgr.RPG = Instance as IRPGManager;
 
         // ItemPool
         Global = GameObject.Find("/Global");
@@ -58,33 +54,24 @@ public class RPGManager : MonoBehaviour,IManager
         mUIFacade = UIManager.mUIFacade;
         mUIFacade.currentScene.EnterScene();
 
-        // 角色与职业预览器
+        // 职业与角色预览器初始
         roleViewer = gameObject.AddComponent<SelectRoleViewer>();
         classViewer = gameObject.AddComponent<RoleClassViewer>();
     }
 
-    // 被网络层调用，创建新角色后，刷新选角预览
-    public void RefreshPreview(CharacterInfo chara){
-        GameObject playerObj = NetData.LoadNetPlayer(chara, playerClasses,true);
-
-        // 刷新选角预览器
-        roleViewer.RefreshPreview(playerObj);
-    }
-
     // 被网络层调用，登录后加载所有创建的角色进行预览
-    public void LoadAllPreview(CharacterInfo[] characters)
+    public void LoadAllPreview(MMOGame.CharacterInfo[] characters)
     {
-        foreach (CharacterInfo chara in characters)
+        foreach (MMOGame.CharacterInfo chara in characters)
         {
             GameObject playerObj = NetData.LoadNetPlayer(chara, playerClasses,true);
             
             // 选角预览器
-            roleViewer.RefreshPreview(playerObj);
+            roleViewer.StartPreview(playerObj);
         }
     }
 
     public void LocalPlayerToScene(GameObject playerObj=null){
-        //localPlayer =  playerObj;
         Player player = playerObj.GetComponent<Player>();
         localPlayer =  playerObj;
         
@@ -98,19 +85,21 @@ public class RPGManager : MonoBehaviour,IManager
         // localPlayer
         Player.localPlayer = localPlayer.GetComponent<Player>();
         localIdentity =  localPlayer.GetComponent<NetworkIdentity>(); 
+
+        // 刷新能力条
+        MapUIFramePanel mapUIFrame = mUIFacade.GetUIPanel(StringManager.MapUIFramePanel) as MapUIFramePanel;
+        mapUIFrame.uIAbility.RefreshAbility();
         
-        // camera
+        // 激活CameraMMO，目标设为角色
         CameraMMO cameraMMO = Camera.main.GetComponent<CameraMMO>();
         cameraMMO.enabled = true;
         cameraMMO.target = localPlayer.transform;
 
-        // minimap
-        SelectRolePanel select = Manager.RPG.mUIFacade.GetUIPanel(StringManager.SelectRolePanel) as SelectRolePanel;
-        select.ToMapScene();
-        
+        // 添加角色在场景中的同步单例
+        GameObject.Find("Global").AddComponent<NetworkScene>();
     }
 
-    public void OthersToScene(GameObject playerObj=null){
+    public void OtherPlayersToScene(GameObject playerObj=null){
         playerObj.transform.position = select_spawnLoaction.position;
         playerObj.transform.rotation = select_spawnLoaction.rotation;
         // 激活角色的移动控制组件
@@ -124,22 +113,22 @@ public class RPGManager : MonoBehaviour,IManager
         if(localPlayer!=null) Destroy(localPlayer);
     }
 
-    public void ClearPlayerList(){
-        playerList.Clear();
+    public void FindUnitPrefabs(GameObject[] unitPrefabs)
+    {
+        playerClasses = FindUnitClasses<Player>(unitPrefabs);
+        entityClasses = FindUnitClasses<Entity>(unitPrefabs);
     }
 
-    // 创建赋值网络数据的角色对象
-    public GameObject CreateNetPlayer(CharacterInfo chara){
-        return NetData.LoadNetPlayer(chara, playerClasses);
-    }
-
-    public GameObject CreateNetSprite(string　className){
-        Entity prefab = entityClasses.Find(p => p.name == className);
-        if (prefab != null)
+    public List<T> FindUnitClasses<T>(GameObject[] prefabs)
+    {
+        List<T> classes = new List<T>();
+        foreach (GameObject prefab in prefabs)
         {
-            GameObject go =  RPGManager.Instance.GetItem(FactoryType.GameObject,className,prefab.gameObject);
-            return go;
-        }else return null;
+            T entity = prefab.GetComponent<T>();
+            if (entity != null)
+                classes.Add(entity);
+        }
+        return classes;
     }
 
     // 将游戏物体放回对象池的方法

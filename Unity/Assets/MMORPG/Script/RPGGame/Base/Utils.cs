@@ -8,11 +8,35 @@ using System.Reflection;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
-
+using System.Linq.Expressions;
 [Serializable] public class UnityEventString : UnityEvent<String> {}
 
 public class Utils
 {
+    public static object GetPropertyValue(string propertyName,object ob)
+    {
+        //Debug.Log(ob.GetType());
+        return ob.GetType().GetProperty(propertyName).GetValue(ob, null);
+    }
+
+    public static string GetPropertyName<T>(Expression<Func<T,object>> expr)  
+    {  
+        var rtn = "";  
+        if (expr.Body is UnaryExpression)  
+        {  
+            rtn = ((MemberExpression)((UnaryExpression)expr.Body).Operand).Member.Name;  
+        }  
+        else if (expr.Body is MemberExpression)  
+        {  
+            rtn = ((MemberExpression)expr.Body).Member.Name;  
+        }  
+        else if (expr.Body is ParameterExpression)  
+        {  
+            rtn = ((ParameterExpression)expr.Body).Type.Name;  
+        }  
+        return rtn;
+    }  
+
     // 仅适用于float和int，这个方法支持更多
     public static long Clamp(long value, long min, long max)
     {
@@ -46,6 +70,18 @@ public class Utils
             if (Input.GetKey(key))
                 return true;
         return false;
+    }
+
+    //
+    public static T[] CopyBehind<T>(IList<T> a,int index)where T:struct
+    {
+        List<T> list = new List<T>();
+        for(int i=index;i<a.Count;i++){
+            T t = new T();
+            t = a[i];
+            list.Add(t);
+        }
+        return list.ToArray();
     }
 
     // 2D point in screen

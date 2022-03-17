@@ -1,6 +1,6 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 using Mirror;
@@ -9,47 +9,44 @@ using Mirror;
 /// </summary>
 public class CreateRolePanel : BasePanel
 {
+    public Text prompt;
     public Button btn_Submit;
     public Button btn_back;
+    public Text info;
     public InputField inputName;
-    public Text prompt;
 
     // 玩家职业player类
     private Player[] classes;
 
     [HideInInspector]public RoleClassViewer classViewer;
 
-
-
     protected override void Awake()
     {
         base.Awake();
         thisPanel = PanelType.CreateRole;
-        classViewer = Manager.RPG.classViewer;
-        classes = Manager.RPG.playerClasses.ToArray();
+        classViewer = RPGManager.Instance.classViewer;
+
+        classes = RPGManager.Instance.playerClasses.ToArray();
     }
 
     void Start(){
         btn_back.onClick.SetListener(() => {
+            // >>process role 返回选角界面
             base.BackToPanel();
         });
         btn_Submit.onClick.SetListener(() => {
             string nickName = Regex.Replace(inputName.text, @"\s", "");
-            if(nickName =="") {
-                // 提示，角色用户名已存在    
-                return;
-            }
+            if(nickName =="") return;
 
             Player player = classViewer.current.GetComponent<Player>();
 
-            // 请求网络层创建角色
-            Manager.MMO.CreateCharacter(nickName,player.ClassName);
+            // >>process role 请求网络层创建角色
+            Mgr.MMO.CreateCharacter(nickName,player.ClassName);
         });
     }
 
     public void ResetCreate(){
         inputName.text = "";
-        prompt.text = "";
     }
 
     public override void EnterPanel()
@@ -60,13 +57,8 @@ public class CreateRolePanel : BasePanel
 
         // 显示职业角色预览
         classViewer.StartPreview();
+        PreviewRole(classes[0].ClassName);
         
-        // 职业列表的思路
-        // 1 创建按钮列表，每个按钮定位
-        // 2 当前按钮效果，切换当前按钮
-        // 3 按钮事件
-        // 4 赋值按钮职业头像，职业名称
-
         // UITab组件创建职业列表
         UITab uiTab = GetComponent<UITab>();
         GameObject[] list = uiTab.CreateTabList(classes.Length,Vector2.down,55f,
@@ -86,14 +78,14 @@ public class CreateRolePanel : BasePanel
     public override void ExitPanel()
     {
         base.ExitPanel();
-        
+        ResetCreate();
         // 移除动态内容
         classViewer.ClearPreview();
     }
 
     void PreviewRole(string className){
         classViewer.PreviewRole(className);
-        //info.text = classViewer.current.gameObject.GetComponent<Player>().toolTip;
+        info.text = classViewer.current.gameObject.GetComponent<Player>().toolTip;
     }
 
     string[] GetClassNames(){

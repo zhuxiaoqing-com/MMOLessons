@@ -2092,19 +2092,25 @@ GameObject:
   - component: {fileID: 7037213763458844009}
   - component: {fileID: 3983742242988334867}
   - component: {fileID: -3163768673985515898}
+  - component: {fileID: 9059293419318225979}
+  - component: {fileID: 5340402137284538415}
+  - component: {fileID: 7727485606276285088}
+  - component: {fileID: 8886458991757108285}
+  - component: {fileID: 1221342989869638713}
   - component: {fileID: 7080113285787823481}
   - component: {fileID: -1238002396128182060}
   - component: {fileID: 5331687695324632616}
-  - component: {fileID: -1890032497234287355}
+  - component: {fileID: 2717548704373455050}
   - component: {fileID: 6119928916834678379}
   - component: {fileID: 5925031356890120635}
+  - component: {fileID: 143216862005141023}
+  - component: {fileID: 753294454179782743}
+  - component: {fileID: 856450198744113979}
   - component: {fileID: 3317107248307051524}
   - component: {fileID: -1144842242942757420}
-  - component: {fileID: -4551897445136789840}
   - component: {fileID: 4620877098605011025}
   - component: {fileID: 4290206573775157265}
   - component: {fileID: 7007157974107245349}
-  - component: {fileID: -8270293666125148763}
   m_Layer: 0
   m_Name: SkeletonWarrior
   m_TagString: Untagged
@@ -2166,21 +2172,217 @@ MonoBehaviour:
   animator: {fileID: 3983742242988334867}
   collider: {fileID: 4620877098605011025}
   audioSource: {fileID: 7007157974107245349}
-  movement: {fileID: 0}
+  baseInventory: {fileID: 5340402137284538415}
+  baseEquipment: {fileID: 9059293419318225979}
+  skillComponent: {fileID: 7727485606276285088}
+  movement: {fileID: 5925031356890120635}
+  combat: {fileID: 0}
   level: {fileID: 7080113285787823481}
   health: {fileID: 0}
   sAbility: {fileID: 0}
   abilitys: []
+  brain: {fileID: 11400000, guid: 7976e1f43938ec742982275ef268ab40, type: 2}
   inbattle: 0
   _gold: 0
   _state: IDLE
+  _speed:
+    baseValue: 5
+    bonusPerLevel: 0
+  networkScene: {fileID: 0}
+  onAggro:
+    m_PersistentCalls:
+      m_Calls: []
+  onSelect:
+    m_PersistentCalls:
+      m_Calls: []
+  onInteract:
+    m_PersistentCalls:
+      m_Calls: []
+  OnCancelAction:
+    m_PersistentCalls:
+      m_Calls: []
   CharaId: 0
   nickName: 
-  experience: {fileID: -1890032497234287355}
+  experience: {fileID: 2717548704373455050}
+  indicator: {fileID: 753294454179782743}
+  skillbar: {fileID: 8886458991757108285}
   classIcon: {fileID: 0}
   portraitIcon: {fileID: 21300000, guid: 82820054f599c59459ad32f702781337, type: 3}
   toolTip: "\u9AB7\u9AC5\u6218\u58EB\u662F\u4EA1\u7075\u4E16\u754C\u6700\u53EF\u6015\u7684\u9AD8\u7206\u53D1\u6597\u58EB\uFF0C\u80FD\u77AC\u95F4\u4EA7\u751F\u5927\u91CF\u7269\u7406\u4F24\u5BB3\uFF0C\u4F46\u9632\u5FA1\u6781\u4F4E\uFF0C\u6B7B\u4EA1\u540E\u77ED\u6682\u7B49\u5F85\u540E\u53EF\u590D\u751F\u3002
     \u7531\u4EA1\u7075\u65CF\u5DEB\u5E08\u53EC\u5524\u51FA\u7684\u5355\u4F4D\uFF0C\u5355\u5175\u6218\u6597\u529B\u6781\u5F3A\uFF0C\u53EF\u4EE5\u83B7\u5F97\u90AA\u6076\u529B\u91CF\u3001\u90AA\u6076\u88C5\u7532\u3001\u9AA8\u8D28\u589E\u5F3A\u672F\u7684\u5347\u7EA7\uFF0C\u6709\u6218\u672F\u9AB7\u9AC5\u6D77\u3002"
+  attackToMoveRangeRatio: 0.8
+  useSkillWhenCloser: -1
+  cancelActionKey: 27
+--- !u!114 &9059293419318225979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38f34b289983cde43b86b1d66731b123, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: -3163768673985515898}
+  animator: {fileID: 3983742242988334867}
+  inventory: {fileID: 5340402137284538415}
+  slotInfo:
+  - CatType: 
+    catName: "\u5934\u90E8"
+    location: {fileID: 0}
+  - CatType: 
+    catName: "\u9888\u90E8"
+    location: {fileID: 0}
+  - CatType: 
+    catName: "\u80A9\u90E8"
+    location: {fileID: 0}
+  - CatType: 
+    catName: "\u80F8\u90E8"
+    location: {fileID: 0}
+  - CatType: 
+    catName: "\u62AB\u98CE"
+    location: {fileID: 0}
+  - CatType: 
+    catName: "\u8170\u90E8"
+    location: {fileID: 0}
+  - CatType: 
+    catName: "\u62A4\u8155"
+    location: {fileID: 0}
+  - CatType: 
+    catName: "\u62A4\u624B"
+    location: {fileID: 0}
+  - CatType: 
+    catName: "\u817F\u90E8"
+    location: {fileID: 0}
+  - CatType: 
+    catName: "\u811A\u90E8"
+    location: {fileID: 0}
+  - CatType: 
+    catName: "\u6212\u63071"
+    location: {fileID: 0}
+  - CatType: 
+    catName: "\u6212\u63072"
+    location: {fileID: 0}
+  - CatType: 
+    catName: "\u6B66\u5668"
+    location: {fileID: 0}
+  - CatType: 
+    catName: "\u526F\u624B"
+    location: {fileID: 0}
+  - CatType: 
+    catName: "\u5F39\u836F"
+    location: {fileID: 0}
+--- !u!114 &5340402137284538415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea1893017a72d934995840675562f304, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: -3163768673985515898}
+  size: 70
+  splitKeys: 300100002f010000
+--- !u!114 &7727485606276285088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa74d123c4c9cbf4081a398f14ee3fe3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entity: {fileID: 0}
+  level: {fileID: 0}
+  health: {fileID: 0}
+  mana: {fileID: 0}
+  rage: {fileID: 0}
+  energy: {fileID: 0}
+  skillExperience: 50
+  currentSkill: -1
+  pendingSkill: -1
+  pendingDestination: {x: 0, y: 0, z: 0}
+  pendingDestinationValid: 0
+  skills: []
+  buffs: []
+  _effectMount: {fileID: 0}
+  onSkillCastStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onSkillCastFinished:
+    m_PersistentCalls:
+      m_Calls: []
+  networkScene: {fileID: 0}
+--- !u!114 &8886458991757108285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 776ed11912fb16246814a5b84aa35a1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  equipment: {fileID: 0}
+  inventory: {fileID: 0}
+  skills: {fileID: 0}
+  slots:
+  - reference: 
+    hotKey: 49
+  - reference: 
+    hotKey: 50
+  - reference: 
+    hotKey: 51
+  - reference: 
+    hotKey: 52
+  - reference: 
+    hotKey: 53
+  - reference: 
+    hotKey: 54
+  - reference: 
+    hotKey: 55
+  - reference: 
+    hotKey: 56
+  - reference: 
+    hotKey: 57
+  - reference: 
+    hotKey: 48
+  - reference: 
+    hotKey: 278
+  - reference: 
+    hotKey: 279
+--- !u!114 &1221342989869638713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f242df4502c2d5947af6086c480375f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  invincible: 0
+  damagePopupPrefab: {fileID: 179236, guid: fc87a569920df6949add734de8ee30ee, type: 3}
+  baseArmor:
+    baseValue: 10
+    bonusPerLevel: 0
+  baseDodge:
+    baseValue: 0
+    bonusPerLevel: 0
 --- !u!114 &7080113285787823481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2248,7 +2450,7 @@ MonoBehaviour:
     baseValue: 100
     bonusPerLevel: 0
   baseRecovery: 5
---- !u!114 &-1890032497234287355
+--- !u!114 &2717548704373455050
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2257,11 +2459,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 7701969063848976339}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aebf648f7dcd2144ca9264a705193719, type: 3}
+  m_Script: {fileID: 11500000, guid: 5a0606d4803396f4cba91e68b80daf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  level: {fileID: 7080113285787823481}
-  _current: 1200
+  level: {fileID: 0}
+  _current: 55
   _max:
     multiplier: 100
     baseValue: 1.13
@@ -2349,7 +2551,58 @@ MonoBehaviour:
   maxMoveBuffer: 10
   rubberDistance: 1
   validSpeedTolerance: 0.2
+  networkScene: {fileID: 0}
   turnSmoothing: 0.5
+--- !u!114 &143216862005141023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14ea886d0afcfc342bdec32261108560, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  sceneId: 0
+  entity: {fileID: 0}
+  netId: 0
+  hasAuthority: 0
+  hasSpawned: 0
+--- !u!114 &753294454179782743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc124aa6081fff2409baa6ec5970ccef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  indicatorPrefab: {fileID: 120922, guid: c01ac87c8e492ea41a635386742befce, type: 3}
+  indicator: {fileID: 0}
+--- !u!114 &856450198744113979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20ec45aad4470254b85d29ea577a9bb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  indicator: {fileID: 0}
+  key: 9
+  po: {fileID: 7283567094468990553}
+  detectObjs: []
+  radius: 18
+  selectDistance: 15
 --- !u!114 &3317107248307051524
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2388,30 +2641,6 @@ MonoBehaviour:
   particlesColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   particlesSizeMultiplier: 1
   followRotationOf: 0
-  customGameObjectToFollowRotation: {fileID: 0}
-  movementsSmoothing: 14
---- !u!114 &-4551897445136789840
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9f944f29d4e9e147bb25cdab717b02b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  renderTexture: {fileID: 0}
-  captureShape: 1
-  captureResolutionSquare: 0
-  captureResolutionRectangular: 3
-  captureMode: 0
-  layersToCaptureIn3d:
-    serializedVersion: 2
-    m_Bits: 0
-  fieldOfView: 70
-  followRotationOf: 1
   customGameObjectToFollowRotation: {fileID: 0}
   movementsSmoothing: 14
 --- !u!136 &4620877098605011025
@@ -2540,23 +2769,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &-8270293666125148763
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 14ea886d0afcfc342bdec32261108560, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sceneId: 0
-  entity: {fileID: 0}
-  netId: 0
-  hasAuthority: 0
-  hasSpawned: 0
 --- !u!1 &8026988193104672097
 GameObject:
   m_ObjectHideFlags: 0
