@@ -13,18 +13,7 @@ namespace MMOGame
         }
 
         public static void BroadcastSprits(this Room self){
-            MMOConfigComponent mmoCC = self.DomainScene().GetComponent<MMOConfigComponent>();
-            CreateSprites_M2C createSprites = new CreateSprites_M2C();
-            if(mmoCC.mapSprites.TryGetValue(self.roomId,out List<Sprite> sprites)){
-                foreach (Sprite sprite in sprites){
-                    createSprites.SpriteInfos.Add(sprite.ToSprInfo());
-                }
-            }
-            
-            // 向进入地图的玩家发送初始场景中的网络实体（小怪，npc等）
-            if(createSprites.SpriteInfos.Count>0){
-                self.Broadcast(createSprites);
-            }
+            // ...
         }
 
         public static void Add(this Room self, Unit unit)
