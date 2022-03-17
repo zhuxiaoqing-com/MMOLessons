@@ -51,6 +51,5 @@ public partial class UIAbility : MonoBehaviour
             }
             
         }
-        else panel.SetActive(false);
     }
 }

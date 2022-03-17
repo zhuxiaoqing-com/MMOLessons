@@ -51,7 +51,7 @@ public abstract class Ability : NetworkBehaviour
         if (spawnFull) current = max;
     }
     void Start(){
-        if(!spawnFull) current = 10;
+        if(!spawnFull) current = 20;
         else current = max;
     }
 
