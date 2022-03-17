@@ -2,6 +2,26 @@ syntax = "proto3";
 package ET;
 import "google/protobuf/struct.proto";
 
+//ResponseType ExitMap_M2C
+message ExitMap_C2M // IActorLocationRequest
+{
+	int32 RpcId = 90;
+	int64 ActorId = 93;
+}
+
+message ExitMap_M2C // IActorLocationResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+}
+
+message ExitMap_M2G // IActorMessage
+{
+	int32 RpcId = 90;
+	int64 ActorId = 93;
+}
+
 //ResponseType TestMessage_S2C
 message TestMessage_C2S  // IRequest
 {
@@ -292,7 +312,7 @@ message EquipInfo
 	int32 Amount = 8;
 }
 
-message GamerInfo
+message UserInfo
 {
 	int64 UserId = 1; 
 }

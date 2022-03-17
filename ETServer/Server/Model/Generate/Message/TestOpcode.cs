@@ -38,7 +38,7 @@ namespace ET
 		 public const ushort GetCharacter_C2G = 5033;
 		 public const ushort CharacterInfo = 5034;
 		 public const ushort EquipInfo = 5035;
-		 public const ushort GamerInfo = 5036;
+		 public const ushort UserInfo = 5036;
 		 public const ushort SpriteInfo = 5037;
 	}
 }

@@ -312,7 +312,7 @@ message EquipInfo
 	int32 Amount = 8;
 }
 
-message GamerInfo
+message UserInfo
 {
 	int64 UserId = 1; 
 }

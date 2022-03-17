@@ -187,27 +187,6 @@ message SetUserInfo_G2C // IResponse
 	string Title = 4;
 }
 
-//返回大厅
-message C2G_ReturnLobby // IMessage
-{
-	int32 RpcId = 90;
-}
-
-//进入地图(广播)
-message Actor_GamerEnterMap // IActorMessage
-{
-	int32 RpcId = 90;
-	int64 ActorId = 93;
-    repeated GamerInfo Gamers = 1;
-}
-message Actor_GamerExitMap // IActorMessage
-{
-	int32 RpcId = 90;
-	int64 ActorId = 93;
-    int64 UserId = 1;
-}
-
-
 //ET---
 //ResponseType M2C_TestResponse
 message C2M_TestRequest // IActorLocationRequest

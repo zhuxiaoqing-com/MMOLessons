@@ -701,9 +701,9 @@ namespace ET
 
 	}
 
-	[Message(TestOpcode.GamerInfo)]
+	[Message(TestOpcode.UserInfo)]
 	[ProtoContract]
-	public partial class GamerInfo: Object
+	public partial class UserInfo: Object
 	{
 		[ProtoMember(1)]
 		public long UserId { get; set; }

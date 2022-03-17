@@ -13,7 +13,7 @@ namespace MMOGame
         {
             DBComponent db = NetMgr.db(session);
             //有多种操作数据库的方式 Json字符串模式可以提供多个条件/ID查找模式可以以Entity.Id查找：
-            //GamerInfo gamerInfo = await dbProxy.Query<GamerInfo>(gamer.UserID, false);
+            //UserInfo userInfo = await dbProxy.Query<UserInfo>(gamer.UserID, false);
             //先声明一个数据库操作Entity对象AccountInfo
 
             //验证请求的账号和密码
@@ -27,7 +27,7 @@ namespace MMOGame
             }
             
             AccountInfo account = (AccountInfo)result[0];
-            UserInfo gamerInfo = await db.Query<UserInfo>(account.Id);
+            UserInfo userInfo = await db.Query<UserInfo>(account.Id);
 
             // realm 分配网关,这里是随机分配
             // 可以根据网关服务器的负载分配网关地址给客户端，也可以随机分配，也可以指定分配
