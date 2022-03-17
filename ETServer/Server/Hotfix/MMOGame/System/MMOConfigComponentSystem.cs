@@ -34,7 +34,7 @@ namespace MMOGame
         }
 
         public static void LoadMapSprites(this MMOConfigComponent self,int mapId){
-            // 简化一下，mapList 直接写死在此
+            // 简化一下，mapList 直接只写7001,怪物创建到黎明镇
             int[] maplist = new int [1]{7001};
 
             var spriteConfigs = SpriteConfigCategory.Instance.GetAll();

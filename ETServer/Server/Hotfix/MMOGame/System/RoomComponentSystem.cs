@@ -22,7 +22,7 @@ namespace MMOGame
             // 实例会通过配置文件，遍历一一去创建所有地图的room，这里略过。
 
             // 示例，直接创建黎明镇的地图房间
-            RoomConfig config = GateHelper.GetMapConfig(7001);
+            RoomConfig config = MapHelper.GetMapConfig(7001);
             Room daybreak = self.AddChildWithId<Room,RoomConfig>(config.roomId,config);
 
             await daybreak.AddComponent<MailBoxComponent>().AddLocation();
