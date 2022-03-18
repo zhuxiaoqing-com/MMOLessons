@@ -11,7 +11,7 @@ public class SelectRolePanel : BasePanel
     public Button btn_Create;
     public Button btn_back;
 
-    [HideInInspector]public SelectRoleViewer roleViewer;
+    [HideInInspector]public RoleViewer roleViewer;
 
 
     protected override void Awake()
@@ -47,6 +47,9 @@ public class SelectRolePanel : BasePanel
         GetComponent<RectTransform>().offsetMin = new Vector2(0.0f, 0.0f);
         GetComponent<RectTransform>().offsetMax = new Vector2(0.0f, 0.0f);
         base.EnterPanel();
+
+        // 显示可选角色预览
+        roleViewer.StartPreview();
 
         // >>process role 请求网络层加载账号下创建的角色
         Mgr.MMO.LoadCharacters();

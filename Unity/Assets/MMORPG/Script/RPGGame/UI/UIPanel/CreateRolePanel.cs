@@ -18,7 +18,7 @@ public class CreateRolePanel : BasePanel
     // 玩家职业player类
     private Player[] classes;
 
-    [HideInInspector]public RoleClassViewer classViewer;
+    [HideInInspector]public ClassViewer classViewer;
 
     protected override void Awake()
     {
@@ -84,7 +84,7 @@ public class CreateRolePanel : BasePanel
     }
 
     void PreviewRole(string className){
-        classViewer.PreviewRole(className);
+        classViewer.ViewClass(className);
         info.text = classViewer.current.gameObject.GetComponent<Player>().toolTip;
     }
 

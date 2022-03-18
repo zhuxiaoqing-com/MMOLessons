@@ -32,8 +32,8 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     public long CharaId = 0;
     public static NetworkIdentity localIdentity { get; private set; }
 
-    [HideInInspector] public SelectRoleViewer roleViewer;
-    [HideInInspector] public RoleClassViewer classViewer;
+    [HideInInspector] public RoleViewer roleViewer;
+    [HideInInspector] public ClassViewer classViewer;
 
     // 网关状态
     public GateState gateState = GateState.Offline;
@@ -55,8 +55,8 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         mUIFacade.currentScene.EnterScene();
 
         // 职业与角色预览器初始
-        roleViewer = gameObject.AddComponent<SelectRoleViewer>();
-        classViewer = gameObject.AddComponent<RoleClassViewer>();
+        roleViewer = gameObject.AddComponent<RoleViewer>();
+        classViewer = gameObject.AddComponent<ClassViewer>();
     }
 
     // 被网络层调用，登录后加载所有创建的角色进行预览
@@ -64,10 +64,11 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     {
         foreach (MMOGame.CharacterInfo chara in characters)
         {
-            GameObject playerObj = NetData.LoadNetPlayer(chara, playerClasses,true);
-            
             // 选角预览器
-            roleViewer.StartPreview(playerObj);
+            GameObject playerObj = roleViewer.ViewRole(chara.Class,chara.Name);
+
+            // 加载网络属性
+            NetData.LoadNetPlayer(chara, playerObj);
         }
     }
 

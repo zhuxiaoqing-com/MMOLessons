@@ -1,27 +1,32 @@
 using UnityEngine;
-using UnityEngine.UI;
 using System.Linq;
-using System.Text.RegularExpressions;
-/// <summary>
-/// 已创建角色预览
-/// </summary>
-public class SelectRoleViewer :MonoBehaviour
-{
-    // 玩家职业player类
-    private RPlayer[] players;
-    private GameObject viewRoot;
-    [HideInInspector]
-    public GameObject current;
 
-    public void Awake(){
+/// <summary>
+/// 玩家角色预览
+/// </summary>
+public class RoleViewer :MonoBehaviour
+{
+    private Player[] classes;
+    private GameObject viewRoot;
+
+    public void StartPreview(){
         viewRoot = new GameObject("RoleViewRoot");
+        classes = RPGManager.Instance.playerClasses.ToArray();
     }
 
-    public void StartPreview(GameObject go=null){
-        if(viewRoot==null) viewRoot = new GameObject("RoleViewRoot");
-        if(go!=null) go.transform.parent = viewRoot.transform;
-        
-        RefreshLoaction();
+    public GameObject ViewRole(string className,string roleName){
+        Player prefab = classes.ToList().Find(p => p.ClassName == className);
+
+        if (prefab != null)
+        {
+            GameObject go = RPGManager.Instance.GetItem(FactoryType.GameObject,"RV"+roleName,prefab.gameObject);
+            go.name = "RV"+roleName;
+            go.transform.parent = viewRoot.transform;
+            
+            RefreshLoaction();
+            return go;
+        }else Debug.LogError("no prefab found for class: " + className);;
+        return null;
     }
 
     private void RefreshLoaction(){
