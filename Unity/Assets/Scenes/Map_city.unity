@@ -73643,7 +73643,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2121701863}
   - component: {fileID: 2121701865}
-  - component: {fileID: 2121701867}
   - component: {fileID: 2121701866}
   m_Layer: 0
   m_Name: Global
@@ -73688,7 +73687,6 @@ MonoBehaviour:
   select_spawnLoaction: {fileID: 536996840}
   playerClasses: []
   entityClasses: []
-  playerList: []
   CharaId: 0
   roleViewer: {fileID: 0}
   classViewer: {fileID: 0}
@@ -73706,18 +73704,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   CodeMode: 1
---- !u!114 &2121701867
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2121701862}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 11782889956c4ab48ae16dab98b54cd0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &2124219451
 PrefabInstance:
   m_ObjectHideFlags: 0
