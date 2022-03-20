@@ -1,8 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-/// <summary>
-/// 选角面板
-/// </summary>
+using Mirror;
 public class SettingPanel : BasePanel
 {
     public Button btn_back;
