@@ -9,7 +9,7 @@ namespace MMOGame
             PlayerEquipment playerEquipment = player.equipment;
             EquipInfo[] equipDatas = chara.Equipments;
 
-            //playerEquipment.LoadPlayerEquipDatas(equipDatas);
+            playerEquipment.LoadPlayerEquipDatas(equipDatas);
         }
         
         public static void LoadNetPlayer(CharacterInfo row, GameObject go,bool more = false)

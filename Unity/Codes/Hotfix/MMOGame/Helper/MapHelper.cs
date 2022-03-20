@@ -17,6 +17,23 @@ namespace MMOGame
             Mgr.RPG.EnterMapScene();
         }
 
+        public static async ETTask Back2LobbyAsync()
+        {
+            ExitMap_M2C g2cEntmap = (ExitMap_M2C)await NetMgr.Gate.Call(
+                new ExitMap_C2M());
+
+            // 重设当前角色，移除Unit
+            NetMgr.zoneScene.GetComponent<UnitComponent>().Remove(UnitComponent.Instance.MyUnit.Id);
+        }
+
+        public static async ETTask SendTargetMessage(uint netId)
+        {
+            NetMgr.Gate.Send(new SelectTarget_C2M(){
+                TargetNetId = (int)netId
+            });
+            await ETTask.CompletedTask;
+        }
+
         public static SpriteInfo SpriteByData(ET.SpriteInfo info){
             // 将类转换为结构
             string json = JsonHelper.ToJson(info);

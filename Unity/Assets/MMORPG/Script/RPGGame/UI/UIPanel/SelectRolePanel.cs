@@ -35,10 +35,9 @@ public class SelectRolePanel : BasePanel
         });
 
         btn_back.onClick.SetListener(() => {
-            ExitPanel();
-
             // >>process account 大厅返回登录界面
-            mUIFacade.ChangeScene(new AccountScene(mUIFacade));
+            Mgr.MMO.Logout();
+            RPGManager.Instance.Back2LoginScene();
         });
     }
 

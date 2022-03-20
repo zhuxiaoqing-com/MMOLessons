@@ -50,11 +50,15 @@ namespace Mirror
 
         public void Logout()
         {
-            //GateHelper.Logout().Coroutine();
+            GateHelper.Logout().Coroutine();
         }
 
         public void RpcQuitWorld(){
-            //MapHelper.Back2LobbyAsync().Coroutine();
+            MapHelper.Back2LobbyAsync().Coroutine();
+        }
+
+        public void RpcSendTargetToServer(uint netId){
+            MapHelper.SendTargetMessage(netId).Coroutine();
         }
 
         public void RpcSendMoveToServer(Move move)
@@ -65,10 +69,6 @@ namespace Mirror
         public void RpcSendSkillToServer(int skillId)
         {
             //MapHelper.SendSkillMessage(skillId).Coroutine();
-        }
-
-        public void RpcSendTargetToServer(uint netId){
-            //MapHelper.SendTargetMessage(netId).Coroutine();
         }
 
         /// 从资源中取得玩家,怪物等角色预制对象

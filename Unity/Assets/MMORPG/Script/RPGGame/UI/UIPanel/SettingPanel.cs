@@ -17,11 +17,12 @@ public class SettingPanel : BasePanel
     void Start(){
         btn_Logout.onClick.SetListener(() => {
             ExitPanel();
-            RPGManager.Instance.ClearLoaclPlayer();
-            mUIFacade.ChangeScene(new RoleScene(mUIFacade));
+
+            // >>process map 退出地图返回登录大厅
+            Mgr.MMO.RpcQuitWorld();
+            RPGManager.Instance.Back2LobbyScene();
         });
         btn_back.onClick.SetListener(() => {
-           // >>process map
            ExitPanel(); //局部界面返回只需要退出本界面
         });
     }
