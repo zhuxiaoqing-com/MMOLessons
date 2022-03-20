@@ -29,7 +29,7 @@ namespace MMOGame
             };
         }
 
-        public static SpriteInfo ToSprInfo(this Sprite sprite)
+        public static SpriteInfo ToSpriteInfo(this Sprite sprite)
         {
             return new SpriteInfo()
             {

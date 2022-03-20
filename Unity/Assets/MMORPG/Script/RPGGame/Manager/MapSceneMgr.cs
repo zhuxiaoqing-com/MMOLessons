@@ -52,8 +52,39 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
 
     public GameObject CreateNetSprite(string className,SpriteInfo spriteInfo)
     {
-        GameObject go  = new GameObject();
-        return go;
+        Entity prefab = entityClasses.Find(p => p.name == className);
+        if (prefab != null)
+        {
+            GameObject go =  RPGManager.Instance.GetItem(FactoryType.GameObject,className,prefab.gameObject);
+            go.GetComponent<NetworkIdentity>().OnSpawned((uint)spriteInfo.NetId);
+            go.name = spriteInfo.Class+spriteInfo.NetId;
+            go.GetComponent<Level>().max = 50;
+            go.GetComponent<Level>().current = 20;
+            go.GetComponent<Health>().spawnFull = true;
+
+            go.GetComponent<Health>().canRecover = false;
+            go.GetComponent<Health>().baseAbility = new LinearInt(){baseValue = 2000,bonusPerLevel = 50};
+        
+            // 设置精灵对象
+            go.gameObject.transform.position = spriteInfo.Position.ToV3();
+            go.gameObject.transform.rotation = Quaternion.Euler(0,spriteInfo.Rotation,0);
+            // Collider co = go.gameObject.GetComponent<Monster>().collider;
+			// Log.Info(co.bounds.center.ToString()+"/"+co.bounds.size.ToString());
+            return go;
+        }else return null;
+    }
+
+    public void RPGSelTarget(GameObject go,int targetNetId){
+        Entity target = NetworkIdentity.Get((uint)targetNetId).entity;
+        Player player = go.GetComponent<Player>();
+        
+        // 角色选中目标
+        if(targetNetId>0){
+            player.target = target;
+        // 角色取消选中目标
+        }else{
+            player.target = null;
+        }
     }
     
     public void RPGStartMove(GameObject go,Move move){
@@ -68,7 +99,5 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         
     }
 
-    public void RPGSelTarget(GameObject go,int targetNetId){
-        
-    }
+    
 }

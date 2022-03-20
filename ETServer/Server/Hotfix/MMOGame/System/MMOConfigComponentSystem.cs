@@ -16,7 +16,6 @@ namespace MMOGame
     
     public static class MMOConfigComponentHelper
 	{
-        
 		public static void Awake(this MMOConfigComponent self)
 		{
 			// self.LoadSkillData();

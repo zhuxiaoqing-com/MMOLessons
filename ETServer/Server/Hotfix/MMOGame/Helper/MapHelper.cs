@@ -9,6 +9,8 @@ namespace MMOGame
         public static void WrapSprite(Sprite sprite){
             sprite.AddComponent<NetworkIdentity>();
             sprite.GetComponent<NetworkIdentity>().OnSpawned();
+            sprite.identity = sprite.GetComponent<NetworkIdentity>();
+            sprite.netId = sprite.identity.netId;
 
             // 组件
             sprite.AddComponent<Level>();
@@ -23,8 +25,7 @@ namespace MMOGame
             sprite.level = sprite.GetComponent<Level>();
 			sprite.mana = sprite.GetComponent<Mana>();
 			sprite.health = sprite.GetComponent<Health>();
-			sprite.identity = sprite.GetComponent<NetworkIdentity>();
-            sprite.netId = sprite.identity.netId;
+			
             //sprite.combat = sprite.GetComponent<CombatComponent>();
             //sprite.AddComponent<CharacterMoveComponent>();
         }

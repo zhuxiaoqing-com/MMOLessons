@@ -19,12 +19,12 @@ namespace MMOGame
 			unit.CharaId = request.CharaId;
 
 			// unit添加unit状态组件与角色移动组件
-			//unit.AddComponent<UnitStateComponent>();
-			//unit.AddComponent<CharacterMoveComponent>();
 			unit.AddComponent<NetworkIdentity>();
 			unit.GetComponent<NetworkIdentity>().OnSpawned();
+			//unit.AddComponent<UnitStateComponent>();
+			//unit.AddComponent<CharacterMoveComponent>();
 			
-			// unit添加到UnitComponet，添加MailBoxComponent
+			// unit添加MailBoxComponent
 			unit.AddComponent<MailBoxComponent>();
 			await unit.AddLocation();
 			

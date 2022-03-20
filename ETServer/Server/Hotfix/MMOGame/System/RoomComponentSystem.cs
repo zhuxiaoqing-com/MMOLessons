@@ -24,9 +24,9 @@ namespace MMOGame
             // 示例，直接创建黎明镇的地图房间
             RoomConfig config = MapHelper.GetMapConfig(7001);
             Room daybreak = self.AddChildWithId<Room,RoomConfig>(config.roomId,config);
+             self.mapRooms.Add(daybreak.roomId, daybreak);
 
             await daybreak.AddComponent<MailBoxComponent>().AddLocation();
-            self.mapRooms.Add(daybreak.roomId, daybreak);
         }
 
         /// <summary>
@@ -37,7 +37,7 @@ namespace MMOGame
             Room room;
             if (!self.mapRooms.TryGetValue(roomId, out room))
             {
-                Log.Error("玩家不在游戏的房间中");
+                Log.Error("玩家不在地图房间中");
             }
             return room;
         }
@@ -50,7 +50,7 @@ namespace MMOGame
             MapArea room;
             if (!self.copyRooms.TryGetValue(roomId, out room))
             {
-                Log.Error("玩家不在待机的房间中");
+                Log.Error("玩家不在副本房间中");
             }
             return room;
         }
