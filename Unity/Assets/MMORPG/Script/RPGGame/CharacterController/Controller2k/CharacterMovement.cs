@@ -94,13 +94,14 @@ public class CharacterMovement : Movement
     public Vector3 velocity { get; private set; }
     float lastClientSendTime;
 
-    public NetworkScene networkScene = null;
     void Start()
     {
-        networkScene = NetworkScene.singleton;
-        networkScene.StartNetwork();
-
         playerCamera = Camera.main.transform;
+    }
+
+    public void StartNetwork()
+    {
+        NetworkScene.singleton.StartNetwork();
     }
 
     void Update(){
@@ -259,7 +260,7 @@ public class CharacterMovement : Movement
     {
         // 调用网络层RpcSendMoveToServer方法,向附近所有玩家广播
         // Debug.Log(velocity);
-        if(networkScene!=null&&IsValidMove(move.position)) networkScene.NetworkMove(move);
+        // if(networkScene!=null&&IsValidMove(move.position)) networkScene.NetworkMove(move);
         lastMove = move;
     }
 

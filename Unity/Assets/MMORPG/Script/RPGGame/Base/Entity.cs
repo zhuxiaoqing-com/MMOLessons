@@ -91,8 +91,6 @@ public abstract class Entity : NetworkBehaviour
         }
     }
 
-    [HideInInspector]public NetworkScene networkScene = null;
-
     [Header("Events")]
     public UnityEventEntity onAggro;
     public UnityEvent onSelect; 

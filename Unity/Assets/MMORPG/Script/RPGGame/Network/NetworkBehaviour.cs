@@ -10,8 +10,6 @@ namespace Mirror
         /// 通过netIdentity实例的isLocalPlayer属性判断是不是当前角色
         public bool isLocalPlayer => netIdentity.isLocalPlayer;
 
-        // public NetworkConnection connection => netIdentity.connection;
-
         /// 缓存netIdentity
         NetworkIdentity netIdentityCache;
         public NetworkIdentity netIdentity

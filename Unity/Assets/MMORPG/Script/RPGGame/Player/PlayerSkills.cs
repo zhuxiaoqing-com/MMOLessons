@@ -7,11 +7,8 @@ using MMOGame;
 [DisallowMultipleComponent]
 public class PlayerSkills : SkillComponent
 {   
-    [HideInInspector]public NetworkScene networkScene = null;
     public void Start()
     {
-        networkScene = NetworkScene.singleton;
-
         // 暂时写死一份技能信息数据在此
         SkillInfo[] charaSkills = new SkillInfo[4]{
             new SkillInfo{name="Normal Attack_Warrior",skillId=1001},
@@ -107,7 +104,7 @@ public class PlayerSkills : SkillComponent
     void CmdUseSkill(UseSkillInfo useSkill)
     {
         // 调用网络层RpcSendSkilloServer方法,向附近所有玩家广播
-        if(networkScene!=null) networkScene.NetworkAttack(useSkill);
+        NetworkScene.singleton.NetworkAttack(useSkill);
     }
 
     public bool HasLearned(string skillName)

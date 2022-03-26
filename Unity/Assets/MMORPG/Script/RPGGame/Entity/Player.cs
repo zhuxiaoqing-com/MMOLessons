@@ -53,8 +53,6 @@ public partial class Player : Entity
     
     void Start()
     {
-        networkScene = NetworkScene.singleton;
-
         // Animator ani = GetComponent<Animator>();
         // foreach(AnimatorControllerParameter p in ani.parameters){
         //    // Debug.Log(p.name);
@@ -85,7 +83,7 @@ public partial class Player : Entity
                 nextTarget = ni.GetComponent<Entity>();
 
             // 向服务器发消息，选择目标
-            if(networkScene !=null) networkScene.NetworkTarget(ni.netId);
+            NetworkScene.singleton.NetworkTarget(ni.netId);
         }
     }
     
