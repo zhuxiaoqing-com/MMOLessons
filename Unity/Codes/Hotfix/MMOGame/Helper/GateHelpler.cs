@@ -26,7 +26,7 @@ namespace MMOGame
             if(message.Characters.Count>0){
                 List<CharacterInfo> characters = new List<CharacterInfo>();
                 foreach(ET.CharacterInfo info in message.Characters){
-                    CharacterInfo character = CharacterByData(info);
+                    CharacterInfo character = CharacterFromMessage(info);
                     characters.Add(character);
                 }
 
@@ -47,15 +47,9 @@ namespace MMOGame
                 new CreateNewCharacter_C2G(){ UserId = userCom.MyId,Class = className,Name = name });
             
             Mgr.RPG.CreateCharaResponse(message.Error);
-            if (message.Error == ErrorCode.ERR_CharacterAlreadyRegisted)
-            {
-                return;
-            }
-                            
-            CharacterInfo chara = CharacterByData(message.Character);
         }
 
-        public static CharacterInfo CharacterByData(ET.CharacterInfo info){
+        public static CharacterInfo CharacterFromMessage(ET.CharacterInfo info){
             // 将类转换为结构
             string json = JsonHelper.ToJson(info);
             CharacterInfo chara = JsonHelper.FromJson<CharacterInfo>(json);

@@ -23,7 +23,7 @@ MonoBehaviour:
   sellable: 1
   tradable: 1
   destroyable: 1
-  toolTip: "<b><color=#228fbd>{ItemName}</color></b>\n<color=#00ffffff>\u7CBE\u826F\u7684\u6218\u58EB\u88C5\u5907\uFF01</color>
+  toolTip: "<b><color=#228fbd>{ITEMNAME}</color></b>\n<color=#00ffffff>\u7CBE\u826F\u7684\u6218\u58EB\u88C5\u5907\uFF01</color>
     \n\u8010\u529B\uFF1A{ENDURANCE} \n\u529B\u91CF\uFF1A{STRENGTH} \n\u7269\u7406\u653B\u51FB\uFF1A{PHYSICAL}
     \n<color=#00ff00ff>\u654F\u6377: +{AGILITY}</color> \n\nRequired Level: {MINLEVEL}\n\u6570\u91CF:
     {AMOUNT}\nbuy: {BUYPRICE} Gold\n<i>Sell: {SELLPRICE} Gold</i>"
@@ -34,28 +34,3 @@ MonoBehaviour:
   category: Chest
   modelPrefab: {fileID: 1405022608099002553, guid: 86cf8dd80283ad340ac9411942c74205,
     type: 3}
-  endurance: 20
-  intellect: 0
-  strength: 5
-  agility: 2
-  spirit: 0
-  physical: 0
-  magic: 0
-  magicCritical: 0
-  magicHitrate: 0
-  physicCritical: 0
-  physicHitrate: 0
-  dodgeChanceBonus: 0
-  blockChanceBonus: 0
-  healthBonus: 0
-  manaBonus: 0
-  rageBonus: 0
-  energyBonus: 0
-  dpsBonus: 0
-  attackRate: 0
-  hurtBonus: 0
-  armorBonus: 0
-  magicDefense: 0
-  physicalDefense: 0
-  healthRecovery: 0
-  manaRecovery: 0

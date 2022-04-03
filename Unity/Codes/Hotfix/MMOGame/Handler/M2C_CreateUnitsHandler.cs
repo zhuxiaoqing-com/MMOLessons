@@ -23,7 +23,7 @@ namespace MMOGame
 					}
 				);
 
-				CharacterInfo chara = GateHelper.CharacterByData(charaMessage.Character);
+				CharacterInfo chara = GateHelper.CharacterFromMessage(charaMessage.Character);
 				
 				GameObject go = Mgr.RPG.CreateNetPlayer(chara,unitInfo.UnitId,(uint)unitInfo.NetId);
 				Unit unit = UnitFactory.Create(NetMgr.zoneScene,unitInfo,go);

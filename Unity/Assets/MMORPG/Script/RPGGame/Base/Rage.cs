@@ -12,7 +12,7 @@ public class Rage : BaseAbility
             int bonus = 0;
             int baseThisLevel = baseOnLevel? baseAbility.Get(level.current):baseAbility.Get();
             foreach (IAbility bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetRageBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.Rage);
             return baseThisLevel + bonus;
         }
     }
@@ -23,7 +23,7 @@ public class Rage : BaseAbility
         {
             int bonus = 0;
             foreach (IAbility bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetRageRecoveryBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.rageRecovery);
             if(reduce) return -baseRecovery + bonus;
             else return baseRecovery + bonus;
         }

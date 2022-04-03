@@ -1,6 +1,7 @@
 using UnityEngine;
 using MMOGame;
-
+using Mirror;
+using ET;
 // 角色背包组件
 // 主要是加载角色背包道具数据，创建道具格子，创建背包中的道具
 // 插入道具到背包中指定的格子
@@ -18,23 +19,23 @@ public class PlayerInventory : Inventory
         player = GetComponent<Player>();
         // 暂时写死一份默认背包道具信息数据在此
         ItemInfo[] itemsDefault = new ItemInfo[6]{
-            new ItemInfo{id = 12001,amount = 30},
-            new ItemInfo{id = 12002,amount = 15},
-            new ItemInfo{id = 12004,amount = 10},
-            new ItemInfo{id = 12005,amount = 6},
+            new ItemInfo{ItemId = 12001,Amount = 30,Name = "初级经验药水",Experience = 10,Index = 1},
+            new ItemInfo{ItemId = 12002,Amount = 15,Name = "初级治疗药水",Health = 20,Index = 4},
+            new ItemInfo{ItemId = 12004,Amount = 10,Name = "初级法力药水",Mana = 20,Index = 5},
+            new ItemInfo{ItemId = 12005,Amount = 6,Name = "初级活力药水",Health = 20,Mana = 20,Index = 2},
             
             // 测试交互装备和可堆叠装备
-            new ItemInfo{id = 10011,amount = 16},
-            new ItemInfo{id = 20003,amount = 1}
+            new ItemInfo{ItemId = 10011,Amount = 16},
+            new ItemInfo{ItemId = 20003,Amount = 1}
         };
 
-        LoadPlayerInventory(itemsDefault);
+        // LoadPlayerInventory(itemsDefault);
     }
 
     // LoadPlayerInventory /////////////////////////////////////////////////
     /// -><summary> <para>加载角色的背包道具。</para>
     /// 角色初始时加载角色背包道具数据，生成背包的格子，再添加道具到格子中。</summary>
-    public void LoadPlayerInventory(ItemInfo[] itemsInfo){
+    public void LoadPlayerInventory(ItemInfo[] datas){
         // 为背包添加空格
         for (int i = 0; i < player.inventory.size; ++i)
         {
@@ -42,15 +43,21 @@ public class PlayerInventory : Inventory
         }
 
         // 添加格子中的道具
-        for(int k=0;k<itemsInfo.Length;++k){
-            ItemInfo item = itemsInfo[k];
+        for(int k=0;k<datas.Length;++k){
+            ItemInfo itemInfo = datas[k];
+            Item item = new Item(ScriptableItem.dict[itemInfo.ItemId]);
             
-            if(item.index >0){
+            // 设置道具属性值
+            string json = JsonHelper.ToJson(itemInfo);
+            item.itemValue = JsonHelper.FromJson<ItemValue>(json);
+
+            if(itemInfo.Index >0){
+                ItemSlot slot = new ItemSlot(item,itemInfo.Amount);
                 // 用带道具的格子替换指定位置的格子
-                Insert(CreateSlot(item.id,item.amount),item.index);
+                Insert(slot,itemInfo.Index);
             }else{
                 // 如果没有指定位置,将道具添加到下一个空格
-                Add(CreateItem(item.id),item.amount);
+                Add(item,itemInfo.Amount);
             }
         }
     }
@@ -64,16 +71,6 @@ public class PlayerInventory : Inventory
             player.inventory.slots[index] = slot;
         else
              print("背包此格有物品！！");
-    }
-    
-    // 创建道具格子
-    public ItemSlot CreateSlot(int itemId,int amount=1){
-        Item item = new Item(ScriptableItem.dict[itemId]);
-        return new ItemSlot(item,amount);
-    }
-    // 创建道具
-    public Item CreateItem(int itemId){
-        return new Item(ScriptableItem.dict[itemId]);
     }
 
     public bool InventoryOperationsAllowed()
@@ -96,6 +93,9 @@ public class PlayerInventory : Inventory
             ItemSlot temp = slots[fromIndex];
             slots[fromIndex] = slots[toIndex];
             slots[toIndex] = temp;
+
+            // 请求网络保存背包数据
+            NetworkScene.singleton.SaveInventory(this);
         }
     }
 
@@ -150,7 +150,6 @@ public class PlayerInventory : Inventory
         }
     }
     
-
     // CmdUseItem /////////////////////////////////////////////////////////////
     /// -><summary> 判断道具是否可用和使用道具的方法。</summary>
     public void CmdUseItem(int index)
@@ -161,7 +160,7 @@ public class PlayerInventory : Inventory
             slots[index].item.data is UsableItem usable)
         {
             Item item = slots[index].item;
-            usable.Use(player, index);
+            usable.Use(player, index,item.itemValue);
         }
     }
 

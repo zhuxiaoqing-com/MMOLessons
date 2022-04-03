@@ -52,7 +52,10 @@ namespace MMOGame
         public int Mana {get;set;}
 
         // 装备
-        public EquipInfo[] Equipments {get; set; }
+        public ItemInfo[] Equipments {get; set; }
+
+        // 背包
+        public InventoryInfo Inventory {get; set; }
 
     }
 }

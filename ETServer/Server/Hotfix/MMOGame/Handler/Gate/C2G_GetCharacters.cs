@@ -23,7 +23,10 @@ namespace MMOGame
             List<CharacterInfo> characters = await db.QueryJson<CharacterInfo>($"{{UserId:{user.Id}}}");
             foreach(CharacterInfo character in characters)
             {
-                response.Characters.Add(DataHelper.CharacterMsgByData(character));
+                List<InventoryInfo> inventorys = await db.QueryJson<InventoryInfo>($"{{CharaId:{character.Id}}}");
+                if(inventorys.Count>0) character.Inventory = inventorys[0];
+                
+                response.Characters.Add(DataHelper.CharacterToMessage(character));
             }
 
             Log.Info($"返回角色列表................{characters.Count}");

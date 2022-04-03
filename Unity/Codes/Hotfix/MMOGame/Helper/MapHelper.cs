@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System;
 using ET;
 using Mirror;
@@ -26,6 +27,38 @@ namespace MMOGame
             NetMgr.zoneScene.GetComponent<UnitComponent>().Remove(UnitComponent.Instance.MyUnit.Id);
         }
 
+        public static async ETTask SaveCharacterEquipment(ItemInfo[] equipments,long charaId)
+        {
+            List<ET.ItemInfo> datas = new List<ET.ItemInfo>();
+            foreach (ItemInfo itemInfo in equipments)
+			{
+				ET.ItemInfo data = MapHelper.ItemToMessage(itemInfo);
+                datas.Add(data);
+			}
+
+            SaveEquipment_M2C saveEquip = (SaveEquipment_M2C)await NetMgr.Gate.Call(
+                new SaveEquipment_C2M(){
+                    CharaId = charaId,
+                    Equipments = datas,
+                });
+        }
+
+        public static async ETTask SaveCharatcerInventory(ItemInfo[] items,long charaId)
+        {
+            List<ET.ItemInfo> datas = new List<ET.ItemInfo>();
+            foreach (ItemInfo itemInfo in items)
+			{
+				ET.ItemInfo data = MapHelper.ItemToMessage(itemInfo);
+                datas.Add(data);
+			}
+            
+            SaveInventory_M2C g2cEntmap = (SaveInventory_M2C)await NetMgr.Gate.Call(
+                new SaveInventory_C2M(){
+                    CharaId = charaId,
+                    Items = datas,
+                });
+        }
+
         public static async ETTask SendTargetMessage(uint netId)
         {
             NetMgr.Gate.Send(new SelectTarget_C2M(){
@@ -34,7 +67,13 @@ namespace MMOGame
             await ETTask.CompletedTask;
         }
 
-        public static SpriteInfo SpriteByData(ET.SpriteInfo info){
+        public static ET.ItemInfo ItemToMessage(ItemInfo info){
+            // 将类转换为结构
+            string json = JsonHelper.ToJson(info);
+            ET.ItemInfo data = JsonHelper.FromJson<ET.ItemInfo>(json);
+            return data;
+        }
+        public static SpriteInfo SpriteFromMessage(ET.SpriteInfo info){
             // 将类转换为结构
             string json = JsonHelper.ToJson(info);
             SpriteInfo sprite = JsonHelper.FromJson<SpriteInfo>(json);

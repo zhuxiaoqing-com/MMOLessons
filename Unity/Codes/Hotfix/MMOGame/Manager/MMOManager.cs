@@ -57,6 +57,16 @@ namespace Mirror
             MapHelper.Back2LobbyAsync().Coroutine();
         }
 
+        public void SaveCharacterEquipment(MMOGame.ItemInfo[] equipments,long charaId)
+        {
+            MapHelper.SaveCharacterEquipment(equipments,charaId).Coroutine();
+        }
+
+        public void SaveCharatcerInventory(MMOGame.ItemInfo[] items,long charaId)
+        {
+            MapHelper.SaveCharatcerInventory(items,charaId).Coroutine();;
+        }
+
         public void RpcSendTargetToServer(uint netId){
             MapHelper.SendTargetMessage(netId).Coroutine();
         }

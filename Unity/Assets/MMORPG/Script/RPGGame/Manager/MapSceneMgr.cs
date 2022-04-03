@@ -41,9 +41,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     // 创建赋值网络数据的角色对象
     public GameObject CreateNetPlayer(MMOGame.CharacterInfo chara,long unitId,uint netId){
         // 加载网络属性
-        GameObject go = NetData.LoadNetPlayer(chara);
-        // Player prefab = playerClasses.Find(p => p.ClassName == chara.Class);
-        // GameObject go = RPGManager.Instance.GetItem(FactoryType.GameObject,chara.Name,prefab.gameObject);
+        GameObject go = NetData.LoadNetPlayer(chara,true);
 
         go.GetComponent<NetworkIdentity>().OnSpawned(netId);
         // 可根据CharacterInfo设置角色各组件属性，目录数据库还没存这些数据，暂时不用
@@ -94,7 +92,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
             player.target = null;
         }
     }
-    
+
     public void RPGStartMove(GameObject go,Move move){
         
     }

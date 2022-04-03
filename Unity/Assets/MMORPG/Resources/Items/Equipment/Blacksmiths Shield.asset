@@ -23,7 +23,7 @@ MonoBehaviour:
   sellable: 1
   tradable: 1
   destroyable: 1
-  toolTip: "<b><color=#DDF0ED>{ItemName}</color></b>\n<color=#add8e6ff>\u666E\u901A\u7684\u9632\u5FA1\u88C5\u5907</color>
+  toolTip: "<b><color=#DDF0ED>{ITEMNAME}</color></b>\n<color=#add8e6ff>\u666E\u901A\u7684\u9632\u5FA1\u88C5\u5907</color>
     \n\u8010\u529B\uFF1A{ENDURANCE} \n\u529B\u91CF\uFF1A{STRENGTH} \n\u9632\u5FA1\uFF1A{DEFENSEBONUS}
     \n\u751F\u547D\uFF1A{HEALTHBONUS} \n\u95EA\u907F\uFF1A{BLOCKCHANCEBONUS} \n\nRequired
     Level: {MINLEVEL}\n\u6570\u91CF: {AMOUNT}\nbuy: {BUYPRICE} Gold\n<i>Sell: {SELLPRICE}
@@ -34,28 +34,3 @@ MonoBehaviour:
   _cooldownCategory: 
   category: Offhand
   modelPrefab: {fileID: 0}
-  endurance: 12
-  intellect: 0
-  strength: 5
-  agility: 0
-  spirit: 0
-  physical: 0
-  magic: 0
-  magicCritical: 0
-  magicHitrate: 0
-  physicCritical: 0
-  physicHitrate: 0
-  dodgeChanceBonus: 0
-  blockChanceBonus: 0.01
-  healthBonus: 20
-  manaBonus: 0
-  rageBonus: 0
-  energyBonus: 0
-  dpsBonus: 0
-  attackRate: 0
-  hurtBonus: 0
-  armorBonus: 230
-  magicDefense: 0
-  physicalDefense: 0
-  healthRecovery: 0
-  manaRecovery: 0

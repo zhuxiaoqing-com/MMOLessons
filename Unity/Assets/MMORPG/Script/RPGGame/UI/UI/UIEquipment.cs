@@ -42,7 +42,7 @@ public partial class UIEquipment : MonoBehaviour
                 UIUtils.BalancePrefabs(slotPrefab.gameObject,content,exHide);
 
                 // 刷新装备界面的的装备道具
-                RefreshItem(content,player.equipment.slots,player.equipment.slotInfo,true);
+                RefreshItem(content,player.equipment.slots,player.equipment.slotInfos,true);
             }
         }
         else panel.SetActive(false);

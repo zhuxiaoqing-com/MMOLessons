@@ -2,7 +2,7 @@
     "_id" : NumberLong(102331248386751), 
     "_t" : "GlobalInfo", 
     "Type" : "SkeletonWarriorEquip", 
-    "Equipments" : [
+    "Items" : [
         {
             "ItemId" : NumberInt(20006), 
             "CatType" : "Head", 
@@ -89,7 +89,7 @@
     "_id" : NumberLong(102331248386752), 
     "_t" : "GlobalInfo", 
     "Type" : "GoblinArcherEquip", 
-    "Equipments" : [
+    "Items" : [
         {
             "ItemId" : NumberInt(20006), 
             "CatType" : "Head", 
@@ -176,7 +176,7 @@
     "_id" : NumberLong(102331248386753), 
     "_t" : "GlobalInfo", 
     "Type" : "MageEquip", 
-    "Equipments" : [
+    "Items" : [
         {
             "ItemId" : NumberInt(20006), 
             "CatType" : "Head", 
@@ -246,6 +246,42 @@
             "Intellect" : NumberInt(20), 
             "Agility" : NumberInt(0), 
             "Amount" : NumberInt(1)
+        }
+    ]
+}
+{ 
+    "_id" : NumberLong(102771248386751), 
+    "_t" : "GlobalInfo", 
+    "Type" : "SkeletonWarriorInventory", 
+    "Items" : [
+        {
+            "ItemId" : NumberInt(12001), 
+            "ItemType" : "Potion", 
+            "Name" : "初级经验药水", 
+            "Experience" : NumberInt(10), 
+            "Amount" : NumberInt(30)
+        }, 
+        {
+            "ItemId" : NumberInt(12002), 
+            "ItemType" : "Potion", 
+            "Name" : "初级治疗药水", 
+            "Health" : NumberInt(20), 
+            "Amount" : NumberInt(15)
+        }, 
+        {
+            "ItemId" : NumberInt(12004), 
+            "ItemType" : "Potion", 
+            "Name" : "初级法力药水", 
+            "Mana" : NumberInt(20), 
+            "Amount" : NumberInt(10)
+        }, 
+        {
+            "ItemId" : NumberInt(12005), 
+            "ItemType" : "Potion", 
+            "Name" : "初级活力药水", 
+            "Health" : NumberInt(20), 
+            "Mana" : NumberInt(20), 
+            "Amount" : NumberInt(6)
         }
     ]
 }

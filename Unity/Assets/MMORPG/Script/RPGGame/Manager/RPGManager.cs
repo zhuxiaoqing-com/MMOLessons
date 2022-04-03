@@ -112,6 +112,9 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         cameraMMO.enabled = false;
         cameraMMO.target = null;
         if(localPlayer!=null) Destroy(localPlayer);
+        
+        // 移除角色在场景中的同步单例
+        Destroy(GameObject.Find("Global").GetComponent<NetworkScene>());
     }
 
     public void FindUnitPrefabs(GameObject[] unitPrefabs)

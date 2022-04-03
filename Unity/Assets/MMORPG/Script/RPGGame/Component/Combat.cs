@@ -54,7 +54,7 @@ public class Combat :  NetworkBehaviour
         {
             int bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetAgilityBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.Agility);
             return bonus;
         }
     }
@@ -65,7 +65,7 @@ public class Combat :  NetworkBehaviour
         {
             int bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetStrengthBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.Strength);
             return bonus;
         }
     }
@@ -76,7 +76,7 @@ public class Combat :  NetworkBehaviour
         {
             int bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetSpiritBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.Spirit);
             return bonus;
         }
     }
@@ -87,7 +87,7 @@ public class Combat :  NetworkBehaviour
         {
             int bonus = 0;
             foreach (IAbility bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetIntellectBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.Intellect);
             return bonus;
         }
     }
@@ -114,7 +114,7 @@ public class Combat :  NetworkBehaviour
         {
             float bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetDpsBonus();
+                bonus += bonusComponent.GetFloatBonus(ItemValueType.dps);
             return bonus;
         }
     }
@@ -125,7 +125,7 @@ public class Combat :  NetworkBehaviour
         {
             float bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetAttackRateBonus();
+                bonus += bonusComponent.GetFloatBonus(ItemValueType.attackRate);
             return bonus;
         }
     }
@@ -136,7 +136,7 @@ public class Combat :  NetworkBehaviour
         {
             int bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetDamageBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.damage);
             return  bonus;
         }
     }
@@ -147,7 +147,7 @@ public class Combat :  NetworkBehaviour
         {
             int bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetPhysicalBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.physical);
             return bonus + strength / 6 + agility / 12 ;
         }
     }
@@ -158,7 +158,7 @@ public class Combat :  NetworkBehaviour
         {
             int bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetMagicBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.magic);
             return bonus + (int)spirit/4;
         }
     }
@@ -174,7 +174,7 @@ public class Combat :  NetworkBehaviour
         {
             int bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetArmorBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.armor);
             return baseArmor.Get(level.current) + bonus + agility * 2;
         }
     }
@@ -184,7 +184,7 @@ public class Combat :  NetworkBehaviour
         {
             int bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetPhysicalDefenseBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.physicalDefense);
             return bonus;
         }
     }
@@ -195,7 +195,7 @@ public class Combat :  NetworkBehaviour
         {
             int bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetMagicDefenseBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.magicDefense);
             return bonus;
         }
     }
@@ -206,7 +206,7 @@ public class Combat :  NetworkBehaviour
         {
             float bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetBlockBonus();
+                bonus += bonusComponent.GetFloatBonus(ItemValueType.blockChance);
             return bonus;
         }
     }
@@ -217,7 +217,7 @@ public class Combat :  NetworkBehaviour
         {
             float bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetDodgeBonus();
+                bonus += bonusComponent.GetFloatBonus(ItemValueType.dodgeChance);
             return baseDodge.Get(level.current) + bonus + (float)agility/20*0.01f;
         }
     }
@@ -233,7 +233,7 @@ public class Combat :  NetworkBehaviour
         {
             float bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetMagicHitrateBonus();
+                bonus += bonusComponent.GetFloatBonus(ItemValueType.magicHitrate);
             return bonus;
         }
     }
@@ -244,7 +244,7 @@ public class Combat :  NetworkBehaviour
         {
             float bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetPhysicHitrateBonus();
+                bonus += bonusComponent.GetFloatBonus(ItemValueType.physicHitrate);
             return bonus;
         }
     }
@@ -260,7 +260,7 @@ public class Combat :  NetworkBehaviour
         {
             float bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetMagicCriticalBonus();
+                bonus += bonusComponent.GetFloatBonus(ItemValueType.magicCritical);
             return  bonus + (float)intellect/42f;
         }
     }
@@ -271,7 +271,7 @@ public class Combat :  NetworkBehaviour
         {
             float bonus = 0;
             foreach (ICombat bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetPhysicCriticalBonus();
+                bonus += bonusComponent.GetFloatBonus(ItemValueType.physicCritical);
             return  bonus + (float)agility/35f;
         }
     }

@@ -40,7 +40,7 @@ namespace MMOGame
             }
 
             //新建角色数据 
-            CharacterInfo character = DataFactory.CreateWithId<CharacterInfo>(request.Name);
+            CharacterInfo character = DataFactory.CreateWithId<CharacterInfo>();
             character.UserId = userInfo.Id;
             character.Id = character.Id;
             character.Zone = zone;
@@ -58,13 +58,18 @@ namespace MMOGame
 
             //新角色默认装备
             List<GlobalInfo> equipInfo = await db.QueryJson<GlobalInfo>($"{{Type:'{request.Class}Equip'}}");
-            foreach(GlobalInfo row in equipInfo)
-            {
-                character.Equipments = Serializer.DeepClone(row.Equipments);
-                
-                //构建同样的返回数据,减少前端再查询一次此角色数据
-                response.Character = DataHelper.CharacterMsgByData(character);
-            }
+            character.Equipments = Serializer.DeepClone(equipInfo[0].Items);
+            
+            //构建同样的返回数据,减少前端再查询一次此角色数据
+            // response.Character = DataHelper.CharacterMsgByData(character);
+            
+
+            //新角色默认背包
+            List<GlobalInfo> inventoryInfo = await db.QueryJson<GlobalInfo>($"{{Type:'{request.Class}Inventory'}}");
+            InventoryInfo inventory = DataFactory.CreateWithId<InventoryInfo>(character.Id);
+            inventory.Gold = 100;
+            inventory.Items = Serializer.DeepClone(inventoryInfo[0].Items);
+            inventory.SlotNum = 50;
 
             // 更新用户数据,最近一次在玩角色，所在区所
             userInfo.LastZone = zone;
@@ -73,6 +78,7 @@ namespace MMOGame
             //存储数据
             await db.Save(character);
             await db.Save(userInfo);
+            await db.Save(inventory);
 
             reply();
             await ETTask.CompletedTask;

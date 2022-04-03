@@ -23,7 +23,7 @@ MonoBehaviour:
   sellable: 1
   tradable: 1
   destroyable: 1
-  toolTip: "<b><color=#228fbd>{ItemName}</color></b>\n<color=#00ffffff>Blacksmith\u7684\u5E38\u89C4\u6B66\u5668</color>
+  toolTip: "<b><color=#228fbd>{ITEMNAME}</color></b>\n<color=#00ffffff>Blacksmith\u7684\u5E38\u89C4\u6B66\u5668</color>
     \n\n\u529B\u91CF\uFF1A{STRENGTH} \n\u7269\u7406\u653B\u51FB\uFF1A{PHYSICAL} \n<color=#00ff00ff>\u654F\u6377:
     +{AGILITY}</color> \n<color=#00ff00ff>\u547D\u4E2D: +{HIT}%</color> \n\nRequired
     Level: {MINLEVEL}\n\u6570\u91CF: {AMOUNT}\nbuy: {BUYPRICE} Gold\n<i>Sell: {SELLPRICE}
@@ -34,29 +34,4 @@ MonoBehaviour:
   _cooldownCategory: 
   category: Weapon
   modelPrefab: {fileID: 0}
-  endurance: 5
-  intellect: 0
-  strength: 12
-  agility: 7
-  spirit: 6
-  physical: 9
-  magic: 0
-  magicCritical: 0
-  magicHitrate: 0
-  physicCritical: 0.01
-  physicHitrate: 0.02
-  dodgeChanceBonus: 0
-  blockChanceBonus: 0
-  healthBonus: 0
-  manaBonus: 0
-  rageBonus: 0
-  energyBonus: 0
-  dpsBonus: 56.2
-  attackRate: 1.9
-  hurtBonus: 15
-  armorBonus: 0
-  magicDefense: 0
-  physicalDefense: 0
-  healthRecovery: 0
-  manaRecovery: 0
   requiredAmmo: {fileID: 0}

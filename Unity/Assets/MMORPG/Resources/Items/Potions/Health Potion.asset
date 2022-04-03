@@ -23,36 +23,10 @@ MonoBehaviour:
   sellable: 1
   tradable: 0
   destroyable: 1
-  toolTip: '<b>{ItemName}</b>
-
-    Restores some Health.
-
-
-    Restores {USAGEHEALTH}
-    Health on use.
-
-    Destroyable: {DESTROYABLE}
-
-    Sellable: {SELLABLE}
-
-    Tradable:
-    {TRADABLE}
-
-    Required Level: {MINLEVEL}
-
-
-    Amount: {AMOUNT}
-
-    Price:
-    {BUYPRICE} Gold
-
-    <i>Sells for: {SELLPRICE} Gold</i>'
+  toolTip: "<b>{ITEMNAME}</b>\nRestores some Health.\n\n<color=#00ff00ff>\u4F7F\u7528\u540E\u6062\u590D
+    {Health} \u70B9\u751F\u547D</color> \n\nRequired Level: {MINLEVEL}\n\nAmount:
+    {AMOUNT}\nPrice: {BUYPRICE} Gold\n<i>Sells for: {SELLPRICE} Gold</i>"
   image: {fileID: 21300000, guid: 07a54f0fd6b6f4f2bb63a7f654dbfeb5, type: 3}
   minLevel: 1
   cooldown: 10
   _cooldownCategory: 
-  usageHealth: 20
-  usageMana: 0
-  usageRage: 0
-  usageEnergy: 0
-  usageExperience: 0

@@ -12,7 +12,7 @@ public class Energy : BaseAbility
             int bonus = 0;
             int baseThisLevel = baseOnLevel? baseAbility.Get(level.current):baseAbility.Get();
             foreach (IAbility bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetEnergyBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.Energy);
             return baseThisLevel + bonus;
         }
     }
@@ -23,7 +23,7 @@ public class Energy : BaseAbility
         {
             int bonus = 0;
             foreach (IAbility bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetEnergyRecoveryBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.energyRecovery);
             if(reduce) return -baseRecovery + bonus;
             else return baseRecovery + bonus;
         }

@@ -4,12 +4,16 @@ namespace MMOGame
 {
 	public static class NetData
 	{
-        public static void LoadEquipment(Player player,CharacterInfo chara){
-        
+        public static void LoadEquipment(Player player,CharacterInfo chara)
+        {
             PlayerEquipment playerEquipment = player.equipment;
-            EquipInfo[] equipDatas = chara.Equipments;
+            playerEquipment.LoadPlayerEquipDatas(chara.Equipments);
+        }
 
-            playerEquipment.LoadPlayerEquipDatas(equipDatas);
+        public static void LoadInventory(Player player,CharacterInfo chara)
+        {
+            PlayerInventory playerInventory = player.inventory;
+            playerInventory.LoadPlayerInventory(chara.Inventory.Items);
         }
         
         public static void LoadNetPlayer(CharacterInfo row, GameObject go,bool more = false)
@@ -50,7 +54,7 @@ namespace MMOGame
 
             // 如果是非预览，加载更多组件数据
             if(more){
-                //LoadInventory(player,row);
+                LoadInventory(player,row);
                 //LoadSkills(player,row);
                 //LoadBusf(player,row);
                 // ...

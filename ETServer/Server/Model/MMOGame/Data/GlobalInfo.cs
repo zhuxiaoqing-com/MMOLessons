@@ -7,6 +7,6 @@ namespace MMOGame
         public string Type { get; set; }
 
         // item
-        public EquipInfo[] Equipments { get; set; }
+        public ItemInfo[] Items { get; set; }
     }
 }

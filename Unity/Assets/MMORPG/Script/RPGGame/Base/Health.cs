@@ -15,7 +15,7 @@ public class Health : BaseAbility
             int bonus = 0;
             int baseThisLevel =  baseOnLevel? baseAbility.Get(level.current):baseAbility.Get();
             foreach (IAbility bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetHealthBonus(baseThisLevel);
+                bonus += bonusComponent.GetIntBonus(ItemValueType.Health);
             return baseThisLevel + bonus + endurance*perHealth;
         }
     }
@@ -27,7 +27,7 @@ public class Health : BaseAbility
         {
             int bonus = 0;
             foreach (IAbility bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetEnduranceBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.Endurance);
             return bonus;
         }
     }
@@ -37,7 +37,7 @@ public class Health : BaseAbility
         {
             int bonus = 0;
             foreach (IAbility bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetHealthRecoveryBonus();
+                bonus += bonusComponent.GetIntBonus(ItemValueType.healthRecovery);
             if(reduce) return -baseRecovery + bonus;
             else return baseRecovery + bonus;
         }

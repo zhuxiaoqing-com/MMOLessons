@@ -26,7 +26,7 @@ public abstract class UsableItem : ScriptableItem
     }
 
     // from 0 在背包中使用，1 在装备界面使用，2 在动作条使用
-    public virtual void Use(Player player, int index,int from=0)
+    public virtual void Use(Player player, int index,ItemValue itemValue,int from=0)
     {
         if (cooldown > 0)
             player.SetItemCooldown(cooldownCategory, cooldown);

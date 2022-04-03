@@ -21,6 +21,8 @@ public partial struct Item
     public int durability;
     public bool equiped;
 
+    public ItemValue itemValue;
+
     /// <summary>
     /// Item结构体构造方法
     /// </summary>
@@ -29,6 +31,7 @@ public partial struct Item
         id = data.itemId;
         durability = data.maxDurability;
         equiped = false;
+        itemValue = new ItemValue();
     }
 
     /// <summary>
@@ -73,12 +76,49 @@ public partial struct Item
     public string ToolTip()
     {
         // 执行ScriptableItem资源对象的ToolTip()方法
-        StringBuilder tip = new StringBuilder(data.ToolTip());
+        StringBuilder tip = new StringBuilder(ToolTipFromeValue());
 
         // 只有当物品具有耐久性时才显示耐久性
         if (maxDurability > 0)
             tip.Replace("{DURABILITY}", (DurabilityPercent() * 100).ToString("F0"));
 
+        return tip.ToString();
+    }
+
+    public string ToolTipFromeValue()
+    {
+        // 每种道具需要的属性都不一样，所以在data.toolTip定义的基础上替换需要的属性值
+        StringBuilder tip = new StringBuilder(data.toolTip);
+        tip.Replace("{ITEMNAME}", data.itemName);
+        tip.Replace("{ENDURANCE}", itemValue.Endurance.ToString());
+        tip.Replace("{INTELECT}", itemValue.Intellect.ToString());
+        tip.Replace("{Strength}", itemValue.Strength.ToString());
+        tip.Replace("{Agility}", itemValue.Agility.ToString());
+        tip.Replace("{SPIRIT}", itemValue.Spirit.ToString());
+
+        tip.Replace("{STRENGTH}", itemValue.Strength.ToString());
+        tip.Replace("{PHYSICAL}", itemValue.physical.ToString());
+        tip.Replace("{MAGIC}", itemValue.magic.ToString());
+        
+        tip.Replace("{AGILITY}", itemValue.Agility.ToString());
+        tip.Replace("{MAGICCRITICAL}", itemValue.magicCritical.ToString("F1"));
+        tip.Replace("{PHYSICCRITICAL}", itemValue.physicCritical.ToString("F1"));
+        tip.Replace("{MAGICHITRATE}", itemValue.magicHitrate.ToString("F1"));
+        tip.Replace("{PHYSICHITRATE}", itemValue.physicHitrate.ToString("F1"));
+
+        tip.Replace("{DAMAGE}", itemValue.damage.ToString());
+        tip.Replace("{ARMOR}", itemValue.armor.ToString());
+        tip.Replace("{DEMAGIC}", itemValue.magicDefense.ToString());
+        tip.Replace("{DEPHYSICAL}", itemValue.physicalDefense.ToString());
+        tip.Replace("{DODGEBONUS}", itemValue.dodgeChance.ToString());
+        tip.Replace("{BLOCKCHANCE}", itemValue.blockChance.ToString("F1"));
+
+        tip.Replace("{Health}", itemValue.Health.ToString());
+        tip.Replace("{Mana}", itemValue.Mana.ToString());
+        tip.Replace("{Rage}", itemValue.Rage.ToString());
+        tip.Replace("{Energy}", itemValue.Energy.ToString());
+        tip.Replace("{Experience}", itemValue.Experience.ToString());
+        
         return tip.ToString();
     }
 }

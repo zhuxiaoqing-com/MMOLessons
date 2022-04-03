@@ -8,7 +8,7 @@ using System.Collections.Generic;
 
 /// 用于实体对象的技能组件基础类,其它类似的还有:</summary>
 [DisallowMultipleComponent]
-public abstract class SkillComponent : MonoBehaviour, IAbility, ICombat
+public abstract class SkillComponent : MonoBehaviour, ICombat
 {
     [Header("Components")]
     [HideInInspector]public Entity entity;
@@ -80,178 +80,15 @@ public abstract class SkillComponent : MonoBehaviour, IAbility, ICombat
         CleanupBuffs();
     }
 
-    /**************************************************************************
-    * 获取技能提升生命，蓝，能量，怒气的自动回复属性                              *
-    *=========================================================================*/
-    public int GetHealthRecoveryBonus() 
+    public int GetIntBonus(ItemValueType type)
     {
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("healthRecovery");
-    }
-    public int GetManaRecoveryBonus() 
-    {
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("manaRecovery");
-    }
-    public int GetRageRecoveryBonus() 
-    {
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("rageRecovery");
-    }
-    public int GetEnergyRecoveryBonus() 
-    {
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("energyRecovery");
+        return GetBuffIntBonus(type.ToString());
     }
 
-    /***************************************************************************
-    * 获取技能基本能力属性的接口方法                                                *
-    *=========================================================================*/
-    public int GetHealthBonus(int baseHealth)
+    public float GetFloatBonus(ItemValueType type)
     {
-        int bonus = 0;
-        return bonus += GetBuffIntBonus("healthBonus");;
+        return GetBuffFloatBonus(type.ToString());
     }
-    public int GetManaBonus(int baseMana)
-    {
-        int bonus = 0;
-        return bonus += GetBuffIntBonus("manaBonus");
-    }
-    public int GetEnduranceBonus(){
-        int bonus = 0;
-        return bonus += GetBuffIntBonus("endurance");
-    }
-    public int GetIntellectBonus(){
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("intellect");
-    }
-    public int GetRageBonus()
-    {
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("rageBonus");
-    }
-    public int GetEnergyBonus()
-    {
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("energyBonus");
-    }
-
-    /***************************************************************************
-    * 获取装备攻防相关基础属性的接口方法                                             *
-    *=========================================================================*/
-    public int GetAgilityBonus(){
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("agility");
-    }
-    public int GetStrengthBonus(){
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("strength");
-    }
-    public int GetSpiritBonus(){
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("spirit");
-    }
-
-    /***************************************************************************
-    * 获取装备伤害属性的接口方法                                                   *
-    *=========================================================================*/
-    /// <summary>秒伤,从武器装备获得的dps值</summary>
-    public float GetDpsBonus()
-    {
-        float bonus = 0;
-        return bonus+=GetBuffFloatBonus("dpsBonus");
-    }
-    /// <summary>从武器装备获得的攻速值</summary>
-    public float GetAttackRateBonus()
-    {
-        float bonus = 0;
-        return bonus+=GetBuffFloatBonus("attackRate");
-    }
-    /// <summary>武器伤害值,当有些技能可以产生武器伤害时可以调用</summary>
-    public int GetDamageBonus()
-    {
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("damageBonus");
-    }
-    public int GetMagicBonus()
-    {
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("magic");
-    }
-    /// 除从秒伤得来的物理伤害外，额外产生的的物理伤害加成</summary>
-    public int GetPhysicalBonus()
-    {
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("physical");
-    }
-
-    /***************************************************************************
-    * 获取装备防御属性的接口方法                                                   *
-    *=========================================================================*/
-    /// <summary> 获得装备防御护甲属性值 </summary>
-    public int GetArmorBonus()
-    {
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("armorBonus");
-    }
-    /// <summary> 获得装备的法术抗性值 </summary>
-    public int GetMagicDefenseBonus()
-    {
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("magicDefense");
-    }
-     /// <summary> 获得装备的物理抗性值 </summary>
-    public int GetPhysicalDefenseBonus()
-    {
-        int bonus = 0;
-        return bonus+=GetBuffIntBonus("physicalDefense");
-    }
-    /// <summary> 获得装备的闪避机率 </summary>
-    public float GetDodgeBonus(){
-        float bonus = 0;
-        return bonus+=GetBuffFloatBonus("dodgeChanceBonus");
-    }
-    /// <summary> 获得装备的抵抗伤害比率 </summary>
-    public float GetBlockBonus()
-    {
-        float bonus = 0;
-        return bonus+=GetBuffFloatBonus("blockChanceBonus");
-    }
-
-
-    /***************************************************************************
-    * 获取装备命中属性的接口方法                                                   *
-    *=========================================================================*/
-    /// <summary> 获得装备的法术命中 </summary>
-    public float GetMagicHitrateBonus()
-    {
-        float bonus = 0;
-        return bonus+=GetBuffFloatBonus("magicHitrate");
-    }
-    /// <summary> 获得装备的物理命中 </summary>
-    public float GetPhysicHitrateBonus()
-    {
-        float bonus = 0;
-        return bonus+=GetBuffFloatBonus("physicHitrate");
-    }
-
-
-    /***************************************************************************
-    * 获取装备暴击属性的接口方法                                                   *
-    *=========================================================================*/
-    /// <summary> 获得装备的法术暴击 </summary>
-    public float GetMagicCriticalBonus()
-    {
-        float bonus = 0;
-        return bonus+=GetBuffFloatBonus("magicCritical");
-    }
-    /// <summary> 获得装备的物理暴击 </summary>
-    public float GetPhysicCriticalBonus()
-    {
-        float bonus = 0;
-        return bonus+=GetBuffFloatBonus("physicCritical");
-    }
-
 
     private int GetBuffIntBonus(string name){
         int buffBonus = 0;

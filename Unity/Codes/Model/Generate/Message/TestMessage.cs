@@ -3,46 +3,6 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
-	[ResponseType(nameof(ExitMap_M2C))]
-	[Message(TestOpcode.ExitMap_C2M)]
-	[ProtoContract]
-	public partial class ExitMap_C2M: Object, IActorLocationRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-	}
-
-	[Message(TestOpcode.ExitMap_M2C)]
-	[ProtoContract]
-	public partial class ExitMap_M2C: Object, IActorLocationResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-	}
-
-	[Message(TestOpcode.ExitMap_M2G)]
-	[ProtoContract]
-	public partial class ExitMap_M2G: Object, IActorMessage
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-	}
-
 	[ResponseType(nameof(TestMessage_S2C))]
 	[Message(TestOpcode.TestMessage_C2S)]
 	[ProtoContract]
@@ -130,249 +90,28 @@ namespace ET
 
 	}
 
-	[ResponseType(nameof(LoginGate_G2C))]
-	[Message(TestOpcode.LoginGate_C2G)]
+	[ResponseType(nameof(SaveEquipment_M2C))]
+	[Message(TestOpcode.SaveEquipment_C2M)]
 	[ProtoContract]
-	public partial class LoginGate_C2G: Object, IRequest
+	public partial class SaveEquipment_C2M: Object, IActorLocationRequest
 	{
 		[ProtoMember(90)]
 		public int RpcId { get; set; }
+
+		[ProtoMember(93)]
+		public long ActorId { get; set; }
 
 		[ProtoMember(1)]
-		public long Key { get; set; }
-
-	}
-
-	[Message(TestOpcode.LoginGate_G2C)]
-	[ProtoContract]
-	public partial class LoginGate_G2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-		[ProtoMember(1)]
-		public long UserId { get; set; }
-
-	}
-
-	[ResponseType(nameof(Login_R2C))]
-	[Message(TestOpcode.Login_C2R)]
-	[ProtoContract]
-	public partial class Login_C2R: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public string Account { get; set; }
-
-		[ProtoMember(2)]
-		public string Password { get; set; }
-
-	}
-
-	[Message(TestOpcode.Login_R2C)]
-	[ProtoContract]
-	public partial class Login_R2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-		[ProtoMember(1)]
-		public string Address { get; set; }
-
-		[ProtoMember(2)]
-		public long Key { get; set; }
-
-		[ProtoMember(3)]
-		public string GateApp { get; set; }
-
-	}
-
-	[Message(TestOpcode.Logout_C2G)]
-	[ProtoContract]
-	public partial class Logout_C2G: Object, IMessage
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public long UserId { get; set; }
-
-	}
-
-	[Message(TestOpcode.KickOutPlayer_R2C)]
-	[ProtoContract]
-	public partial class KickOutPlayer_R2C: Object, IMessage
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-	}
-
-	[ResponseType(nameof(Register_R2C))]
-	[Message(TestOpcode.Register_C2R)]
-	[ProtoContract]
-	public partial class Register_C2R: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public string Account { get; set; }
-
-		[ProtoMember(2)]
-		public string Password { get; set; }
-
-		[ProtoMember(3)]
-		public int Partition { get; set; }
-
-	}
-
-	[Message(TestOpcode.Register_R2C)]
-	[ProtoContract]
-	public partial class Register_R2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-	}
-
-	[ResponseType(nameof(GetGamerInfo_G2C))]
-	[Message(TestOpcode.GetGamerInfo_C2G)]
-	[ProtoContract]
-	public partial class GetGamerInfo_C2G: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-	}
-
-	[Message(TestOpcode.GetGamerInfo_G2C)]
-	[ProtoContract]
-	public partial class GetGamerInfo_G2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-		[ProtoMember(1)]
-		public string UserName { get; set; }
-
-		[ProtoMember(2)]
-		public long Phone { get; set; }
-
-		[ProtoMember(3)]
-		public string Email { get; set; }
-
-		[ProtoMember(4)]
-		public string Sex { get; set; }
-
-		[ProtoMember(5)]
-		public string Title { get; set; }
-
-	}
-
-	[ResponseType(nameof(SetGamerInfo_G2C))]
-	[Message(TestOpcode.SetGamerInfo_C2G)]
-	[ProtoContract]
-	public partial class SetGamerInfo_C2G: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public long Phone { get; set; }
-
-		[ProtoMember(2)]
-		public string Email { get; set; }
-
-		[ProtoMember(3)]
-		public string Sex { get; set; }
-
-		[ProtoMember(4)]
-		public string Title { get; set; }
-
-	}
-
-	[Message(TestOpcode.SetGamerInfo_G2C)]
-	[ProtoContract]
-	public partial class SetGamerInfo_G2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-		[ProtoMember(1)]
-		public long Phone { get; set; }
-
-		[ProtoMember(2)]
-		public string Email { get; set; }
-
-		[ProtoMember(3)]
-		public string Sex { get; set; }
-
-		[ProtoMember(4)]
-		public string Title { get; set; }
-
-	}
-
-	[ResponseType(nameof(EnterMap_G2C))]
-	[Message(TestOpcode.EnterMap_C2G)]
-	[ProtoContract]
-	public partial class EnterMap_C2G: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public long UserId { get; set; }
-
-		[ProtoMember(2)]
 		public long CharaId { get; set; }
 
-		[ProtoMember(3)]
-		public int MapId { get; set; }
+		[ProtoMember(2)]
+		public List<ItemInfo> Equipments = new List<ItemInfo>();
 
 	}
 
-	[Message(TestOpcode.EnterMap_G2C)]
+	[Message(TestOpcode.SaveEquipment_M2C)]
 	[ProtoContract]
-	public partial class EnterMap_G2C: Object, IResponse
+	public partial class SaveEquipment_M2C: Object, IActorLocationResponse
 	{
 		[ProtoMember(90)]
 		public int RpcId { get; set; }
@@ -383,96 +122,30 @@ namespace ET
 		[ProtoMember(92)]
 		public string Message { get; set; }
 
+	}
+
+	[ResponseType(nameof(SaveInventory_M2C))]
+	[Message(TestOpcode.SaveInventory_C2M)]
+	[ProtoContract]
+	public partial class SaveInventory_C2M: Object, IActorLocationRequest
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(93)]
+		public long ActorId { get; set; }
+
 		[ProtoMember(1)]
-		public long UnitId { get; set; }
+		public long CharaId { get; set; }
 
 		[ProtoMember(2)]
-		public int MapId { get; set; }
+		public List<ItemInfo> Items = new List<ItemInfo>();
 
 	}
 
-	[Message(TestOpcode.CreateUnits_M2C)]
+	[Message(TestOpcode.SaveInventory_M2C)]
 	[ProtoContract]
-	public partial class CreateUnits_M2C: Object, IActorMessage
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(1)]
-		public List<Unit_Info> Units = new List<Unit_Info>();
-
-	}
-
-	[Message(TestOpcode.SelectTarget_C2M)]
-	[ProtoContract]
-	public partial class SelectTarget_C2M: Object, IActorLocationMessage
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(94)]
-		public long Id { get; set; }
-
-		[ProtoMember(1)]
-		public int TargetNetId { get; set; }
-
-	}
-
-	[Message(TestOpcode.SelectTarget_M2C)]
-	[ProtoContract]
-	public partial class SelectTarget_M2C: Object, IActorMessage
-	{
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(94)]
-		public long Id { get; set; }
-
-		[ProtoMember(1)]
-		public long UnitId { get; set; }
-
-		[ProtoMember(2)]
-		public int TargetNetId { get; set; }
-
-	}
-
-	[Message(TestOpcode.CreateSprites_M2C)]
-	[ProtoContract]
-	public partial class CreateSprites_M2C: Object, IActorMessage
-	{
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(94)]
-		public long Id { get; set; }
-
-		[ProtoMember(1)]
-		public List<SpriteInfo> SpriteInfos = new List<SpriteInfo>();
-
-	}
-
-	[ResponseType(nameof(GetGamerInfo_InLobby_G2C))]
-	[Message(TestOpcode.GetGamerInfo_InLobby_C2G)]
-	[ProtoContract]
-	public partial class GetGamerInfo_InLobby_C2G: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public long UserId { get; set; }
-
-	}
-
-	[Message(TestOpcode.GetGamerInfo_InLobby_G2C)]
-	[ProtoContract]
-	public partial class GetGamerInfo_InLobby_G2C: Object, IResponse
+	public partial class SaveInventory_M2C: Object, IActorLocationResponse
 	{
 		[ProtoMember(90)]
 		public int RpcId { get; set; }
@@ -483,122 +156,45 @@ namespace ET
 		[ProtoMember(92)]
 		public string Message { get; set; }
 
-		[ProtoMember(1)]
-		public string NickName { get; set; }
-
-		[ProtoMember(2)]
-		public int Wins { get; set; }
-
-		[ProtoMember(3)]
-		public int Loses { get; set; }
-
-		[ProtoMember(4)]
-		public long Money { get; set; }
-
 	}
 
-	[ResponseType(nameof(CharacterMessage_G2C))]
-	[Message(TestOpcode.CreateNewCharacter_C2G)]
 	[ProtoContract]
-	public partial class CreateNewCharacter_C2G: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
+	public enum StateInfo: ushort
+	{ IDLE = 0, RUNNING = 1, AIRBORNE = 2, SWIMMING = 3, MOUNTED = 4, MOUNTED_AIRBORNE = 5, MOUNTED_SWIMMING = 6, DEAD = 7, }
 
+	[Message(TestOpcode.Unit_Info)]
+	[ProtoContract]
+	public partial class Unit_Info: Object
+	{
 		[ProtoMember(1)]
-		public long UserId { get; set; }
+		public long UnitId { get; set; }
 
 		[ProtoMember(2)]
-		public string Class { get; set; }
+		public long UserId { get; set; }
 
 		[ProtoMember(3)]
-		public string Race { get; set; }
+		public long CharaId { get; set; }
 
 		[ProtoMember(4)]
-		public string Name { get; set; }
-
-		[ProtoMember(5)]
-		public int Index { get; set; }
-
-		[ProtoMember(6)]
-		public string Sex { get; set; }
-
-		[ProtoMember(7)]
-		public int Max { get; set; }
-
-		[ProtoMember(8)]
 		public float X { get; set; }
 
-		[ProtoMember(9)]
+		[ProtoMember(5)]
 		public float Y { get; set; }
 
-		[ProtoMember(10)]
+		[ProtoMember(6)]
 		public float Z { get; set; }
 
-		[ProtoMember(11)]
-		public string Region { get; set; }
+		[ProtoMember(7)]
+		public List<int> Ks = new List<int>();
 
-	}
+		[ProtoMember(8)]
+		public List<long> Vs = new List<long>();
 
-	[Message(TestOpcode.CharacterMessage_G2C)]
-	[ProtoContract]
-	public partial class CharacterMessage_G2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
+		[ProtoMember(9)]
+		public int ConfigId { get; set; }
 
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-		[ProtoMember(1)]
-		public CharacterInfo Character { get; set; }
-
-	}
-
-	[ResponseType(nameof(GetCharacters_G2C))]
-	[Message(TestOpcode.GetCharacters_C2G)]
-	[ProtoContract]
-	public partial class GetCharacters_C2G: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-	}
-
-	[Message(TestOpcode.GetCharacters_G2C)]
-	[ProtoContract]
-	public partial class GetCharacters_G2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-		[ProtoMember(1)]
-		public List<CharacterInfo> Characters = new List<CharacterInfo>();
-
-	}
-
-	[ResponseType(nameof(CharacterInfo))]
-	[Message(TestOpcode.GetCharacter_C2G)]
-	[ProtoContract]
-	public partial class GetCharacter_C2G: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public long UserId { get; set; }
-
-		[ProtoMember(2)]
-		public long CharaId { get; set; }
+		[ProtoMember(10)]
+		public int NetId { get; set; }
 
 	}
 
@@ -667,37 +263,85 @@ namespace ET
 		public int Mana { get; set; }
 
 		[ProtoMember(21)]
-		public List<EquipInfo> Equipments = new List<EquipInfo>();
+		public List<ItemInfo> Equipments = new List<ItemInfo>();
+
+		[ProtoMember(22)]
+		public InventoryInfo Inventory { get; set; }
 
 	}
 
-	[Message(TestOpcode.EquipInfo)]
+	[Message(TestOpcode.ItemInfo)]
 	[ProtoContract]
-	public partial class EquipInfo: Object
+	public partial class ItemInfo: Object
 	{
 		[ProtoMember(1)]
 		public int ItemId { get; set; }
 
 		[ProtoMember(2)]
-		public string CatType { get; set; }
+		public string ItemType { get; set; }
 
 		[ProtoMember(3)]
-		public string Name { get; set; }
+		public string CatType { get; set; }
 
 		[ProtoMember(4)]
-		public int Endurance { get; set; }
+		public string Name { get; set; }
 
 		[ProtoMember(5)]
-		public int Strength { get; set; }
+		public int Durability { get; set; }
 
 		[ProtoMember(6)]
-		public int Intellect { get; set; }
+		public int Amount { get; set; }
 
 		[ProtoMember(7)]
-		public int Agility { get; set; }
+		public int Index { get; set; }
 
 		[ProtoMember(8)]
-		public int Amount { get; set; }
+		public int Endurance { get; set; }
+
+		[ProtoMember(9)]
+		public int Strength { get; set; }
+
+		[ProtoMember(10)]
+		public int Intellect { get; set; }
+
+		[ProtoMember(11)]
+		public int Agility { get; set; }
+
+		[ProtoMember(12)]
+		public int Spirit { get; set; }
+
+		[ProtoMember(13)]
+		public int Health { get; set; }
+
+		[ProtoMember(14)]
+		public int Mana { get; set; }
+
+		[ProtoMember(15)]
+		public int Rage { get; set; }
+
+		[ProtoMember(16)]
+		public int Energy { get; set; }
+
+		[ProtoMember(71)]
+		public int Experience { get; set; }
+
+	}
+
+	[Message(TestOpcode.InventoryInfo)]
+	[ProtoContract]
+	public partial class InventoryInfo: Object
+	{
+		[ProtoMember(1)]
+		public long CharaId { get; set; }
+
+		[ProtoMember(2)]
+		public int Gold { get; set; }
+
+		[ProtoMember(3)]
+		public int SlotNum { get; set; }
+
+		[ProtoMember(4)]
+		public List<ItemInfo> Items = new List<ItemInfo>();
 
 	}
 

@@ -33,14 +33,14 @@ public partial class ScriptableItem : ScriptableNonAlloc
     public bool tradable;
     public bool destroyable;
 
-    [SerializeField, TextArea(1, 30)] protected string toolTip;
+    [SerializeField, TextArea(1, 30)] public string toolTip;
     public Sprite image;
 
     public virtual string ToolTip()
     {
         StringBuilder tip = new StringBuilder(toolTip);
         tip.Replace("{NAME}", name);
-        tip.Replace("{ItemName}", itemName);
+        tip.Replace("{ITEMNAME}", itemName);
         tip.Replace("{DESTROYABLE}", (destroyable ? "Yes" : "No"));
         tip.Replace("{SELLABLE}", (sellable ? "Yes" : "No"));
         tip.Replace("{TRADABLE}", (tradable ? "Yes" : "No"));

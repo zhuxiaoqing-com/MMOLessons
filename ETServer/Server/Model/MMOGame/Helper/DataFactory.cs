@@ -25,13 +25,11 @@ namespace MMOGame
             
             return data;
         }
-        public static T CreateWithId<T>(string name) where T : Data
+        public static T CreateWithId<T>(long id) where T : Data
         {
             Type type = typeof (T);
             T data = (T)Activator.CreateInstance(type);;
-            data.Id = IdGenerate.GenerateId();
-            data.Name = name;
-            
+            data.Id = id;
             return data;
         }
 

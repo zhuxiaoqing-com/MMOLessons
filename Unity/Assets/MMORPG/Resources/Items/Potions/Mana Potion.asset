@@ -23,36 +23,10 @@ MonoBehaviour:
   sellable: 1
   tradable: 0
   destroyable: 1
-  toolTip: '<b>{ItemName}</b>
-
-    Restores some Mana.
-
-
-    Restores {USAGEMANA}
-    Mana on use.
-
-    Destroyable: {DESTROYABLE}
-
-    Sellable: {SELLABLE}
-
-    Tradable:
-    {TRADABLE}
-
-    Required Level: {MINLEVEL}
-
-
-    Amount: {AMOUNT}
-
-    Price:
-    {BUYPRICE} Gold
-
-    <i>Sells for: {SELLPRICE} Gold</i>'
+  toolTip: "<b>{ITEMNAME}</b>\nRestores some Mana.\n\n<color=#00ff00ff>\u4F7F\u7528\u540E\u6062\u590D
+    {Mana} \u70B9\u84DD\u91CF</color> \n\nRequired Level: {MINLEVEL}\n\nAmount: {AMOUNT}\nPrice:
+    {BUYPRICE} Gold\n<i>Sells for: {SELLPRICE} Gold</i>"
   image: {fileID: 21300000, guid: f4fd1b453adb24a728536b2e65e973b8, type: 3}
   minLevel: 1
   cooldown: 3
   _cooldownCategory: 
-  usageHealth: 0
-  usageMana: 20
-  usageRage: 0
-  usageEnergy: 0
-  usageExperience: 0

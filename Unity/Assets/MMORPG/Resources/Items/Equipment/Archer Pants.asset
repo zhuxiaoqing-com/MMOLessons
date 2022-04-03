@@ -23,7 +23,7 @@ MonoBehaviour:
   sellable: 1
   tradable: 1
   destroyable: 1
-  toolTip: '<b>{NAME}</b>
+  toolTip: '<b>{ITEMNAME}</b>
 
 
     {DEFENSEBONUS} Defense
@@ -54,30 +54,3 @@ MonoBehaviour:
   category: Leg
   modelPrefab: {fileID: 5748473874308998701, guid: 3c8f738429b4cdc4dbb0dd06a120f329,
     type: 3}
-  endurance: 5
-  intellect: 9
-  strength: 2
-  agility: 3
-  spirit: 0
-  physical: 2
-  magic: 0
-  magicCritical: 0
-  magicHitrate: 0
-  physicCritical: 0
-  physicHitrate: 0
-  dodgeChanceBonus: 0
-  blockChanceBonus: 0
-  healthBonus: 0
-  manaBonus: 0
-  rageBonus: 0
-  energyBonus: 0
-  dpsBonus: 0
-  attackRate: 0
-  hurtBonus: 0
-  armorBonus: 0
-  magicDefense: 0
-  physicalDefense: 0
-  healthRecovery: 0
-  manaRecovery: 0
-  rageRecovery: 0
-  energyRecovery: 0

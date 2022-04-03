@@ -23,7 +23,7 @@ MonoBehaviour:
   sellable: 1
   tradable: 1
   destroyable: 1
-  toolTip: '<b>{NAME}</b>
+  toolTip: '<b>{ITEMNAME}</b>
 
     A powerful white bow.
 
@@ -61,31 +61,4 @@ MonoBehaviour:
   _cooldownCategory: 
   category: Weapon
   modelPrefab: {fileID: 158574, guid: dc4770faca127481a9e26e78f01c6dee, type: 3}
-  endurance: 5
-  intellect: 0
-  strength: 12
-  agility: 7
-  spirit: 6
-  physical: 19
-  magic: 0
-  magicCritical: 0
-  magicHitrate: 0
-  physicCritical: 0
-  physicHitrate: 0
-  dodgeChanceBonus: 0
-  blockChanceBonus: 0
-  healthBonus: 10
-  manaBonus: 20
-  rageBonus: 0
-  energyBonus: 0
-  dpsBonus: 0
-  attackRate: 0
-  hurtBonus: 5
-  armorBonus: 0
-  magicDefense: 5
-  physicalDefense: 0
-  healthRecovery: 0
-  manaRecovery: 10
-  rageRecovery: 0
-  energyRecovery: 0
   requiredAmmo: {fileID: 11400000, guid: bb8d90b5008fc0241a1983dcb132e447, type: 2}

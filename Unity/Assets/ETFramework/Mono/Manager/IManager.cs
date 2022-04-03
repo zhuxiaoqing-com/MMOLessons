@@ -36,6 +36,11 @@ namespace Mirror
         void EnterMap();
 
         void RpcQuitWorld();
+
+        void SaveCharacterEquipment(ItemInfo[] equipments,long charaId);
+
+        void SaveCharatcerInventory(ItemInfo[] items,long charaId);
+
         void RpcSendMoveToServer(Move move);
         void RpcSendSkillToServer(int skillId);
         void RpcSendTargetToServer(uint netId);

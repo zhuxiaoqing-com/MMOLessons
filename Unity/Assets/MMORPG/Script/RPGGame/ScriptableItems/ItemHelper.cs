@@ -1,101 +1,130 @@
 using MMOGame;
 public static class ItemHelper
 {
-    public static int GetEquipItemIntValue(string name,EquipmentItem item)
+    public static void UseItem(Player player,ItemValue itemValue)
+    {
+        // 一次性增加 health/mana/etc.
+        foreach(BaseAbility ability in player.abilitys){
+            switch(ability){
+                case Health health:
+                    health.current += itemValue.Health;
+                break;
+                case Mana mana:
+                    mana.current += itemValue.Mana;
+                break;
+                case Rage rage:
+                    rage.current += itemValue.Rage;
+                break;
+                case Energy energy:
+                    energy.current += itemValue.Energy;
+                break;
+            }
+        }
+
+        // 一次性经验值增加
+        player.experience.current += itemValue.Experience;
+        
+        // 创建一个时效buff技能来实现药剂使用效果
+        // ...
+    }
+    public static int GetItemIntValue(ItemValueType type,Item item)
     {
         int bonus=0;
-        switch(name){
+        switch(type){
             
-            case "healthBonus": 
-                bonus = item.healthBonus;
+            case ItemValueType.Health: 
+                bonus = item.itemValue.Health;
                 break;
-            case "manaBonus": 
-                bonus = item.manaBonus;
+            case ItemValueType.Mana: 
+                bonus = item.itemValue.Mana;
                 break;
-            case "rageBonus": 
-                bonus = item.rageBonus;
+            case ItemValueType.Rage: 
+                bonus = item.itemValue.Rage;
                 break;
-            case "energyBonus": 
-                bonus = item.energyBonus;
+            case ItemValueType.Energy: 
+                bonus = item.itemValue.Energy;
                 break;
-            case "endurance": 
-                bonus = item.endurance;
+            case ItemValueType.Experience: 
+                bonus = item.itemValue.Experience;
                 break;
-            case "intellect": 
-                bonus = item.intellect;
+            case ItemValueType.Endurance: 
+                bonus = item.itemValue.Endurance;
                 break;
-            case "strength": 
-                bonus = item.strength;
+            case ItemValueType.Intellect: 
+                bonus = item.itemValue.Intellect;
                 break;
-            case "agility": 
-                bonus = item.agility;
+            case ItemValueType.Strength: 
+                bonus = item.itemValue.Strength;
                 break;
-            case "spirit": 
-                bonus = item.spirit;
+            case ItemValueType.Agility: 
+                bonus = item.itemValue.Agility;
                 break;
-            case "physical": 
-                bonus = item.physical;
+            case ItemValueType.Spirit: 
+                bonus = item.itemValue.Spirit;
                 break;
-            case "magic": 
-                bonus = item.magic;
+            case ItemValueType.physical: 
+                bonus = item.itemValue.physical;
                 break;
-            case "armorBonu": 
-                bonus = item.armorBonus;
+            case ItemValueType.magic: 
+                bonus = item.itemValue.magic;
                 break;
-            case "damageBonus": 
-                bonus = item.damageBonus;
+            case ItemValueType.armor: 
+                bonus = item.itemValue.armor;
                 break;
-            case "magicDefense": 
-                bonus = item.magicDefense;
+            case ItemValueType.damage: 
+                bonus = item.itemValue.damage;
                 break;
-            case "physicalDefense": 
-                bonus = item.physicalDefense;
+            case ItemValueType.magicDefense: 
+                bonus = item.itemValue.magicDefense;
                 break;
-            case "healthRecovery": 
-                bonus = item.healthRecovery;
+            case ItemValueType.physicalDefense: 
+                bonus = item.itemValue.physicalDefense;
                 break;
-            case "manaRecovery": 
-                bonus = item.manaRecovery;
+            case ItemValueType.healthRecovery: 
+                bonus = item.itemValue.healthRecovery;
                 break;
-            case "rageRecovery": 
-                bonus = item.rageRecovery;
+            case ItemValueType.manaRecovery: 
+                bonus = item.itemValue.manaRecovery;
                 break;
-            case "energyRecovery": 
-                bonus = item.energyRecovery;
+            case ItemValueType.rageRecovery: 
+                bonus = item.itemValue.rageRecovery;
+                break;
+            case ItemValueType.energyRecovery: 
+                bonus = item.itemValue.energyRecovery;
                 break;
         }
 
         return bonus;
     }
 
-    public static float GetEquipItemFloatValue(string name,EquipmentItem item)
+    public static float GetItemFloatValue(ItemValueType type,Item item)
     {
         float bonus=0;
-        switch(name){
+        switch(type){
             
-            case "magicCritical": 
-                bonus = item.magicCritical;
+            case ItemValueType.magicCritical: 
+                bonus = item.itemValue.magicCritical;
                 break;
-            case "magicHitrate": 
-                bonus = item.magicHitrate;
+            case ItemValueType.magicHitrate: 
+                bonus = item.itemValue.magicHitrate;
                 break;
-            case "physicCritical": 
-                bonus = item.physicCritical;
+            case ItemValueType.physicCritical: 
+                bonus = item.itemValue.physicCritical;
                 break;
-            case "physicHitrate": 
-                bonus = item.physicHitrate;
+            case ItemValueType.physicHitrate: 
+                bonus = item.itemValue.physicHitrate;
                 break;
-            case "dodgeChanceBonus": 
-                bonus = item.dodgeChanceBonus;
+            case ItemValueType.dodgeChance: 
+                bonus = item.itemValue.dodgeChance;
                 break;
-            case "blockChanceBonus": 
-                bonus = item.blockChanceBonus;
+            case ItemValueType.blockChance: 
+                bonus = item.itemValue.blockChance;
                 break;
-            case "dpsBonus": 
-                bonus = item.dpsBonus;
+            case ItemValueType.dps: 
+                bonus = item.itemValue.dps;
                 break;
-            case "attackRate;": 
-                bonus = item.attackRate;;
+            case ItemValueType.attackRate: 
+                bonus = item.itemValue.attackRate;;
                 break;
         }
         return bonus;
@@ -152,14 +181,4 @@ public static class ItemHelper
         return datas;
     }
 
-    // 设置指定部位装备属性
-    public static void SetEquipAttribute(ItemSC itemSC,EquipInfo data){
-        EquipmentItem item = itemSC.item as EquipmentItem;
-        if (data.Endurance>0) item.endurance = data.Endurance;
-        if (data.Intellect>0) item.intellect = data.Intellect;
-        if (data.Agility>0) item.agility = data.Agility;
-        if (data.Strength>0) item.strength = data.Strength;
-        if (data.Spirit>0) item.spirit  = data.Spirit;
-        // ...
-    }
 }

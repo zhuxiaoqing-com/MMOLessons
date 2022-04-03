@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using MMOGame;
+using Mirror;
+using ET;
 [RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(PlayerInventory))]
 public class PlayerEquipment : Equipment
@@ -10,8 +12,10 @@ public class PlayerEquipment : Equipment
     [HideInInspector]public Animator animator;
     [HideInInspector]public PlayerInventory inventory;
 
+    bool loading = false;
+
     [Header("Equipment Info")]
-    public EquipSlotInfo[] slotInfo;
+    public EquipSlotInfo[] slotInfos;
 
     // [HideInInspector]public SyncListItemSlot hSlots = new SyncListItemSlot();
     // [HideInInspector]public EquipSlotInfo[] hSlotInfos = new EquipSlotInfo[3];
@@ -20,7 +24,7 @@ public class PlayerEquipment : Equipment
 
     void Awake()
     {
-        slotInfo = ItemHelper.InitEquipSlotInfo();
+        slotInfos = ItemHelper.InitEquipSlotInfo();
         player = GetComponent<Player>();
         animator = GetComponent<Animator>();
         inventory = GetComponent<PlayerInventory>();
@@ -30,30 +34,30 @@ public class PlayerEquipment : Equipment
                 skinBones[bone.name] = bone;
 
         // 装备道具测试数据
-        EquipInfo[] datas = new EquipInfo[]{
-            new EquipInfo(){
+        ItemInfo[] datas = new ItemInfo[]{
+            new ItemInfo(){
                 CatType = "Head",ItemId = 20006,Amount = 1,
                 Strength = 5,Agility = 2,Endurance = 20,Intellect = 0,Spirit = 0
             },
-            new EquipInfo(){
+            new ItemInfo(){
                 CatType = "Shoulder",ItemId = 20008,Amount = 1,
                 Strength = 5,Agility = 2,Endurance = 20,Intellect = 0,Spirit = 0
             },
-            new EquipInfo(){
+            new ItemInfo(){
                 CatType = "Chest",ItemId = 20004,Amount = 1,
                 Strength = 5,Agility = 2,Endurance = 20,Intellect = 0,Spirit = 0
             },
-            new EquipInfo(){
+            new ItemInfo(){
                 CatType = "Weapon",ItemId = 20003,Amount = 1,
                 Strength = 5,Agility = 2,Endurance = 20,Intellect = 0,Spirit = 0
             }
         };
 
-        LoadPlayerEquipDatas(datas);
+        // LoadPlayerEquipDatas(datas);
         
-        // 测试,直接设置chest装备耐久为负，观察取下或带上这个装备
-        // 角色属性面板都不会有属性变化
-        SetEquipDurability("Chest",-1);
+        // // 测试,直接设置chest装备耐久为负，观察取下或带上这个装备
+        // // 角色属性面板都不会有属性变化
+        // SetEquipDurability("Chest",-1);
     }
 
     void Start()
@@ -67,32 +71,40 @@ public class PlayerEquipment : Equipment
 
 
     // 加载角色装备
-    public void LoadPlayerEquipDatas(EquipInfo[] datas){
-        // 初始化角色装备道具
-        // 为装备界面添加空的ItemSlot或者有装备道具的ItemSlot
+    public void LoadPlayerEquipDatas(ItemInfo[] datas){
+        loading = true;
+        
         // 装备与背包之间切换的就是这个格子ItemSlot，
         // 背包里面不同位置道具的切换，也就是切换不同位置的格子ItemSlot（理解这一点很重要！！）
-        for(int k = 0; k < slotInfo.Length; ++k){
+        for(int k = 0; k < slotInfos.Length; ++k){
+            EquipSlotInfo slotInfo = player.equipment.slotInfos[k];
+            ItemInfo equipInfo = TryEquipDatas(slotInfo.CatType,datas);
+
             ItemSlot slot;
-            EquipSlotInfo info = player.equipment.slotInfo[k];
-            EquipInfo equipInfo = TryEquipDatas(info.CatType,datas);
             if(equipInfo.ItemId>0){
-                ItemSC itemSc =  CreateEquipItem(equipInfo.CatType,equipInfo.ItemId,equipInfo.Amount);
-                ItemHelper.SetEquipAttribute(itemSc,equipInfo);
-                slot = new ItemSlot(new Item(itemSc.item), itemSc.amount);
+                Item item = new Item(ScriptableItem.dict[equipInfo.ItemId]);
+
+                // 设置道具属性值
+                string json = JsonHelper.ToJson(equipInfo);
+                item.itemValue = JsonHelper.FromJson<ItemValue>(json);
+
+                slot = new ItemSlot(item, equipInfo.Amount);
             }
             else{
                 slot = new ItemSlot();
             }
+
             slot.item.equiped = true;
             player.equipment.slots.Add(slot);
         }
+
+        loading = false;
     }
 
     
-    EquipInfo TryEquipDatas(string Category,EquipInfo[] datas)
+    ItemInfo TryEquipDatas(string Category,ItemInfo[] datas)
     {
-        EquipInfo data = new EquipInfo();
+        ItemInfo data = new ItemInfo();
         for (int i = 0; i < datas.Length; ++i){
             if(datas[i].CatType==Category){
                 return data = datas[i];
@@ -129,25 +141,21 @@ public class PlayerEquipment : Equipment
         return index;
     }
 
-    // 创建指定部位ItemSC
-    public ItemSC CreateEquipItem(string type,int itemId=0,int amount=1){
-        ItemSC itemEquip = new ItemSC();
-        itemEquip.item = ScriptableItem.dict[itemId];
-        itemEquip.amount = amount;
-        itemEquip.type = type;
-        return itemEquip;
-    }
 
     // OnEquipmentChanged /////////////////////////////////////////////////////////////
     // -><summary> 角色装备变化的回调方法。 </summary>
     void OnEquipmentChanged(SyncListItemSlot.Operation op, int index, ItemSlot oldSlot, ItemSlot newSlot)
     {
+        if(loading) return;
         ScriptableItem oldItem = oldSlot.amount > 0 ? oldSlot.item.data : null;
         ScriptableItem newItem = newSlot.amount > 0 ? newSlot.item.data : null;
         if (oldItem != newItem)
         {
             // 更新装备模型
             RefreshLocation(index);
+
+            // 请求网络保存装备数据
+            NetworkScene.singleton.SaveEquipment(this);
         }
     }
 
@@ -168,7 +176,7 @@ public class PlayerEquipment : Equipment
             slots[index].item.data is UsableItem usable)
         {
             Item item = slots[index].item;
-            usable.Use(player, index,1);
+            usable.Use(player, index,item.itemValue,1);
         }
     }
 
@@ -228,13 +236,15 @@ public class PlayerEquipment : Equipment
                 temp.item.equiped = false;
                 slots[equipmentIndex] = slot;
                 inventory.slots[inventoryIndex] = temp;
-                //Debug.Log(inventory.slots[inventoryIndex].item.equiped);
+                
+                // 请求网络保存背包数据
+                NetworkScene.singleton.SaveInventory(player.inventory);
             }
         }
     }
 
     // MergeInventoryEquip //////////////////////////////////////////////////////
-    /// -><summary> 合并堆叠装备道具到装备界面格子。</summary>
+    /// -><summary> 合并堆叠背包道具到装备界面格子。</summary>
     public void MergeInventoryEquip(int inventoryIndex, int equipmentIndex)
     {
         if (inventory.InventoryOperationsAllowed() &&
@@ -281,6 +291,9 @@ public class PlayerEquipment : Equipment
                     // 更新数据容器 list
                     slots[equipmentIndex] = slotFrom;
                     inventory.slots[inventoryIndex] = slotTo;
+                    
+                    // 请求网络保存背包数据
+                    NetworkScene.singleton.SaveInventory(player.inventory);
                 }
             }
         }
@@ -290,7 +303,7 @@ public class PlayerEquipment : Equipment
     public void RefreshLocation(int index)
     {
         ItemSlot slot = slots[index];
-        EquipSlotInfo info = slotInfo[index];
+        EquipSlotInfo info = slotInfos[index];
 
         // 有效部件类别和有效位置
         if (info.CatType != "" && info.location != null)

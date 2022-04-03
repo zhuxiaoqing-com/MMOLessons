@@ -21,10 +21,13 @@ namespace MMOGame
 
             DBComponent db = NetMgr.db(session);
             List<CharacterInfo> characters = await db.QueryJson<CharacterInfo>($"{{UserId:{request.UserId},_id:{request.CharaId}}}");
-            CharacterInfo character = characters[0] as CharacterInfo;
+            List<InventoryInfo> inventorys = await db.QueryJson<InventoryInfo>($"{{CharaId:{request.CharaId}}}");
             
-            response.Character = DataHelper.CharacterMsgByData(character);
-            
+            CharacterInfo character = characters[0];
+            if(inventorys.Count>0) character.Inventory = inventorys[0];
+
+            response.Character = DataHelper.CharacterToMessage(character);
+        
             reply();
             await ETTask.CompletedTask;
         }
