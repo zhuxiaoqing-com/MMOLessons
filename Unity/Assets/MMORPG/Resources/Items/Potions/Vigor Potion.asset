@@ -23,10 +23,17 @@ MonoBehaviour:
   sellable: 1
   tradable: 0
   destroyable: 1
-  toolTip: "<b>{ITEMNAME}</b>\nRestores some Health and Mana.\n\n<color=#00ff00ff>\u4F7F\u7528\u540E\u6062\u590D
-    {Health}\u70B9\u751F\u547D</color> \n<color=#00ff00ff>\u4F7F\u7528\u540E\u6062\u590D
-    {Mana} \u70B9\u84DD\u91CF</color> \n\nRequired Level: {MINLEVEL}\n\nAmount: {AMOUNT}\nPrice:
-    {BUYPRICE} Gold\n<i>Sells for: {SELLPRICE} Gold</i>"
+  toolTip: '<b>{ITEMNAME}</b>
+    Restores some Health and Mana.
+
+    <color=#00ff00ff>使用后恢复 {Health}点生命</color> 
+    <color=#00ff00ff>使用后恢复 {Mana} 点蓝量</color> 
+
+    Required Level: {MINLEVEL}
+
+    Amount: {AMOUNT}
+    Price: {BUYPRICE} Gold
+    <i>Sells for: {SELLPRICE} Gold</i>'
   image: {fileID: 21300000, guid: b4afc0a4fe2e94f4e815a402eadc9c6c, type: 3}
   minLevel: 1
   cooldown: 3
