@@ -1,287 +1,287 @@
-{ 
-    "_id" : NumberLong(102331248386751), 
-    "_t" : "GlobalInfo", 
-    "Type" : "SkeletonWarriorEquip", 
-    "Items" : [
-        {
-            "ItemId" : NumberInt(20006), 
-            "CatType" : "Head", 
-            "Name" : "战斗头盔", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20008), 
-            "CatType" : "Shoulder", 
-            "Name" : "战士肩甲", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20004), 
-            "CatType" : "Chest", 
-            "Name" : "战士胸甲", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20009), 
-            "CatType" : "Wrist", 
-            "Name" : "战士手腕", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20007), 
-            "CatType" : "Leg", 
-            "Name" : "战士腿甲", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20005), 
-            "CatType" : "Foot", 
-            "Name" : "战士鞋子", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20003), 
-            "CatType" : "Weapon", 
-            "Name" : "月神之剑", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(12), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(7), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20008), 
-            "CatType" : "Offhand", 
-            "Name" : "史密斯之盾", 
-            "Endurance" : NumberInt(15), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }
-    ]
-}
-{ 
-    "_id" : NumberLong(102331248386752), 
-    "_t" : "GlobalInfo", 
-    "Type" : "GoblinArcherEquip", 
-    "Items" : [
-        {
-            "ItemId" : NumberInt(20006), 
-            "CatType" : "Head", 
-            "Name" : "战斗头盔", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20008), 
-            "CatType" : "Shoulder", 
-            "Name" : "战士肩甲", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20004), 
-            "CatType" : "Chest", 
-            "Name" : "战士胸甲", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20009), 
-            "CatType" : "Wrist", 
-            "Name" : "战士手腕", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20007), 
-            "CatType" : "Leg", 
-            "Name" : "战士腿甲", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20005), 
-            "CatType" : "Foot", 
-            "Name" : "战士鞋子", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(10010), 
-            "CatType" : "Weapon", 
-            "Name" : "弓箭", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(12), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(7), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(10011), 
-            "CatType" : "Ammo", 
-            "Name" : "箭矢", 
-            "Endurance" : NumberInt(15), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(50)
-        }
-    ]
-}
-{ 
-    "_id" : NumberLong(102331248386753), 
-    "_t" : "GlobalInfo", 
-    "Type" : "MageEquip", 
-    "Items" : [
-        {
-            "ItemId" : NumberInt(20006), 
-            "CatType" : "Head", 
-            "Name" : "战斗头盔", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20008), 
-            "CatType" : "Shoulder", 
-            "Name" : "战士肩甲", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20004), 
-            "CatType" : "Chest", 
-            "Name" : "战士胸甲", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20009), 
-            "CatType" : "Wrist", 
-            "Name" : "战士手腕", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20007), 
-            "CatType" : "Leg", 
-            "Name" : "战士腿甲", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(20005), 
-            "CatType" : "Foot", 
-            "Name" : "战士鞋子", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(2), 
-            "Intellect" : NumberInt(0), 
-            "Agility" : NumberInt(3), 
-            "Amount" : NumberInt(1)
-        }, 
-        {
-            "ItemId" : NumberInt(30010), 
-            "CatType" : "Weapon", 
-            "Name" : "法杖", 
-            "Endurance" : NumberInt(5), 
-            "Strength" : NumberInt(0), 
-            "Intellect" : NumberInt(20), 
-            "Agility" : NumberInt(0), 
-            "Amount" : NumberInt(1)
-        }
-    ]
-}
-{ 
-    "_id" : NumberLong(102771248386751), 
-    "_t" : "GlobalInfo", 
-    "Type" : "SkeletonWarriorInventory", 
-    "Items" : [
-        {
-            "ItemId" : NumberInt(12001), 
-            "ItemType" : "Potion", 
-            "Name" : "初级经验药水", 
-            "Experience" : NumberInt(10), 
-            "Amount" : NumberInt(30)
-        }, 
-        {
-            "ItemId" : NumberInt(12002), 
-            "ItemType" : "Potion", 
-            "Name" : "初级治疗药水", 
-            "Health" : NumberInt(20), 
-            "Amount" : NumberInt(15)
-        }, 
-        {
-            "ItemId" : NumberInt(12004), 
-            "ItemType" : "Potion", 
-            "Name" : "初级法力药水", 
-            "Mana" : NumberInt(20), 
-            "Amount" : NumberInt(10)
-        }, 
-        {
-            "ItemId" : NumberInt(12005), 
-            "ItemType" : "Potion", 
-            "Name" : "初级活力药水", 
-            "Health" : NumberInt(20), 
-            "Mana" : NumberInt(20), 
-            "Amount" : NumberInt(6)
-        }
-    ]
+{
+	"_id" : NumberLong("102771248386751"),
+	"_t" : "GlobalInfo",
+	"Type" : "SkeletonWarriorInventory",
+	"Items" : [
+		{
+			"ItemId" : 12001,
+			"ItemType" : "Potion",
+			"Name" : "初级经验药水",
+			"Experience" : 10,
+			"Amount" : 30
+		},
+		{
+			"ItemId" : 12002,
+			"ItemType" : "Potion",
+			"Name" : "初级治疗药水",
+			"Health" : 20,
+			"Amount" : 15
+		},
+		{
+			"ItemId" : 12004,
+			"ItemType" : "Potion",
+			"Name" : "初级法力药水",
+			"Mana" : 20,
+			"Amount" : 10
+		},
+		{
+			"ItemId" : 12005,
+			"ItemType" : "Potion",
+			"Name" : "初级活力药水",
+			"Health" : 20,
+			"Mana" : 20,
+			"Amount" : 6
+		}
+	]
+},
+{
+	"_id" : NumberLong("102331248386753"),
+	"_t" : "GlobalInfo",
+	"Type" : "MageEquip",
+	"Items" : [
+		{
+			"ItemId" : 20006,
+			"CatType" : "Head",
+			"Name" : "战斗头盔",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20008,
+			"CatType" : "Shoulder",
+			"Name" : "战士肩甲",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20004,
+			"CatType" : "Chest",
+			"Name" : "战士胸甲",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20009,
+			"CatType" : "Wrist",
+			"Name" : "战士手腕",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20007,
+			"CatType" : "Leg",
+			"Name" : "战士腿甲",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20005,
+			"CatType" : "Foot",
+			"Name" : "战士鞋子",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 30010,
+			"CatType" : "Weapon",
+			"Name" : "法杖",
+			"Endurance" : 5,
+			"Strength" : 0,
+			"Intellect" : 20,
+			"Agility" : 0,
+			"Amount" : 1
+		}
+	]
+},
+{
+	"_id" : NumberLong("102331248386752"),
+	"_t" : "GlobalInfo",
+	"Type" : "GoblinArcherEquip",
+	"Items" : [
+		{
+			"ItemId" : 20006,
+			"CatType" : "Head",
+			"Name" : "战斗头盔",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20008,
+			"CatType" : "Shoulder",
+			"Name" : "战士肩甲",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20004,
+			"CatType" : "Chest",
+			"Name" : "战士胸甲",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20009,
+			"CatType" : "Wrist",
+			"Name" : "战士手腕",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20007,
+			"CatType" : "Leg",
+			"Name" : "战士腿甲",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20005,
+			"CatType" : "Foot",
+			"Name" : "战士鞋子",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 10010,
+			"CatType" : "Weapon",
+			"Name" : "弓箭",
+			"Endurance" : 5,
+			"Strength" : 12,
+			"Intellect" : 0,
+			"Agility" : 7,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 10011,
+			"CatType" : "Ammo",
+			"Name" : "箭矢",
+			"Endurance" : 15,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 50
+		}
+	]
+},
+{
+	"_id" : NumberLong("102331248386751"),
+	"_t" : "GlobalInfo",
+	"Type" : "SkeletonWarriorEquip",
+	"Items" : [
+		{
+			"ItemId" : 20006,
+			"CatType" : "Head",
+			"Name" : "战斗头盔",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20008,
+			"CatType" : "Shoulder",
+			"Name" : "战士肩甲",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20004,
+			"CatType" : "Chest",
+			"Name" : "战士胸甲",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20009,
+			"CatType" : "Wrist",
+			"Name" : "战士手腕",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20007,
+			"CatType" : "Leg",
+			"Name" : "战士腿甲",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20005,
+			"CatType" : "Foot",
+			"Name" : "战士鞋子",
+			"Endurance" : 5,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20003,
+			"CatType" : "Weapon",
+			"Name" : "月神之剑",
+			"Endurance" : 5,
+			"Strength" : 12,
+			"Intellect" : 0,
+			"Agility" : 7,
+			"Amount" : 1
+		},
+		{
+			"ItemId" : 20008,
+			"CatType" : "Offhand",
+			"Name" : "史密斯之盾",
+			"Endurance" : 15,
+			"Strength" : 2,
+			"Intellect" : 0,
+			"Agility" : 3,
+			"Amount" : 1
+		}
+	]
 }
