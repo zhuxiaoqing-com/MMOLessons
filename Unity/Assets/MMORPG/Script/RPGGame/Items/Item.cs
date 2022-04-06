@@ -23,9 +23,6 @@ public partial struct Item
 
     public ItemValue itemValue;
 
-    /// <summary>
-    /// Item结构体构造方法
-    /// </summary>
     public Item(ScriptableItem data)
     {
         id = data.itemId;

@@ -1,66 +1,66 @@
 using MMOGame;
 public static class BuffHelper
 {
-    public static int GetBuffIntValue(string name,Buff buff)
+    public static int GetBuffIntValue(ItemValueType type,Buff buff)
     {
         int bonus=0;
-        switch(name){
+        switch(type){
             
-            case "healthBonus": 
-                bonus = buff.healthBonus;
+            case ItemValueType.Health: 
+                bonus = buff.Health;
                 break;
-            case "manaBonus": 
-                bonus = buff.manaBonus;
+            case ItemValueType.Mana: 
+                bonus = buff.Mana;
                 break;
-            case "rageBonus": 
-                bonus = buff.rageBonus;
+            case ItemValueType.Rage: 
+                bonus = buff.Rage;
                 break;
-            case "energyBonus": 
-                bonus = buff.energyBonus;
+            case ItemValueType.Energy: 
+                bonus = buff.Energy;
                 break;
-            case "endurance": 
-                bonus = buff.endurance;
+            case ItemValueType.Endurance: 
+                bonus = buff.Endurance;
                 break;
-            case "intellect": 
-                bonus = buff.intellect;
+            case ItemValueType.Intellect: 
+                bonus = buff.Intellect;
                 break;
-            case "strength": 
-                bonus = buff.strength;
+            case ItemValueType.Strength: 
+                bonus = buff.Strength;
                 break;
-            case "agility": 
-                bonus = buff.agility;
+            case ItemValueType.Agility: 
+                bonus = buff.Agility;
                 break;
-            case "spirit": 
-                bonus = buff.spirit;
+            case ItemValueType.Spirit: 
+                bonus = buff.Spirit;
                 break;
-            case "physical": 
+            case ItemValueType.physical: 
                 bonus = buff.physical;
                 break;
-            case "magic": 
+            case ItemValueType.magic: 
                 bonus = buff.magic;
                 break;
-            case "armorBonu": 
-                bonus = buff.armorBonus;
+            case ItemValueType.armor: 
+                bonus = buff.armor;
                 break;
-            case "damageBonus": 
-                bonus = buff.damageBonus;
+            case ItemValueType.damage: 
+                bonus = buff.damage;
                 break;
-            case "magicDefense": 
+            case ItemValueType.magicDefense: 
                 bonus = buff.magicDefense;
                 break;
-            case "physicalDefense": 
+            case ItemValueType.physicalDefense: 
                 bonus = buff.physicalDefense;
                 break;
-            case "healthRecovery": 
+            case ItemValueType.healthRecovery: 
                 bonus = buff.healthRecovery;
                 break;
-            case "manaRecovery": 
+            case ItemValueType.manaRecovery: 
                 bonus = buff.manaRecovery;
                 break;
-            case "rageRecovery": 
+            case ItemValueType.rageRecovery: 
                 bonus = buff.rageRecovery;
                 break;
-            case "energyRecovery": 
+            case ItemValueType.energyRecovery: 
                 bonus = buff.energyRecovery;
                 break;
         }
@@ -68,33 +68,33 @@ public static class BuffHelper
         return bonus;
     }
 
-    public static float GetBuffFloatValue(string name,Buff buff)
+    public static float GetBuffFloatValue(ItemValueType type,Buff buff)
     {
         float bonus=0;
-        switch(name){
+        switch(type){
             
-            case "magicCritical": 
+            case ItemValueType.magicCritical: 
                 bonus = buff.magicCritical;
                 break;
-            case "magicHitrate": 
+            case ItemValueType.magicHitrate: 
                 bonus = buff.magicHitrate;
                 break;
-            case "physicCritical": 
+            case ItemValueType.physicCritical: 
                 bonus = buff.physicCritical;
                 break;
-            case "physicHitrate": 
+            case ItemValueType.physicHitrate: 
                 bonus = buff.physicHitrate;
                 break;
-            case "dodgeChanceBonus": 
-                bonus = buff.dodgeChanceBonus;
+            case ItemValueType.dodgeChance: 
+                bonus = buff.dodgeChance;
                 break;
-            case "blockChanceBonus": 
-                bonus = buff.blockChanceBonus;
+            case ItemValueType.blockChance: 
+                bonus = buff.blockChance;
                 break;
-            case "dpsBonus": 
-                bonus = buff.dpsBonus;
+            case ItemValueType.dps: 
+                bonus = buff.dps;
                 break;
-            case "attackRate;": 
+            case ItemValueType.attackRate: 
                 bonus = buff.attackRate;;
                 break;
         }

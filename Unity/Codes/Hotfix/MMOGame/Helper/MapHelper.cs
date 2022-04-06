@@ -27,6 +27,14 @@ namespace MMOGame
             NetMgr.zoneScene.GetComponent<UnitComponent>().Remove(UnitComponent.Instance.MyUnit.Id);
         }
 
+        public static async ETTask SendTargetMessage(uint netId)
+        {
+            NetMgr.Gate.Send(new SelectTarget_C2M(){
+                TargetNetId = (int)netId
+            });
+            await ETTask.CompletedTask;
+        }
+
         public static async ETTask SaveCharacterEquipment(ItemInfo[] equipments,long charaId)
         {
             List<ET.ItemInfo> datas = new List<ET.ItemInfo>();
@@ -59,20 +67,13 @@ namespace MMOGame
                 });
         }
 
-        public static async ETTask SendTargetMessage(uint netId)
-        {
-            NetMgr.Gate.Send(new SelectTarget_C2M(){
-                TargetNetId = (int)netId
-            });
-            await ETTask.CompletedTask;
-        }
-
         public static ET.ItemInfo ItemToMessage(ItemInfo info){
             // 将类转换为结构
             string json = JsonHelper.ToJson(info);
             ET.ItemInfo data = JsonHelper.FromJson<ET.ItemInfo>(json);
             return data;
         }
+        
         public static SpriteInfo SpriteFromMessage(ET.SpriteInfo info){
             // 将类转换为结构
             string json = JsonHelper.ToJson(info);

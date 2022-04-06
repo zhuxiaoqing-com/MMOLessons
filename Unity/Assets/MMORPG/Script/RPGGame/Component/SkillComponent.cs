@@ -82,24 +82,24 @@ public abstract class SkillComponent : MonoBehaviour, ICombat
 
     public int GetIntBonus(ItemValueType type)
     {
-        return GetBuffIntBonus(type.ToString());
+        return GetBuffIntBonus(type);
     }
 
     public float GetFloatBonus(ItemValueType type)
     {
-        return GetBuffFloatBonus(type.ToString());
+        return GetBuffFloatBonus(type);
     }
 
-    private int GetBuffIntBonus(string name){
+    private int GetBuffIntBonus(ItemValueType type){
         int buffBonus = 0;
         foreach (Buff buff in buffs)
-            buffBonus += BuffHelper.GetBuffIntValue(name,buff);
+            buffBonus += BuffHelper.GetBuffIntValue(type,buff);
         return buffBonus;
     }
-    private float GetBuffFloatBonus(string name){
+    private float GetBuffFloatBonus(ItemValueType type){
         float buffBonus = 0;
         foreach (Buff buff in buffs)
-            buffBonus += BuffHelper.GetBuffFloatValue(name,buff);
+            buffBonus += BuffHelper.GetBuffFloatValue(type,buff);
         return buffBonus;
     }
 

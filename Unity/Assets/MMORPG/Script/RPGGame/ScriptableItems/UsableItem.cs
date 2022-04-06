@@ -18,18 +18,18 @@ public abstract class UsableItem : ScriptableItem
         string.IsNullOrWhiteSpace(_cooldownCategory) ? name : _cooldownCategory;
 
     // usage ///////////////////////////////////////////////////////////////////
-    public virtual bool CanUse(Player player, int Index, Item item)
-    {
-        // 检查冷确时间与装备类道具的耐久
-        return player.GetItemCooldown(cooldownCategory) == 0 &&
-               item.CheckDurability();
-    }
-
     // from 0 在背包中使用，1 在装备界面使用，2 在动作条使用
     public virtual void Use(Player player, int index,ItemValue itemValue,int from=0)
     {
         if (cooldown > 0)
             player.SetItemCooldown(cooldownCategory, cooldown);
+    }
+
+    public virtual bool CanUse(Player player, int Index, Item item)
+    {
+        // 检查冷确时间与装备类道具的耐久
+        return player.GetItemCooldown(cooldownCategory) == 0 &&
+               item.CheckDurability();
     }
 
     // 道具对效果、声音等使用Rpc回调。

@@ -42,15 +42,15 @@ public partial struct Buff
     public float buffTime => data.buffTime.Get(level);
     public bool remainAfterDeath => data.remainAfterDeath;
 
-    public int endurance => data.endurance.Get(level);
+    public int Endurance => data.endurance.Get(level);
 
-    public int intellect => data.intellect.Get(level);
+    public int Intellect => data.intellect.Get(level);
 
-    public int strength => data.strength.Get(level);
+    public int Strength => data.strength.Get(level);
 
-    public int agility => data.agility.Get(level);
+    public int Agility => data.agility.Get(level);
 
-    public int spirit => data.spirit.Get(level);
+    public int Spirit => data.spirit.Get(level);
 
     public int physical => data.physical.Get(level);
 
@@ -62,13 +62,13 @@ public partial struct Buff
     public float physicCritical => data.physicCritical.Get(level);
     public float physicHitrate => data.physicHitrate.Get(level);
 
-    public int damageBonus => data.damageBonus.Get(level);
-    public int armorBonus => data.armorBonus.Get(level);
+    public int damage => data.damageBonus.Get(level);
+    public int armor => data.armorBonus.Get(level);
 
-    public int healthBonus => data.healthBonus.Get(level);
-    public int manaBonus => data.rageBonus.Get(level);
-    public int rageBonus => data.energyBonus.Get(level);
-    public int energyBonus => data.manaBonus.Get(level);
+    public int Health => data.healthBonus.Get(level);
+    public int Mana => data.rageBonus.Get(level);
+    public int Rage => data.energyBonus.Get(level);
+    public int Energy => data.manaBonus.Get(level);
 
     public int magicDefense => data.magicDefense.Get(level);
     public int physicalDefense => data.physicalDefense.Get(level);
@@ -78,12 +78,12 @@ public partial struct Buff
     public int rageRecovery => data.rageRecovery.Get(level);
     public int energyRecovery => data.energyRecovery.Get(level);
 
-    public float dpsBonus => data.dpsBonus.Get(level);
+    public float dps => data.dpsBonus.Get(level);
     public float attackRate => data.attackRate.Get(level);
     
-    public float blockChanceBonus => data.blockChanceBonus.Get(level);
-    public float dodgeChanceBonus => data.dodgeChanceBonus.Get(level);
-    public float criticalChanceBonus => data.criticalChanceBonus.Get(level);
+    public float blockChance => data.blockChanceBonus.Get(level);
+    public float dodgeChance => data.dodgeChanceBonus.Get(level);
+    public float criticalChance => data.criticalChanceBonus.Get(level);
     public float healthPercentPerSecondBonus => data.healthPercentPerSecondBonus.Get(level);
     public float manaPercentPerSecondBonus => data.manaPercentPerSecondBonus.Get(level);
     public float ragePercentPerSecondBonus => data.ragePercentPerSecondBonus.Get(level);

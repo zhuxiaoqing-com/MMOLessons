@@ -17,19 +17,6 @@ public class PlayerInventory : Inventory
 
     void Awake(){
         player = GetComponent<Player>();
-        // 暂时写死一份默认背包道具信息数据在此
-        ItemInfo[] itemsDefault = new ItemInfo[6]{
-            new ItemInfo{ItemId = 12001,Amount = 30,Name = "初级经验药水",Experience = 10,Index = 1},
-            new ItemInfo{ItemId = 12002,Amount = 15,Name = "初级治疗药水",Health = 20,Index = 4},
-            new ItemInfo{ItemId = 12004,Amount = 10,Name = "初级法力药水",Mana = 20,Index = 5},
-            new ItemInfo{ItemId = 12005,Amount = 6,Name = "初级活力药水",Health = 20,Mana = 20,Index = 2},
-            
-            // 测试交互装备和可堆叠装备
-            new ItemInfo{ItemId = 10011,Amount = 16},
-            new ItemInfo{ItemId = 20003,Amount = 1}
-        };
-
-        // LoadPlayerInventory(itemsDefault);
     }
 
     // LoadPlayerInventory /////////////////////////////////////////////////
@@ -119,6 +106,9 @@ public class PlayerInventory : Inventory
 
                 slots[fromIndex] = slotFrom;
                 slots[toIndex] = slotTo;
+
+                // 请求网络保存背包数据
+                NetworkScene.singleton.SaveInventory(this);
             }
         }
     }
@@ -145,6 +135,9 @@ public class PlayerInventory : Inventory
                     // put back into the list
                     slots[fromIndex] = slotFrom;
                     slots[toIndex] = slotTo;
+
+                    // 请求网络保存背包数据
+                    NetworkScene.singleton.SaveInventory(this);
                 }
             }
         }

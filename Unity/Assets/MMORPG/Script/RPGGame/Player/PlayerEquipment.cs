@@ -17,9 +17,6 @@ public class PlayerEquipment : Equipment
     [Header("Equipment Info")]
     public EquipSlotInfo[] slotInfos;
 
-    // [HideInInspector]public SyncListItemSlot hSlots = new SyncListItemSlot();
-    // [HideInInspector]public EquipSlotInfo[] hSlotInfos = new EquipSlotInfo[3];
-
     Dictionary<string, Transform> skinBones = new Dictionary<string, Transform>();
 
     void Awake()
@@ -32,32 +29,6 @@ public class PlayerEquipment : Equipment
         foreach (SkinnedMeshRenderer skin in GetComponentsInChildren<SkinnedMeshRenderer>())
             foreach (Transform bone in skin.bones)
                 skinBones[bone.name] = bone;
-
-        // 装备道具测试数据
-        ItemInfo[] datas = new ItemInfo[]{
-            new ItemInfo(){
-                CatType = "Head",ItemId = 20006,Amount = 1,
-                Strength = 5,Agility = 2,Endurance = 20,Intellect = 0,Spirit = 0
-            },
-            new ItemInfo(){
-                CatType = "Shoulder",ItemId = 20008,Amount = 1,
-                Strength = 5,Agility = 2,Endurance = 20,Intellect = 0,Spirit = 0
-            },
-            new ItemInfo(){
-                CatType = "Chest",ItemId = 20004,Amount = 1,
-                Strength = 5,Agility = 2,Endurance = 20,Intellect = 0,Spirit = 0
-            },
-            new ItemInfo(){
-                CatType = "Weapon",ItemId = 20003,Amount = 1,
-                Strength = 5,Agility = 2,Endurance = 20,Intellect = 0,Spirit = 0
-            }
-        };
-
-        // LoadPlayerEquipDatas(datas);
-        
-        // // 测试,直接设置chest装备耐久为负，观察取下或带上这个装备
-        // // 角色属性面板都不会有属性变化
-        // SetEquipDurability("Chest",-1);
     }
 
     void Start()
