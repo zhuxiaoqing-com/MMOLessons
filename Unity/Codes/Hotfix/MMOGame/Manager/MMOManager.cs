@@ -73,12 +73,12 @@ namespace Mirror
 
         public void RpcSendMoveToServer(Move move)
         {
-            //MapHelper.SendMoveMessage(move);
+            MapHelper.SendMoveMessage(move);
         }
 
         public void RpcSendSkillToServer(int skillId)
         {
-            //MapHelper.SendSkillMessage(skillId).Coroutine();
+            
         }
 
         /// 从资源中取得玩家,怪物等角色预制对象

@@ -260,7 +260,7 @@ public class CharacterMovement : Movement
     {
         // 调用网络层RpcSendMoveToServer方法,向附近所有玩家广播
         // Debug.Log(velocity);
-        // if(networkScene!=null&&IsValidMove(move.position)) networkScene.NetworkMove(move);
+        if(IsValidMove(move.position)) NetworkScene.singleton.NetworkMove(move);
         lastMove = move;
     }
 

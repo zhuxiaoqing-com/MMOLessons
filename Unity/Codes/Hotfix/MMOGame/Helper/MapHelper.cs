@@ -35,6 +35,21 @@ namespace MMOGame
             await ETTask.CompletedTask;
         }
 
+        static Move last;
+        public static void SendMoveMessage(Move move)
+        {
+            if(!last.Equals(move)){
+                NetMgr.Gate.Send(new InputMove_C2M(){
+                    State = (ET.StateInfo)move.state,
+                    MovePosition = move.position.ToV3Info(),
+                    YRotation = move.yRotation,
+                    NSpeed = move.nSpeed,
+                    JumpLeg = move.jumpLeg
+                });
+            }
+            last = move;
+        }
+
         public static async ETTask SaveCharacterEquipment(ItemInfo[] equipments,long charaId)
         {
             List<ET.ItemInfo> datas = new List<ET.ItemInfo>();

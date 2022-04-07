@@ -7,22 +7,19 @@ using MMOGame;
 namespace Mirror
 {
     /// <summary>
-    /// 客户端场景中向网络同步调度组件
+    /// 只进行玩家的初始化 
     /// </summary>
     public class NetworkScene : NetworkBehaviour
     {
         public static float syncFreq = 0.1f;
-
         WorldState _s = WorldState.Idle;
-
-        Move nextMove;
-
         public WorldState state
         {
             get { return _s; }
             set { if (_s != WorldState.Closed) _s = value; }
         }
 
+        Move nextMove;
         CharacterMovement _movement;
         public CharacterMovement movement { 
             get { return _movement; }
@@ -41,26 +38,39 @@ namespace Mirror
         public void NetworkMove(Move move)
         {
             nextMove = move;
-            // 跳跃速度暂不考虑
         }
 
         public void NetworkAttack(UseSkillInfo useSkill)
         {
-            
+            // ...
         }
 
-        /// <summary>
-        /// Send the target to the server
-        /// </summary>
-        /// <param name="netId">The network ID of the target.</param>
         public void NetworkTarget(uint netId){
             Mgr.MMO.RpcSendTargetToServer(netId);
         }
 
-        public void StartNetwork(){
-            
+        // 状态改变按发送频率发送到服务器
+        public IEnumerator SendMessageToServer()
+        {
+            Player player = Player.localPlayer;
+            if (player != null){
+                while (state == WorldState.Connected)
+                {
+                    if(nextMove.position!=null){
+                        //Debug.Log("----move");
+                        // 调用网络层RpcSendMoveToServer
+                        Mgr.MMO.RpcSendMoveToServer(nextMove);
+                        //Debug.Log("1>>>>>>>>>>>>>>"+nextMove.nSpeed);
+                    }
+
+                    yield return new WaitForSeconds(syncFreq);
+                }
+            }
         }
 
+        public void StartNetwork(){
+            StartCoroutine(SendMessageToServer());
+        }
 
         public void CharacterSave(Player player,bool more = false)
         {
@@ -69,7 +79,7 @@ namespace Mirror
             if(!more) return;
             SaveInventory(player.inventory);
             SaveEquipment(player.equipment);
-            // SaveSkills(player.skills);
+            
         }
 
         public void SaveEquipment(PlayerEquipment equipment)
@@ -118,11 +128,6 @@ namespace Mirror
 
             // server send save inventory
             Mgr.MMO.SaveCharatcerInventory(list.ToArray(),inventory.player.CharaId);
-        }
-
-        public void SaveSkills(PlayerSkills skills)
-        {
-
         }
 
     }

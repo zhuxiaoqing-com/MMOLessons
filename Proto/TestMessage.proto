@@ -2,78 +2,32 @@ syntax = "proto3";
 package ET;
 import "google/protobuf/struct.proto";
 
-//ResponseType TestMessage_S2C
-message TestMessage_C2S  // IRequest
+message InputMove_C2M // IActorLocationMessage
 {
-	int32 RpcId = 90;
-	string Info = 1;
-	bytes Route = 2;
-	repeated PhoneNumber Phones = 3;
-	map<string,string> Attributes = 4;
+    int32 RpcId = 90;
+	int64 ActorId = 91;
+	int64 Id = 92;
+
+	int64 UnitId = 1;
+	int32 Frame = 2;
+	StateInfo State = 3;
+	Vector3Info MovePosition = 4; 
+	float YRotation = 5;
+	float JumpLeg = 6;
+	float NSpeed = 7;
 }
+message ResultMove_M2C // IActorMessage
+{
+	int64 ActorId = 93;
+	int64 Id = 94;
 	
-message TestMessage_S2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 1;
-}
-
-message PhoneNumber 
-{
-	string Number = 1;
-	PhoneType Type = 2;
-}
-
-enum PhoneType // int
-{
-	MOBILE = 1;
-	HOME = 2;
-	WORK = 3;
-}
-
-//ResponseType TestCharacter_G2C
-message TestGetCharacter_C2G // IRequest
-{
-	int32 RpcId = 90;
-	int64 UserId = 1;
-	int64 CharaId = 2;
-}
-message TestCharacter_G2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-	CharacterInfo Character = 1;
-}
-
-//ResponseType SaveEquipment_M2C
-message SaveEquipment_C2M // IActorLocationRequest
-{
-	int32 RpcId = 90;
-	int64 ActorId = 93;
-	int64 CharaId = 1;
-	repeated ItemInfo Equipments = 2;
-}
-message SaveEquipment_M2C // IActorLocationResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-}
-//ResponseType SaveInventory_M2C
-message SaveInventory_C2M // IActorLocationRequest
-{
-	int32 RpcId = 90;
-	int64 ActorId = 93;
-	int64 CharaId = 1;
-	repeated ItemInfo Items = 2;
-}
-message SaveInventory_M2C // IActorLocationResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
+	int64 UnitId = 1;
+	int32 Frame = 2;
+	StateInfo State = 3;
+	Vector3Info MovePosition = 4; 
+	float YRotation = 5;
+	float JumpLeg = 6;
+	float NSpeed = 7;
 }
 
 enum StateInfo // ushort

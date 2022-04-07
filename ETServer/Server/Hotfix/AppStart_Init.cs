@@ -31,7 +31,7 @@ namespace ET
             
             Game.Scene.AddComponent<NavmeshComponent, Func<string, byte[]>>(RecastFileReader.Read);
 
-            // Game.Scene.AddComponent<CommandSimulaterComponent>();
+            Game.Scene.AddComponent<CommandSimulaterComponent>();
             
 
             switch (Game.Options.AppType)

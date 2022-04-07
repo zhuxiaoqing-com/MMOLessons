@@ -94,16 +94,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     }
 
     public void RPGStartMove(GameObject go,Move move){
-        
+        go.GetComponent<CharacterMovement>().RpcFixedMove(move);
     }
 
-    public void RPGStartSkill(GameObject go,string state,int skillId){
-        
-    }
-
-    public void RPGFinishSkill(GameObject go,string state,int skillId,int damage){
-        
-    }
-
-    
 }
