@@ -12,8 +12,8 @@ namespace MMOGame
 			
 			if (unit != null && unit != NetMgr.zoneScene.GetComponent<UnitComponent>().MyUnit)
 			{
-				Move move = new Move((StateInfo)message.State, // proto enum 转 c# enum
-									// message.Route.ToByteArray()[0], // proto bytestring 转 C# byte
+				Move move = new Move((StateInfo)message.State,            // proto enum 转 c# enum
+									// message.Route.ToByteArray()[0],    // proto bytestring 转 C# byte
 									message.MovePosition.ToV3(), 
 					 				message.YRotation,
 									message.NSpeed,

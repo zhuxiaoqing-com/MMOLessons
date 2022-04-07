@@ -80,9 +80,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         localPlayer.transform.position = select_spawnLoaction.position;
         localPlayer.transform.rotation = select_spawnLoaction.rotation;
 
-        // movement
-        localPlayer.GetComponent<CharacterMovement>().enabled = true;
-
         // localPlayer
         Player.localPlayer = localPlayer.GetComponent<Player>();
         localIdentity =  localPlayer.GetComponent<NetworkIdentity>(); 
@@ -98,6 +95,10 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
 
         // 添加角色在场景中的同步单例
         GameObject.Find("Global").AddComponent<NetworkScene>();
+
+        // movement
+        localPlayer.GetComponent<CharacterMovement>().enabled = true;
+        localPlayer.GetComponent<CharacterMovement>().StartNetwork();
     }
 
     public void OtherPlayersToScene(GameObject playerObj=null){
