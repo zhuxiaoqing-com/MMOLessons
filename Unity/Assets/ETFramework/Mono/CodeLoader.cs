@@ -12,6 +12,8 @@ namespace ET
 		public static CodeLoader Instance = new CodeLoader();
 
 		public Action Update;
+
+		public Action FixedUpdate;
 		public Action LateUpdate;
 		public Action OnApplicationQuit;
 
@@ -32,7 +34,7 @@ namespace ET
 			this.appDomain?.Dispose();
 		}
 		
-		public void Start()
+		public void Awake()
 		{
 			switch (this.CodeMode)
 			{
@@ -44,7 +46,7 @@ namespace ET
 					
 					assembly = Assembly.Load(assBytes, pdbBytes);
 					this.allTypes = assembly.GetTypes();
-					IStaticMethod start = new MonoStaticMethod(assembly, "ET.Entry", "Start");
+					IStaticMethod start = new MonoStaticMethod(assembly, "ET.Entry", "Awake");
 					start.Run();
 					break;
 				}
@@ -68,7 +70,7 @@ namespace ET
 					ILHelper.InitILRuntime(appDomain);
 
 					this.allTypes = appDomain.LoadedTypes.Values.Select(x => x.ReflectionType).ToArray();
-					IStaticMethod start = new ILStaticMethod(appDomain, "ET.Entry", "Start", 0);
+					IStaticMethod start = new ILStaticMethod(appDomain, "ET.Entry", "Awake", 0);
 					start.Run();
 					break;
 				}
@@ -79,6 +81,31 @@ namespace ET
 					
 					assembly = Assembly.Load(assBytes, pdbBytes);
 					this.LoadLogic();
+					IStaticMethod start = new MonoStaticMethod(assembly, "ET.Entry", "Awake");
+					start.Run();
+					break;
+				}
+			}
+		}
+
+		public void Start()
+		{
+			switch (this.CodeMode)
+			{
+				case CodeMode.Mono:
+				{
+					IStaticMethod start = new MonoStaticMethod(assembly, "ET.Entry", "Start");
+					start.Run();
+					break;
+				}
+				case CodeMode.ILRuntime:
+				{
+					IStaticMethod start = new ILStaticMethod(appDomain, "ET.Entry", "Start", 0);
+					start.Run();
+					break;
+				}
+				case CodeMode.Reload:
+				{
 					IStaticMethod start = new MonoStaticMethod(assembly, "ET.Entry", "Start");
 					start.Run();
 					break;

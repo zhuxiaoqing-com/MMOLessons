@@ -99,10 +99,10 @@ public class CharacterMovement : Movement
         playerCamera = Camera.main.transform;
     }
 
-    public void StartNetwork()
-    {
-        NetworkScene.singleton.StartNetwork();
-    }
+    // public void StartNetwork()
+    // {
+    //     NetworkScene.singleton.StartNetwork();
+    // }
 
     void Update(){
         // 当输入与交易等状态时，不允许移动

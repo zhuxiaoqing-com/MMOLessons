@@ -17,11 +17,10 @@ namespace MMOGame
 			// 删除unit,让其它进程发送过来的消息找不到actor
 			Game.EventSystem.Remove(unit.Id);
 
-			// 从UnitComponent删除unit
-			scene.GetComponent<UnitComponent>().Remove(unit.Id);
+			
 
             // 将unit除出地图房间
-			RoomComponent roomComponent = scene.GetComponent<RoomComponent>();
+			RoomManagerComponent roomComponent = scene.GetComponent<RoomManagerComponent>();
 			Room room = roomComponent.GetMapRoom(7001); // 暂时用黎明镇的地图编号
 			room.Remove(unit); 
 

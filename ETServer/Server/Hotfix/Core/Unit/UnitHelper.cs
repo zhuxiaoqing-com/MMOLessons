@@ -40,14 +40,14 @@ namespace ET
         {
             M2C_CreateUnits createUnits = new M2C_CreateUnits();
             createUnits.Units.Add(CreateUnitInfo(sendUnit));
-            MessageHelper.SendToClient(unit, createUnits);
+            MessageHelper.SendActor(unit, createUnits);
         }
         
         public static void NoticeUnitRemove(Unit unit, Unit sendUnit)
         {
             M2C_RemoveUnits removeUnits = new M2C_RemoveUnits();
             removeUnits.Units.Add(sendUnit.Id);
-            MessageHelper.SendToClient(unit, removeUnits);
+            MessageHelper.SendActor(unit, removeUnits);
         }
     }
 }

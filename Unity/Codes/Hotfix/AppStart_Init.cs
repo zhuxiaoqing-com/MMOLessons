@@ -24,6 +24,8 @@ namespace ET
             
             Game.Scene.AddComponent<GlobalComponent>();
             Game.Scene.AddComponent<AIDispatcherComponent>();
+
+            Game.Scene.AddComponent<LSF_CmdDispatcherComponent>();
             
             await ResourcesComponent.Instance.LoadBundleAsync("unit.unity3d");
             UnitConfig unitConfig = UnitConfigCategory.Instance.Get(1001);

@@ -73,7 +73,7 @@ namespace Mirror
 
         public void RpcSendMoveToServer(Move move)
         {
-            MapHelper.SendMoveMessage(move);
+            MapHelper.AddMoveCmdToSendQueue(move);
         }
 
         public void RpcSendSkillToServer(int skillId)

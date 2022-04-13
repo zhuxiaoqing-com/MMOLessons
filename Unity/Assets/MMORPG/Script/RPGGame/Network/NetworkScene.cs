@@ -19,7 +19,6 @@ namespace Mirror
             set { if (_s != WorldState.Closed) _s = value; }
         }
 
-        Move nextMove;
         CharacterMovement _movement;
         public CharacterMovement movement { 
             get { return _movement; }
@@ -37,7 +36,8 @@ namespace Mirror
 
         public void NetworkMove(Move move)
         {
-            nextMove = move;
+            Debug.Log("1>>>>>>>>>>>>>>"+move.nSpeed);
+            Mgr.MMO.RpcSendMoveToServer(move);
         }
 
         public void NetworkAttack(UseSkillInfo useSkill)
@@ -49,28 +49,28 @@ namespace Mirror
             Mgr.MMO.RpcSendTargetToServer(netId);
         }
 
-        // 状态改变按发送频率发送到服务器
-        public IEnumerator SendMessageToServer()
-        {
-            Player player = Player.localPlayer;
-            if (player != null){
-                while (state == WorldState.Connected)
-                {
-                    if(nextMove.position!=null){
-                        //Debug.Log("----move");
-                        // 调用网络层RpcSendMoveToServer
-                        Mgr.MMO.RpcSendMoveToServer(nextMove);
-                        //Debug.Log("1>>>>>>>>>>>>>>"+nextMove.nSpeed);
-                    }
+        // // 状态改变按发送频率发送到服务器
+        // public IEnumerator SendMessageToServer()
+        // {
+        //     Player player = Player.localPlayer;
+        //     if (player != null){
+        //         while (state == WorldState.Connected)
+        //         {
+        //             if(nextMove.position!=null){
+        //                 //Debug.Log("----move");
+        //                 // 调用网络层RpcSendMoveToServer
+        //                 Mgr.MMO.RpcSendMoveToServer(nextMove);
+        //                 //Debug.Log("1>>>>>>>>>>>>>>"+nextMove.nSpeed);
+        //             }
 
-                    yield return new WaitForSeconds(syncFreq);
-                }
-            }
-        }
+        //             yield return new WaitForSeconds(syncFreq);
+        //         }
+        //     }
+        // }
 
-        public void StartNetwork(){
-            StartCoroutine(SendMessageToServer());
-        }
+        // public void StartNetwork(){
+        //     StartCoroutine(SendMessageToServer());
+        // }
 
         public void CharacterSave(Player player,bool more = false)
         {

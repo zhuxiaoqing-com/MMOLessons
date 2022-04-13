@@ -10,9 +10,9 @@ namespace ET
             NetMgr.NetKcp = zoneScene.AddComponent<NetKcpComponent, int>(SessionStreamDispatcherType.SessionStreamDispatcherClientOuter);
 			zoneScene.AddComponent<CurrentScenesComponent>();
             zoneScene.AddComponent<ObjectWait>();
-            zoneScene.AddComponent<PlayerComponent>();
             zoneScene.AddComponent<UserComponent>();
-            zoneScene.AddComponent<UnitComponent>();
+            NetMgr.roomMgr = zoneScene.AddComponent<RoomManagerComponent>();
+            
             
             //Game.EventSystem.Publish(new EventType.AfterCreateZoneScene() {ZoneScene = zoneScene});
             return zoneScene;

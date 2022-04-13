@@ -10,6 +10,7 @@ namespace ET
         }
     }
 
+#if !NOT_UNITY
     [ObjectSystem]
 	public class UnitAwakeSystem : AwakeSystem<Unit,int,GameObject>
 	{
@@ -19,4 +20,6 @@ namespace ET
 			self.ConfigId = configId;
 		}
 	}
+#endif
+
 }

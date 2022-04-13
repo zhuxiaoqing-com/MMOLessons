@@ -1,14 +1,27 @@
-﻿using UnityEngine;
-
+﻿using System;
+using UnityEngine;
+using MMOGame;
 namespace ET
 {
     public static class UnitFactory
     {
-		public static Unit Create(Scene currentScene,Unit_Info unitInfo, GameObject go)
+        public static Unit CreateUnit(Room room, long id)
         {
-	        UnitComponent unitComponent = currentScene.GetComponent<UnitComponent>();
-	        Unit unit = unitComponent.AddChildWithId<Unit,int,GameObject>(unitInfo.UnitId, unitInfo.ConfigId, go);
-            unitComponent.Add(unit);
+            UnitComponent unitComponent = room.GetComponent<UnitComponent>();
+            Unit unit = unitComponent.AddChildWithId<Unit, int>(id);
+            unit.room = room;
+            return unit;
+        }
+
+#if !NOT_UNITY
+        public static Unit Create(Room room,Unit_Info unitInfo, GameObject go)
+        {
+	        Unit unit = CreateUnit(room, unitInfo.UnitId);
+            unit.Position = new Vector3(unitInfo.X, unitInfo.Y, unitInfo.Z);
+			unit.AddComponent<NumericComponent>();
+            // unit.AddComponent<LSF_TickComponent>();
+            // unit.AddComponent<MoveComponent>();
+            
             return unit;
         }
 
@@ -28,10 +41,38 @@ namespace ET
 	        }
 	        
 	        // MoveComponent
+			// unit.AddComponent<MoveComponent>();
 
 	        unit.AddComponent<ObjectWait>();
 
             return unit;
         }
+#else
+        public static Unit Create(Room room, long id, UnitType unitType)
+        {
+            switch (unitType)
+            {
+                case UnitType.Player:
+                {
+                    Unit unit = CreateUnit(room, id);
+                    unit.Position = new Vector3(-10, 0, -10);
+
+                    // unit.AddComponent<LSF_TickComponent>();
+                    // unit.AddComponent<MoveComponent>();
+			
+                    NumericComponent numericComponent = unit.AddComponent<NumericComponent>();
+                    numericComponent.Set(NumericType.Speed, 6f); // 速度是6米每秒
+                    numericComponent.Set(NumericType.AOI, 15000); // 视野15米
+
+                    // 加入aoi
+                    unit.AddComponent<AOIEntity, int, Vector3>(9 * 1000, unit.Position);
+                    return unit;
+                }
+                default:
+                    throw new Exception($"not such unit type: {unitType}");
+            }
+        }
+#endif
+
     }
 }

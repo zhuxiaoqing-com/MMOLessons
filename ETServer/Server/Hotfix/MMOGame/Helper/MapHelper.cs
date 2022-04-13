@@ -38,7 +38,7 @@ namespace MMOGame
         {
             RoomConfig config = new RoomConfig();
 
-            // 查询数据库或配置文件 此区域地图配置信息，这里暂时没实现，用写死的数据
+            // 获取配置文件 此区域地图配置信息，这里暂时没实现，用写死的数据
             config.roomNmae = "黎明镇";
             config.roomId = roomId;
             config.BaseLevel = 5;

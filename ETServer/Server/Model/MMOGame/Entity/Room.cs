@@ -62,11 +62,24 @@ namespace MMOGame
 
         public long roomId;
         
-        /// 当前房间的所有所有玩家 空位为null
-        public Dictionary<long,Unit> units= new Dictionary<long, Unit>();
+ #if NOT_UNITY
+        
+        /// 地图房间的怪物
+        public Dictionary<long, List<Sprite>> mapSprites = new Dictionary<long, List<Sprite>>();
+#endif
         
         /// 房间中玩家的数量
-        public int Count { get { return units.Count; } }
+        public int Count { 
+            get { 
+                return GetComponent<UnitComponent>().Count; 
+            } 
+        }
+
+        public UnitComponent unitComponent { 
+            get { 
+                return GetComponent<UnitComponent>(); 
+            } 
+        }
 
         //清房间waiting的cts
         public CancellationTokenSource CancellationTokenSource;
@@ -85,15 +98,6 @@ namespace MMOGame
             }
 
             base.Dispose();
-
-            for (int i = 0; i < units.Count; i++)
-            {
-                if (units[i] != null)
-                {
-                    units[i].Dispose();
-                    units[i] = null;
-                }
-            }
         }
     }
 }

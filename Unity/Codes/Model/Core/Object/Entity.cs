@@ -73,6 +73,9 @@ namespace ET
                     this.status &= ~EntityStatus.IsRegister;
                 }
 
+                if(this.ToString() == "CoroutineLockQueueType" || this.ToString() == "TimerAction") return;
+                Log.Info(this.ToString());
+
                 EventSystem.Instance.RegisterSystem(this, value);
             }
         }

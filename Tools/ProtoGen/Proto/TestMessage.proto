@@ -2,79 +2,25 @@ syntax = "proto3";
 package ET;
 import "google/protobuf/struct.proto";
 
-//ResponseType TestMessage_S2C
-message TestMessage_C2S  // IRequest
+
+message C2M_FrameCmd // IActorLocationMessage
 {
-	int32 RpcId = 90;
-	string Info = 1;
-	bytes Route = 2;
-	repeated PhoneNumber Phones = 3;
-	map<string,string> Attributes = 4;
-}
-	
-message TestMessage_S2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 1;
+  int32 RpcId = 90;
+  int64 ActorId = 93;
+  
+  ALSF_Cmd CmdContent = 92;
 }
 
-message PhoneNumber 
+message M2C_FrameCmd // IActorMessage
 {
-	string Number = 1;
-	PhoneType Type = 2;
+  int32 RpcId = 90;
+  int64 ActorId = 93;
+  
+  int64 ServerTimeSnap = 94;
+  
+  ALSF_Cmd CmdContent = 92;
 }
 
-enum PhoneType // int
-{
-	MOBILE = 1;
-	HOME = 2;
-	WORK = 3;
-}
-
-//ResponseType TestCharacter_G2C
-message TestGetCharacter_C2G // IRequest
-{
-	int32 RpcId = 90;
-	int64 UserId = 1;
-	int64 CharaId = 2;
-}
-message TestCharacter_G2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-	CharacterInfo Character = 1;
-}
-
-//ResponseType SaveEquipment_M2C
-message SaveEquipment_C2M // IActorLocationRequest
-{
-	int32 RpcId = 90;
-	int64 ActorId = 93;
-	int64 CharaId = 1;
-	repeated ItemInfo Equipments = 2;
-}
-message SaveEquipment_M2C // IActorLocationResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-}
-//ResponseType SaveInventory_M2C
-message SaveInventory_C2M // IActorLocationRequest
-{
-	int32 RpcId = 90;
-	int64 ActorId = 93;
-	int64 CharaId = 1;
-	repeated ItemInfo Items = 2;
-}
-message SaveInventory_M2C // IActorLocationResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-}
 
 enum StateInfo // ushort
 {
@@ -100,6 +46,7 @@ message Unit_Info
 	repeated int64 Vs = 8;
 	int32 ConfigId = 9;
 	int32 NetId = 10;
+	int32 MapId = 11;
 }
 
 message CharacterInfo

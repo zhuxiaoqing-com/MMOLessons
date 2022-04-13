@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using System;
+using UnityEngine;
 using ET;
 using Mirror;
 
@@ -24,7 +24,7 @@ namespace MMOGame
                 new ExitMap_C2M());
 
             // 重设当前角色，移除Unit
-            NetMgr.zoneScene.GetComponent<UnitComponent>().Remove(UnitComponent.Instance.MyUnit.Id);
+            NetMgr.roomMgr.mapRoom.Remove(NetMgr.roomMgr.mapRoom.unitComponent.MyUnit);
         }
 
         public static async ETTask SendTargetMessage(uint netId)
@@ -35,19 +35,28 @@ namespace MMOGame
             await ETTask.CompletedTask;
         }
 
-        static Move last;
-        public static void SendMoveMessage(Move move)
+
+        public static void AddMoveCmdToSendQueue(Move move)
         {
-            if(!last.Equals(move)){
-                NetMgr.Gate.Send(new InputMove_C2M(){
-                    State = (ET.StateInfo)move.state,
-                    MovePosition = move.position.ToV3Info(),
-                    YRotation = move.yRotation,
-                    NSpeed = move.nSpeed,
-                    JumpLeg = move.jumpLeg
-                });
-            }
-            last = move;
+            Unit unit = NetMgr.roomMgr.mapRoom.unitComponent.MyUnit;
+
+            LSF_MoveCmd moveCmd =
+                ReferencePool.Acquire<LSF_MoveCmd>().Init(unit.Id) as LSF_MoveCmd;
+
+            moveCmd.IsMoveStartCmd = true;
+
+            moveCmd.TargetPosX = move.position.x;
+            moveCmd.TargetPosY = move.position.y;
+            moveCmd.TargetPosZ = move.position.z;
+
+            Quaternion rotation = Quaternion.Euler(0, move.yRotation, 0);
+            moveCmd.RotA = rotation.x;
+            moveCmd.RotB = rotation.y;
+            moveCmd.RotC = rotation.z;
+            moveCmd.RotW = rotation.w;
+
+            //pathFindCmd.Speed = unit.GetComponent<MoveComponent>().Speed;
+            unit.room.GetComponent<LSF_Component>().AddCmdToSendQueue(moveCmd);
         }
 
         public static async ETTask SaveCharacterEquipment(ItemInfo[] equipments,long charaId)
@@ -96,5 +105,27 @@ namespace MMOGame
             return sprite;
         }
 
+        /// <summary>
+        /// 获取Map 配置信息
+        /// </summary>
+        /// <returns></returns>
+        public static RoomConfig GetMapConfig(long roomId)
+        {
+            RoomConfig config = new RoomConfig();
+
+            // 获取配置文件 此区域地图配置信息，这里暂时没实现，用写死的数据
+            config.roomNmae = "黎明镇";
+            config.roomId = roomId;
+            config.BaseLevel = 5;
+            config.MinLevel = 1;
+            config.MaxLevel = 10;
+            config.removable = false;
+            config.reloadMapScene = 7001;
+            config.Multiples = 1;
+            config.maps = new long[3]{7001,7002,7003};
+            config.minNumber = 0; //0为不限最大人数
+            config.maxNumber = 0; //0为不限最少人数
+            return config;
+        }
     }
 }

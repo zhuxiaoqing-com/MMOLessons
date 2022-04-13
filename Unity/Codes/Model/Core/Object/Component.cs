@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 namespace ET
 {
-    public class Component: Entity
+    public class Component: Entity,IAwake
     {
         public virtual void Start(){
         }

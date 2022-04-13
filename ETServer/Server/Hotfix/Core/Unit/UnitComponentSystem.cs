@@ -1,7 +1,7 @@
 using System.Linq;
-using ET;
-namespace MMOGame
+namespace ET
 {
+    [ObjectSystem]
     public class UnitComponentAwakeSystem: AwakeSystem<UnitComponent>
     {
         public override void Awake(UnitComponent self)
@@ -9,6 +9,7 @@ namespace MMOGame
         }
     }
     
+    [ObjectSystem]
     public class UnitComponentDestroySystem: DestroySystem<UnitComponent>
     {
         public override void Destroy(UnitComponent self)
@@ -24,12 +25,6 @@ namespace MMOGame
             self.idUnits.Add(unit.Id, unit);
         }
 
-        public static Unit Get(this UnitComponent self, long id)
-        {
-            self.idUnits.TryGetValue(id, out Unit unit);
-            return unit;
-        }
-
         public static void Remove(this UnitComponent self, long id)
         {
             Unit unit;
@@ -41,6 +36,12 @@ namespace MMOGame
         public static void RemoveNoDispose(this UnitComponent self, long id)
         {
             self.idUnits.Remove(id);
+        }
+
+        public static Unit Get(this UnitComponent self, long id)
+        {
+            self.idUnits.TryGetValue(id, out Unit unit);
+            return unit;
         }
 
         public static Unit[] GetAll(this UnitComponent self)

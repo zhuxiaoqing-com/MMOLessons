@@ -12,6 +12,9 @@ namespace ET
         // zoneScene
         public static Scene zoneScene;
 
+        // roomMgr
+        public static RoomManagerComponent roomMgr;
+
         // NetComponent
         public static NetKcpComponent NetKcp;
 

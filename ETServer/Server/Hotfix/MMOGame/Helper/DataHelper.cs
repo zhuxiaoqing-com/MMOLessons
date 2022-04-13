@@ -12,10 +12,10 @@ namespace MMOGame
             return chara;
         }
 
-        public static Sprite SpriteFormat(Scene scene,SpriteConfig spriteConfig)
+        public static Sprite SpriteFormat(Room room,SpriteConfig spriteConfig)
 		{
             Assembly assem = typeof(DataHelper).Assembly;
-            SpriteComponent spriteComponent = scene.GetComponent<SpriteComponent>();
+            SpriteComponent spriteComponent = room.GetComponent<SpriteComponent>();
 
             Type t = assem.GetType("MMOGame." + spriteConfig.Class);
             // Type转类型参数,创建Sprite

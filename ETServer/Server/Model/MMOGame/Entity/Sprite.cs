@@ -6,8 +6,9 @@ namespace MMOGame
 	public class Sprite: Entity
 	{
 		public Entity entity {get;set;}
+#if NOT_UNITY
 		public NetworkIdentity identity{ get; set; }
-
+#endif
 		public uint netId;
 		public string Class ;
         public string Name;
@@ -23,7 +24,7 @@ namespace MMOGame
         public int battleState;
 
         public long pickingsId;
-
+#if NOT_UNITY
 		public override void Start(){
             //movement = Unit.GetComponent<CharacterMoveComponent>();
             //skillsCom = GetComponent<PlayerSkillsComponent>();
@@ -37,6 +38,6 @@ namespace MMOGame
             level.current = 20;
             base.childrenStart();
         }
-
+#endif
     }
 }

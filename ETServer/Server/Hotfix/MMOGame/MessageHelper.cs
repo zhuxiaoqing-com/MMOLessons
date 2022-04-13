@@ -24,30 +24,14 @@ namespace ET
             
         }
 
-        public static void Broadcast(Scene scene,IActorMessage message,long id)
-        {
-            Unit unit = scene.GetComponent<UnitComponent>().Get(id);
-            Dictionary<long, AOIEntity> dict = unit.GetBeSeePlayers();
-            foreach (AOIEntity u in dict.Values)
-            {
-                SendToClient(u.Unit, message);
-            }
-        }
-
         public static void Broadcast(Unit unit, IActorMessage message)
         {
             Dictionary<long, AOIEntity> dict = unit.GetBeSeePlayers();
             foreach (AOIEntity u in dict.Values)
             {
-                SendToClient(u.Unit, message);
+                SendActor(u.Unit, message);
             }
         }
-        
-        public static void SendToClient(Unit unit, IActorMessage message)
-        {
-            SendActor(unit.CActorId, message);
-        }
-        
         
         /// <summary>
         /// 发送协议给ActorLocation
@@ -67,6 +51,11 @@ namespace ET
         public static void SendActor(long actorId, IActorMessage message)
         {
             ActorMessageSenderComponent.Instance.Send(actorId, message);
+        }
+
+        public static void SendActor(Unit unit, IActorMessage message)
+        {
+            SendActor(unit.CActorId, message);
         }
         
         /// <summary>

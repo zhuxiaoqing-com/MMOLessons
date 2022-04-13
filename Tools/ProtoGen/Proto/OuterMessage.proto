@@ -85,43 +85,6 @@ message Register_R2C // IResponse
 	string Message = 92;
 }
 
-//ResponseType GetGamerInfo_G2C
-message GetGamerInfo_C2G // IRequest
-{
-	int32 RpcId = 90;
-}
-message GetGamerInfo_G2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-	string UserName = 1;
-	int64 Phone = 2;
-	string Email = 3;
-	string Sex = 4;
-	string Title = 5;
-}
-
-//ResponseType SetGamerInfo_G2C
-message SetGamerInfo_C2G // IRequest
-{
-	int32 RpcId = 90;
-	int64 Phone = 1;
-	string Email = 2;
-	string Sex = 3;
-	string Title = 4;
-}
-message SetGamerInfo_G2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-	int64 Phone = 1;
-	string Email = 2;
-	string Sex = 3;
-	string Title = 4;
-}
-
 //ResponseType EnterMap_G2C
 message EnterMap_C2G // IRequest
 {
@@ -159,6 +122,35 @@ message ExitMap_M2G // IActorMessage
 	int64 ActorId = 93;
 }
 
+//ResponseType SaveEquipment_M2C
+message SaveEquipment_C2M // IActorLocationRequest
+{
+	int32 RpcId = 90;
+	int64 ActorId = 93;
+	int64 CharaId = 1;
+	repeated ItemInfo Equipments = 2;
+}
+message SaveEquipment_M2C // IActorLocationResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+}
+//ResponseType SaveInventory_M2C
+message SaveInventory_C2M // IActorLocationRequest
+{
+	int32 RpcId = 90;
+	int64 ActorId = 93;
+	int64 CharaId = 1;
+	repeated ItemInfo Items = 2;
+}
+message SaveInventory_M2C // IActorLocationResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+}
+
 message CreateUnits_M2C // IActorMessage
 {
 	int32 RpcId = 90;
@@ -188,24 +180,6 @@ message CreateSprites_M2C // IActorMessage
 	int64 Id = 94;
 	
 	repeated SpriteInfo SpriteInfos = 1;
-}
-
-
-//ResponseType GetGamerInfo_InLobby_G2C
-message GetGamerInfo_InLobby_C2G // IRequest
-{
-	int32 RpcId = 90;
-	int64 UserId = 1;
-}
-message GetGamerInfo_InLobby_G2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-	string NickName = 1;
-	int32 Wins = 2;
-	int32 Loses = 3;
-	int64 Money = 4;
 }
 
 //ResponseType CharacterMessage_G2C
@@ -266,123 +240,6 @@ message TransferResponse_Actor // IActorLocationResponse
 	int32 RpcId = 90;
 	int32 Error = 91;
 	string Message = 92;
-}
-
-message InputMove_C2M // IActorLocationMessage
-{
-    int32 RpcId = 90;
-	int64 ActorId = 91;
-	int64 Id = 92;
-
-	int64 UnitId = 1;
-	int32 Frame = 2;
-	StateInfo State = 3;
-	Vector3Info MovePosition = 4; 
-	float YRotation = 5;
-	float JumpLeg = 6;
-	float NSpeed = 7;
-}
-message ResultMove_M2C // IActorMessage
-{
-	int64 ActorId = 93;
-	int64 Id = 94;
-	
-	int64 UnitId = 1;
-	int32 Frame = 2;
-	StateInfo State = 3;
-	Vector3Info MovePosition = 4; 
-	float YRotation = 5;
-	float JumpLeg = 6;
-	float NSpeed = 7;
-}
-message Input_UseSkill_C2M // IActorLocationMessage
-{
-    int32 RpcId = 90;
-	int64 ActorId = 93;
-	int64 Id = 94;
-	
-	int64 UnitId = 1;
-	int64 TargetId = 2;
-	int32 Frame = 3; 
-	int32 SkillId = 4;
-	Vector3Info Direction = 5;
-}
-message Result_UseSkill_M2C // IActorMessage
-{
-	int64 ActorId = 93;
-	int64 Id = 94;
-	
-	int64 UnitId = 1;
-	int32 SkillId = 2;
-	int64 TargetId = 3;
-	int32 Frame = 4; 
-	bool Success = 5;
-}
-message StartSkill_M2C // IActorMessage
-{
-	int64 ActorId = 93;
-	int64 Id = 94;
-	
-	int64 UnitId = 1;
-	int32 SkillId = 2;
-	int64 TargetId = 3;
-	int32 Frame = 4; 
-	Vector3Info Direction = 5;
-	string State = 6;
-}
-message FinishSkill_M2C // IActorMessage
-{
-	int64 ActorId = 93;
-	int64 Id = 94;
-	
-	int64 UnitId = 1;
-	int32 Frame = 2; 
-	int32 SkillId = 3;
-	int32 Damage = 4;
-	string State = 5;
-}
-
-//获取用户信息
-//ResponseType GetUserInfo_G2C
-message GetUserInfo_C2G // IRequest
-{
-	int32 RpcId = 90;
-}
-
-//返回用户信息
-message GetUserInfo_G2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-	string UserName = 1;
-	int64 Phone = 2;
-	string Email = 3;
-	string Sex = 4;
-	string Title = 5;
-}
-
-//设置用户信息
-//ResponseType SetUserInfo_G2C
-message SetUserInfo_C2G // IRequest
-{
-	int32 RpcId = 90;
-	int64 Phone = 1;
-	string Email = 2;
-	string Sex = 3;
-	string Title = 4;
-}
-
-//返回设置用户信息
-message SetUserInfo_G2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-	int64 Phone = 1;
-	string Email = 2;
-	string Sex = 3;
-	string Title = 4;
 }
 
 //ET---

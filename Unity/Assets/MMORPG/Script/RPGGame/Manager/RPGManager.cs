@@ -98,7 +98,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
 
         // movement
         localPlayer.GetComponent<CharacterMovement>().enabled = true;
-        localPlayer.GetComponent<CharacterMovement>().StartNetwork();
     }
 
     public void OtherPlayersToScene(GameObject playerObj=null){

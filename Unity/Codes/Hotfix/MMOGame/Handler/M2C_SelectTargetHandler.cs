@@ -8,10 +8,9 @@ namespace MMOGame
 	{
 		protected override async ETTask Run(Session session, SelectTarget_M2C message)
 		{	
-			UnitComponent unitCom = NetMgr.zoneScene.GetComponent<UnitComponent>();
-			Unit unit = unitCom.Get(message.UnitId);
+			Unit unit = NetMgr.roomMgr.mapRoom.Get(message.UnitId);
 
-            if (unit != null && unit != unitCom.MyUnit)
+            if (unit != null && unit != unit.GetParent<UnitComponent>().MyUnit)
 			{
                 Mgr.RPG.RPGSelTarget(unit.GameObject,message.TargetNetId);
             }

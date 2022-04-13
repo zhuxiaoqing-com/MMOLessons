@@ -23,39 +23,28 @@ namespace MMOGame
             // sefl.LoadEquipData();
 
             // 初始服务器地图（没做专门的地图服务器，先在这里简单加载地图数据功能）
-            self.InitMapServer();
+            self.InitMapServer().Coroutine();
 		}
 
-        public static void InitMapServer(this MMOConfigComponent self){
-            self.LoadMapSprites(7001);
-            // 其它需要加载初始的地图数据
-            // ...
-        }
+        public static async ETTask InitMapServer(this MMOConfigComponent self){
+            RoomManagerComponent roomComponent = self.DomainScene().GetComponent<RoomManagerComponent>();
 
-        public static void LoadMapSprites(this MMOConfigComponent self,int mapId){
             // 简化一下，mapList 直接只写7001,怪物创建到黎明镇
             int[] maplist = new int [1]{7001};
-
-            var spriteConfigs = SpriteConfigCategory.Instance.GetAll();
-            List<Sprite> allSprites = new List<Sprite>();
             for (int k = 0;k<maplist.Length;k++){
-                List<Sprite> roomSprites = new List<Sprite>();
-                foreach (var item in spriteConfigs)
-                {
-                    Sprite sprite = DataHelper.SpriteFormat(self.DomainScene(),item.Value);
-                    // 组件包装
-                    MapHelper.WrapSprite(sprite); 
+                int mapId = maplist[k];
 
-                    // 各地图的精灵（npc,怪物）添加到对应mapId的集合中
-                    if(sprite.mapId == maplist[k]) roomSprites.Add(sprite);
+                // 初始化地图房间
+                await roomComponent.InitWorldMapRoom(mapId);
 
-                    allSprites.Add(sprite);
-                }
-                
-                self.mapSprites.Add(maplist[k],roomSprites);
+                // 从配置文件加载地图怪物数据
+                Room room = roomComponent.GetMapRoom(mapId); 
+                room.LoadMapSprites(mapId);
+                // 其它需要加载初始的地图数据
+                // ...
             }
-            MMOConfigComponent.AllSprites = allSprites.ToArray();
+			
         }
-		
+
 	}
 }

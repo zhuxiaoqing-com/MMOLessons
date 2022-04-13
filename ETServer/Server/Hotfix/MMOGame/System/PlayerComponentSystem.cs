@@ -4,6 +4,7 @@ namespace MMOGame
 {
     public static class PlayerComponentSystem
     {
+        [ObjectSystem]
         public class AwakeSystem : AwakeSystem<PlayerComponent>
         {
             public override void Awake(PlayerComponent self)

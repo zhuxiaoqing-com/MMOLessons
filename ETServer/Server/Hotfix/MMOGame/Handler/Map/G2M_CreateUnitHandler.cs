@@ -9,9 +9,12 @@ namespace MMOGame
 	{
 		protected override async ETTask Run(Scene scene, CreateUnit_G2M request, CreateUnit_M2G response, Action reply)
 		{
+			// 将unit添加到地图房间
+			RoomManagerComponent roomComponent = scene.GetComponent<RoomManagerComponent>();
+			Room room = roomComponent.GetMapRoom(7001); // 暂时用黎明镇的地图编号
+
 			// 查询玩家角色信息中是否已有地图与位置坐标数据
-			// UnitFactory.Create方法中包含unitComponent.AddChildWithId，unitComponent.Add
-			Unit unit = UnitFactory.Create(scene,IdGenerater.Instance.GenerateId(),UnitType.Player);
+			Unit unit = UnitFactory.Create(room,IdGenerater.Instance.GenerateId(),UnitType.Player);
 			unit.Position = new Vector3(-10, 0, -10);
 			unit.GActorId = request.GActorId;
 			unit.CActorId = request.CActorId;
@@ -21,14 +24,15 @@ namespace MMOGame
 			// unit添加unit状态组件与角色移动组件
 			unit.AddComponent<NetworkIdentity>();
 			unit.GetComponent<NetworkIdentity>().OnSpawned();
-			unit.AddComponent<UnitStateComponent>();
 			unit.AddComponent<CharacterMoveComponent>();
-			
+
 			// unit添加MailBoxComponent
 			unit.AddComponent<MailBoxComponent>();
 			await unit.AddLocation();
-			
 
+			// !>>> 添加到房间，房间同步也将开始
+            room.Add(unit);
+			
 			// 创建地图房间的玩家,用UserID构建player
 			PlayerComponent playerComponent = scene.GetComponent<PlayerComponent>();
 			Player player = playerComponent.AddChildWithId<Player>(request.UserId);
@@ -52,18 +56,13 @@ namespace MMOGame
 			//player.AddComponent<PlayerBrainComponent>();
 			player.Start();
 			
-			// 将player添加到地图房间
-			RoomComponent roomComponent = scene.GetComponent<RoomComponent>();
-			Room room = roomComponent.GetMapRoom(7001); // 暂时用黎明镇的地图编号
-			room.Add(unit); 
-
 			// 更新unit的entity与room
 			unit.player = player;
 			unit.room = room;
 
 			// 广播创建的units
 			CreateUnits_M2C createUnits_M2C = new CreateUnits_M2C();
-			Unit[] units = scene.GetComponent<UnitComponent>().GetAll();
+			Unit[] units = room.unitComponent.GetAll();
 			foreach (Unit u in units)
 			{
 				NetworkIdentity identity = u.GetComponent<NetworkIdentity>();
@@ -75,6 +74,7 @@ namespace MMOGame
 				unitInfo.UserId = u.UserId;
 				unitInfo.CharaId = u.CharaId;
 				unitInfo.NetId = (int)identity.netId;
+				unitInfo.MapId = 7001;
 				createUnits_M2C.Units.Add(unitInfo);
 			}
 			MessageHelper.Broadcast(unit, createUnits_M2C);
@@ -83,6 +83,8 @@ namespace MMOGame
 			response.InstanceId = unit.InstanceId;
 			response.UnitId = unit.Id;
 			reply();
+
+			await ETTask.CompletedTask;
 		}
 	}
 }

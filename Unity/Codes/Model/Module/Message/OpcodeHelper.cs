@@ -8,8 +8,6 @@ namespace ET
         {
             OuterOpcode.C2G_Ping,
             OuterOpcode.G2C_Ping,
-            OuterOpcode.InputMove_C2M,
-            OuterOpcode.ResultMove_M2C,
         };
 
         private static bool IsNeedLogMessage(ushort opcode)

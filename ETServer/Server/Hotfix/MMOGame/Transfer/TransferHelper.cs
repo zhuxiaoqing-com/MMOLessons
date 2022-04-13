@@ -6,7 +6,7 @@
         {
             // 通知客户端开始切场景
             M2C_StartSceneChange m2CStartSceneChange = new M2C_StartSceneChange() {SceneInstanceId = sceneInstanceId, SceneName = sceneName};
-            MessageHelper.SendToClient(unit, m2CStartSceneChange);
+            MessageHelper.SendActor(unit, m2CStartSceneChange);
             
             M2M_UnitTransferRequest request = new M2M_UnitTransferRequest();
             request.Unit = unit;

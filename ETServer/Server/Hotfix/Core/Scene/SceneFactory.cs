@@ -36,9 +36,7 @@ namespace ET
                     break;
                 case SceneType.Map:
                     scene.AddComponent<PlayerComponent>();
-                    scene.AddComponent<UnitComponent>();
-                    scene.AddComponent<RoomComponent>();
-                    scene.AddComponent<SpriteComponent>();
+                    scene.AddComponent<RoomManagerComponent>();
                     scene.AddComponent<MMOConfigComponent>();
                     scene.AddComponent<AOIManagerComponent>();
                     break;

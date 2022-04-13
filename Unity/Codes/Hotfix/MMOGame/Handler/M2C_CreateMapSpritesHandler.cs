@@ -8,8 +8,6 @@ namespace MMOGame
 	{
 		protected override async ETTask Run(Session session, CreateSprites_M2C message)
 		{	
-			UnitComponent unitComponent = NetMgr.zoneScene.GetComponent<UnitComponent>();
-
 			if (message.SpriteInfos.Count <= 0) return;
 			foreach (ET.SpriteInfo spriteData in message.SpriteInfos)
 			{

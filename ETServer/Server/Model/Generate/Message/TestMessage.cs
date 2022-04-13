@@ -3,97 +3,9 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
-	[ResponseType(nameof(TestMessage_S2C))]
-	[Message(TestOpcode.TestMessage_C2S)]
+	[Message(TestOpcode.C2M_FrameCmd)]
 	[ProtoContract]
-	public partial class TestMessage_C2S: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public string Info { get; set; }
-
-		[ProtoMember(2)]
-		public byte[] Route { get; set; }
-
-		[ProtoMember(3)]
-		public List<PhoneNumber> Phones = new List<PhoneNumber>();
-
-		[ProtoMember(4)]
-		public IDictionary<string, string> Attributes { get; set; }
-
-	}
-
-	[Message(TestOpcode.TestMessage_S2C)]
-	[ProtoContract]
-	public partial class TestMessage_S2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(1)]
-		public string Message { get; set; }
-
-	}
-
-	[Message(TestOpcode.PhoneNumber)]
-	[ProtoContract]
-	public partial class PhoneNumber: Object
-	{
-		[ProtoMember(1)]
-		public string Number { get; set; }
-
-		[ProtoMember(2)]
-		public PhoneType Type { get; set; }
-
-	}
-
-	[ProtoContract]
-	public enum PhoneType: int
-	{ MOBILE = 1, HOME = 2, WORK = 3, }
-
-	[ResponseType(nameof(TestCharacter_G2C))]
-	[Message(TestOpcode.TestGetCharacter_C2G)]
-	[ProtoContract]
-	public partial class TestGetCharacter_C2G: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public long UserId { get; set; }
-
-		[ProtoMember(2)]
-		public long CharaId { get; set; }
-
-	}
-
-	[Message(TestOpcode.TestCharacter_G2C)]
-	[ProtoContract]
-	public partial class TestCharacter_G2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-		[ProtoMember(1)]
-		public CharacterInfo Character { get; set; }
-
-	}
-
-	[ResponseType(nameof(SaveEquipment_M2C))]
-	[Message(TestOpcode.SaveEquipment_C2M)]
-	[ProtoContract]
-	public partial class SaveEquipment_C2M: Object, IActorLocationRequest
+	public partial class C2M_FrameCmd: Object, IActorLocationMessage
 	{
 		[ProtoMember(90)]
 		public int RpcId { get; set; }
@@ -101,33 +13,14 @@ namespace ET
 		[ProtoMember(93)]
 		public long ActorId { get; set; }
 
-		[ProtoMember(1)]
-		public long CharaId { get; set; }
-
-		[ProtoMember(2)]
-		public List<ItemInfo> Equipments = new List<ItemInfo>();
-
-	}
-
-	[Message(TestOpcode.SaveEquipment_M2C)]
-	[ProtoContract]
-	public partial class SaveEquipment_M2C: Object, IActorLocationResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
 		[ProtoMember(92)]
-		public string Message { get; set; }
+		public ALSF_Cmd CmdContent { get; set; }
 
 	}
 
-	[ResponseType(nameof(SaveInventory_M2C))]
-	[Message(TestOpcode.SaveInventory_C2M)]
+	[Message(TestOpcode.M2C_FrameCmd)]
 	[ProtoContract]
-	public partial class SaveInventory_C2M: Object, IActorLocationRequest
+	public partial class M2C_FrameCmd: Object, IActorMessage
 	{
 		[ProtoMember(90)]
 		public int RpcId { get; set; }
@@ -135,26 +28,11 @@ namespace ET
 		[ProtoMember(93)]
 		public long ActorId { get; set; }
 
-		[ProtoMember(1)]
-		public long CharaId { get; set; }
-
-		[ProtoMember(2)]
-		public List<ItemInfo> Items = new List<ItemInfo>();
-
-	}
-
-	[Message(TestOpcode.SaveInventory_M2C)]
-	[ProtoContract]
-	public partial class SaveInventory_M2C: Object, IActorLocationResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
+		[ProtoMember(94)]
+		public long ServerTimeSnap { get; set; }
 
 		[ProtoMember(92)]
-		public string Message { get; set; }
+		public ALSF_Cmd CmdContent { get; set; }
 
 	}
 
@@ -195,6 +73,9 @@ namespace ET
 
 		[ProtoMember(10)]
 		public int NetId { get; set; }
+
+		[ProtoMember(11)]
+		public int MapId { get; set; }
 
 	}
 

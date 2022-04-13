@@ -6,10 +6,9 @@ namespace MMOGame
 {
     public static class RoomSystem
     {
-        public static void BroadcastSprits(this Room self){
-            MMOConfigComponent mmoCC = self.DomainScene().GetComponent<MMOConfigComponent>();
+        public static void SendSprits(this Room self,Unit unit){
             CreateSprites_M2C createSprites = new CreateSprites_M2C();
-            if(mmoCC.mapSprites.TryGetValue(self.roomId,out List<Sprite> sprites)){
+            if(self.mapSprites.TryGetValue(self.roomId,out List<Sprite> sprites)){
                 foreach (Sprite sprite in sprites){
                     createSprites.SpriteInfos.Add(sprite.ToSpriteInfo());
                 }
@@ -17,40 +16,62 @@ namespace MMOGame
             
             // 向进入地图的玩家发送初始场景中的网络实体（小怪，npc等）
             if(createSprites.SpriteInfos.Count>0){
-                self.Broadcast(createSprites);
+                MessageHelper.SendActor(unit.CActorId,createSprites);
             }
+        }
+
+        public static void LoadMapSprites(this Room self,int mapId){
+            var spriteConfigs = SpriteConfigCategory.Instance.GetAll();
+            
+            List<Sprite> roomSprites = new List<Sprite>();
+            foreach (var config in spriteConfigs)
+            {
+                Sprite sprite = DataHelper.SpriteFormat(self,config.Value);
+                // 组件包装
+                MapHelper.WrapSprite(sprite); 
+
+                // 各地图的精灵（npc,怪物）添加到对应mapId的集合中
+                if(sprite.mapId == mapId) roomSprites.Add(sprite);
+            }
+            
+            self.mapSprites.Add(mapId,roomSprites);
         }
 
         public static void Add(this Room self, Unit unit)
         {
-            if (!self.units.TryGetValue(unit.UserId, out Unit _unit))
-            {
-                self.units.Add(unit.UserId,unit);
-                self.BroadcastSprits();
-            }
-            else
-            {
-                Log.Error("玩家已存在");
-            }
-        }
-        public static void Remove(this Room self, Unit unit)
-        {
-            Log.Info($"将{unit.UserId}unit从房间移除");
-            if (self.units.TryGetValue(unit.UserId, out Unit _unit))
-            {
-                self.units.Remove(unit.UserId);
+            self.unitComponent.Add(unit);
+            self.SendSprits(unit);
+            
+            // 判断LSF是否同步
+            if(self.Count == 1) {
+                self.GetComponent<LSF_Component>().StartSync = true;
+                self.GetComponent<LSF_Component>().StartFrameSync();
             }
         }
 
+        public static void Remove(this Room self, Unit unit)
+        {
+            Log.Info($"将{unit.UserId}unit从房间移除");
+            self.unitComponent.Remove(unit.Id);
+
+            if(self.Count < 1){
+                self.GetComponent<LSF_Component>().StartSync = false;
+            }
+        }
+
+        public static Unit Get(this Room self, long id)
+        {
+            return self.unitComponent.Get(id);
+        }
+
         /// <summary>
-        /// 整个房间广播消息
+        /// 向整个房间广播消息
         /// </summary>
         /// <param name="message"></param>
         public static void Broadcast(this Room self, IActorMessage message)
         {
-            foreach (KeyValuePair<long,Unit> kp in self.units)
+            foreach (Unit unit in self.unitComponent.GetAll())
             {
-                Unit unit = kp.Value;
                 //如果玩家不存在或者不在线
                 if (unit == null) continue;
                 
@@ -58,21 +79,14 @@ namespace MMOGame
                 MessageHelper.SendActor(unit.CActorId,message);
             }
         }
-
-        public static void ClearRoom(this Room self){
-            RoomComponent roomComponet = self.DomainScene().GetComponent<RoomComponent>();
-            roomComponet.copyRooms.Remove(self.roomId);
-
-            // remove units
-            for(int i=0;i<self.units.Count;i++)
-            {
-                Unit u = self.units[i];
-                u.Dispose();
-                self.Dispose();
-            }
-
-            // remove components
-
+    
+        /// <summary>
+        /// 向unit附近广播消息
+        /// </summary>
+        /// <param name="message"></param>
+        public static void Broadcast(this Room self, IActorMessage message,long unitId)
+        {
+            MessageHelper.Broadcast(self.Get(unitId),message);
         }
     }
 }

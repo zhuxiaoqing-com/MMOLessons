@@ -122,6 +122,35 @@ message ExitMap_M2G // IActorMessage
 	int64 ActorId = 93;
 }
 
+//ResponseType SaveEquipment_M2C
+message SaveEquipment_C2M // IActorLocationRequest
+{
+	int32 RpcId = 90;
+	int64 ActorId = 93;
+	int64 CharaId = 1;
+	repeated ItemInfo Equipments = 2;
+}
+message SaveEquipment_M2C // IActorLocationResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+}
+//ResponseType SaveInventory_M2C
+message SaveInventory_C2M // IActorLocationRequest
+{
+	int32 RpcId = 90;
+	int64 ActorId = 93;
+	int64 CharaId = 1;
+	repeated ItemInfo Items = 2;
+}
+message SaveInventory_M2C // IActorLocationResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+}
+
 message CreateUnits_M2C // IActorMessage
 {
 	int32 RpcId = 90;
