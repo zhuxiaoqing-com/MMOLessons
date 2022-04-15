@@ -8,6 +8,7 @@ namespace ET
         {
             OuterOpcode.C2G_Ping,
             OuterOpcode.G2C_Ping,
+            TestOpcode.M2C_FrameCmd,
         };
 
         private static bool IsNeedLogMessage(ushort opcode)
@@ -32,6 +33,11 @@ namespace ET
 
         public static void LogMsg(int zone, ushort opcode, object message)
         {
+            if (Game.Options.Develop == 0)
+            {
+                return;
+            }
+
             if (!IsNeedLogMessage(opcode))
             {
                 return;
@@ -42,6 +48,11 @@ namespace ET
         
         public static void LogMsg(ushort opcode, long actorId, object message)
         {
+            if (Game.Options.Develop == 0)
+            {
+                return;
+            }
+            
             if (!IsNeedLogMessage(opcode))
             {
                 return;

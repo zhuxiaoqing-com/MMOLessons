@@ -42,9 +42,7 @@ namespace MMOGame
 
             LSF_MoveCmd moveCmd =
                 ReferencePool.Acquire<LSF_MoveCmd>().Init(unit.Id) as LSF_MoveCmd;
-
-            moveCmd.IsMoveStartCmd = true;
-
+            moveCmd.IsMoveStartCmd = false;
             moveCmd.TargetPosX = move.position.x;
             moveCmd.TargetPosY = move.position.y;
             moveCmd.TargetPosZ = move.position.z;
@@ -54,9 +52,16 @@ namespace MMOGame
             moveCmd.RotB = rotation.y;
             moveCmd.RotC = rotation.z;
             moveCmd.RotW = rotation.w;
+            moveCmd.Speed = move.nSpeed;
 
-            //pathFindCmd.Speed = unit.GetComponent<MoveComponent>().Speed;
+            if(unit.lastMoveCmd==null) unit.lastMoveCmd = moveCmd;
+            bool result = moveCmd.CheckConsistency(unit.lastMoveCmd);
+            if(result) return;
+
+            moveCmd.IsMoveStartCmd = true;
+
             unit.room.GetComponent<LSF_Component>().AddCmdToSendQueue(moveCmd);
+            unit.lastMoveCmd = moveCmd;
         }
 
         public static async ETTask SaveCharacterEquipment(ItemInfo[] equipments,long charaId)

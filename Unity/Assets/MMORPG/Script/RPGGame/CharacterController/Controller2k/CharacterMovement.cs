@@ -177,7 +177,7 @@ public class CharacterMovement : Movement
             if (!controller.isGrounded) lastFall = controller.velocity;
 
             // 移动取决于最新的moveDir更改
-            lastMove = new Move(state, transform.position, transform.rotation.eulerAngles.y,speed,jumpLeg);
+            lastMove = new Move(state, transform.position, transform.rotation.eulerAngles.y,moveSpeed,jumpLeg);
             controller.Move(moveDir * Time.fixedDeltaTime); // note: returns CollisionFlags if needed
             velocity = controller.velocity; // for animations and fall damage
 
@@ -188,7 +188,7 @@ public class CharacterMovement : Movement
             jumpKeyPressed = false;
 
             // 向服务器send Move
-            CmdFixedMove(new Move(state, transform.position, transform.rotation.eulerAngles.y,speed,jumpLeg));
+            CmdFixedMove(new Move(state, transform.position, transform.rotation.eulerAngles.y,moveSpeed,jumpLeg));
         }
 
         // 在所有其他操作完成后设置最后一个状态

@@ -94,10 +94,11 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         cameraMMO.target = localPlayer.transform;
 
         // 添加角色在场景中的同步单例
-        GameObject.Find("Global").AddComponent<NetworkScene>();
-
+        NetworkScene networkScene = GameObject.Find("Global").AddComponent<NetworkScene>();
+         
         // movement
         localPlayer.GetComponent<CharacterMovement>().enabled = true;
+        networkScene.StartNetwork();
     }
 
     public void OtherPlayersToScene(GameObject playerObj=null){

@@ -25,7 +25,9 @@ namespace ET
             Game.Scene.AddComponent<GlobalComponent>();
             Game.Scene.AddComponent<AIDispatcherComponent>();
 
+            // StateFrameSync
             Game.Scene.AddComponent<LSF_CmdDispatcherComponent>();
+            Game.Scene.AddComponent<LSF_TickDispatcherComponent>();
             
             await ResourcesComponent.Instance.LoadBundleAsync("unit.unity3d");
             UnitConfig unitConfig = UnitConfigCategory.Instance.Get(1001);

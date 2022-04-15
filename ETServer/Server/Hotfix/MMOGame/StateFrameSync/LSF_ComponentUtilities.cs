@@ -26,26 +26,33 @@ namespace ET
             Stopwatch stopwatch = new Stopwatch();
             stopwatch.Start();
 
-            self.CurrentFrame++;
-
+            //*****************************************************/
+            //** 执行FrameCmdHandler,通过cmdHandler更新数据        */
+            //*****************************************************/
             //Log.Info($"------------帧同步Tick Time Point： {TimeHelper.ClientNow()} Frame : {self.CurrentFrame}");
             if (self.FrameCmdsToHandle.TryGetValue(self.CurrentFrame, out var currentFrameCmdToHandle))
             {
                 foreach (var cmd in currentFrameCmdToHandle)
                 {
-                    //Log.Info($"------------处理第{self.CurrentFrame}帧指令");
+                    Log.Info($"------------处理第{self.CurrentFrame}帧指令");
                     LSF_CmdDispatcherComponent.Instance.Handle(self.GetParent<Room>(), cmd);
                 }
             }
 
             self.FrameCmdsToHandle.Remove(self.CurrentFrame);
-
+            
+            //*********************************************************/
+            //** 执行FrameTickHandler,通过Tick完成:                    */
+            //** 动作逻辑,一致验证逻辑,回滚逻辑,收集数据                 */
+            //*********************************************************/
             // 执行本帧本应该执行的的Tick
             self.LSF_TickManually();
 
             // 发送本帧收集的指令
             self.SendCurrentFrameMessage();
 
+            self.CurrentFrame++;
+            Log.Info($"------------第{self.CurrentFrame}帧");
 
             stopwatch.Stop();
             //Log.Info($"LockStepStateFrameSyncComponentUpdateSystem Cost: {stopwatch.ElapsedMilliseconds}");
@@ -57,7 +64,19 @@ namespace ET
         /// <param name="chaseFrame">是否处于追帧状态</param>
         private static void LSF_TickManually(this LSF_Component self)
         {
-            // tick
+
+            // >>>!! Ticker中moveComponent向目标点进行插值移动
+            // LSFTick Room，tick room的相关组件, 然后由Room去Tick其子组件，即此处是战斗的Tick起点
+            self.GetParent<Room>().GetComponent<LSF_TickComponent>()
+                ?.TickStart(self.CurrentFrame, GlobalDefine.FixedUpdateTargetDTTime_Long);
+
+            // LSFTick Room，tick room的相关组件, 然后由Room去Tick其子组件，即此处是战斗的Tick起点
+            self.GetParent<Room>().GetComponent<LSF_TickComponent>()
+                ?.Tick(self.CurrentFrame, GlobalDefine.FixedUpdateTargetDTTime_Long);
+
+            // 所有Tick结束后，一些数据收集工作，比如收集快照信息（对于服务端来说，每个玩家都要记录，而对于客户端来说，只需要记录本地玩家即可，因为只有本地玩家进行了预测）
+            self.GetParent<Room>().GetComponent<LSF_TickComponent>()
+                ?.TickEnd(self.CurrentFrame, GlobalDefine.FixedUpdateTargetDTTime_Long);
         }
 
         /// <summary>
@@ -93,7 +112,8 @@ namespace ET
         /// <param name="cmdToHandle"></param>
         public static void AddCmdToHandleQueue(this LSF_Component self, ALSF_Cmd cmdToHandle)
         {
-            uint correntFrame = cmdToHandle.Frame;
+            //uint correntFrame = cmdToHandle.Frame;
+            uint correntFrame = self.CurrentFrame;
 
             if (self.FrameCmdsToHandle.TryGetValue(correntFrame, out var queue))
             {

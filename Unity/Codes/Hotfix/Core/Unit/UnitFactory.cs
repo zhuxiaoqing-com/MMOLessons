@@ -19,8 +19,8 @@ namespace ET
 	        Unit unit = CreateUnit(room, unitInfo.UnitId);
             unit.Position = new Vector3(unitInfo.X, unitInfo.Y, unitInfo.Z);
 			unit.AddComponent<NumericComponent>();
-            // unit.AddComponent<LSF_TickComponent>();
-            // unit.AddComponent<MoveComponent>();
+            unit.AddComponent<LSF_TickComponent>();
+            unit.AddComponent<MoveComponent>();
             
             return unit;
         }

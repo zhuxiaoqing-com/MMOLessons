@@ -21,9 +21,13 @@ namespace ET
             // db组件
 			scene.AddComponent<MMOGame.DBComponent,string,string>("mongodb://127.0.0.1:27017/","MMOGame01");
 
+            // 要发布到服务器上时，把realm,gate的ip绑定到0.0.0.0
+            //IPEndPoint outIPPort = new IPEndPoint(IPAddress.Parse("0.0.0.0"),startSceneConfig.OuterIPPort.Port);
+
             switch (scene.SceneType)
             {
                 case SceneType.Realm:
+                    
                     Entity kcpRealm = scene.AddComponent<NetKcpComponent, IPEndPoint, int>(startSceneConfig.OuterIPPort, SessionStreamDispatcherType.SessionStreamDispatcherServerOuter);
                     NetMgr.NetComponents.Add(name,kcpRealm);
                     scene.AddComponent<OnlineComponent>().Clear();

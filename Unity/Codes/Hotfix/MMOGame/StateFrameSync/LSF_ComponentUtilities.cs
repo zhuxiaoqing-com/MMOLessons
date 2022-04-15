@@ -33,10 +33,11 @@ namespace ET
             }
 
             self.CurrentFrame++;
+            //Log.Info($"------------第{self.CurrentFrame}帧");
 
             self.CurrentArrivedFrame = self.CurrentFrame;
 
-            Unit playerUnit = self.GetParent<Room>().unitComponent.MyUnit;
+            Unit myUnit = self.GetParent<Room>().unitComponent.MyUnit;
 
             //Log.Error($"current frame: {self.CurrentFrame}, CmdCountToHandle: {self.FrameCmdsToHandle.Count}");
 
@@ -51,68 +52,24 @@ namespace ET
 
                 foreach (var frameCmd in frameCmdsQueue)
                 {
+                    // Log.Info($"------------处理第{self.CurrentFrame}帧指令");
                     // 其他玩家的指令直接执行
-                    if (frameCmd.UnitId != playerUnit.Id)
+                    if (frameCmd.UnitId != myUnit.Id)
                     {
                         // 远程玩家指令直接执行
                         LSF_CmdDispatcherComponent.Instance.Handle(self.GetParent<Room>(), frameCmd);
                     }
 
                     //只有本地玩家的指令才有回滚的可能性
-                    if (frameCmd.UnitId == playerUnit.Id)
+                    if (frameCmd.UnitId == myUnit.Id)
                     {
-                        // 在一致性检查过程中需要手动将指令的HasHandled设置为true，因为我们无法得知究竟那些指令被哪些一致性检查组件所使用了
-                        if (!self.CheckConsistencyCompareSpecialFrame(targetFrame, frameCmd))
-                        {
-                            shouldRollback = true;
-                            Log.Error($"由于{JsonHelper.ToJson(frameCmd)}的不一致，准备进入回滚流程");
-                        }
-                        // 如果指令已经经历过一致性检查，但frameCmd.PassingConsistencyCheck标记依旧为false，说明一致性检查未通过，则直接进入回滚流程进行处理（说明是类似RPC调用或者在本地无记录的本地玩家命令）
-                        else if (!frameCmd.PassingConsistencyCheck)
-                        {
-                            shouldRollback = true;
-                            Log.Error($"由于{JsonHelper.ToJson(frameCmd)}未被处理，准备进入回滚流程");
-                        }
+                        // 一致性检查
                     }
                 }
 
                 if (shouldRollback)
                 {
-                    self.IsInChaseFrameState = true;
-                    self.CurrentFrame = targetFrame;
-
-                    foreach (var frameCmd in frameCmdsQueue)
-                    {
-                        // 本地玩家的的指令才会回滚
-                        if (frameCmd.UnitId == playerUnit.Id)
-                        {
-                            //回滚处理
-                            self.RollBack(self.CurrentFrame, frameCmd);
-
-                            if (!frameCmd.PassingConsistencyCheck)
-                            {
-                                LSF_CmdDispatcherComponent.Instance.Handle(self.GetParent<Room>(), frameCmd);
-                            }
-
-                            frameCmd.PassingConsistencyCheck = true;
-                        }
-                    }
-
-                    //因为这一帧已经重置过数据，所以从下一帧开始追帧
-                    self.CurrentFrame++;
-
-                    //Log.Error("收到服务器回包后发现模拟的结果与服务器不一致，即需要强行回滚，则回滚，然后开始追帧");
-                    // 注意这里追帧到当前已抵达帧的前一帧，因为最后有一步self.LSF_TickManually();用于当前帧Tick，不属于追帧的范围
-                    int count = (int) self.CurrentArrivedFrame - 1 - (int) self.CurrentFrame;
-
-                    while (count-- >= 0)
-                    {
-                        Log.Error($"开始追帧Tick，：{self.CurrentFrame}");
-                        self.LSF_TickManually();
-                        self.CurrentFrame++;
-                    }
-
-                    self.IsInChaseFrameState = false;
+                    // 回滚追帧
                 }
 
                 self.FrameCmdsToHandle.Remove(frameCmdsQueuePair.Key);
@@ -133,19 +90,19 @@ namespace ET
         /// <param name="chaseFrame">是否处于追帧状态</param>
         private static void LSF_TickManually(this LSF_Component self)
         {
-            Queue<ALSF_Cmd> validCmds = null;
 
-            self.PlayerInputCmdsBuffer.TryGetValue(self.CurrentFrame, out validCmds);
+            // >>>!! Ticker中moveComponent向目标点进行插值移动
+            // LSFTick Room，tick room的相关组件, 然后由Room去Tick其子组件，即此处是战斗的Tick起点
+            self.GetParent<Room>().GetComponent<LSF_TickComponent>()
+                ?.TickStart(self.CurrentFrame, GlobalDefine.FixedUpdateTargetDTTime_Long);
 
-            if (validCmds != null)
-            {
-                foreach (var cmd in validCmds)
-                {
-                    //处理用户输入缓冲区中的指令，用于预测
-                    //Log.Info($"------------第{self.CurrentFrame}帧处理用户输入缓冲区指令");
-                    LSF_CmdDispatcherComponent.Instance.Handle(self.GetParent<Room>(), cmd);
-                }
-            }
+            // LSFTick Room，tick room的相关组件, 然后由Room去Tick其子组件，即此处是战斗的Tick起点
+            self.GetParent<Room>().GetComponent<LSF_TickComponent>()
+                ?.Tick(self.CurrentFrame, GlobalDefine.FixedUpdateTargetDTTime_Long);
+
+            // 所有Tick结束后，一些数据收集工作，比如收集快照信息（对于服务端来说，每个玩家都要记录，而对于客户端来说，只需要记录本地玩家即可，因为只有本地玩家进行了预测）
+            self.GetParent<Room>().GetComponent<LSF_TickComponent>()
+                ?.TickEnd(self.CurrentFrame, GlobalDefine.FixedUpdateTargetDTTime_Long);
         }
 
         /// <summary>
@@ -208,20 +165,6 @@ namespace ET
             cmdToSend.Frame = correctFrame;
             C2M_FrameCmd c2MFrameCmd = new C2M_FrameCmd() {CmdContent = cmdToSend};
 
-            if (shouldAddToPlayerInputBuffer)
-            {
-                //将消息放入玩家输入缓冲区，用于预测回滚
-                if (self.PlayerInputCmdsBuffer.TryGetValue(correctFrame, out var queue1))
-                {
-                    queue1.Enqueue(c2MFrameCmd.CmdContent);
-                }
-                else
-                {
-                    Queue<ALSF_Cmd> newQueue = new Queue<ALSF_Cmd>();
-                    newQueue.Enqueue(cmdToSend);
-                    self.PlayerInputCmdsBuffer[correctFrame] = newQueue;
-                }
-            }
 
             //将消息放入待发送列表，本帧末尾进行发送
             if (self.FrameCmdsToSend.TryGetValue(correctFrame, out var queue2))
@@ -236,30 +179,6 @@ namespace ET
             }
         }
 
-
-        public static void AddCmdsToWholeCmdsBuffer<T>(this LSF_Component self, ref T cmdToSend) where T : ALSF_Cmd
-        {
-            cmdToSend.Frame = self.CurrentFrame;
-
-            //将指令放入整局游戏的缓冲区，用于录像和观战系统
-            if (self.WholeCmds.TryGetValue(self.CurrentFrame, out var queue))
-            {
-                queue.Enqueue(cmdToSend);
-            }
-            else
-            {
-                Queue<ALSF_Cmd> newQueue = new Queue<ALSF_Cmd>();
-                newQueue.Enqueue(cmdToSend);
-                self.WholeCmds[self.CurrentFrame] = newQueue;
-            }
-        }
-
-        public static void LSF_TickBattleView(this LSF_Component self, long deltaTime)
-        {
-            // LSFTick Room，tick room的相关组件, 然后由Room去Tick其子组件，即此处是战斗的Tick起点
-            
-        }
-
         /// <summary>
         /// 根据消息包中服务端帧数 和 服务端的TimeSnap来计算出服务端当前帧数并且对一些字段和数据进行处理
         /// </summary>
@@ -270,7 +189,7 @@ namespace ET
                 TimeHelper.ClientNow() - serverTimeSnap);
             self.CurrentAheadOfFrame = (int) (self.CurrentFrame - self.ServerCurrentFrame);
 
-            //Log.Info($"刷新服务端CurrentFrame成功：{self.ServerCurrentFrame} ---- {TimeHelper.ClientNow()}");
+            Log.Info($"ServerCurrentFrame：{self.ServerCurrentFrame} ----messageFrame: {messageFrame}");
         }
 
         /// <summary>
@@ -280,31 +199,8 @@ namespace ET
         /// <returns></returns>
         public static bool CheckConsistencyCompareSpecialFrame(this LSF_Component self, uint frame, ALSF_Cmd alsfCmd)
         {
-            return true;
-        }
-
-        /// <summary>
-        /// 回滚
-        /// </summary>
-        /// <param name="frame"></param>
-        /// <returns></returns>
-        public static bool RollBack(this LSF_Component self, uint frame, ALSF_Cmd alsfCmd)
-        {
-            return true;
-        }
-
-        /// <summary>
-        /// 在本地玩家的输入缓冲区寻找某个指令
-        /// </summary>
-        /// <returns></returns>
-        public static bool FindCmdInPlayInputCmd(this LSF_Component self, ALSF_Cmd cmd)
-        {
-            if (self.PlayerInputCmdsBuffer.TryGetValue(cmd.Frame, out var queue))
-            {
-                return queue.Contains(cmd);
-            }
-
-            return false;
+            return self.GetParent<Room>().GetComponent<LSF_TickComponent>()
+                .CheckConsistency(frame, alsfCmd);
         }
 
         /// <summary>
@@ -374,6 +270,23 @@ namespace ET
                 self.HasInSpeedChangeState = false;
                 self.FixedUpdate.TargetElapsedTime =
                     TimeSpan.FromTicks(TimeSpan.TicksPerSecond / (GlobalDefine.FixedUpdateTargetFPS));
+            }
+        }
+
+        public static void AddCmdsToWholeCmdsBuffer<T>(this LSF_Component self, ref T cmdToSend) where T : ALSF_Cmd
+        {
+            cmdToSend.Frame = self.CurrentFrame;
+
+            //将指令放入整局游戏的缓冲区，用于录像和观战系统
+            if (self.WholeCmds.TryGetValue(self.CurrentFrame, out var queue))
+            {
+                queue.Enqueue(cmdToSend);
+            }
+            else
+            {
+                Queue<ALSF_Cmd> newQueue = new Queue<ALSF_Cmd>();
+                newQueue.Enqueue(cmdToSend);
+                self.WholeCmds[self.CurrentFrame] = newQueue;
             }
         }
     }

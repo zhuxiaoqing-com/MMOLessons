@@ -34,7 +34,6 @@ namespace ET
 
 #if !NOT_UNITY
             self.ClientHandleExceptionNet().Coroutine();
-            self.LSF_TickBattleView(TimeAndFrameConverter.MS_Float2Long(Time.deltaTime));
 #endif
         }
     }

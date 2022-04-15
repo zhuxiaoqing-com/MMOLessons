@@ -1,4 +1,5 @@
-﻿namespace ET
+﻿using UnityEngine;
+namespace ET
 {
     public class C2M_FrameCmdHandler : AMActorLocationHandler<Unit, C2M_FrameCmd>
     {

@@ -34,9 +34,11 @@ namespace Mirror
             movement = GetComponent<CharacterMovement>();
         }
 
+        Move targetMove;
         public void NetworkMove(Move move)
         {
-            Debug.Log("1>>>>>>>>>>>>>>"+move.nSpeed);
+            // targetMove = move;
+            
             Mgr.MMO.RpcSendMoveToServer(move);
         }
 
@@ -49,28 +51,24 @@ namespace Mirror
             Mgr.MMO.RpcSendTargetToServer(netId);
         }
 
-        // // 状态改变按发送频率发送到服务器
-        // public IEnumerator SendMessageToServer()
-        // {
-        //     Player player = Player.localPlayer;
-        //     if (player != null){
-        //         while (state == WorldState.Connected)
-        //         {
-        //             if(nextMove.position!=null){
-        //                 //Debug.Log("----move");
-        //                 // 调用网络层RpcSendMoveToServer
-        //                 Mgr.MMO.RpcSendMoveToServer(nextMove);
-        //                 //Debug.Log("1>>>>>>>>>>>>>>"+nextMove.nSpeed);
-        //             }
+        // 前端移动数据收集频率
+        public IEnumerator SendMessageToServer()
+        {
+            while (state == WorldState.Connected)
+            {
+                if(targetMove.position!=null){
+                    // 调用网络层RpcSendMoveToServer
+                    Mgr.MMO.RpcSendMoveToServer(targetMove);
+                    //Debug.Log("1>>>>>>>>>>>>>>"+targetMove.nSpeed);
+                }
 
-        //             yield return new WaitForSeconds(syncFreq);
-        //         }
-        //     }
-        // }
+                yield return new WaitForSeconds(syncFreq);
+            }
+        }
 
-        // public void StartNetwork(){
-        //     StartCoroutine(SendMessageToServer());
-        // }
+        public void StartNetwork(){
+            //StartCoroutine(SendMessageToServer());
+        }
 
         public void CharacterSave(Player player,bool more = false)
         {

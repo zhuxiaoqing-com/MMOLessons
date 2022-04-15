@@ -41,30 +41,13 @@ namespace ET
         {
             LSF_MoveCmd lsfMoveCmd = alsfCmd as LSF_MoveCmd;
             
-            // 当为开始寻路指令时，直接忽略目标点对比
-            if (lsfMoveCmd.IsMoveStartCmd == this.IsMoveStartCmd)
-            {
-                if (Mathf.Abs(lsfMoveCmd.TargetPosX - this.TargetPosX) > 0.001f)
-                {
-                    return false;
-                }
-            
-                if (Mathf.Abs(lsfMoveCmd.TargetPosZ - this.TargetPosZ) > 0.001f)
-                {
-                    return false;
-                }
-            }
-            else
-            {
-                return false;
-            }
 
-            if (Mathf.Abs(lsfMoveCmd.PosX - this.PosX) > 0.001f)
+            if (Mathf.Abs(lsfMoveCmd.TargetPosX - this.TargetPosX) > 0.001f)
             {
                 return false;
             }
             
-            if (Mathf.Abs(lsfMoveCmd.PosZ - this.PosZ) > 0.001f)
+            if (Mathf.Abs(lsfMoveCmd.TargetPosZ - this.TargetPosZ) > 0.001f)
             {
                 return false;
             }

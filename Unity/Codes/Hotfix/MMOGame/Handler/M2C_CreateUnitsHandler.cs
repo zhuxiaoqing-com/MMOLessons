@@ -33,17 +33,16 @@ namespace MMOGame
 				// 调用本地角色进入场景方法
 				UserComponent userComponent =  NetMgr.zoneScene.GetComponent<UserComponent>();
 				Log.Info($"local userId:---------{userComponent.MyId}");
+
+				// !>>> 更新本地角色所在房间
+				NetMgr.roomMgr.mapRoom = room;
 				
 				if(userComponent.MyId == unitInfo.UserId){
 					// !>>> 更新本地角色MyUnit
-					room.unitComponent.MyUnit = unit;
-					
+					room.unitComponent.MyUnit = unit;	
 					Mgr.RPG.LocalPlayerToScene(go);
-
-					// !>>> 更新本地角色所在房间
-					NetMgr.roomMgr.mapRoom = room;
 				}else{
-					unit.AddComponent<CharacterMoveComponent>();
+					
 					Mgr.RPG.OtherPlayersToScene(go);
 				}
 

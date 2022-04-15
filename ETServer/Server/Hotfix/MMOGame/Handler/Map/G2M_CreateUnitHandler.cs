@@ -24,7 +24,6 @@ namespace MMOGame
 			// unit添加unit状态组件与角色移动组件
 			unit.AddComponent<NetworkIdentity>();
 			unit.GetComponent<NetworkIdentity>().OnSpawned();
-			unit.AddComponent<CharacterMoveComponent>();
 
 			// unit添加MailBoxComponent
 			unit.AddComponent<MailBoxComponent>();
