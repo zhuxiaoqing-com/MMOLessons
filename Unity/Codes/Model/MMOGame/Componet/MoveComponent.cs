@@ -44,7 +44,7 @@ namespace ET
         }
 
         public float Speed; // m/s
-        public float baseMoveSpeed = 5f; 
+        public float baseMoveSpeed = 3f; 
 
         public Action<bool> Callback;
 

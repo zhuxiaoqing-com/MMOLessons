@@ -18,11 +18,7 @@ namespace ET
     {
         public override void OnLSF_Tick(MoveComponent entity, uint currentFrame, long deltaTime)
         {
-            // if (entity.ShouldMove)
-            // {
                 entity.MoveForward(deltaTime, false);
-            // }
-
         }
 
         public override void OnLSF_TickEnd(MoveComponent entity, uint frame, long deltaTime)
@@ -47,7 +43,7 @@ namespace ET
             lsfMoveCmd.IsStopped = !entity.ShouldMove;
             lsfMoveCmd.Frame = lsfComponent.CurrentFrame;
 
-            //entity.HistroyMoveStates[lsfComponent.CurrentFrame] = lsfMoveCmd;
+            // entity.HistroyMoveStates[lsfComponent.CurrentFrame] = lsfMoveCmd;
 
 #if NOT_UNITY
             // 只有数据脏了才进行发送
@@ -58,6 +54,7 @@ namespace ET
             lsfComponent.AddCmdToSendQueue(lsfMoveCmd);
             entity.lastMoveCmd = lsfMoveCmd;
 #endif
+            
         }
 
         public override bool OnLSF_CheckConsistency(MoveComponent entity, uint frame, ALSF_Cmd stateToCompare)

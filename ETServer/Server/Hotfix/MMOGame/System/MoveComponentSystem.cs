@@ -87,11 +87,6 @@ namespace ET
             bool isTurnHorizontal = false)
         {
             Unit unit = self.GetParent<Unit>();
-            if (speed < 0.001)
-            {
-                Log.Error($"speed is 0 {self.GetParent<Unit>().ConfigId} {self.GetParent<Unit>().Id} {speed}");
-                return false;
-            }
 
             float distance = Vector3.Distance(unit.Position, target);
             if (distance < 0.02f || distance >15) {
@@ -121,7 +116,6 @@ namespace ET
 
             Vector3 v = self.GetFaceV();
             float distance = v.magnitude;
-
             self.NeedTime = (long) (distance / self.Speed * 1000);
 
             if (self.TurnTime > 0)
