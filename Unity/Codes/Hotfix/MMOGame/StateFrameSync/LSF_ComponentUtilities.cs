@@ -5,9 +5,6 @@ using System.Linq;
 using ET.EventType;
 using UnityEngine;
 using MMOGame;
-#if !SERVER
-using UnityEngine.Profiling;
-#endif
 
 namespace ET
 {
@@ -25,22 +22,37 @@ namespace ET
         /// </summary>
         private static void LSF_TickNormally(this LSF_Component self)
         {
-            Profiler.BeginSample("LockStepStateFrameSyncComponentUpdateSystem");
+#if NOT_UNITY
+            Stopwatch stopwatch = new Stopwatch();
+            stopwatch.Start();
+#endif
 
-            if (!self.ShouldTickInternal)
+#if !NOT_UNITY
+            // 追帧时停止后续逻辑
+            if (!self.ShouldTickInternal) return;
+#endif
+
+            //*****************************************************/
+            //** 通过具体的cmdHandler确定目标状态                   */
+            //*****************************************************/
+            // FrameCmd是它处发过来的,密度,频率都无规律,
+            // 虽然具体的指令Handler也在随LSF_TickNormally被固定频率调用,但待处理指令集中哪帧有没有指令不一定
+            // 所以cmdHandler只适合确定组件目标状态
+#if NOT_UNITY
+            
+            if (self.FrameCmdsToHandle.TryGetValue(self.CurrentFrame, out var currentFrameCmdToHandle))
             {
-                return;
+                foreach (var cmd in currentFrameCmdToHandle)
+                {
+                    Log.Info($"------------处理第{self.CurrentFrame}帧指令");
+                    LSF_CmdDispatcherComponent.Instance.Handle(self.GetParent<Room>(), cmd);
+                }
             }
 
-            self.CurrentFrame++;
-            //Log.Info($"------------第{self.CurrentFrame}帧");
-
+            self.FrameCmdsToHandle.Remove(self.CurrentFrame);
+#else
             self.CurrentArrivedFrame = self.CurrentFrame;
-
             Unit myUnit = self.GetParent<Room>().unitComponent.MyUnit;
-
-            //Log.Error($"current frame: {self.CurrentFrame}, CmdCountToHandle: {self.FrameCmdsToHandle.Count}");
-
             if (self.FrameCmdsToHandle.Count > 0)
             {
                 var frameCmdsQueuePair = self.FrameCmdsToHandle.First();
@@ -48,15 +60,13 @@ namespace ET
                 // 现根据服务端发回的指令进行一致性检测，如果需要的话就进行回滚
                 bool shouldRollback = false;
                 Queue<ALSF_Cmd> frameCmdsQueue = frameCmdsQueuePair.Value;
-                uint targetFrame = frameCmdsQueuePair.Key;
 
                 foreach (var frameCmd in frameCmdsQueue)
                 {
-                    // Log.Info($"------------处理第{self.CurrentFrame}帧指令");
                     // 其他玩家的指令直接执行
                     if (frameCmd.UnitId != myUnit.Id)
                     {
-                        // 远程玩家指令直接执行
+                        // Log.Info($"------------处理第{self.CurrentFrame}帧指令");
                         LSF_CmdDispatcherComponent.Instance.Handle(self.GetParent<Room>(), frameCmd);
                     }
 
@@ -74,20 +84,29 @@ namespace ET
 
                 self.FrameCmdsToHandle.Remove(frameCmdsQueuePair.Key);
             }
-
-            // 执行本帧本应该执行的的Tick
+#endif
+            
+            /*****************************************************/
+            //** 通过具体各组件Tick更新本帧各组件状态                */
+            //*****************************************************/
+            // 调用各组件Tick,这是随LSF_TickNormally被调用的固定频率update的
+            // 所以各组件Tick适合做状态的插值计算
             self.LSF_TickManually();
 
             // 发送本帧收集的指令
             self.SendCurrentFrameMessage();
 
-            Profiler.EndSample();
+            self.CurrentFrame++;
+            Log.Info($"------------第{self.CurrentFrame}帧");
+
+#if NOT_UNITY
+            stopwatch.Stop();
+#endif
         }
 
         /// <summary>
         /// 正式的帧同步Tick，所有的战斗逻辑都从这里出发，会自增CurrentFrame
         /// </summary>
-        /// <param name="chaseFrame">是否处于追帧状态</param>
         private static void LSF_TickManually(this LSF_Component self)
         {
 
@@ -108,18 +127,23 @@ namespace ET
         /// <summary>
         /// 发送本帧收集的指令，所有的帧同步消息都通过这个接口发送
         /// </summary>
-        /// <param name="self"></param>
-        /// <param name="messageToSend"></param>
-        /// <typeparam name="T"></typeparam>
         private static void SendCurrentFrameMessage(this LSF_Component self)
         {
             if (self.FrameCmdsToSend.TryGetValue(self.CurrentFrame, out var cmdQueueToSend))
             {
                 foreach (var cmdToSend in cmdQueueToSend)
                 {
-
+#if NOT_UNITY
+                    M2C_FrameCmd m2CFrameCmd = new M2C_FrameCmd() {CmdContent = cmdToSend, ServerTimeSnap =
+ TimeHelper.ClientNow()};
+                    
+                    // moba 向整个房间广播 self.GetParent<Room>().Broadcast(m2CFrameCmd)
+                    // mmo 向本条消息来源unit附近广播
+                    self.GetParent<Room>().Broadcast(m2CFrameCmd,cmdToSend.UnitId);
+#else
                     C2M_FrameCmd c2MFrameCmd = new C2M_FrameCmd() {CmdContent = cmdToSend};
                     NetMgr.Gate.Send(c2MFrameCmd);
+#endif
                 }
             }
 
@@ -131,13 +155,17 @@ namespace ET
         /// 注意这里的帧数是消息中的帧数
         /// 特殊的，对于服务器来说，哪一帧收到客户端指令就会当成客户端在哪一帧的输入(累加一个缓冲帧时长)
         /// </summary>
-        /// <param name="self"></param>
-        /// <param name="cmdToHandle"></param>
         public static void AddCmdToHandleQueue(this LSF_Component self, ALSF_Cmd cmdToHandle)
         {
-            uint correntFrame = cmdToHandle.Frame;
+#if NOT_UNITY
+            // 服务器，哪一帧收到客户端指令就会当成客户端在哪一帧的输入
+            uint receiveFrame = self.CurrentFrame;
+#else
+            uint receiveFrame = cmdToHandle.Frame;
+            self.correctFrame = receiveFrame;
+#endif
 
-            if (self.FrameCmdsToHandle.TryGetValue(correntFrame, out var queue))
+            if (self.FrameCmdsToHandle.TryGetValue(receiveFrame, out var queue))
             {
                 queue.Enqueue(cmdToHandle);
             }
@@ -146,39 +174,46 @@ namespace ET
                 Queue<ALSF_Cmd> newQueue = new Queue<ALSF_Cmd>();
                 newQueue.Enqueue(cmdToHandle);
 
-                self.FrameCmdsToHandle[correntFrame] = newQueue;
+                self.FrameCmdsToHandle[receiveFrame] = newQueue;
             }
         }
 
         /// <summary>
         /// 将指令加入待发送列表，将在本帧末尾进行发送
         /// </summary>
-        /// <param name="self"></param>
-        /// <param name="cmdToSend"></param>
-        /// <param name="shouldAddToPlayerInputBuffer">如果为false代表这个cmd不在预测的考虑范围里，通常用于一些重要Unit的创建，因为这些UnitId需要有服务端裁定</param>
         public static void AddCmdToSendQueue<T>(this LSF_Component self, T cmdToSend,
             bool shouldAddToPlayerInputBuffer = true) where T : ALSF_Cmd
         {
-            //客户端用户输入有他的特殊性，往往会在Update里收集输入，在FixedUpdate里进行指令发送，所以要放到下一帧
-            uint correctFrame = self.CurrentFrame + 1;
-
-            cmdToSend.Frame = correctFrame;
-            C2M_FrameCmd c2MFrameCmd = new C2M_FrameCmd() {CmdContent = cmdToSend};
-
+#if NOT_UNITY
+            uint sendFrame = self.CurrentFrame;
+            cmdToSend.Frame = sendFrame;
+            M2C_FrameCmd theFrameCmd = new M2C_FrameCmd() {CmdContent = cmdToSend};
+#else
+            // 客户端用户输入有他的特殊性，往往会在Update里收集输入，在FixedUpdate里进行指令发送，
+            // 放到下一帧发送
+            uint sendFrame = self.CurrentFrame + 1;
+            cmdToSend.Frame = sendFrame;
+            C2M_FrameCmd theFrameCmd = new C2M_FrameCmd() {CmdContent = cmdToSend};
+            
+            // 将消息放入玩家输入缓冲区，用于预测回滚
+            // 保存范围为上一次服务器确认的帧到当前帧,确认即清除
+            // self.PlayerInputCmdsBuffer
+#endif
 
             //将消息放入待发送列表，本帧末尾进行发送
-            if (self.FrameCmdsToSend.TryGetValue(correctFrame, out var queue2))
+            if (self.FrameCmdsToSend.TryGetValue(sendFrame, out var queue2))
             {
-                queue2.Enqueue(c2MFrameCmd.CmdContent);
+                queue2.Enqueue(theFrameCmd.CmdContent);
             }
             else
             {
                 Queue<ALSF_Cmd> newQueue = new Queue<ALSF_Cmd>();
                 newQueue.Enqueue(cmdToSend);
-                self.FrameCmdsToSend[correctFrame] = newQueue;
-            }
+                self.FrameCmdsToSend[sendFrame] = newQueue;
+            } 
         }
 
+#if !NOT_UNITY
         /// <summary>
         /// 根据消息包中服务端帧数 和 服务端的TimeSnap来计算出服务端当前帧数并且对一些字段和数据进行处理
         /// </summary>
@@ -189,35 +224,25 @@ namespace ET
                 TimeHelper.ClientNow() - serverTimeSnap);
             self.CurrentAheadOfFrame = (int) (self.CurrentFrame - self.ServerCurrentFrame);
 
-            Log.Info($"ServerCurrentFrame：{self.ServerCurrentFrame} ----messageFrame: {messageFrame}");
-        }
-
-        /// <summary>
-        /// 检测指定帧的数据一致性，并得出结果
-        /// </summary>
-        /// <param name="frame"></param>
-        /// <returns></returns>
-        public static bool CheckConsistencyCompareSpecialFrame(this LSF_Component self, uint frame, ALSF_Cmd alsfCmd)
-        {
-            return self.GetParent<Room>().GetComponent<LSF_TickComponent>()
-                .CheckConsistency(frame, alsfCmd);
+            Log.Info($"ServerCurrentFrame：{self.ServerCurrentFrame} ----CurrentAheadOfFrame: {self.CurrentAheadOfFrame}");
         }
 
         /// <summary>
         /// 客户端处理异常的网络状况
         /// </summary>
-        /// <returns></returns>
+        // mmo类,我们从玩家进入或回到房间起开始计算帧数,这样只需要考虑延迟适当追帧
+        // moba类,进入房间时从0开始计算帧数,这样需要通过追帧,直到赶上服务端帧数
         public static async ETTask ClientHandleExceptionNet(this LSF_Component self)
         {
             // 直到上一次异常状态处理完成之前都不会处理这一次异常
-            if (!self.ShouldTickInternal)
-            {
-                return;
-            }
+            if (!self.ShouldTickInternal) return;
 
             // 当前客户端帧数大于服务端帧数，两种情况，
             // 1.正常情况，客户端为了保证自己的消息在合适的时间点抵达服务端需要领先于服务器
-            // 2.非正常情况，客户端由于网络延迟或者断开导致没有收到服务端的帧指令，导致ServerCurrentFrame长时间没有更新，再次收到服务端回包的时候发现是很久之前包了，也就会导致CurrentAheadOfFrame变大，当达到一个阈值的时候将会进行断线重连
+            // 2.非正常情况，客户端由于网络延迟或者断开导致没有收到服务端的帧指令，导致ServerCurrentFrame长时间没有更新，
+            // 再次收到服务端回包的时候发现是很久之前包了，也就会导致CurrentAheadOfFrame变大，当达到一个阈值的时候将会进行断线重连
+            
+            // 客户端领先超过阀值,断线重连
             if (self.CurrentFrame > self.ServerCurrentFrame)
             {
                 self.CurrentAheadOfFrame = (int) (self.CurrentFrame - self.ServerCurrentFrame);
@@ -226,68 +251,34 @@ namespace ET
                 {
                     self.ShouldTickInternal = false;
 
-                    Log.Error($"c:{self.CurrentFrame} A:{self.CurrentAheadOfFrame} S:{self.ServerCurrentFrame}|长时间未收到服务端回包，开始断线重连，停止模拟");
+                    Log.Error("长时间未收到服务端回包，开始断线重连，停止模拟");
                     //TODO 开始断线重连，这里假设3s后重连完成
+                    self.CurrentFrame = self.ServerCurrentFrame;
                     await TimerComponent.Instance.WaitAsync(3000);
 
                     self.ShouldTickInternal = true;
-
                     return;
                 }
             }
-            else // 当前客户端帧数小于服务端帧数，是因为开局的时候由于网络延迟问题导致服务端先行于客户端，直接多次tick
+            if(self.CurrentFrame < self.ServerCurrentFrame)
+            // 客户端落后,追帧
             {
                 self.CurrentAheadOfFrame = -(int) (self.ServerCurrentFrame - self.CurrentFrame);
-
-                // 落后，追帧，追到目标帧
                 int count = self.TargetAheadOfFrame - self.CurrentAheadOfFrame;
 
-                while (--count >= 0)
-                {
-                    self.CurrentFrame++;
-                    self.LSF_TickManually();
-                }
-
+                // mmo 不是严格的逻辑帧,恢复最后保存的状态直接从服务器的帧数开始
+                //TODO 这里假设完成追帧
+                self.CurrentFrame = self.ServerCurrentFrame;
                 self.CurrentAheadOfFrame = self.TargetAheadOfFrame;
+
+                // 如果是moba 则进行开局快速追帧
+                // 进入房间落后,快速追帧逻辑
             }
 
-            // Log.Info(
-            //     $"-------------------CurrentAheadOfFrame: {self.CurrentAheadOfFrame} TargetAheadOfFrame: {self.TargetAheadOfFrame} ServerCurrentFrame: {self.ServerCurrentFrame}");
+            // 变速状态,快速追帧
 
-            if (self.CurrentAheadOfFrame != self.TargetAheadOfFrame)
-            {
-                //Log.Info("------------------进入变速状态");
-                self.HasInSpeedChangeState = true;
-                self.FixedUpdate.TargetElapsedTime = TimeSpan.FromTicks(TimeSpan.TicksPerSecond /
-                                                                        (GlobalDefine.FixedUpdateTargetFPS +
-                                                                         self.TargetAheadOfFrame -
-                                                                         self.CurrentAheadOfFrame
-                                                                        ));
-            }
-            else if (self.HasInSpeedChangeState)
-            {
-                //Log.Info("------------------已经对齐");
-                self.HasInSpeedChangeState = false;
-                self.FixedUpdate.TargetElapsedTime =
-                    TimeSpan.FromTicks(TimeSpan.TicksPerSecond / (GlobalDefine.FixedUpdateTargetFPS));
-            }
         }
+#endif 
 
-        public static void AddCmdsToWholeCmdsBuffer<T>(this LSF_Component self, ref T cmdToSend) where T : ALSF_Cmd
-        {
-            cmdToSend.Frame = self.CurrentFrame;
-
-            //将指令放入整局游戏的缓冲区，用于录像和观战系统
-            if (self.WholeCmds.TryGetValue(self.CurrentFrame, out var queue))
-            {
-                queue.Enqueue(cmdToSend);
-            }
-            else
-            {
-                Queue<ALSF_Cmd> newQueue = new Queue<ALSF_Cmd>();
-                newQueue.Enqueue(cmdToSend);
-                self.WholeCmds[self.CurrentFrame] = newQueue;
-            }
-        }
     }
 }

@@ -14,6 +14,9 @@ namespace ET
 
         // roomMgr
         public static RoomManagerComponent roomMgr;
+        public static Room mapRoom;
+
+        public static bool pingMap = false;
 
         // NetComponent
         public static NetKcpComponent NetKcp;

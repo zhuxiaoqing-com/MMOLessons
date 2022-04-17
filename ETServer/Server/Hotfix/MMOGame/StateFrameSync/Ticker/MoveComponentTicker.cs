@@ -43,15 +43,12 @@ namespace ET
             lsfMoveCmd.IsStopped = !entity.ShouldMove;
             lsfMoveCmd.Frame = lsfComponent.CurrentFrame;
 
-            entity.HistroyMoveStates[lsfComponent.CurrentFrame] = lsfMoveCmd;
+            // entity.HistroyMoveStates[lsfComponent.CurrentFrame] = lsfMoveCmd;
 
 #if NOT_UNITY
             // 只有数据脏了才进行发送
             if(entity.lastMoveCmd==null) entity.lastMoveCmd = lsfMoveCmd;
-
-            //bool dirty = !this.OnLSF_CheckConsistency(entity, lsfComponent.CurrentFrame - 1, lsfMoveCmd);
             bool result = lsfMoveCmd.CheckConsistency(entity.lastMoveCmd);
-            Log.Info($">>>>>{result}|{entity.lastMoveCmd.TargetPosX}|{lsfMoveCmd.TargetPosX}");
             if(result) return;
             
             lsfComponent.AddCmdToSendQueue(lsfMoveCmd);
@@ -89,12 +86,6 @@ namespace ET
             
             return false;
         }
-
-#if !NOT_UNITY
-        
-
-#endif
-
         
     }
 }

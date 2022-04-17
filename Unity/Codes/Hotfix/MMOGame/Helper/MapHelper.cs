@@ -20,6 +20,8 @@ namespace MMOGame
 
         public static async ETTask Back2LobbyAsync()
         {
+            NetMgr.pingMap = false;
+            
             ExitMap_M2C g2cEntmap = (ExitMap_M2C)await NetMgr.Gate.Call(
                 new ExitMap_C2M());
 

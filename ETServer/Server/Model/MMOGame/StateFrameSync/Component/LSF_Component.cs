@@ -43,7 +43,7 @@ namespace ET
         /// </summary>
         public uint BufferFrame = 1;
 
-#if !SERVER
+#if !NOT_UNITY
         /// <summary>
         /// 玩家输入缓冲区，因为会有回滚操作，需要重新预测到当前帧，保存范围为上一次服务器确认的帧到当前帧
         /// </summary>

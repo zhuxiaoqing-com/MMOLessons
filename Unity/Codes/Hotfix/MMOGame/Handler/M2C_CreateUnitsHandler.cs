@@ -36,6 +36,7 @@ namespace MMOGame
 
 				// !>>> 更新本地角色所在房间
 				NetMgr.roomMgr.mapRoom = room;
+				NetMgr.pingMap = true;
 				
 				if(userComponent.MyId == unitInfo.UserId){
 					// !>>> 更新本地角色MyUnit
