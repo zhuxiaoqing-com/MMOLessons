@@ -26,7 +26,7 @@ namespace MMOGame
 
 			// 从PlayerComponent删除player
 			Player player = unit.player;
-			scene.GetComponent<PlayerComponent>().Remove(player.Id);
+			room.playerComponent.Remove(player.Id);
 			
 			response.Message = $"unit离开地图--------";
 			reply();

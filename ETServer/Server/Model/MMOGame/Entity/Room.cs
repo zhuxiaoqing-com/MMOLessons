@@ -81,6 +81,12 @@ namespace MMOGame
             } 
         }
 
+        public PlayerComponent playerComponent { 
+            get { 
+                return GetComponent<PlayerComponent>(); 
+            } 
+        }
+
         //清房间waiting的cts
         public CancellationTokenSource CancellationTokenSource;
 

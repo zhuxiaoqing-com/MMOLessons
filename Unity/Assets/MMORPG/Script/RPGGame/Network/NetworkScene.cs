@@ -37,7 +37,7 @@ namespace Mirror
         Move targetMove;
         public void NetworkMove(Move move)
         {
-            // targetMove = move;
+            targetMove = move;
             
             Mgr.MMO.RpcSendMoveToServer(move);
         }

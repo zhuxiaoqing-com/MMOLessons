@@ -23,6 +23,7 @@ namespace MMOGame
             RoomConfig config = MapHelper.GetMapConfig(id);
             Room room = self.AddChildWithId<Room,RoomConfig>(config.roomId,config);
             room.AddComponent<UnitComponent>();
+            room.AddComponent<PlayerComponent>();
             room.AddComponent<LSF_Component>();
             room.AddComponent<LSF_TickComponent>();
             room.AddComponent<SpriteComponent>();

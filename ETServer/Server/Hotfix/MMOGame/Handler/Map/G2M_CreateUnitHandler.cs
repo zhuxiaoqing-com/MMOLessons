@@ -33,7 +33,7 @@ namespace MMOGame
             room.Add(unit);
 			
 			// 创建地图房间的玩家,用UserID构建player
-			PlayerComponent playerComponent = scene.GetComponent<PlayerComponent>();
+			PlayerComponent playerComponent = room.playerComponent;
 			Player player = playerComponent.AddChildWithId<Player>(request.UserId);
 			playerComponent.Add(player);
 			
