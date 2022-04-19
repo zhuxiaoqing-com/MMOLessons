@@ -44,7 +44,7 @@ namespace ET
                         M2C_Ping responseFromMap = await session.Call(self.C2M_Ping) as M2C_Ping;
                         
                         self.C2MPingValue =
-                            (uint) Mathf.Clamp((responseFromMap.TimePoint - clientNow_C2MSend) * 2, 0.0f,
+                            (uint) Mathf.Clamp((responseFromMap.Time - clientNow_C2MSend) * 2, 0.0f,
                                 999.0f);
                     }
 
@@ -53,7 +53,7 @@ namespace ET
                     //     {
                     //         C2GPing = self.C2GPingValue,
                     //         C2MPing = self.C2MPingValue,
-                    //         ServerTimeSnap = responseFromMap.TimePoint,
+                    //         ServerTimeSnap = responseFromMap.Time,
                     //         MessageFrame = responseFromMap.ServerFrame,
                     //         ZoneScene = self.DomainScene()
                     //     })
