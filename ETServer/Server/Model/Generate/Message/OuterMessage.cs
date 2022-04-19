@@ -573,9 +573,6 @@ namespace ET
 		[ProtoMember(2)]
 		public uint ServerFrame { get; set; }
 
-		[ProtoMember(3)]
-		public long ServerTimeSnap { get; set; }
-
 	}
 
 	[ResponseType(nameof(M2C_TestResponse))]
