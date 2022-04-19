@@ -52,6 +52,7 @@ namespace ET
             return (DateTime.Now.Ticks - this.dt1970.Ticks) / 10000;
         }
         
+        // 在服务端ServerNow与ClientNow无差别
         public long ServerNow()
         {
             return ClientNow() + Instance.ServerMinusClientTime;

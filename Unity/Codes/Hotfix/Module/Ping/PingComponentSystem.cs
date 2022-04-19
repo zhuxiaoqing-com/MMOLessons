@@ -33,6 +33,12 @@ namespace ET
                         return;
                     }
 
+                    long clientNow = TimeHelper.ClientNow();
+                    // avgReturn_time_point 可能比clientNow多一点或少一点
+                    // 平均往返时间偏差:ServerMinusClientTime 就是以平均往返时间计,ping返回时间点(avgReturn_time_point)与实际返回时间点(clientNow)的差
+                    long avgReturn_time_point = responseFromGate.Time + (clientNow - clientNow_C2GSend) / 2;
+                    Game.TimeInfo.ServerMinusClientTime = avgReturn_time_point - clientNow;
+
                     self.C2GPingValue =
                         (uint) Mathf.Clamp((responseFromGate.Time - clientNow_C2GSend) * 2, 0.0f,
                             999.0f);
@@ -47,17 +53,6 @@ namespace ET
                             (uint) Mathf.Clamp((responseFromMap.Time - clientNow_C2MSend) * 2, 0.0f,
                                 999.0f);
                     }
-
-                    //TODO 这里是只有C2M的ping发生变化才发送通知
-                    // Game.EventSystem.Publish(new EventType.PingChange()
-                    //     {
-                    //         C2GPing = self.C2GPingValue,
-                    //         C2MPing = self.C2MPingValue,
-                    //         ServerTimeSnap = responseFromMap.Time,
-                    //         MessageFrame = responseFromMap.ServerFrame,
-                    //         ZoneScene = self.DomainScene()
-                    //     })
-                    //     .Coroutine();
                 }
                 catch (RpcException e)
                 {

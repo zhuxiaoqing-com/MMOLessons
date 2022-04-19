@@ -257,7 +257,6 @@ message M2C_Ping // IActorLocationResponse
   int32 Error = 92;
   int64 Time = 1;
   uint32 ServerFrame = 2;
-  int64 ServerTimeSnap = 3;
 }
 
 //ET---

@@ -28,6 +28,8 @@ namespace ET
             return DateTime.Now;
         }
 
+        // 在前端时,需要计算此时服务端时间的使用ServerNow()
+        // 其它情况的,都可以使用ClientNow()当前时间
         public static long ServerNow()
         {
             return TimeInfo.Instance.ServerNow();
