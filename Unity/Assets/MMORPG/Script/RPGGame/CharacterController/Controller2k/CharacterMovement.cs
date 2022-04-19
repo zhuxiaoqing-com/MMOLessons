@@ -258,8 +258,7 @@ public class CharacterMovement : Movement
     // 调用网络层,传出Move数据
     void CmdFixedMove(Move move)
     {
-        // 调用网络层RpcSendMoveToServer方法,向附近所有玩家广播
-        // Debug.Log(velocity);
+        // 调用网络层RpcSendMoveToServer方法
         if(IsValidMove(move.position)) NetworkScene.singleton.NetworkMove(move);
         lastMove = move;
     }

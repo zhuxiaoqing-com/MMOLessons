@@ -7,7 +7,7 @@ using MMOGame;
 namespace Mirror
 {
     /// <summary>
-    /// 只进行玩家的初始化 
+    /// 同步场景中的网络调度组件
     /// </summary>
     public class NetworkScene : NetworkBehaviour
     {
