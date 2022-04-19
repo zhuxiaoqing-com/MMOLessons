@@ -6,7 +6,7 @@ namespace ET
     {
         protected override async ETTask Run(Unit unit, C2M_Ping request, M2C_Ping response, Action reply)
         {
-            response.TimePoint = TimeHelper.ServerNow();
+            response.Time = TimeHelper.ServerNow();
             response.ServerFrame = unit.room.GetComponent<LSF_Component>().CurrentFrame;
             response.ServerTimeSnap = TimeHelper.ClientNow();
             reply();

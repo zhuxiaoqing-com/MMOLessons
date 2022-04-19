@@ -30,7 +30,7 @@ namespace ET
 		public int Error { get; set; }
 
 		[ProtoMember(1)]
-		public long TimePoint { get; set; }
+		public long Time { get; set; }
 
 		[ProtoMember(2)]
 		public uint ServerFrame { get; set; }

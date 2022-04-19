@@ -1,6 +1,23 @@
 syntax = "proto3";
 package ET;
 
+//ResponseType M2C_Ping
+message C2M_Ping // IActorLocationRequest
+{
+  int32 RpcId = 90;
+  int64 ActorId = 93;
+}
+
+message M2C_Ping // IActorLocationResponse
+{
+  int32 RpcId = 90;
+  string Message = 91;
+  int32 Error = 92;
+  int64 Time = 1;
+  uint32 ServerFrame = 2;
+  int64 ServerTimeSnap = 3;
+}
+
 //ResponseType TestMessage_G2C
 message TestMessage_C2G  // IRequest
 {
