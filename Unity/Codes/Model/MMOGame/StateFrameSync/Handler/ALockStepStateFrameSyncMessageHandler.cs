@@ -1,6 +1,10 @@
 ﻿using MMOGame;
 namespace ET
 {
+    public interface ILockStepStateFrameSyncMessageHandler
+    {
+        void Handle(Room room, ALSF_Cmd cmd);
+    }
     public abstract class ALockStepStateFrameSyncMessageHandler<T> : ILockStepStateFrameSyncMessageHandler
         where T : ALSF_Cmd
     {
