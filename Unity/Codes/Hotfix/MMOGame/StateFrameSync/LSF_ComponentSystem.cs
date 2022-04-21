@@ -4,10 +4,6 @@ using System.Diagnostics;
 using ET.EventType;
 using UnityEngine;
 
-#if !NOT_UNITY
-using UnityEngine.Profiling;
-#endif
-
 namespace ET
 {
     [ObjectSystem]

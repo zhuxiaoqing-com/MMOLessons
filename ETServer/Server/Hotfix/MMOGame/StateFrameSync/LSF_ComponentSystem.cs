@@ -4,11 +4,6 @@ using System.Diagnostics;
 using ET.EventType;
 using UnityEngine;
 
-#if !SERVER
-using UnityEngine.Profiling;
-
-#endif
-
 namespace ET
 {
     [ObjectSystem]
@@ -33,7 +28,7 @@ namespace ET
             // 将FixedUpdate Tick放在此处，这样可以防止框架层FixedUpdate帧率小于帧同步FixedUpdate帧率而导致的一些问题
             self.FixedUpdate.Tick();
 
-#if !SERVER
+#if !NOT_UNITY
             self.ClientHandleExceptionNet().Coroutine();
             self.LSF_TickBattleView(TimeAndFrameConverter.MS_Float2Long(Time.deltaTime));
 #endif
@@ -50,7 +45,7 @@ namespace ET
                 return;
             }
 
-#if !SERVER
+#if !NOT_UNITY
             // 本地也跑一个服务器模拟帧数
             self.ServerCurrentFrame++;
 #endif

@@ -24,8 +24,10 @@ namespace MMOGame
             Room room = self.AddChildWithId<Room,RoomConfig>(config.roomId,config);
             room.AddComponent<UnitComponent>();
             room.AddComponent<LSF_Component>();
-            room.AddComponent<LSF_TickComponent>();
-            // room.AddComponent<SpriteComponent>();
+#if NOT_UNITY
+            room.AddComponent<PlayerComponent>();
+            room.AddComponent<SpriteComponent>();
+#endif
             self.mapRooms.Add(room.Id, room);
 
             return room;
