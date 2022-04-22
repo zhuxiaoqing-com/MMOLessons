@@ -14,6 +14,7 @@ namespace ET
         }
 
 #if !NOT_UNITY
+        // 本课程前端使用的Unit Create
         public static Unit Create(Room room,Unit_Info unitInfo, GameObject go)
         {
 	        Unit unit = CreateUnit(room, unitInfo.UnitId);
@@ -48,6 +49,7 @@ namespace ET
             return unit;
         }
 #else
+        // 本课程服务端使用的Unit Create
         public static Unit Create(Room room, long id, UnitType unitType)
         {
             switch (unitType)
@@ -57,8 +59,8 @@ namespace ET
                     Unit unit = CreateUnit(room, id);
                     unit.Position = new Vector3(-10, 0, -10);
 
-                    // unit.AddComponent<LSF_TickComponent>();
-                    // unit.AddComponent<MoveComponent>();
+                    unit.AddComponent<LSF_TickComponent>();
+                    unit.AddComponent<MoveComponent>();
 			
                     NumericComponent numericComponent = unit.AddComponent<NumericComponent>();
                     numericComponent.Set(NumericType.Speed, 6f); // 速度是6米每秒

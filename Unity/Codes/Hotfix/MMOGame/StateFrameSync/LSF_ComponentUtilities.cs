@@ -97,7 +97,7 @@ namespace ET
             self.SendCurrentFrameMessage();
 
             self.CurrentFrame++;
-            Log.Info($"------------第{self.CurrentFrame}帧");
+            // Log.Info($"------------第{self.CurrentFrame}帧");
 
 #if NOT_UNITY
             stopwatch.Stop();

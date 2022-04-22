@@ -29,9 +29,19 @@ namespace ET
         }
     }
 
+    [ObjectSystem]
+    public class MoveComponentUpdateSystem : UpdateSystem<MoveComponent>
+    {
+        public override void Update(MoveComponent self)
+        {
+            // 插值计算
+            self.MoveForward();
+        }
+    }
+
     public static class MoveComponentSystem
     {
-        public static void MoveForward(this MoveComponent self, long deltaTime, bool needCancel)
+        public static void MoveForward(this MoveComponent self)
         {
             Unit unit = self.GetParent<Unit>();
 
@@ -67,19 +77,6 @@ namespace ET
                     unit.Rotation = q;
                 }
             }
-
-            // 触发寻路的情况，如果抵达了足够近的距离
-            if (Vector3.Distance(unit.Position, self.Target) - self.TargetRange <= 0.0001f)
-            {
-                unit.Rotation = self.To;
-
-                Action<bool> callback = self.Callback;
-                self.Callback = null;
-
-                self.Clear();
-                callback?.Invoke(true);
-                return;
-            }
         }
 
         // 更新单个移动目标
@@ -89,7 +86,7 @@ namespace ET
             Unit unit = self.GetParent<Unit>();
 
             float distance = Vector3.Distance(unit.Position, target);
-            if (distance < 0.02f || distance >15) {
+            if (distance >15) {
                 unit.Position = target;
                 return false;
             }

@@ -8,12 +8,13 @@ namespace ET
         public static Unit CreateUnit(Room room, long id)
         {
             UnitComponent unitComponent = room.GetComponent<UnitComponent>();
-            Unit unit = unitComponent.AddChildWithId<Unit, int>(id,1001);
+            Unit unit = unitComponent.AddChildWithId<Unit, int>(id);
             unit.room = room;
             return unit;
         }
 
 #if !NOT_UNITY
+        // 本课程前端使用的Unit Create
         public static Unit Create(Room room,Unit_Info unitInfo, GameObject go)
         {
 	        Unit unit = CreateUnit(room, unitInfo.UnitId);
@@ -48,6 +49,7 @@ namespace ET
             return unit;
         }
 #else
+        // 本课程服务端使用的Unit Create
         public static Unit Create(Room room, long id, UnitType unitType)
         {
             switch (unitType)
@@ -73,6 +75,5 @@ namespace ET
             }
         }
 #endif
-
     }
 }

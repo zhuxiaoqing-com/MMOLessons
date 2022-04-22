@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace ET
 {
-    public class MoveComponent : Entity,IAwake,IDestroy
+    public class MoveComponent : Entity,IAwake,IDestroy,IUpdate
     {
         public Vector3 PreTarget
         {
@@ -44,7 +44,7 @@ namespace ET
         }
 
         public float Speed; // m/s
-        public float baseMoveSpeed = 3f; 
+        public float baseMoveSpeed = 6f; 
 
         public Action<bool> Callback;
 

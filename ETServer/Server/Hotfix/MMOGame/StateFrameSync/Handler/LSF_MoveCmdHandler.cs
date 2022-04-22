@@ -18,12 +18,8 @@ namespace ET
 
             }
             
-            if (cmd.IsStopped)
-            {
-                moveComponent.Stop(true);
+            if (cmd.IsStopped) moveComponent.Stop(true);
                 
-            }
-            
             await ETTask.CompletedTask;
         }
     }

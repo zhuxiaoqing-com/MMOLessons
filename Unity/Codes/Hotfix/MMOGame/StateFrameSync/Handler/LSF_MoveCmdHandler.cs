@@ -6,7 +6,7 @@ namespace ET
     public class LSF_MoveCmdHandler : ALockStepStateFrameSyncMessageHandler<LSF_MoveCmd>
     {
         protected override async ETTask Run(Unit unit, LSF_MoveCmd cmd)
-        {
+        {            
             MoveComponent moveComponent = unit.GetComponent<MoveComponent>();
             if (cmd.IsMoveStartCmd)
             {
@@ -14,14 +14,11 @@ namespace ET
                 
                 // >>>!! moveComponent更新移动目标点
                 moveComponent.MoveTarget(target,cmd.Speed,100);
+
             }
             
-            if (cmd.IsStopped)
-            {
-                moveComponent.Stop(true);
+            if (cmd.IsStopped) moveComponent.Stop(true);
                 
-            }
-            
             await ETTask.CompletedTask;
         }
     }

@@ -18,18 +18,18 @@ namespace ET
     {
         public override void OnLSF_Tick(MoveComponent entity, uint currentFrame, long deltaTime)
         {
-                entity.MoveForward(deltaTime, false);
+                
         }
 
-        public override void OnLSF_TickEnd(MoveComponent entity, uint frame, long deltaTime)
+        public override void OnLSF_TickEnd(MoveComponent self, uint frame, long deltaTime)
         {
-            Unit unit = entity.GetParent<Unit>();
+            Unit unit = self.GetParent<Unit>();
 
             LSF_Component lsfComponent = unit.room.GetComponent<LSF_Component>();
 
             LSF_MoveCmd lsfMoveCmd = ReferencePool.Acquire<LSF_MoveCmd>().Init(unit.Id) as LSF_MoveCmd;
 
-            lsfMoveCmd.Speed = entity.Speed;
+            lsfMoveCmd.Speed = self.Speed;
             lsfMoveCmd.TargetPosX = unit.Position.x;
             lsfMoveCmd.TargetPosY = unit.Position.y;
             lsfMoveCmd.TargetPosZ = unit.Position.z;
@@ -40,47 +40,34 @@ namespace ET
             lsfMoveCmd.RotW = unit.Rotation.w;
 
             lsfMoveCmd.IsMoveStartCmd = false;
-            lsfMoveCmd.IsStopped = !entity.ShouldMove;
+            lsfMoveCmd.IsStopped = !self.ShouldMove;
             lsfMoveCmd.Frame = lsfComponent.CurrentFrame;
 
-            // entity.HistroyMoveStates[lsfComponent.CurrentFrame] = lsfMoveCmd;
+            // 组件中存状态历史，可在用于一致性检查后清除
+            self.HistroyMoveStates[lsfComponent.CurrentFrame] = lsfMoveCmd;
 
 #if NOT_UNITY
             // 只有数据脏了才进行发送
-            if(entity.lastMoveCmd==null) entity.lastMoveCmd = lsfMoveCmd;
-            bool result = lsfMoveCmd.CheckConsistency(entity.lastMoveCmd);
+            bool result = this.OnLSF_CheckConsistency(self,lsfComponent.CurrentFrame - 1, lsfMoveCmd);
+            self.HistroyMoveStates.Remove(lsfComponent.CurrentFrame - 1);
+            
             if(result) return;
-            
+
+            Log.Info($">>>>>{result}|X:{lsfMoveCmd.TargetPosX}");
             lsfComponent.AddCmdToSendQueue(lsfMoveCmd);
-            entity.lastMoveCmd = lsfMoveCmd;
 #endif
-            
         }
 
         public override bool OnLSF_CheckConsistency(MoveComponent entity, uint frame, ALSF_Cmd stateToCompare)
         {
             LSF_MoveCmd serverMoveState = stateToCompare as LSF_MoveCmd;
 
-            if (serverMoveState == null)
-            {
-                return true;
-            }
+            if (serverMoveState == null) return true;
             
             if (entity.HistroyMoveStates.TryGetValue(frame, out var histroyState))
             {
                 bool result = serverMoveState.CheckConsistency(histroyState);
                 stateToCompare.PassingConsistencyCheck = result;
-                if (!result)
-                {
-                    // Log.Error(
-                    //      $"---来自MoveComponent的不一致：服务端 {MongoHelper.ToJson(serverMoveState)}\n客户端：{MongoHelper.ToJson(histroyState)}");
-                }
-                else
-                {
-                    // Log.Error(
-                    //     $"√√√来自MoveComponent的一致：服务端 {serverMoveState.Frame} X：{serverMoveState.PosX} Y: {serverMoveState.PosY} Z: {serverMoveState.PosZ}\n客户端：{frame} X：{histroyState.PosX} Y: {histroyState.PosY} Z: {histroyState.PosZ}");
-                }
-
                 return result;
             }
             

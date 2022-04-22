@@ -52,6 +52,9 @@ namespace Mirror
         }
 
         // 前端移动数据收集频率
+        public void StartNetwork(){
+            // StartCoroutine(SendMessageToServer());
+        }
         public IEnumerator SendMessageToServer()
         {
             while (state == WorldState.Connected)
@@ -66,9 +69,7 @@ namespace Mirror
             }
         }
 
-        public void StartNetwork(){
-            //StartCoroutine(SendMessageToServer());
-        }
+        
 
         public void CharacterSave(Player player,bool more = false)
         {
