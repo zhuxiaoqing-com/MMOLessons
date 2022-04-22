@@ -8,7 +8,7 @@ namespace ET
         public static Unit CreateUnit(Room room, long id)
         {
             UnitComponent unitComponent = room.GetComponent<UnitComponent>();
-            Unit unit = unitComponent.AddChildWithId<Unit, int>(id);
+            Unit unit = unitComponent.AddChildWithId<Unit, int>(id,1001);
             unit.room = room;
             return unit;
         }
