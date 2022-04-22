@@ -1,7 +1,11 @@
-﻿using System;
+﻿using System.Net.Http.Headers;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
-
+using MMOGame;
+#if !NOT_UNITY
+using Mirror;
+#endif
 namespace ET
 {
     [ObjectSystem]
@@ -77,6 +81,16 @@ namespace ET
                     unit.Rotation = q;
                 }
             }
+
+#if !NOT_UNITY
+            if(NetMgr.mapRoom.unitComponent.MyUnit == unit) return;
+
+            // 非本地unit，调用CharacterMovement.RpcFixedMove
+            Mgr.RPG.RPGStartMove(unit.GameObject,new Move{
+                position = unit.Position,
+                yRotation = unit.Rotation.eulerAngles.y,
+            });
+#endif
         }
 
         // 更新单个移动目标

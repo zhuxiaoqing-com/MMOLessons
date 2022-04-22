@@ -32,7 +32,7 @@
             return true;
         }
 
-#if !SERVER
+#if !NOT_UNITY
         /// <summary>
         /// 视图层Tick，帧率可为60，90，120，144等
         /// </summary>

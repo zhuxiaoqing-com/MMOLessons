@@ -22,7 +22,6 @@ namespace ET
 			unit.AddComponent<NumericComponent>();
             unit.AddComponent<LSF_TickComponent>();
             unit.AddComponent<MoveComponent>();
-            
             return unit;
         }
 

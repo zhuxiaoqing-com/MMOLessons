@@ -43,7 +43,6 @@ namespace MMOGame
 					room.unitComponent.MyUnit = unit;	
 					Mgr.RPG.LocalPlayerToScene(go);
 				}else{
-					
 					Mgr.RPG.OtherPlayersToScene(go);
 				}
 

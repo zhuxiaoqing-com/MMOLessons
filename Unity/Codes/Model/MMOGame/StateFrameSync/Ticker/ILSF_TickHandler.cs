@@ -23,7 +23,7 @@
         /// <param name="deltaTime"></param>
         void LSF_TickEnd(Entity entity, uint frame, long deltaTime);
 
-#if !SERVER
+#if !NOT_UNITY
         /// <summary>
         /// 检测结果一致性
         /// </summary>
