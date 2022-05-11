@@ -23,13 +23,14 @@ using System;
 using ET;
 namespace MMOGame
 {
-    public struct BattleSts
-    {
-        public bool battle;
-    }
     //角色能力基本类，派生类有Mana,Health,Combat等
     public abstract class Ability : Component,IUpdate
     {
+        // 从其它组件获得的额外能力值（装备，技能，buff）
+        protected IAbility[] _bonusComponents;
+        protected IAbility[] bonusComponents =>
+            _bonusComponents ?? (_bonusComponents = GetComponents<IAbility>());
+            
         int _current = 0;
         /// <summary>
         /// 能力值的当前数值

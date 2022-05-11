@@ -6,32 +6,10 @@
 using ET;
 namespace MMOGame
 {
-    public interface IAbility : IHealthBonus, IManaBonus, ICombatBonus
-    {}
-    public interface IManaBonus
+    public interface IAbility
     {
-        int GetManaBonus(int baseMana);
-        int GetManaRecoveryBonus();
-        int GetIntellectBonus();
-    }
-
-    public interface IHealthBonus
-    {
-        int GetHealthBonus(int baseHealth);
-        int GetHealthRecoveryBonus();
-        int GetEnduranceBonus();
-    }
-
-    public interface IEnergyBonus
-    {
-        int GetEnergyBonus(int baseHealth);
-        int GetEnergyRecoveryBonus();
-    }
-
-    public interface IRageBonus
-    {
-        int GetRageBonus(int baseHealth);
-        int GetRageRecoveryBonus();
+        int GetIntBonus(ItemValueType type);
+        float GetFloatBonus(ItemValueType type);
     }
 }
 

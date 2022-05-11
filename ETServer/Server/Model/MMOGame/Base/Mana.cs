@@ -24,12 +24,8 @@ namespace MMOGame
 
     public class Mana : Ability
     {
+        public int perMana = 16;
         public LinearInt baseMana = new LinearInt{baseValue=100};
-
-        // 缓存实现IManaBonus的组件实例
-        IManaBonus[] _bonusComponents;
-        IManaBonus[] bonusComponents =>
-            _bonusComponents ?? (_bonusComponents = this.GetParent<Entity>().GetComponents<IManaBonus>());
 
         // 计算总蓝量
         // 这里定每点智力16蓝
@@ -39,9 +35,9 @@ namespace MMOGame
             {
                 int bonus = 0;
                 int baseThisLevel = baseMana.Get(level.current);
-                foreach (IManaBonus bonusComponent in bonusComponents)
-                    bonus += bonusComponent.GetManaBonus(baseThisLevel);
-                return baseThisLevel + bonus  + intellect*16;
+                foreach (IAbility bonusComponent in bonusComponents)
+                    bonus += bonusComponent.GetIntBonus(ItemValueType.Mana);
+                return baseThisLevel + bonus  + intellect*perMana;
             }
         }
 
@@ -51,8 +47,8 @@ namespace MMOGame
             get
             {
                 int bonus = 0;
-                foreach (IManaBonus bonusComponent in bonusComponents)
-                    bonus += bonusComponent.GetIntellectBonus();
+                foreach (IAbility bonusComponent in bonusComponents)
+                    bonus += bonusComponent.GetIntBonus(ItemValueType.Intellect);
                 return bonus;
             }
         }
@@ -66,8 +62,8 @@ namespace MMOGame
             get
             {
                 int bonus = 0;
-                foreach (IManaBonus bonusComponent in bonusComponents)
-                    bonus += bonusComponent.GetManaRecoveryBonus();
+                foreach (IAbility bonusComponent in bonusComponents)
+                    bonus += bonusComponent.GetIntBonus(ItemValueType.manaRecovery);
                 return baseRecovery + bonus;
             }
         }
