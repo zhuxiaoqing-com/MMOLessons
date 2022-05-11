@@ -35,6 +35,26 @@ namespace MMOGame
             return sprite;
         }
 
-        
+        public static SkillData SKillFormat(SkillConfig skillConfig)
+		{
+            Assembly assem = typeof(DataHelper).Assembly;
+            SkillData skill = (SkillData)Activator.CreateInstance(assem.GetType("MMOGame." + skillConfig.Class));
+
+            skill.SkillId = (int)skillConfig.Id;
+            skill.Name = skillConfig.Name;
+            skill.type = skillConfig.Type;
+            skill.isPassive = skillConfig.IsPassive==1?true:false;
+            skill.learnDefault = skillConfig.LearnDefault==1?true:false;
+            skill.LearnPoint = skillConfig.LearnPoint;
+            skill.requiredLevel = new LinearInt(){baseValue = 0,bonusPerLevel = skillConfig.requiredLevel};
+            skill.requiredWeaponCategory = skillConfig.requiredWeapon;
+            skill.maxLevel = skillConfig.maxLevel;
+            skill.costs = new LinearInt(){baseValue = 0,bonusPerLevel = skillConfig.costs};
+            skill.castTime = new LinearFloat(){baseValue = skillConfig.castTime,bonusPerLevel =0};
+            skill.cooldown = new LinearFloat(){baseValue = skillConfig.cooldown,bonusPerLevel = 0};
+            skill.skillValue = new LinearInt(){baseValue = skillConfig.skillValue,bonusPerLevel = skillConfig.bonusPerLevel};
+            // ...
+            return skill;
+        }
     }
 }

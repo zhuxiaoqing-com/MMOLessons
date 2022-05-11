@@ -48,11 +48,11 @@ namespace MMOGame
 			// 这里都用有蓝职业的怪，可以在怪物配置文件中加职业类型，就可以在这里判断决定是添加蓝，怒气，能量的不同组件
 			player.AddComponent<Mana>();
 			
-			//player.AddComponent<PlayerSkillsComponent>();
-			//player.AddComponent<CombatComponent>();
+			player.AddComponent<PlayerSkillsComponent>();
+			player.AddComponent<CombatComponent>();
 
 			player.AddComponent<TimeInvokeComponent>();
-			//player.AddComponent<PlayerBrainComponent>();
+			player.AddComponent<PlayerBrainComponent>();
 			player.Start();
 			
 			// 更新unit的entity与room

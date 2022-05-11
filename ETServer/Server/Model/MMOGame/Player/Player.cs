@@ -51,9 +51,9 @@ namespace MMOGame
         }
 
         public override void Start(){
-            // movement = Unit.GetComponent<CharacterMoveComponent>();
-            // skillsCom = GetComponent<PlayerSkillsComponent>();
-            // combat = GetComponent<CombatComponent>();
+            movement = Unit.GetComponent<MoveComponent>();
+            skillsComponent = GetComponent<PlayerSkillsComponent>();
+            combat = GetComponent<CombatComponent>();
             level = GetComponent<Level>();
             health = GetComponent<Health>();
             mana = GetComponent<Mana>();

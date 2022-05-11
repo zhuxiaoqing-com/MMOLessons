@@ -25,6 +25,9 @@ namespace Mirror
             set { _movement = value; }
         }
 
+        UseSkillInfo currentSkill;
+        UseSkillInfo pendingSkill;
+
         public static NetworkScene singleton { get; private set; }
 
         void Awake()
@@ -44,14 +47,26 @@ namespace Mirror
 
         public void NetworkAttack(UseSkillInfo useSkill)
         {
-            // ...
+            // 挂起技能存在，并且没有发送
+            if(AcceptableSkill(pendingSkill)) 
+                return;
+
+            // 当前技能存在，并且没有发送
+            if(AcceptableSkill(currentSkill)){
+                pendingSkill = useSkill;
+                return;
+            }
+
+            currentSkill = useSkill;
+
+            Mgr.MMO.RpcSendSkillToServer(useSkill.skillId);
         }
 
         public void NetworkTarget(uint netId){
             Mgr.MMO.RpcSendTargetToServer(netId);
         }
 
-        // 前端移动数据收集频率
+        // 前端数据发送二档频率（可更低的客户端发送频率），此档频率可以不用，这样就用LSF的频率同步
         public void StartNetwork(){
             // StartCoroutine(SendMessageToServer());
         }
@@ -65,11 +80,26 @@ namespace Mirror
                     //Debug.Log("1>>>>>>>>>>>>>>"+targetMove.nSpeed);
                 }
 
+                if(AcceptableSkill(currentSkill)){
+                    Mgr.MMO.RpcSendSkillToServer(currentSkill.skillId);
+                    currentSkill.send = true;
+                    currentSkill.skillId = 0;
+                }else if(AcceptableSkill(pendingSkill)){
+                    Mgr.MMO.RpcSendSkillToServer(pendingSkill.skillId);
+                    pendingSkill.send = true;
+                    pendingSkill.skillId = 0;
+                }
+
                 yield return new WaitForSeconds(syncFreq);
             }
         }
 
-        
+        // 过于过快速的连发同一技能并不能得到支持
+        bool AcceptableSkill(UseSkillInfo useSkill){
+            if(useSkill.skillId>0 && !useSkill.send) 
+                return true;
+            else return false;
+        }
 
         public void CharacterSave(Player player,bool more = false)
         {

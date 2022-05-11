@@ -12,6 +12,8 @@
         public const uint CreateCollider = 7;
         public const uint SyncBuff = 8;
 
+        public const uint Damage = 9;
+
         //----------行为树模块，101 - 10000
         public const uint ChangeBlackBoardValue = 101;
         

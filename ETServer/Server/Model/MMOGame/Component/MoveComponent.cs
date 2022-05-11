@@ -16,6 +16,11 @@ namespace ET
             get { return this.Targets[this.NextPointIndex]; }
         }
 
+        public bool IsMoving
+        {
+            get {return this.ShouldMove;}
+        }
+
         // 开启一次移动协程的时间点
         public long BeginTime;
 

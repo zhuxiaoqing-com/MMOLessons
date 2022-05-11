@@ -18,9 +18,7 @@ namespace MMOGame
 	{
 		public static void Awake(this MMOConfigComponent self)
 		{
-			// self.LoadSkillData();
-            // self.LoadItemData();
-            // sefl.LoadEquipData();
+			self.LoadSkillData();
 
             // 初始服务器地图（没做专门的地图服务器，先在这里简单加载地图数据功能）
             self.InitMapServer().Coroutine();
@@ -44,6 +42,19 @@ namespace MMOGame
                 // ...
             }
 			
+        }
+
+        // 加载游戏的全部技能数据配置
+        public static void LoadSkillData(this MMOConfigComponent self)
+        {
+            var skillConfigs = SkillConfigCategory.Instance.GetAll();
+            List<SkillData> allSkills = new List<SkillData>();
+            foreach (var item in skillConfigs)
+            {
+                SkillData skill = DataHelper.SKillFormat(item.Value);
+                allSkills.Add(skill);
+            }
+            MMOConfigComponent.AllSkill = allSkills.ToArray();
         }
 
 	}
