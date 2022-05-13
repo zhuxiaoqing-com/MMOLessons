@@ -10,16 +10,15 @@ namespace MMOGame
         public Unit Unit;
         public Entity target { get; set; }
 
-        public SkillsComponent skillsComponent;
         public MoveComponent movement;
+
+        public SkillsComponent skillsComponent;
         public CombatComponent combat;
-        
+
         // public Inventory baseInventory;
         // public Equipment baseEquipment;
         // public Experience experience;
 
-        // public PlayerInventory inventory => baseInventory as PlayerInventory;
-        // public PlayerEquipment equipment => baseEquipment as PlayerEquipment;
 
         [BsonIgnore]
         public Bounds bounds;
