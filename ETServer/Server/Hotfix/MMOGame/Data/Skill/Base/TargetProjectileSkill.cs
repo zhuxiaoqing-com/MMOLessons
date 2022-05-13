@@ -86,7 +86,7 @@ namespace MMOGame
             // 是否需要则减少弹药数量
             ConsumeRequiredWeaponsAmmo(caster);
 
-            effect = (ProjectileSkillEffect)Activator.CreateInstance(Type.GetType("ETHotfix." + pType));
+            effect = (ProjectileSkillEffect)Activator.CreateInstance(Type.GetType("ET." + pType));
             effect.target = caster.target;
             effect.caster = caster;
             effect.damageType = damageType;
