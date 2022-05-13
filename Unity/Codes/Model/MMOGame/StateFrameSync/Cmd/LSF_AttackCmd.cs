@@ -6,7 +6,7 @@ namespace ET
     [ProtoContract]
     public class LSF_AttackCmd: ALSF_Cmd
     {
-        public const uint CmdType = LSF_CmdType.CommonAttack;
+        public const uint CmdType = LSF_CmdType.Attack;
 
         [ProtoMember(1)] public long TargetUnitId;
         [ProtoMember(2)] public long TargetId;

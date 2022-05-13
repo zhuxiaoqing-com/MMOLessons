@@ -40,7 +40,7 @@ namespace MMOGame
 
         public static void AddMoveCmdToSendQueue(Move move)
         {
-            Unit unit = NetMgr.roomMgr.mapRoom.unitComponent.MyUnit;
+            Unit unit = NetMgr.mapRoom.unitComponent.MyUnit;
 
             LSF_MoveCmd moveCmd =
                 ReferencePool.Acquire<LSF_MoveCmd>().Init(unit.Id) as LSF_MoveCmd;
@@ -64,6 +64,17 @@ namespace MMOGame
 
             unit.room.GetComponent<LSF_Component>().AddCmdToSendQueue(moveCmd);
             unit.lastMoveCmd = moveCmd;
+        }
+
+        public static void AddSkillCmdToSendQueue(int skillId)
+        {
+            Unit unit = NetMgr.mapRoom.unitComponent.MyUnit;
+
+            LSF_AttackCmd attackCmd =
+                ReferencePool.Acquire<LSF_AttackCmd>().Init(unit.Id) as LSF_AttackCmd;
+            attackCmd.SkillId = skillId;
+
+            unit.room.GetComponent<LSF_Component>().AddCmdToSendQueue(attackCmd);
         }
 
         public static async ETTask SaveCharacterEquipment(ItemInfo[] equipments,long charaId)

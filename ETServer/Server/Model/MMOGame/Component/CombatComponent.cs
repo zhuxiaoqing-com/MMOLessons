@@ -18,28 +18,23 @@ namespace MMOGame
 
     public class CombatComponent :  Component
     {
-        /// <summary>
         /// 角色是否无敌不可战胜
-        /// </summary>
         public bool invincible = false;
 
         public Entity entity;
 
-        /// <summary>
-        /// 获取角色的Level组件,public但不序列化
-        /// </summary>
+        /// 获取角色的Level组件
         public Level level;
 
         public DamageType damageType;
 
 
-        ////////////////////////////////////////////////////////////////////////////
         // 获取及缓存 角色上的装备，技能，宠物坐骑等组件实例
         ICombat[] _bonusComponents;
         ICombat[] bonusComponents =>
             _bonusComponents ?? (_bonusComponents = this.GetParent<Entity>().GetComponents<ICombat>());
 
-
+        // 获取角色的护甲与闪避
         public LinearInt baseArmor = new LinearInt{baseValue=10};
         public LinearFloat baseDodge = new LinearFloat{baseValue=0f}; 
 

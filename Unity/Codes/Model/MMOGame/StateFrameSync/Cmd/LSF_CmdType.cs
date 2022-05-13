@@ -6,12 +6,12 @@
         public const uint Move = 1;
         //public const uint PathFind = 2;
         public const uint CreateSpiling = 3;
-        public const uint CommonAttack = 4;
-        public const uint SyncFSMState = 5;
-        public const uint SyncAttribute = 6;
-        public const uint CreateCollider = 7;
-        public const uint SyncBuff = 8;
+        public const uint SyncFSMState = 4;
+        public const uint SyncAttribute = 5;
+        public const uint CreateCollider = 6;
+        public const uint SyncBuff = 7;
 
+        public const uint Attack = 8;
         public const uint Damage = 9;
 
         //----------行为树模块，101 - 10000
