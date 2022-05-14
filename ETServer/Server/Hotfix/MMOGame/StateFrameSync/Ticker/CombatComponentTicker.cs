@@ -1,6 +1,3 @@
-using System.Diagnostics;
-using ET.EventType;
-using UnityEngine;
 using MMOGame;
 namespace ET
 {
