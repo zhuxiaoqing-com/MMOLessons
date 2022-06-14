@@ -70,6 +70,7 @@ namespace ET
                 {
                     Vector3 newPos = Vector3.Lerp(self.StartPos, self.Target, amount);
                     unit.Position = newPos;
+                    if(unit.player!=null) unit.player.Position = unit.Position;
                 }
 
                 // 计算方向插值

@@ -35,20 +35,9 @@ public partial class UISkillbar : MonoBehaviour
                 slot.dragAndDropable.name = i.ToString(); // drag and drop index
 
                 // 键位ui标识
-                // string pretty = entry.hotKey.ToString().Replace("Alpha", "");
-                // slot.hotkeyText.text = pretty;
-                if(i<10){
-                    entry.hotKey = (KeyCode)Enum.Parse(typeof(KeyCode),(48+i).ToString());
-                    slot.hotkeyText.text = i.ToString();
-                }
-                if(i==10){
-                    entry.hotKey = (KeyCode)Enum.Parse(typeof(KeyCode),(278).ToString());
-                    slot.hotkeyText.text = "Home";
-                }
-                if(i==11){
-                    entry.hotKey = (KeyCode)Enum.Parse(typeof(KeyCode),(279).ToString());
-                    slot.hotkeyText.text = "End";
-                }
+                string pretty = entry.hotKey.ToString().Replace("Alpha", "");
+                slot.hotkeyText.text = pretty;
+                
 
                 // 技能，道具或装备道具
                 int skillIndex = player.skillComponent.GetSkillIndexByName(entry.reference);
@@ -66,7 +55,7 @@ public partial class UISkillbar : MonoBehaviour
                         !UIUtils.AnyInputActive() 
                         && canCast)
                     {
-                        //print(skillIndex);
+                        print(skillIndex);
                         ((PlayerSkills)player.skillComponent).TryUse(skillIndex);
                     }
 

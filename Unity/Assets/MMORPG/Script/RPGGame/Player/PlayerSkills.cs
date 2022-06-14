@@ -10,11 +10,11 @@ public class PlayerSkills : SkillComponent
     public void Start()
     {
         // 暂时写死一份技能信息数据在此
-        SkillInfo[] charaSkills = new SkillInfo[4]{
+        SkillInfo[] charaSkills = new SkillInfo[]{
             new SkillInfo{name="Normal Attack_Warrior",skillId=1001},
             new SkillInfo{name="Strong Hit",skillId=1002},
             new SkillInfo{name="Health Aura",skillId=1003},
-            new SkillInfo{name="Health Aura",skillId=1005}
+            new SkillInfo{name="Hard Shell",skillId=1005}
         };
 
         // SkillInfo[] charaSkills = new SkillInfo[2]{

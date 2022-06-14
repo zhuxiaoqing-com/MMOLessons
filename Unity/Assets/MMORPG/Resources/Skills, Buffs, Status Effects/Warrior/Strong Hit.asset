@@ -15,6 +15,7 @@ MonoBehaviour:
   followupDefaultAttack: 1
   skillName: "\u5F3A\u5316\u653B\u51FB"
   SkillId: 1002
+  isPassive: 0
   attackType: 0
   toolTip: "<b>{NAME} Lvl {LEVEL}</b>\n\u5F3A\u529B\u7684\u7269\u7406\u653B\u51FB\uFF01\n\nDamage:
     {DAMAGE}\nStun Chance: {STUNCHANCE}%\nStun Time: {STUNTIME}s\nCast Time: {CASTTIME}\nCooldown:
@@ -34,9 +35,9 @@ MonoBehaviour:
     baseValue: 0
     bonusPerLevel: 0
   maxLevel: 3
-  manaCosts:
-    baseValue: 5
-    bonusPerLevel: 1
+  skillCosts:
+    baseValue: 0
+    bonusPerLevel: 0
   castTime:
     baseValue: 2.133
     bonusPerLevel: 0
@@ -50,6 +51,8 @@ MonoBehaviour:
   damage:
     baseValue: 25
     bonusPerLevel: 5
+  netDamage: 0
+  damageType: 0
   stunChance:
     baseValue: 0.25
     bonusPerLevel: 0.02

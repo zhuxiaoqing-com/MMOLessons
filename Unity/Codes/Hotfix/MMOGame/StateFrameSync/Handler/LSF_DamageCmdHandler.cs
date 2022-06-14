@@ -9,6 +9,7 @@ namespace ET
     {
         protected override async ETTask Run(Unit unit, LSF_DamageCmd cmd)
         {
+            Log.Info($"造成伤害：{cmd.Damage}-----");
             Mgr.RPG.RPGFinishSkill(unit.GameObject,cmd.State,cmd.SkillId,cmd.Damage);
             await ETTask.CompletedTask;
         }

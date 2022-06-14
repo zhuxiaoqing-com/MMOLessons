@@ -29,6 +29,7 @@ namespace MMOGame
 				GameObject go = Mgr.RPG.CreateNetPlayer(chara,unitInfo.UnitId,(uint)unitInfo.NetId);
 				Unit unit = UnitFactory.Create(room,unitInfo,go);
 				unit.UserId = unitInfo.UserId;
+				unit.GameObject = go;
 
 				// 调用本地角色进入场景方法
 				UserComponent userComponent =  NetMgr.zoneScene.GetComponent<UserComponent>();
@@ -36,6 +37,7 @@ namespace MMOGame
 
 				// !>>> 更新本地角色所在房间
 				NetMgr.roomMgr.mapRoom = room;
+				NetMgr.mapRoom = room;
 				NetMgr.pingMap = true;
 				
 				if(userComponent.MyId == unitInfo.UserId){

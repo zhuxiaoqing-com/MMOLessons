@@ -65,8 +65,7 @@ public partial class UISkills : MonoBehaviour
                     // });
 
                     // 点击技能图标释放技能
-                    slot.button.interactable = skill.level > 0 &&
-                                               canCast;
+                    slot.button.interactable = skill.level > 0 && canCast;
                     slot.button.onClick.SetListener(() => {
                         ((PlayerSkills)player.skillComponent).TryUse(icopy);
                     });

@@ -217,19 +217,18 @@ public class CharacterMovement : Movement
 	{
 		Vector3 targetDirection;
 
-		// 相机朝向
+		// 前向为相机朝向
 		Vector3 forward = playerCamera.TransformDirection(Vector3.forward);
 
 		// forward的单位向量
-		forward.y = 0.0f;
 		forward = forward.normalized;
 
-		// ws为V,ad为H,right:z正方向，0,-x
+		// ws键为V,ad键为H,right:z正方向，0,-x
 		Vector3 right = new Vector3(forward.z, 0, -forward.x);
 		// 向量*方向键输入变量并将两个向量相加
 		targetDirection = forward * v + right * h;
 
-		// Lerp current direction to calculated target direction.
+		// 插值 targetRotation 计算角色转向
 		if(targetDirection != Vector3.zero)
 		{
 			Quaternion targetRotation = Quaternion.LookRotation (targetDirection);

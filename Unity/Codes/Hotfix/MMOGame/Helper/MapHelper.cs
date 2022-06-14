@@ -26,7 +26,7 @@ namespace MMOGame
                 new ExitMap_C2M());
 
             // 重设当前角色，移除Unit
-            NetMgr.roomMgr.mapRoom.Remove(NetMgr.roomMgr.mapRoom.unitComponent.MyUnit);
+            NetMgr.mapRoom.Remove(NetMgr.roomMgr.mapRoom.unitComponent.MyUnit);
         }
 
         public static async ETTask SendTargetMessage(uint netId)

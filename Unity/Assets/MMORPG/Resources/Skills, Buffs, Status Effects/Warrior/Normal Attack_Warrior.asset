@@ -34,7 +34,7 @@ MonoBehaviour:
     baseValue: 0
     bonusPerLevel: 0
   maxLevel: 4
-  manaCosts:
+  skillCosts:
     baseValue: 0
     bonusPerLevel: 0
   castTime:
@@ -50,6 +50,8 @@ MonoBehaviour:
   damage:
     baseValue: 5
     bonusPerLevel: 10
+  netDamage: 0
+  damageType: 0
   stunChance:
     baseValue: 0
     bonusPerLevel: 0

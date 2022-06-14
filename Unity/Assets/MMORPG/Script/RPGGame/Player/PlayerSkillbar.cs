@@ -27,7 +27,7 @@ public class PlayerSkillbar : MonoBehaviour
     /// <summary>
     /// 给工具条格子绑定键位
     /// </summary>
-    [HideInInspector]public SkillbarEntry[] slots = new SkillbarEntry[12];
+    public SkillbarEntry[] slots = new SkillbarEntry[12];
     
     void Awake(){
         player = GetComponent<Player>();

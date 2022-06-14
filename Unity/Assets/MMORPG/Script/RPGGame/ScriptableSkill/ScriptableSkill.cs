@@ -61,6 +61,7 @@ public abstract partial class ScriptableSkill : ScriptableNonAlloc
     {
         // Debug.Log(caster.health);
         // 有武器, no cooldown, hp, mp?
+        //Debug.Log($"cost:{skillCosts.Get(skillLevel)}|weapon:{CheckWeapon(caster)}");
         return caster.health.current > 0 &&
                caster.skillAbility.current >= skillCosts.Get(skillLevel) &&
                CheckWeapon(caster);
