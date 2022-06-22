@@ -6,7 +6,11 @@ namespace MMOGame
 	[MessageHandler]
 	public class M2C_SelectTargetHandler : AMHandler<SelectTarget_M2C>
 	{
-		protected override async ETTask Run(Session session, SelectTarget_M2C message)
+		protected override void Run(Session session, SelectTarget_M2C message)
+		{
+			RunAsync(session,message).Coroutine();
+		}
+		protected async ETTask RunAsync(Session session, SelectTarget_M2C message)
 		{	
 			Unit unit = NetMgr.mapRoom.Get(message.UnitId);
 

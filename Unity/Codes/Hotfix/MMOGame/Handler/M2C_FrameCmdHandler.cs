@@ -3,7 +3,11 @@ namespace ET
 {
     public class M2C_FrameCmdHandler: AMHandler<M2C_FrameCmd>
     {
-        protected override async ETTask Run(Session session, M2C_FrameCmd message)
+        protected override void Run(Session session, M2C_FrameCmd message)
+		{
+			RunAsync(session,message).Coroutine();
+		}
+        protected async ETTask RunAsync(Session session, M2C_FrameCmd message)
         {
             Room room = session.DomainScene().GetComponent<RoomManagerComponent>().mapRoom;
             

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using ILRuntime.Mono.Cecil;
 using UnityEngine;
 using UnityEditor;
 using UnityEditor.Compilation;
@@ -14,10 +13,24 @@ namespace ET
     {
         private const string CodeDir = "Assets/Bundles/Code/";
 
-        [MenuItem("Tools/BuildCodeDebug _F5")]
+        [MenuItem("Tools/Build/EnableAutoBuildCodeDebug _F1")]
+        public static void SetAutoBuildCode()
+        {
+            PlayerPrefs.SetInt("AutoBuild", 1);
+            ShowNotification("AutoBuildCode Enabled");
+        }
+        
+        [MenuItem("Tools/Build/DisableAutoBuildCodeDebug _F2")]
+        public static void CancelAutoBuildCode()
+        {
+            PlayerPrefs.DeleteKey("AutoBuild");
+            ShowNotification("AutoBuildCode Disabled");
+        }
+
+        [MenuItem("Tools/Build/BuildCodeDebug _F5")]
         public static void BuildCodeDebug()
         {
-            BuildAssemblieEditor.BuildMuteAssembly("Code", new[]
+            BuildAssemblieEditor.BuildMuteAssembly("Code", new []
             {
                 "Codes/Model/",
                 //"Codes/ModelView/",
@@ -26,14 +39,14 @@ namespace ET
             }, Array.Empty<string>());
 
             AfterCompiling();
-
+            
             AssetDatabase.Refresh();
         }
-
-        [MenuItem("Tools/BuildCodeRelease _F6")]
+        
+        [MenuItem("Tools/Build/BuildCodeRelease _F6")]
         public static void BuildCodeRelease()
         {
-            BuildAssemblieEditor.BuildMuteAssembly("Code", new[]
+            BuildAssemblieEditor.BuildMuteAssembly("Code", new []
             {
                 "Codes/Model/",
                 //"Codes/ModelView/",
@@ -42,22 +55,22 @@ namespace ET
             }, Array.Empty<string>());
 
             AfterCompiling();
-
+            
             AssetDatabase.Refresh();
         }
-
-        [MenuItem("Tools/BuildData _F7")]
+        
+        [MenuItem("Tools/Build/BuildData _F7")]
         public static void BuildData()
         {
-            BuildAssemblieEditor.BuildMuteAssembly("Data", new[]
+            BuildAssemblieEditor.BuildMuteAssembly("Data", new []
             {
                 "Codes/Model/",
                 //"Codes/ModelView/",
             }, Array.Empty<string>());
         }
-
-
-        [MenuItem("Tools/BuildLogic _F8")]
+        
+        
+        [MenuItem("Tools/Build/BuildLogic _F8")]
         public static void BuildLogic()
         {
             string[] logicFiles = Directory.GetFiles(Define.BuildOutputDir, "Logic_*");
@@ -65,15 +78,15 @@ namespace ET
             {
                 File.Delete(file);
             }
-
+            
             int random = RandomHelper.RandomNumber(100000000, 999999999);
             string logicFile = $"Logic_{random}";
-
-            BuildAssemblieEditor.BuildMuteAssembly(logicFile, new[]
+            
+            BuildAssemblieEditor.BuildMuteAssembly(logicFile, new []
             {
                 "Codes/Hotfix/",
                 //"Codes/HotfixView/",
-            }, new[] { Path.Combine(Define.BuildOutputDir, "Data.dll") });
+            }, new[]{Path.Combine(Define.BuildOutputDir, "Data.dll")});
         }
 
         private static void BuildMuteAssembly(string assemblyName, string[] CodeDirectorys, string[] additionalReferences)
@@ -89,26 +102,27 @@ namespace ET
                 }
             }
 
+            if (!Directory.Exists(Define.BuildOutputDir))
+                Directory.CreateDirectory(Define.BuildOutputDir);
+
             string dllPath = Path.Combine(Define.BuildOutputDir, $"{assemblyName}.dll");
             string pdbPath = Path.Combine(Define.BuildOutputDir, $"{assemblyName}.pdb");
-            if (System.IO.File.Exists(dllPath)) File.Delete(dllPath);
-            if (System.IO.File.Exists(pdbPath)) File.Delete(pdbPath);
-            
-            Directory.CreateDirectory(Define.BuildOutputDir);
+            File.Delete(dllPath);
+            File.Delete(pdbPath);
 
             AssemblyBuilder assemblyBuilder = new AssemblyBuilder(dllPath, scripts.ToArray());
-
+            
             //启用UnSafe
             //assemblyBuilder.compilerOptions.AllowUnsafeCode = true;
 
             BuildTargetGroup buildTargetGroup = BuildPipeline.GetBuildTargetGroup(EditorUserBuildSettings.activeBuildTarget);
 
-            //assemblyBuilder.compilerOptions.CodeOptimization = codeOptimization;
+            // assemblyBuilder.compilerOptions.CodeOptimization = codeOptimization;
             assemblyBuilder.compilerOptions.ApiCompatibilityLevel = PlayerSettings.GetApiCompatibilityLevel(buildTargetGroup);
             // assemblyBuilder.compilerOptions.ApiCompatibilityLevel = ApiCompatibilityLevel.NET_4_6;
 
             assemblyBuilder.additionalReferences = additionalReferences;
-
+            
             assemblyBuilder.flags = AssemblyBuilderFlags.None;
             //AssemblyBuilderFlags.None                 正常发布
             //AssemblyBuilderFlags.DevelopmentBuild     开发模式打包
@@ -119,9 +133,9 @@ namespace ET
 
             assemblyBuilder.buildTargetGroup = buildTargetGroup;
 
-            assemblyBuilder.buildStarted += delegate (string assemblyPath) { Debug.LogFormat("build start：" + assemblyPath); };
+            assemblyBuilder.buildStarted += delegate(string assemblyPath) { Debug.LogFormat("build start：" + assemblyPath); };
 
-            assemblyBuilder.buildFinished += delegate (string assemblyPath, CompilerMessage[] compilerMessages)
+            assemblyBuilder.buildFinished += delegate(string assemblyPath, CompilerMessage[] compilerMessages)
             {
                 int errorCount = compilerMessages.Count(m => m.type == CompilerMessageType.Error);
                 int warningCount = compilerMessages.Count(m => m.type == CompilerMessageType.Warning);
@@ -135,6 +149,8 @@ namespace ET
 
                 if (errorCount > 0)
                 {
+					if (PlayerPrefs.GetInt("AutoBuild") == 1)//如果开启了自动编译要Cancel掉，否则会死循环
+						CancelAutoBuildCode();
                     for (int i = 0; i < compilerMessages.Length; i++)
                     {
                         if (compilerMessages[i].type == CompilerMessageType.Error)
@@ -144,7 +160,7 @@ namespace ET
                     }
                 }
             };
-
+            
             //开始构建
             if (!assemblyBuilder.Build())
             {
@@ -162,7 +178,7 @@ namespace ET
                 Thread.Sleep(1000);
                 Debug.Log("Compiling wait2");
             }
-
+            
             Debug.Log("Compiling finish");
 
             Directory.CreateDirectory(CodeDir);
@@ -170,7 +186,7 @@ namespace ET
             File.Copy(Path.Combine(Define.BuildOutputDir, "Code.pdb"), Path.Combine(CodeDir, "Code.pdb.bytes"), true);
             AssetDatabase.Refresh();
             Debug.Log("copy Code.dll to Bundles/Code success!");
-
+            
             // 设置ab包
             AssetImporter assetImporter1 = AssetImporter.GetAtPath("Assets/Bundles/Code/Code.dll.bytes");
             assetImporter1.assetBundleName = "Code.unity3d";
@@ -178,8 +194,17 @@ namespace ET
             assetImporter2.assetBundleName = "Code.unity3d";
             AssetDatabase.Refresh();
             Debug.Log("set assetbundle success!");
-
+            
             Debug.Log("build success!");
+            //反射获取当前Game视图，提示编译完成
+            ShowNotification("Build Code Success");
+        }
+
+        public static void ShowNotification(string tips)
+        {
+            var game = EditorWindow.GetWindow(typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView"));
+            game?.ShowNotification(new GUIContent($"{tips}"));
         }
     }
+    
 }

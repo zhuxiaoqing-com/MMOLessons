@@ -8,7 +8,7 @@ namespace ET
         public static void Load(this LSF_CmdDispatcherComponent self)
         {
             self.Handlers.Clear();
-            HashSet<Type> types = Game.EventSystem.GetTypes(typeof(LSF_MessageHandlerAttribute));
+            List<Type> types = Game.EventSystem.GetTypes(typeof(LSF_MessageHandlerAttribute));
 
             foreach (Type type in types)
             {

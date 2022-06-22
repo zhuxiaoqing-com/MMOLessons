@@ -1,8 +1,8 @@
 {
     "name": "Unity.Mono",
-    "rootNamespace": "",
     "references": [
-        "Unity.ThirdParty"
+        "Unity.ThirdParty",
+        "Unity.Core"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

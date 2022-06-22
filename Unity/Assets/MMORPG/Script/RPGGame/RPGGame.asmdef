@@ -2,7 +2,8 @@
     "name": "RPGGame",
     "references": [
         "GUID:b9c53f0a3e3859d48b783031e7e73a53",
-        "GUID:6e17cd4649ea94c0cb18f30a60b9b4b4"
+        "GUID:6e17cd4649ea94c0cb18f30a60b9b4b4",
+        "GUID:f7ee90f56564ef4438e5ed3e1500c584"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

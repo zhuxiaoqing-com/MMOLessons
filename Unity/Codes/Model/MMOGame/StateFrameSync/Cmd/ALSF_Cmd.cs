@@ -3,7 +3,7 @@
 namespace ET
 {
     [ProtoContract]
-    [ProtobufBaseTypeRegister]
+    //[ProtobufBaseTypeRegister]
     public abstract class ALSF_Cmd: IReference
     {
         [ProtoMember(1)]

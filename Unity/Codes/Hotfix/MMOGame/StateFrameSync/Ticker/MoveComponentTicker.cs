@@ -6,10 +6,10 @@ namespace ET
 {
     public class MoveStop_LogicHandler : AEvent<EventType.MoveStop>
     {
-        protected override async ETTask Run(MoveStop a)
+        protected override void Run(MoveStop a)
         {
             // a.Unit.GetComponent<StackFsmComponent>().RemoveState(StateTypes.Run);
-            await ETTask.CompletedTask;
+            // await ETTask.CompletedTask;
         }
     }
 

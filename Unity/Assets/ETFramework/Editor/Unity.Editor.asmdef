@@ -1,8 +1,9 @@
 {
     "name": "Unity.Editor",
     "references": [
-        "Unity.Mono",
-        "Unity.ThirdParty"
+        "Unity.ThirdParty",
+        "Unity.Core",
+        "Unity.Mono"
     ],
     "includePlatforms": [
         "Editor"

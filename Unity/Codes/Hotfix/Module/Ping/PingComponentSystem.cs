@@ -1,5 +1,5 @@
 using System;
-using UnityEngine;
+
 namespace ET
 {
     [ObjectSystem]
@@ -14,7 +14,7 @@ namespace ET
         {
             Session session = self.GetParent<Session>();
             long instanceId = self.InstanceId;
-
+            
             while (true)
             {
                 if (self.InstanceId != instanceId)
@@ -22,37 +22,22 @@ namespace ET
                     return;
                 }
 
+                long time1 = TimeHelper.ClientNow();
                 try
                 {
-                    long clientNow_C2GSend = TimeHelper.ClientNow();
-
-                    G2C_Ping responseFromGate = await session.Call(self.C2G_Ping) as G2C_Ping;
+                    G2C_Ping response = await session.Call(self.C2G_Ping) as G2C_Ping;
 
                     if (self.InstanceId != instanceId)
                     {
                         return;
                     }
 
-                    long clientNow = TimeHelper.ClientNow();
-                    // avgReturn_time_point 可能比clientNow多一点或少一点
-                    // 平均往返时间偏差:ServerMinusClientTime 就是以平均往返时间计,ping返回时间点(avgReturn_time_point)与实际返回时间点(clientNow)的差
-                    long avgReturn_time_point = responseFromGate.Time + (clientNow - clientNow_C2GSend) / 2;
-                    Game.TimeInfo.ServerMinusClientTime = avgReturn_time_point - clientNow;
+                    long time2 = TimeHelper.ClientNow();
+                    self.Ping = time2 - time1;
+                    
+                    Game.TimeInfo.ServerMinusClientTime = response.Time + (time2 - time1) / 2 - time2;
 
-                    self.C2GPingValue =
-                        (uint) Mathf.Clamp((responseFromGate.Time - clientNow_C2GSend) * 2, 0.0f,
-                            999.0f);
-                    
-                    if(NetMgr.pingMap) 
-                    {
-                        long clientNow_C2MSend = TimeHelper.ClientNow();
-                    
-                        M2C_Ping responseFromMap = await session.Call(self.C2M_Ping) as M2C_Ping;
-                        
-                        self.C2MPingValue =
-                            (uint) Mathf.Clamp((responseFromMap.Time - clientNow_C2MSend) * 2, 0.0f,
-                                999.0f);
-                    }
+                    await TimerComponent.Instance.WaitAsync(2000);
                 }
                 catch (RpcException e)
                 {
@@ -64,8 +49,6 @@ namespace ET
                 {
                     Log.Error($"ping error: \n{e}");
                 }
-
-                await TimerComponent.Instance.WaitAsync(1000);
             }
         }
     }
@@ -75,7 +58,7 @@ namespace ET
     {
         public override void Destroy(PingComponent self)
         {
-            self.C2GPingValue = default;
+            self.Ping = default;
         }
     }
 }

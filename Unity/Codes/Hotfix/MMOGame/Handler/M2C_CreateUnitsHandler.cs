@@ -6,7 +6,11 @@ namespace MMOGame
 	[MessageHandler]
 	public class M2C_CreateUnitsHandler : AMHandler<CreateUnits_M2C>
 	{
-		protected override async ETTask Run(Session session, CreateUnits_M2C message)
+		protected override void Run(Session session, CreateUnits_M2C message)
+		{
+			RunAsync(session,message).Coroutine();
+		}
+		protected async ETTask RunAsync(Session session, CreateUnits_M2C message)
 		{	
 			// 将unit添加到地图房间
 			foreach (Unit_Info unitInfo in message.Units)

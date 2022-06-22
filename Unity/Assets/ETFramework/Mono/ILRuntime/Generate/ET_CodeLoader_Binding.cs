@@ -27,8 +27,8 @@ namespace ILRuntime.Runtime.Generated
             method = type.GetMethod("LoadLogic", flag, null, args, null);
             app.RegisterCLRMethodRedirection(method, LoadLogic_0);
             args = new Type[]{};
-            method = type.GetMethod("GetTypes", flag, null, args, null);
-            app.RegisterCLRMethodRedirection(method, GetTypes_1);
+            method = type.GetMethod("GetHotfixTypes", flag, null, args, null);
+            app.RegisterCLRMethodRedirection(method, GetHotfixTypes_1);
 
             field = type.GetField("Instance", flag);
             app.RegisterCLRFieldGetter(field, get_Instance_0);
@@ -38,10 +38,6 @@ namespace ILRuntime.Runtime.Generated
             app.RegisterCLRFieldGetter(field, get_Update_1);
             app.RegisterCLRFieldSetter(field, set_Update_1);
             app.RegisterCLRFieldBinding(field, CopyToStack_Update_1, AssignFromStack_Update_1);
-            field = type.GetField("FixedUpdate", flag);
-            app.RegisterCLRFieldGetter(field, get_FixedUpdate_1);
-            app.RegisterCLRFieldSetter(field, set_FixedUpdate_1);
-            app.RegisterCLRFieldBinding(field, CopyToStack_FixedUpdate_1, AssignFromStack_FixedUpdate_1);
             field = type.GetField("LateUpdate", flag);
             app.RegisterCLRFieldGetter(field, get_LateUpdate_2);
             app.RegisterCLRFieldSetter(field, set_LateUpdate_2);
@@ -70,7 +66,7 @@ namespace ILRuntime.Runtime.Generated
             return __ret;
         }
 
-        static StackObject* GetTypes_1(ILIntepreter __intp, StackObject* __esp, IList<object> __mStack, CLRMethod __method, bool isNewObj)
+        static StackObject* GetHotfixTypes_1(ILIntepreter __intp, StackObject* __esp, IList<object> __mStack, CLRMethod __method, bool isNewObj)
         {
             ILRuntime.Runtime.Enviorment.AppDomain __domain = __intp.AppDomain;
             StackObject* ptr_of_this_method;
@@ -80,7 +76,7 @@ namespace ILRuntime.Runtime.Generated
             ET.CodeLoader instance_of_this_method = (ET.CodeLoader)typeof(ET.CodeLoader).CheckCLRTypes(StackObject.ToObject(ptr_of_this_method, __domain, __mStack), (CLR.Utils.Extensions.TypeFlags)0);
             __intp.Free(ptr_of_this_method);
 
-            var result_of_this_method = instance_of_this_method.GetTypes();
+            var result_of_this_method = instance_of_this_method.GetHotfixTypes();
 
             return ILIntepreter.PushObject(__ret, __mStack, result_of_this_method);
         }
@@ -133,32 +129,6 @@ namespace ILRuntime.Runtime.Generated
             ((ET.CodeLoader)o).Update = @Update;
             return ptr_of_this_method;
         }
-
-
-        static object get_FixedUpdate_1(ref object o)
-        {
-            return ((ET.CodeLoader)o).FixedUpdate;
-        }
-
-        static StackObject* CopyToStack_FixedUpdate_1(ref object o, ILIntepreter __intp, StackObject* __ret, IList<object> __mStack)
-        {
-            var result_of_this_method = ((ET.CodeLoader)o).FixedUpdate;
-            return ILIntepreter.PushObject(__ret, __mStack, result_of_this_method);
-        }
-
-        static void set_FixedUpdate_1(ref object o, object v)
-        {
-            ((ET.CodeLoader)o).FixedUpdate = (System.Action)v;
-        }
-
-        static StackObject* AssignFromStack_FixedUpdate_1(ref object o, ILIntepreter __intp, StackObject* ptr_of_this_method, IList<object> __mStack)
-        {
-            ILRuntime.Runtime.Enviorment.AppDomain __domain = __intp.AppDomain;
-            System.Action @FixedUpdate = (System.Action)typeof(System.Action).CheckCLRTypes(StackObject.ToObject(ptr_of_this_method, __domain, __mStack), (CLR.Utils.Extensions.TypeFlags)8);
-            ((ET.CodeLoader)o).FixedUpdate = @FixedUpdate;
-            return ptr_of_this_method;
-        }
-
 
         static object get_LateUpdate_2(ref object o)
         {

@@ -104,7 +104,7 @@ namespace ILRuntime.CLR.TypeSystem
             isPrimitive = clrType.IsPrimitive;
             isEnum = clrType.IsEnum;
             isValueType = clrType.IsValueType;
-            isDelegate = clrType.BaseType == typeof(MulticastDelegate);
+            isDelegate = clrType.BaseType == typeof(MulticastDelegate) || clrType == typeof(Delegate);
             if (isPrimitive)
             {
                 var t = TypeForCLR;
@@ -958,7 +958,7 @@ namespace ILRuntime.CLR.TypeSystem
                     newType = clrType.MakeGenericType(args);
 #if UNITY_EDITOR || (DEBUG && !DISABLE_ILRUNTIME_DEBUG)
                 }
-                catch (Exception)
+                catch (Exception e)
                 {
                     string argString = "";
                     for (int i = 0; i < args.Length; i++)

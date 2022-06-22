@@ -6,7 +6,7 @@ namespace MMOGame
     /// <summary>
     /// 地图房间组件，对场景地图房间，副本房间，战场房间，战役房间，情景房间，队伍房间
     /// </summary>
-    public class RoomManagerComponent : Component
+    public class RoomManagerComponent : ET.Entity
     {
 #if !NOT_UNITY
         // 前端，当前角色目前所在地图房间，副本房间
