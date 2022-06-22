@@ -30,15 +30,15 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Compile Include="..\..\Unity\Assets\ThirdParty\ETTask\**\*.cs">
+      <Compile Include="..\..\Unity\Assets\ETFramework\ThirdParty\ETTask\**\*.cs">
           <Link>ETTask/%(RecursiveDir)%(FileName)%(Extension)</Link>
       </Compile>
 
-      <Compile Include="..\..\Unity\Assets\ThirdParty\ShareLib\Kcp\Kcp.cs">
+      <Compile Include="..\..\Unity\Assets\ETFramework\ThirdParty\ShareLib\Kcp\Kcp.cs">
         <Link>Kcp\Kcp.cs</Link>
       </Compile>
 
-      <Compile Include="..\..\Unity\Assets\ThirdParty\ShareLib\Recast\Recast.cs">
+      <Compile Include="..\..\Unity\Assets\ETFramework\ThirdParty\ShareLib\Recast\Recast.cs">
         <Link>Recast\Recast.cs</Link>
       </Compile>
     </ItemGroup>
