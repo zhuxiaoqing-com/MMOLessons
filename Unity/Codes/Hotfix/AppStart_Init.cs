@@ -1,3 +1,4 @@
+using Mirror;
 namespace ET
 {
     [Event]
@@ -30,9 +31,19 @@ namespace ET
             Game.Scene.AddComponent<GlobalComponent>();
             Game.Scene.AddComponent<NumericWatcherComponent>();
             Game.Scene.AddComponent<AIDispatcherComponent>();
+
+            // StateFrameSync
+            Game.Scene.AddComponent<LSF_CmdDispatcherComponent>();
+            Game.Scene.AddComponent<LSF_TickDispatcherComponent>();
+
             await ResourcesComponent.Instance.LoadBundleAsync("unit.unity3d");
             
             Scene zoneScene = SceneFactory.CreateZoneScene(1, "Game", Game.Scene);
+
+            GlobalComponent.Instance.Global.gameObject.AddComponent<MMOManager>();
+            Mgr.RPG.FindUnitPrefabs(MMOManager.Instance.FindUnitPrefabs());
+            
+            Log.Debug($"MMO localCharaId:{Mgr.MMO.CharaId}");
             
             Game.EventSystem.Publish(new EventType.AppStartInitFinish() { ZoneScene = zoneScene });
         }
