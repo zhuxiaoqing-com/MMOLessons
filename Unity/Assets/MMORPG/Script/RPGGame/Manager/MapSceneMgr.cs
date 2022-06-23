@@ -98,17 +98,18 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     }
 
     public void RPGStartSkill(GameObject go,string state,int skillId){
-        PlayerBrain brain = go.GetComponent<Player>().brain as PlayerBrain;
         PlayerSkills playerSkills = go.GetComponent<PlayerSkills>();
         if(state == "") return;
         playerSkills.RpcStartSkill(skillId);
-        brain.RpcNetState(state);
     }
 
     public void RPGFinishSkill(GameObject go,string state,int skillId,int damage){
-        PlayerBrain brain = go.GetComponent<Player>().brain as PlayerBrain;
         PlayerSkills PlayerSkills = go.GetComponent<PlayerSkills>();
         PlayerSkills.RpcFinishSkill(skillId,damage);
+    }
+
+    public void RPGSynState(GameObject go,string state){
+        PlayerBrain brain = go.GetComponent<Player>().brain as PlayerBrain;
         brain.RpcNetState(state);
     }
 

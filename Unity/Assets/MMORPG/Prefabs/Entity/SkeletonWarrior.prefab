@@ -2179,7 +2179,7 @@ MonoBehaviour:
   combat: {fileID: 0}
   level: {fileID: 7080113285787823481}
   health: {fileID: 0}
-  sAbility: {fileID: 0}
+  skillAbility: {fileID: 0}
   abilitys: []
   brain: {fileID: 11400000, guid: 7976e1f43938ec742982275ef268ab40, type: 2}
   inbattle: 0
@@ -2188,14 +2188,10 @@ MonoBehaviour:
   _speed:
     baseValue: 5
     bonusPerLevel: 0
-  networkScene: {fileID: 0}
   onAggro:
     m_PersistentCalls:
       m_Calls: []
   onSelect:
-    m_PersistentCalls:
-      m_Calls: []
-  onInteract:
     m_PersistentCalls:
       m_Calls: []
   OnCancelAction:
@@ -2228,52 +2224,7 @@ MonoBehaviour:
   player: {fileID: -3163768673985515898}
   animator: {fileID: 3983742242988334867}
   inventory: {fileID: 5340402137284538415}
-  slotInfo:
-  - CatType: 
-    catName: "\u5934\u90E8"
-    location: {fileID: 0}
-  - CatType: 
-    catName: "\u9888\u90E8"
-    location: {fileID: 0}
-  - CatType: 
-    catName: "\u80A9\u90E8"
-    location: {fileID: 0}
-  - CatType: 
-    catName: "\u80F8\u90E8"
-    location: {fileID: 0}
-  - CatType: 
-    catName: "\u62AB\u98CE"
-    location: {fileID: 0}
-  - CatType: 
-    catName: "\u8170\u90E8"
-    location: {fileID: 0}
-  - CatType: 
-    catName: "\u62A4\u8155"
-    location: {fileID: 0}
-  - CatType: 
-    catName: "\u62A4\u624B"
-    location: {fileID: 0}
-  - CatType: 
-    catName: "\u817F\u90E8"
-    location: {fileID: 0}
-  - CatType: 
-    catName: "\u811A\u90E8"
-    location: {fileID: 0}
-  - CatType: 
-    catName: "\u6212\u63071"
-    location: {fileID: 0}
-  - CatType: 
-    catName: "\u6212\u63072"
-    location: {fileID: 0}
-  - CatType: 
-    catName: "\u6B66\u5668"
-    location: {fileID: 0}
-  - CatType: 
-    catName: "\u526F\u624B"
-    location: {fileID: 0}
-  - CatType: 
-    catName: "\u5F39\u836F"
-    location: {fileID: 0}
+  slotInfos: []
 --- !u!114 &5340402137284538415
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2321,7 +2272,6 @@ MonoBehaviour:
   onSkillCastFinished:
     m_PersistentCalls:
       m_Calls: []
-  networkScene: {fileID: 0}
 --- !u!114 &8886458991757108285
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2485,16 +2435,16 @@ MonoBehaviour:
   slopeLimit: 45
   stepOffset: 0.3
   skinWidth: 0.025
-  groundedTestDistance: 0.002
-  center: {x: 0, y: 0.735, z: 0}
+  groundedTestDistance: 0.005
+  center: {x: 0, y: 0.75, z: 0}
   radius: 0.3
-  height: 1.45
+  height: 1.46
   collisionLayerMask:
     serializedVersion: 2
     m_Bits: 1
   isLocalHuman: 1
   slideAlongCeiling: 1
-  slowAgainstWalls: 0
+  slowAgainstWalls: 1
   minSlowAgainstWallsAngle: 10
   triggerQuery: 1
   slideDownSlopes: 1
@@ -2551,7 +2501,6 @@ MonoBehaviour:
   maxMoveBuffer: 10
   rubberDistance: 1
   validSpeedTolerance: 0.2
-  networkScene: {fileID: 0}
   turnSmoothing: 0.5
 --- !u!114 &143216862005141023
 MonoBehaviour:
@@ -2615,7 +2564,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce2e7af9bebb2ef48affa4fa82b14619, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  selected: 0
 --- !u!114 &-1144842242942757420
 MonoBehaviour:
   m_ObjectHideFlags: 0

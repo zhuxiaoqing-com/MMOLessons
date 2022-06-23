@@ -25,6 +25,9 @@
             <Link>Core\%(RecursiveDir)%(FileName)%(Extension)</Link>
         </Compile>
     </ItemGroup>
+    <ItemGroup>
+        <Compile Remove="..\..\Unity\Assets\ETFramework\Core\Mongo\**\*.cs" />
+    </ItemGroup>
     
     <ItemGroup>
       <ProjectReference Include="..\ThirdParty\Apps.ThirdParty.csproj" />

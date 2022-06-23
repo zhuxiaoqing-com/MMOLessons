@@ -23,7 +23,7 @@ MonoBehaviour:
   learnDefault: 1
   showCastBar: 0
   cancelCastIfTargetDied: 1
-  allowMovement: 0
+  allowMovement: 1
   predecessor: {fileID: 0}
   predecessorLevel: 1
   requiredWeaponCategory: Weapon

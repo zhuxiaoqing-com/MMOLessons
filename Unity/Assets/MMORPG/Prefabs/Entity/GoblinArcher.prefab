@@ -2011,23 +2011,19 @@ MonoBehaviour:
   combat: {fileID: 0}
   level: {fileID: 8493809564649588764}
   health: {fileID: 0}
-  sAbility: {fileID: 0}
+  skillAbility: {fileID: 0}
   abilitys: []
-  brain: {fileID: 0}
+  brain: {fileID: 11400000, guid: 7976e1f43938ec742982275ef268ab40, type: 2}
   inbattle: 0
   _gold: 0
   _state: IDLE
   _speed:
     baseValue: 5
     bonusPerLevel: 0
-  networkScene: {fileID: 0}
   onAggro:
     m_PersistentCalls:
       m_Calls: []
   onSelect:
-    m_PersistentCalls:
-      m_Calls: []
-  onInteract:
     m_PersistentCalls:
       m_Calls: []
   OnCancelAction:
@@ -2059,52 +2055,7 @@ MonoBehaviour:
   player: {fileID: 0}
   animator: {fileID: 0}
   inventory: {fileID: 0}
-  slotInfo:
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
+  slotInfos: []
 --- !u!114 &7383260710800592244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2152,7 +2103,6 @@ MonoBehaviour:
   onSkillCastFinished:
     m_PersistentCalls:
       m_Calls: []
-  networkScene: {fileID: 0}
 --- !u!114 &7815028108649933780
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2446,7 +2396,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce2e7af9bebb2ef48affa4fa82b14619, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  selected: 0
 --- !u!114 &2235213738865895849
 MonoBehaviour:
   m_ObjectHideFlags: 0

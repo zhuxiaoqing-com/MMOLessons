@@ -194,6 +194,16 @@ namespace ET
             return this.allTypes[typeName];
         }
 
+        public List<Type> GetTypeList()
+        {
+            List<Type> list = new List<Type>();
+            foreach (KeyValuePair<string,Type> pair in allTypes)
+            {
+                list.Add(pair.Value);
+            }
+            return list;
+        }
+
         public void RegisterSystem(Entity component, bool isRegister = true)
         {
             if (!isRegister)

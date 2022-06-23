@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 945124ed0daea4181bc626dadf9dc6b2, type: 3}
+  m_Script: {fileID: 11500000, guid: 5843ab90dfa4e224590cd2fac20b6ec2, type: 3}
   m_Name: PlayerBrain
   m_EditorClassIdentifier: 
   continueCastAfterStunned: 1

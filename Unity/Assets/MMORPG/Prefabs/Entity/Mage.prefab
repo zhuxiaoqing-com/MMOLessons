@@ -2971,23 +2971,19 @@ MonoBehaviour:
   combat: {fileID: 0}
   level: {fileID: 2327987739784275762}
   health: {fileID: 0}
-  sAbility: {fileID: 0}
+  skillAbility: {fileID: 0}
   abilitys: []
-  brain: {fileID: 0}
+  brain: {fileID: 11400000, guid: 7976e1f43938ec742982275ef268ab40, type: 2}
   inbattle: 0
   _gold: 0
   _state: IDLE
   _speed:
     baseValue: 5
     bonusPerLevel: 0
-  networkScene: {fileID: 0}
   onAggro:
     m_PersistentCalls:
       m_Calls: []
   onSelect:
-    m_PersistentCalls:
-      m_Calls: []
-  onInteract:
     m_PersistentCalls:
       m_Calls: []
   OnCancelAction:
@@ -3019,52 +3015,7 @@ MonoBehaviour:
   player: {fileID: 0}
   animator: {fileID: 0}
   inventory: {fileID: 0}
-  slotInfo:
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
-  - CatType: 
-    catName: 
-    location: {fileID: 0}
+  slotInfos: []
 --- !u!114 &4212329590447649235
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3153,7 +3104,6 @@ MonoBehaviour:
   onSkillCastFinished:
     m_PersistentCalls:
       m_Calls: []
-  networkScene: {fileID: 0}
 --- !u!114 &916970356379739709
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3406,7 +3356,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce2e7af9bebb2ef48affa4fa82b14619, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  selected: 0
 --- !u!136 &7691534259300508876
 CapsuleCollider:
   m_ObjectHideFlags: 0

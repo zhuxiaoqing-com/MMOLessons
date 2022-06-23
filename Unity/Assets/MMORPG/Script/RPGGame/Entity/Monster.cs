@@ -13,8 +13,6 @@ public partial class Monster : Entity
     /// </summary>
     public Sprite portraitIcon;
 
-    protected override void OnInteract(){}
-
     // death /////////////////////////////////////////////////////////////
     /// -><summary><c>OnDeath</c> 怪物死亡时调用的方法，重写了基类方法。</summary>
     public override void OnDeath()

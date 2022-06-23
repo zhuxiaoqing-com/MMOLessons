@@ -94,7 +94,6 @@ public abstract class Entity : NetworkBehaviour
     [Header("Events")]
     public UnityEventEntity onAggro;
     public UnityEvent onSelect; 
-    public UnityEvent onInteract;
     public UnityEvent OnCancelAction; 
 
     protected void Awake(){
@@ -131,7 +130,7 @@ public abstract class Entity : NetworkBehaviour
     }
 
     protected virtual void OnSelect() {}
-    protected abstract void OnInteract();
+
     void OnMouseDown()
     {
         if (Player.localPlayer != null &&
@@ -153,12 +152,6 @@ public abstract class Entity : NetworkBehaviour
                 // call OnSelect + hook
                 OnSelect();
                 onSelect.Invoke();
-            }
-            else
-            {
-                // call OnInteract + hook
-                OnInteract();
-                onInteract.Invoke();
             }
         }
     }

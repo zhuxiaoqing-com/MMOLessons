@@ -6,7 +6,7 @@ namespace ET
 	{
 		public static void Awake() {
 			CodeLoader.Instance.Update += Game.Update;
-			//CodeLoader.Instance.FixedUpdate += Game.FixedUpdate;
+			CodeLoader.Instance.FixedUpdate += Game.FixedUpdate;
 			CodeLoader.Instance.LateUpdate += Game.LateUpdate;
 			CodeLoader.Instance.OnApplicationQuit += Game.Close;
 		}
@@ -15,7 +15,7 @@ namespace ET
 		{
 			try
 			{
-				
+				ProtobufHelper.Init();
 				Game.EventSystem.Publish(new EventType.AppStart());
 			}
 			catch (Exception e)

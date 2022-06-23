@@ -15,7 +15,7 @@ public partial class UITarget : MonoBehaviour
     void Update()
     {
         Player player = Player.localPlayer;
-        if (!(player is null))
+        if (player !=null)
         {
             Entity target = player.nextTarget ?? player.target;
             

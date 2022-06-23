@@ -146,7 +146,7 @@ namespace MMOGame
                 player.skillsComponent.FinishCast(skill);
 
                 // clear current skill for now
-                if(!skill.followupDefaultAttack)
+                //if(!skill.followupDefaultAttack)
                     player.skillsComponent.currentSkill = -1;
 
                 // 如果用户在施放时试图瞄准另一个目标，则使用下一个目标
@@ -195,7 +195,14 @@ namespace MMOGame
 
                 // 角色动画状态更新
                 player.state = self.UpdateState(player);
-                // Log.Info(player.state);
+                
+                // 向客户端发送状态消息
+                LSF_SynStateCmd stateCmd = ReferencePool.Acquire<LSF_SynStateCmd>().Init(player.Unit.Id) as LSF_SynStateCmd;
+                stateCmd.State = player.state;
+
+                // 广播技能伤害消息
+                LSF_Component lsfComponent = player.Unit.room.GetComponent<LSF_Component>();
+                lsfComponent.AddCmdToSendQueue(stateCmd);
         }
     }
 

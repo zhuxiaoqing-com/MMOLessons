@@ -86,16 +86,17 @@ public partial class Player : Entity
             NetworkScene.singleton.NetworkTarget(ni.netId);
         }
     }
-    
-    protected override void OnInteract(){}
 
     /// -><summary> 是否允许移动中释放技能</summary>
     public bool IsMovementAllowed()
     {
-        // 当前技能允许移动中施放
+        // some skills allow movement while casting
+        bool castingAndAllowed = state == "CASTING" &&
+                                 skillComponent.currentSkill != -1 &&
+                                 skillComponent.skills[skillComponent.currentSkill].allowMovement;
 
         // 是否有任何输入
-        return (state == "IDLE" || state == "MOVING") &&
+        return (state == "IDLE" || state == "MOVING" || castingAndAllowed) &&
                !UIUtils.AnyInputActive();
     }
 
