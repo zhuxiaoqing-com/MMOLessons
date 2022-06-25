@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 using Mirror;
-public abstract class Movement : NetworkBehaviour
+public abstract class Movement : NetworkBehaviourNonAlloc
 {
     public abstract Vector3 GetVelocity();
 

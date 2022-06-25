@@ -5,13 +5,14 @@ using Mirror;
 [RequireComponent(typeof(Player))]
 [RequireComponent(typeof(PlayerIndicator))]
 [DisallowMultipleComponent]
-public class PlayerTabTargeting : NetworkBehaviour
+public class PlayerTabTargeting : NetworkBehaviourNonAlloc
 {
     [HideInInspector]public Player player;
     [HideInInspector]public PlayerIndicator indicator;
 
     [Header("Targeting")]
-    public KeyCode key = KeyCode.Tab;
+    public KeyCode key_tab = KeyCode.Tab;
+    public KeyCode key_esc = KeyCode.Escape;
 
     public Transform po;
     [HideInInspector]public List<GameObject> detectObjs = new List<GameObject>();
@@ -37,10 +38,14 @@ public class PlayerTabTargeting : NetworkBehaviour
             player.state == "STUNNED")
         {
             // 按下tab键
-            if (Input.GetKeyDown(key) && doTab){
+            if (Input.GetKeyDown(key_tab) && doTab){
                 doTab = false;
                 TargetNearest(); 
-            }    
+            }
+            // 按下esc键
+            if (Input.GetKeyDown(key_esc)){
+                OnCancelAction(); 
+            }   
         }
     }
 
@@ -117,6 +122,7 @@ public class PlayerTabTargeting : NetworkBehaviour
         // 重置tab循环序号
         tabIndex = 0;
         indicator.Clear();
+        player.CmdSetTarget(null);
     }
 
 }

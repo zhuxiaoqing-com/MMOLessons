@@ -14,10 +14,8 @@ namespace MMOGame
 		{	
 			Unit unit = NetMgr.mapRoom.Get(message.UnitId);
 
-            if (unit != null && unit != unit.GetParent<UnitComponent>().MyUnit)
-			{
-                Mgr.RPG.RPGSelTarget(unit.GameObject,message.TargetNetId);
-            }
+            if (unit != null) Mgr.RPG.RPGSelTarget(unit.GameObject,message.TargetNetId);
+            
 
 			await ETTask.CompletedTask;
 		}

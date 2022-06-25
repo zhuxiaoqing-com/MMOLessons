@@ -4,21 +4,6 @@ using Mirror;
 [CreateAssetMenu(menuName="uMMORPG Brain/Brains/Player", order=999)]
 public class PlayerBrain : CommonBrain
 {
-    public bool continueCastAfterStunned = true;
-
-    public static string brainState = "IDLE";
-
-
-    public void RpcNetState(string state){
-        brainState = state;
-    }
-
-    public override string UpdateState(Entity entity)
-    {
-        Player player = (Player)entity;
-        return brainState;
-    }
-
     public override void UpdateClient(Entity entity)
     {
         Player player = (Player)entity;
@@ -27,7 +12,7 @@ public class PlayerBrain : CommonBrain
         {
             if (player == Player.localPlayer)
             {
-                // cancel action if escape key was pressed
+                // 按下esc键盘，执行取消动作
                 if (Input.GetKeyDown(player.cancelActionKey))
                 {
                     player.CmdCancelAction();

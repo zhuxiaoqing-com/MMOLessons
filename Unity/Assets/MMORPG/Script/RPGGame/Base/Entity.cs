@@ -8,7 +8,7 @@ using Mirror;
 [RequireComponent(typeof(AudioSource))]
 
 [Serializable] public class UnityEventEntity : UnityEvent<Entity> {}
-public abstract class Entity : NetworkBehaviour
+public abstract class Entity : NetworkBehaviourNonAlloc
 {
     [Header("Entity Property")]
     public long UnitId;
@@ -92,8 +92,6 @@ public abstract class Entity : NetworkBehaviour
     }
 
     [Header("Events")]
-    public UnityEventEntity onAggro;
-    public UnityEvent onSelect; 
     public UnityEvent OnCancelAction; 
 
     protected void Awake(){
@@ -122,14 +120,10 @@ public abstract class Entity : NetworkBehaviour
             if(brain !=null ){
                 // 角色行为逻辑更新
                 brain.UpdateClient(this);
-                // 角色动画状态更新,这实际是在服务端的，先放这里驱动
-                _state = brain.UpdateState(this);
             }
             
         }
     }
-
-    protected virtual void OnSelect() {}
 
     void OnMouseDown()
     {
@@ -148,15 +142,15 @@ public abstract class Entity : NetworkBehaviour
                 // target it
                 if(RPGManager.Instance.gateState == GateState.World) 
                     Player.localPlayer.CmdSetTarget(netIdentity);
-
-                // call OnSelect + hook
-                OnSelect();
-                onSelect.Invoke();
             }
         }
     }
 
-    // CanAttack /////////////////////////////////////////////////////////////
+    /// -><summary>可被调用更新角色的行动状态</summary>
+    public void RpcNetState(string state){
+        _state = state;
+    }
+
     /// -><summary>判断是否可攻击目标。主要是判断双方都存活，并且不是攻击自己</summary>
     public virtual bool CanAttack(Entity entity)
     {
@@ -165,7 +159,6 @@ public abstract class Entity : NetworkBehaviour
                entity != this ;
     }
 
-    // death /////////////////////////////////////////////////////////////
     /// -><summary><c>OnDeath</c> 角色死亡时可以被子类调用的虚方法,
     /// 清除角色的目标属性值。</summary>
     public virtual void OnDeath()
@@ -176,7 +169,7 @@ public abstract class Entity : NetworkBehaviour
         target = null;
     }
 
-    // Revive ///////////////////////////////////////////////////////////////////
+    // Revive 
     public void Revive(float healthPercentage = 1,float manaPercentage = 1)
     {
         health.current = Mathf.RoundToInt(health.max * healthPercentage);

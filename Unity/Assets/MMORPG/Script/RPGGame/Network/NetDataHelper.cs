@@ -31,7 +31,6 @@ namespace MMOGame
                 GameObject go =  RPGManager.Instance.GetItem(FactoryType.GameObject,row.Name,prefab.gameObject);
                 go.name = row.Name;
                 WrapPlayer(go,row,more);
-
                 return go;
             }else Debug.LogError("no prefab found for class: " + row.Class);
             return null;
@@ -40,11 +39,10 @@ namespace MMOGame
         static void WrapPlayer(GameObject go,CharacterInfo row,bool more = false)
         {
             Player player = go.GetComponent<Player>();
-            // SelectableCharacter就能获得选中的角色的CharaId
             player.CharaId                                = row.Id;
             player.nickName                               = row.Name;
             Vector3 position                              = new Vector3(row.X, row.Y, row.Z);
-            player.level.current                          = Mathf.Min(row.Level, player.level.max); // limit to max level in case we changed it
+            player.level.current                          = Mathf.Min(row.Level, player.level.max); 
             player.experience.current                     = row.Experience;
             player.skillComponent.skillExperience         = row.SkillExperience;
             player.gold                                   = row.Money;

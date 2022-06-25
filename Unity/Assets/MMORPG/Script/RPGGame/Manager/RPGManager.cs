@@ -1,12 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System.Linq;
-using MTAssets.EasyMinimapSystem;
 using MMOGame;
 using Mirror;
-/// <summary>
-/// 游戏总管理,负责管理其他所有的管理者
-/// </summary>
+
+// RPGManager单例，对游戏层的管理与调用
 public partial class RPGManager : MonoBehaviour,IRPGManager
 {
     [HideInInspector]public GameObject ItemPool;
@@ -27,11 +24,9 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
 
     // 选中的进入游戏地图场景的本地角色
     private GameObject localPlayer;
-    
-    // 进入场景的角色CharaId
-    public long CharaId = 0;
     public static NetworkIdentity localIdentity { get; private set; }
 
+    // 角色与职业预览器
     [HideInInspector] public RoleViewer roleViewer;
     [HideInInspector] public ClassViewer classViewer;
 

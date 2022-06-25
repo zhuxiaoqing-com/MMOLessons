@@ -12,9 +12,6 @@ public partial class Player : Entity
     /// 绑定经验组件
     public Experience experience;
 
-    /// 玩家目标选择指示器
-    public PlayerIndicator indicator;
-
     /// 获取基类绑定的背包组件
     public PlayerInventory inventory => baseInventory as PlayerInventory;
 
@@ -24,6 +21,9 @@ public partial class Player : Entity
     /// 获取绑定的技能工具条组件
     public PlayerSkillbar skillbar;
 
+
+    /// 玩家目标选择指示器
+    public PlayerIndicator indicator;
 
     /// 角色职业图标
     public Sprite classIcon; 
@@ -53,26 +53,28 @@ public partial class Player : Entity
     
     void Start()
     {
-        // Animator ani = GetComponent<Animator>();
-        // foreach(AnimatorControllerParameter p in ani.parameters){
-        //    // Debug.Log(p.name);
-        // }
-        
+        Animator ani = GetComponent<Animator>();
+        foreach(AnimatorControllerParameter p in ani.parameters){
+           // Debug.Log(p.name);
+        }
     }
 
-    public void CmdRespawn() { respawnRequested = true; }
-    internal bool respawnRequested;
+
     public KeyCode cancelActionKey = KeyCode.Escape;
-    internal bool cancelActionRequested;
     public void CmdCancelAction() { 
         OnCancelAction.Invoke();
-        cancelActionRequested = true; 
+        // ...
     }
 
     // CmdSetTarget /////////////////////////////////////////////////////////////
     /// -><summary> 切换设置角色目标的方法。</summary>
     public void CmdSetTarget(NetworkIdentity ni)
     {
+        if(ni == null){
+            // 向服务器发消息，取消选择目标
+            NetworkScene.singleton.NetworkTarget(0);
+            return;
+        }
         // validate
         if (ni != null)
         {
@@ -90,7 +92,7 @@ public partial class Player : Entity
     /// -><summary> 是否允许移动中释放技能</summary>
     public bool IsMovementAllowed()
     {
-        // some skills allow movement while casting
+        // 有些技能允许移动中施放
         bool castingAndAllowed = state == "CASTING" &&
                                  skillComponent.currentSkill != -1 &&
                                  skillComponent.skills[skillComponent.currentSkill].allowMovement;
@@ -100,7 +102,6 @@ public partial class Player : Entity
                !UIUtils.AnyInputActive();
     }
 
-    // item cooldowns /////////////////////////////////////////////////////
     /// -><summary><c>GetItemCooldown</c> 获取道具的冷却时间</summary>
     public float GetItemCooldown(string cooldownCategory)
     {
@@ -126,7 +127,6 @@ public partial class Player : Entity
         itemCooldowns[hash] = NetworkTime.time + cooldown;
     }
 
-    // death /////////////////////////////////////////////////////////////
     /// -><summary><c>OnDeath</c> 玩家死亡时调用的方法，重写了基类方法。</summary>
     public override void OnDeath()
     {

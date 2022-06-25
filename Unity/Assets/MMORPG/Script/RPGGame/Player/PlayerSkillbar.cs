@@ -16,7 +16,7 @@ public struct SkillbarEntry
 [RequireComponent(typeof(PlayerEquipment))]
 [RequireComponent(typeof(PlayerInventory))]
 [RequireComponent(typeof(PlayerSkills))]
-public class PlayerSkillbar : MonoBehaviour
+public class PlayerSkillbar : NetworkBehaviourNonAlloc
 {
     [HideInInspector]public Player player;
     [HideInInspector]public PlayerEquipment equipment;

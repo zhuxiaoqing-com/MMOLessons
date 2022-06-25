@@ -1,0 +1,115 @@
+using System;
+using System.Collections.Generic;
+using System.Text;
+using UnityEngine;
+
+/// <summary>struct <c>Item</c> 
+/// 道具的属性方法结构体，类似的还有 :</summary>
+// Item            道具属性方法结构体
+// Skill,Buff      技能,buff属性方法结构体
+
+[Serializable]
+public partial struct Item
+{
+    public int itemId;
+    public int durability;
+    public bool equiped;
+
+    public ItemValue itemValue;
+
+    public Item(ScriptableItem data)
+    {
+        itemId = data.itemId;
+        durability = data.maxDurability;
+        equiped = false;
+        itemValue = new ItemValue();
+    }
+
+    /// <summary>
+    /// 每个道具的各项属性都存在一个ScriptableItem的资源数据实例中
+    /// data属性通过item的id从静态属性ScriptableItem.dict中取出他的ScriptableItem实例
+    /// 
+    /// </summary>
+    public ScriptableItem data
+    {
+        get
+        {
+            if (!ScriptableItem.dict.ContainsKey(itemId))
+                throw new KeyNotFoundException("没有这个id的道具脚本资源"+itemId);
+            return ScriptableItem.dict[itemId];
+        }
+    }
+
+    ////////////////////////////////////////////////////////////////////////////
+    // Item结构体各项属性取值
+    // -> 获取ScriptableItem资源数据实例中各项属性值
+    public string name => data.name;
+    public int maxStack => data.maxStack;
+    public int maxDurability => data.maxDurability;
+    public long buyPrice => data.buyPrice;
+    public long sellPrice => data.sellPrice;
+    
+    public bool sellable => data.sellable;
+    public bool tradable => data.tradable;
+    public bool destroyable => data.destroyable;
+    public Sprite image => data.image;
+
+
+    public float DurabilityPercent()
+    {
+        return (durability != 0 && maxDurability != 0) ? (float)durability / (float)maxDurability : 0;
+    }
+
+    // 用于检查有耐久道具的耐久性项是否有效
+    public bool CheckDurability() =>
+        maxDurability == 0 || durability > 0;
+
+    // ToolTip
+    public string ToolTip()
+    {
+        // 执行ScriptableItem资源对象的ToolTip()方法
+        StringBuilder tip = new StringBuilder(ToolTipFromeValue());
+
+        // 只有当物品具有耐久性时才显示耐久性
+        if (maxDurability > 0)
+            tip.Replace("{DURABILITY}", (DurabilityPercent() * 100).ToString("F0"));
+
+        return tip.ToString();
+    }
+
+    public string ToolTipFromeValue()
+    {
+        // 每种道具需要的属性都不一样，所以在data.toolTip定义的基础上替换需要的属性值
+        StringBuilder tip = new StringBuilder(data.toolTip);
+        tip.Replace("{ENDURANCE}", itemValue.Endurance.ToString());
+        tip.Replace("{INTELECT}", itemValue.Intellect.ToString());
+        tip.Replace("{Strength}", itemValue.Strength.ToString());
+        tip.Replace("{Agility}", itemValue.Agility.ToString());
+        tip.Replace("{SPIRIT}", itemValue.Spirit.ToString());
+
+        tip.Replace("{STRENGTH}", itemValue.Strength.ToString());
+        tip.Replace("{PHYSICAL}", itemValue.physical.ToString());
+        tip.Replace("{MAGIC}", itemValue.magic.ToString());
+        
+        tip.Replace("{AGILITY}", itemValue.Agility.ToString());
+        tip.Replace("{MAGICCRITICAL}", itemValue.magicCritical.ToString("F1"));
+        tip.Replace("{PHYSICCRITICAL}", itemValue.physicCritical.ToString("F1"));
+        tip.Replace("{MAGICHITRATE}", itemValue.magicHitrate.ToString("F1"));
+        tip.Replace("{PHYSICHITRATE}", itemValue.physicHitrate.ToString("F1"));
+
+        tip.Replace("{DAMAGE}", itemValue.damage.ToString());
+        tip.Replace("{ARMOR}", itemValue.armor.ToString());
+        tip.Replace("{DEMAGIC}", itemValue.magicDefense.ToString());
+        tip.Replace("{DEPHYSICAL}", itemValue.physicalDefense.ToString());
+        tip.Replace("{DODGEBONUS}", itemValue.dodgeChance.ToString());
+        tip.Replace("{BLOCKCHANCE}", itemValue.blockChance.ToString("F1"));
+
+        tip.Replace("{Health}", itemValue.Health.ToString());
+        tip.Replace("{Mana}", itemValue.Mana.ToString());
+        tip.Replace("{Rage}", itemValue.Rage.ToString());
+        tip.Replace("{Energy}", itemValue.Energy.ToString());
+        tip.Replace("{Experience}", itemValue.Experience.ToString());
+        
+        return tip.ToString();
+    }
+}

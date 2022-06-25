@@ -17,15 +17,5 @@ namespace ET
             //Game.EventSystem.Publish(new EventType.AfterCreateZoneScene() {ZoneScene = zoneScene});
             return zoneScene;
         }
-        
-        // public static Scene CreateCurrentScene(long id, int zone, string name, CurrentScenesComponent currentScenesComponent)
-        // {
-        //     Scene currentScene = EntitySceneFactory.CreateScene(id, IdGenerater.Instance.GenerateInstanceId(), zone, SceneType.Current, name, currentScenesComponent);
-        //     currentScenesComponent.Scene = currentScene;
-            
-        //     Game.EventSystem.Publish(new EventType.AfterCreateCurrentScene() {CurrentScene = currentScene});
-        //     return currentScene;
-        // }
-    
     }
 }

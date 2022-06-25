@@ -4,11 +4,12 @@ using UnityEngine.Events;
 using Mirror;
 using System.Collections.Generic;
 
+/// 用于实体对象的技能组件基础类
+
 [Serializable] public class UnityEventSkill : UnityEvent<Skill> {}
 
-/// 用于实体对象的技能组件基础类,其它类似的还有:</summary>
 [DisallowMultipleComponent]
-public abstract class SkillComponent : MonoBehaviour, ICombat
+public abstract class SkillComponent : NetworkBehaviourNonAlloc, ICombat
 {
     [Header("Components")]
     [HideInInspector]public Entity entity;
@@ -47,10 +48,12 @@ public abstract class SkillComponent : MonoBehaviour, ICombat
     *   SyncListBuff buffs                                                     *
     *=========================================================================*/
     protected ScriptableSkill[] skillTemplates;
-    [HideInInspector]public List<Skill> skills = new List<Skill>();
-    
-    [HideInInspector]public List<Buff> buffs = new List<Buff>(); 
-    // public SyncListBuff buffs = new SyncListBuff(); 
+
+    [HideInInspector]public SyncListSkill skills = new SyncListSkill(); 
+    [HideInInspector]public SyncListBuff buffs = new SyncListBuff(); 
+    //[HideInInspector]public List<Skill> skills = new List<Skill>();
+    //[HideInInspector]public List<Buff> buffs = new List<Buff>(); 
+
 
 #pragma warning disable CS0649 
     [SerializeField] Transform _effectMount;

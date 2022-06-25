@@ -17,15 +17,7 @@ public class PlayerSkills : SkillComponent
             new SkillInfo{name="Hard Shell",skillId=1005}
         };
 
-        // SkillInfo[] charaSkills = new SkillInfo[2]{
-        //     new SkillInfo{name="Normal Attack (Archer)",skillId=3012001},
-        //     new SkillInfo{name="Precise Shot",skillId=3012002}
-        // };
-
         LoadPlayerSkills(charaSkills);
-
-        // 测试发送一个技能到服务器
-        // CmdUseSkill(new UseSkill(skills[0].skilid,skills[0].level));
     }
 
     // 加载角色技能

@@ -5,7 +5,7 @@ namespace Mirror
     /// <summary>
     /// 同步场景中的网络调度组件
     /// </summary>
-    public class NetworkScene : NetworkBehaviour
+    public class NetworkScene : NetworkBehaviourNonAlloc
     {
 
         public static NetworkScene singleton { get; private set; }
@@ -39,7 +39,7 @@ namespace Mirror
                 if (slot.amount > 0) 
                 {
                     ItemInfo itemInfo = new ItemInfo{
-                        ItemId = slot.item.id,
+                        ItemId = slot.item.itemId,
                         Name = slot.item.data.itemName,
                         CatType = slotInfo.CatType,
                         Amount = slot.amount,
@@ -63,7 +63,7 @@ namespace Mirror
                 if (slot.amount > 0) 
                 {
                     ItemInfo itemInfo = new ItemInfo{
-                        ItemId = slot.item.id,
+                        ItemId = slot.item.itemId,
                         Name = slot.item.data.itemName,
                         Amount = slot.amount,
                         Durability = slot.item.durability,

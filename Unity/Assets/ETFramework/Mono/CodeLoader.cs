@@ -158,10 +158,8 @@ namespace ET
 			}
 		}
 
-		// 热重载调用下面三个方法
+		// 热重载调用
 		// CodeLoader.Instance.LoadLogic();
-		// Game.EventSystem.Add(CodeLoader.Instance.GetTypes());
-		// Game.EventSystem.Load();
 		public void LoadLogic()
 		{
 			if (this.CodeMode != CodeMode.Reload)

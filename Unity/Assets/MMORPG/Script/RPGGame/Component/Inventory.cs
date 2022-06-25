@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 
 // 用于实体对象的背包组件基类,其它类似的还有:
-// Skills - PlayerSkills
+// SkillComponent - PlayerSkills
 // Equipment - PlayerEquipment
 // Inventory - PlayerInventory
 

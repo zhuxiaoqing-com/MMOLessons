@@ -17,7 +17,7 @@ public enum DamageType { Normal, Block, Crit }
 
 [RequireComponent(typeof(Level))]
 [DisallowMultipleComponent]
-public class Combat :  NetworkBehaviour
+public class Combat :  NetworkBehaviourNonAlloc
 {
     /// <summary>
     /// 角色是否无敌不可战胜
@@ -347,12 +347,12 @@ public class Combat :  NetworkBehaviour
         // 判断目标aggro范围,决定是否继续追击
         // victim.OnAggro(entity);
 
-        // 这里是直接调用前端受到伤害的方法，实际在服务端这是向前端发消息
-        vCombat.RpcOnReceivedDamaged(victim,damageDealt, damageType);
+        // 调用前端受到伤害的方法
+        vCombat.OnReceivedDamaged(victim,damageDealt, damageType);
     }
 
     /// <summary>前端受到伤害调用方法 </summary>
-    public void RpcOnReceivedDamaged(Entity victim,int amount, DamageType damageType)
+    public void OnReceivedDamaged(Entity victim,int amount, DamageType damageType)
     {
         // 伤害跳动数字
         ShowDamagePopup(victim,amount, damageType);

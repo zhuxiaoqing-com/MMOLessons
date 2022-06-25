@@ -19,16 +19,16 @@ public partial class UITarget : MonoBehaviour
         {
             Entity target = player.nextTarget ?? player.target;
             
-            if (target != null && target != player)
+            if (target != null)
             {
                 float distance = Utils.ClosestDistance(player, target);
 
-                // name and health
+                // 目标名称与生命条
                 panel.SetActive(true);
                 healthSlider.value = target.health.Percent();
                 nameText.text = target.name;
 
-                // target buffs
+                // 目标buff条
                 // UIUtils.BalancePrefabs(buffSlotPrefab.gameObject, target.skills.buffs.Count, buffsPanel);
                 // for (int i = 0; i < target.skills.buffs.Count; ++i)
                 // {

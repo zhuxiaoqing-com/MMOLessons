@@ -5,7 +5,7 @@ using Mirror;
 //角色经验组件
 [RequireComponent(typeof(Level))]
 [DisallowMultipleComponent]
-public class Experience : NetworkBehaviour
+public class Experience : NetworkBehaviourNonAlloc
 {
     /// <summary>
     /// 绑定角色等级组件

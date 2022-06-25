@@ -81,16 +81,20 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     }
 
     public void RPGSelTarget(GameObject go,int targetNetId){
-        Entity target = NetworkIdentity.Get((uint)targetNetId).entity;
         Player player = go.GetComponent<Player>();
+        // 角色取消选中目标
+        if(targetNetId<=0)
+        {
+            player.target = null;
+            player.nextTarget = null;
+            return;
+        }
+
+        Entity target = NetworkIdentity.Get((uint)targetNetId).entity;
         
         // 角色选中目标
-        if(targetNetId>0){
-            player.target = target;
-        // 角色取消选中目标
-        }else{
-            player.target = null;
-        }
+        player.target = target;
+        
     }
 
     public void RPGStartMove(GameObject go,Move move){
@@ -109,8 +113,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     }
 
     public void RPGSynState(GameObject go,string state){
-        PlayerBrain brain = go.GetComponent<Player>().brain as PlayerBrain;
-        brain.RpcNetState(state);
+        go.GetComponent<Player>().RpcNetState(state);
     }
 
 }

@@ -22,8 +22,10 @@ public class PlayerInventory : Inventory
     // LoadPlayerInventory /////////////////////////////////////////////////
     /// -><summary> <para>加载角色的背包道具。</para>
     /// 角色初始时加载角色背包道具数据，生成背包的格子，再添加道具到格子中。</summary>
+    // 装备与背包之间切换的就是这个格子ItemSlot，
+    // 背包里面不同位置道具的切换，也就是切换不同位置的格子ItemSlot（理解这一点很重要！！）
     public void LoadPlayerInventory(ItemInfo[] datas){
-        // 为背包添加空格
+        // 为角色背包数据属性添加空格（player.inventory.slots）
         for (int i = 0; i < player.inventory.size; ++i)
         {
             player.inventory.slots.Add(new ItemSlot());
@@ -54,7 +56,7 @@ public class PlayerInventory : Inventory
     /// 这个方法只能添加道具到指定的空格,因为出判断指定的格子是不是空格外,并没有更多的判断,
     /// 不过使用Insert的情况,通常是加载背包数据,生成背包中的道具用到,要添加的位置肯定是空格 </summary>
     public void Insert(ItemSlot slot,int index){
-        if(player.inventory.slots[index].item.id == 0)
+        if(player.inventory.slots[index].item.itemId == 0)
             player.inventory.slots[index] = slot;
         else
              print("背包此格有物品！！");

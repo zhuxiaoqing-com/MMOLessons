@@ -44,6 +44,7 @@ namespace MMOGame
                 {
                     // 减少去防御与抵抗效果
                     damageDealt = Mathf.Max(amount - deAmount, 1);
+                    damageDealt = damageDealt*5;
 
                     // 触发暴击
                     if (RandomHelper.Randomf() < self.AttackCritical(type))

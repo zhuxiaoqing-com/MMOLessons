@@ -41,12 +41,15 @@ public class PlayerEquipment : Equipment
     }
 
 
-    // 加载角色装备
+    // LoadPlayerEquipDatas /////////////////////////////////////////////////
+    /// -><summary> <para>加载角色装备道具数据。</para>
+    /// 角色初始时加载角色装备道具数据，生成装备界面的装备道具格子。</summary>
+    // 装备与背包之间切换的就是这个格子ItemSlot，
+    // 背包里面不同位置道具的切换，也就是切换不同位置的格子ItemSlot（理解这一点很重要！！）
     public void LoadPlayerEquipDatas(ItemInfo[] datas){
         loading = true;
         
-        // 装备与背包之间切换的就是这个格子ItemSlot，
-        // 背包里面不同位置道具的切换，也就是切换不同位置的格子ItemSlot（理解这一点很重要！！）
+        // 添加装备界面格子和格子中的装备道具，并添加到角色装备数据属性中（player.equipment.slots）
         for(int k = 0; k < slotInfos.Length; ++k){
             EquipSlotInfo slotInfo = player.equipment.slotInfos[k];
             ItemInfo equipInfo = TryEquipDatas(slotInfo.CatType,datas);
@@ -117,7 +120,7 @@ public class PlayerEquipment : Equipment
     // -><summary> 角色装备变化的回调方法。 </summary>
     void OnEquipmentChanged(SyncListItemSlot.Operation op, int index, ItemSlot oldSlot, ItemSlot newSlot)
     {
-        if(loading) return;
+        if(loading) return; // 正在加载角色装备数据时，不能因为这种变化而向网络提交
         ScriptableItem oldItem = oldSlot.amount > 0 ? oldSlot.item.data : null;
         ScriptableItem newItem = newSlot.amount > 0 ? newSlot.item.data : null;
         if (oldItem != newItem)
