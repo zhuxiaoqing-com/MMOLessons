@@ -5,7 +5,6 @@ using Mirror;
 using System.Collections.Generic;
 
 /// 用于实体对象的技能组件基础类
-
 [Serializable] public class UnityEventSkill : UnityEvent<Skill> {}
 
 [DisallowMultipleComponent]
@@ -114,7 +113,7 @@ public abstract class SkillComponent : NetworkBehaviourNonAlloc, ICombat
         return -1;
     }
 
-    // helper function 取得 skill index
+    // 获取 skill index
     public int GetSkillIndexByName(string skillName)
     {
         for (int i = 0; i < skills.Count; ++i)
@@ -123,10 +122,9 @@ public abstract class SkillComponent : NetworkBehaviourNonAlloc, ICombat
         return -1;
     }
 
-    // helper function to find a buff index
+    // 获取 buff index
     public int GetBuffIndexByName(string buffName)
     {
-        // (avoid FindIndex to minimize allocations)
         for (int i = 0; i < buffs.Count; ++i)
             if (buffs[i].name == buffName)
                 return i;
@@ -143,7 +141,7 @@ public abstract class SkillComponent : NetworkBehaviourNonAlloc, ICombat
         skill.CheckDistance(entity, out destination);
 
     
-    /// <summary>还没有服务端这里模仿一个施放技能的方法 </summary>
+    /// <summary>前端开始技能施放 </summary>
     public void StartCast(Skill skill,int currentSkill)
     {
         // 开始施放技能并设置施放结束时间
@@ -155,7 +153,7 @@ public abstract class SkillComponent : NetworkBehaviourNonAlloc, ICombat
         RpcCastStarted(skill);
     }
 
-    /// <summary>还没有服务端这里模仿一个完成施放技能的方法 </summary>
+    /// <summary>前端完成技能施放 </summary>
     public void FinishCast(Skill skill,int currentSkill,int damage)
     {
         if (CastCheckSelf(skill, false) && CastCheckTarget(skill))
@@ -176,23 +174,6 @@ public abstract class SkillComponent : NetworkBehaviourNonAlloc, ICombat
         else
         {
             currentSkill = -1;
-        }
-    }
-
-    /// <summary>取消技能施放的方法，到后面课时这也只是服务端才需要的方法 </summary>
-    public void CancelCast(bool resetCurrentSkill = true)
-    {
-        if (currentSkill != -1)
-        {
-            Skill skill = skills[currentSkill];
-
-            // skill属性改变，保存到List中的引用
-            skill.castTimeEnd = NetworkTime.time - skill.castTime;
-            skills[currentSkill] = skill;
-            
-            // reset current skill
-            if (resetCurrentSkill)
-                currentSkill = -1;
         }
     }
 
@@ -224,10 +205,10 @@ public abstract class SkillComponent : NetworkBehaviourNonAlloc, ICombat
         }
     }
 
-    // helper function to add or refresh a buff
+    // 添加或刷新buff
     public void AddOrRefreshBuff(Buff buff)
     {
-        // reset if already in buffs list, otherwise add
+        // 如果在buffs list中就重置, 不然就add
         int index = GetBuffIndexByName(buff.name);
         if (index != -1) buffs[index] = buff;
         else buffs.Add(buff);
@@ -239,7 +220,7 @@ public abstract class SkillComponent : NetworkBehaviourNonAlloc, ICombat
         else return false;
     }
 
-    // helper function to remove all buffs that ended
+    // 删除所有buff
     public void CleanupBuffs()
     {
         for (int i = 0; i < buffs.Count; ++i)
