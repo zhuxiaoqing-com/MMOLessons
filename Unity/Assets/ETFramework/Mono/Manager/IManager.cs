@@ -16,7 +16,6 @@ namespace Mirror
         void LoadAllPreview(MMOGame.CharacterInfo[] characters);
         void LocalPlayerToScene(GameObject playerObj=null);
         void OtherPlayersToScene(GameObject playerObj=null);
-        void RPGStartMove(GameObject go,Move move);
         void RPGSelTarget(GameObject go,int targetNetId);
     }
     public interface IMMOManager
@@ -39,8 +38,6 @@ namespace Mirror
         void SaveCharatcerInventory(ItemInfo[] items,long charaId);
 
         void RpcSendTargetToServer(uint netId);
-
-        void RpcSendMoveToServer(Move move);
 
         GameObject[] FindUnitPrefabs();
     }

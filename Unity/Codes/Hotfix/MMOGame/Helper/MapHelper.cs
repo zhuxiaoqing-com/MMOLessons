@@ -38,35 +38,6 @@ namespace MMOGame
         }
 
 
-        public static void AddMoveCmdToSendQueue(Move move)
-        {
-            Unit unit = NetMgr.mapRoom.unitComponent.MyUnit;
-
-            LSF_MoveCmd moveCmd =
-                ReferencePool.Acquire<LSF_MoveCmd>().Init(unit.Id) as LSF_MoveCmd;
-            moveCmd.IsMoveStartCmd = false;
-            moveCmd.TargetPosX = move.position.x;
-            moveCmd.TargetPosY = move.position.y;
-            moveCmd.TargetPosZ = move.position.z;
-
-            Quaternion rotation = Quaternion.Euler(0, move.yRotation, 0);
-            moveCmd.RotA = rotation.x;
-            moveCmd.RotB = rotation.y;
-            moveCmd.RotC = rotation.z;
-            moveCmd.RotW = rotation.w;
-            moveCmd.Speed = move.nSpeed;
-
-            if(unit.lastMoveCmd==null) unit.lastMoveCmd = moveCmd;
-            bool result = moveCmd.CheckConsistency(unit.lastMoveCmd);
-            if(result) return;
-
-            moveCmd.IsMoveStartCmd = true;
-
-            unit.room.GetComponent<LSF_Component>().AddCmdToSendQueue(moveCmd);
-            unit.lastMoveCmd = moveCmd;
-        }
-
-
         public static async ETTask SaveCharacterEquipment(ItemInfo[] equipments,long charaId)
         {
             List<ET.ItemInfo> datas = new List<ET.ItemInfo>();

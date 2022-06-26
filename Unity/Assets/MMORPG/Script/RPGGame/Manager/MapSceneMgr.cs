@@ -88,8 +88,4 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         
     }
 
-    public void RPGStartMove(GameObject go,Move move){
-        go.GetComponent<CharacterMovement>().RpcFixedMove(move);
-    }
-
 }
