@@ -70,27 +70,11 @@ public class PlayerSkills : SkillComponent
                 Debug.Log($"currentSkill-----{currentSkill}");
 
                 // 向服务器Send Useskill
-                CmdUseSkill(new UseSkillInfo(skills[skillIndex].skillId,skills[skillIndex].level));
+                // ...
             }
         }
     }
 
-    public void RpcStartSkill(int skillId){
-        currentSkill = GetSkillIndexById(skillId);
-        Skill skill = skills[currentSkill];
-        StartCast(skill,currentSkill);
-    }
-    public void RpcFinishSkill(int skillId,int damage){
-        currentSkill = GetSkillIndexById(skillId);
-        Skill skill = skills[currentSkill];
-        FinishCast(skill,currentSkill,damage);
-    }
-
-    void CmdUseSkill(UseSkillInfo useSkill)
-    {
-        // 调用网络层RpcSendSkilloServer方法,向附近所有玩家广播
-        NetworkScene.singleton.NetworkAttack(useSkill);
-    }
 
     public bool HasLearned(string skillName)
     {

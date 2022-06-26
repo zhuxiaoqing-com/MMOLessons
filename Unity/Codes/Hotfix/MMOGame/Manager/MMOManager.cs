@@ -74,10 +74,6 @@ namespace Mirror
             MapHelper.AddMoveCmdToSendQueue(move);
         }
 
-        public void RpcSendSkillToServer(int skillId)
-        {
-            MapHelper.AddSkillCmdToSendQueue(skillId);
-        }
 
         /// 从资源中取得玩家,怪物等角色预制对象
         public GameObject[] FindUnitPrefabs()

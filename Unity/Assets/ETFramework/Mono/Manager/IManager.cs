@@ -17,12 +17,6 @@ namespace Mirror
         void LocalPlayerToScene(GameObject playerObj=null);
         void OtherPlayersToScene(GameObject playerObj=null);
         void RPGStartMove(GameObject go,Move move);
-
-        void RPGStartSkill(GameObject go,string state,int skillId);
-        void RPGFinishSkill(GameObject go,string state,int skillId,int damage);
-
-        void RPGSynState(GameObject go,string state);
-
         void RPGSelTarget(GameObject go,int targetNetId);
     }
     public interface IMMOManager
@@ -47,8 +41,6 @@ namespace Mirror
         void RpcSendTargetToServer(uint netId);
 
         void RpcSendMoveToServer(Move move);
-
-        void RpcSendSkillToServer(int skillId);
 
         GameObject[] FindUnitPrefabs();
     }

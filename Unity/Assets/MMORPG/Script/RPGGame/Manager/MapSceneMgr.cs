@@ -42,15 +42,8 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     public GameObject CreateNetPlayer(MMOGame.CharacterInfo chara,long unitId,uint netId){
         // 加载网络属性
         GameObject go = NetData.LoadNetPlayer(chara,true);
-
         go.GetComponent<NetworkIdentity>().OnSpawned(netId);
-        // 可根据CharacterInfo设置角色各组件属性，目录数据库还没存这些数据，暂时不用
-        // go.GetComponent<Level>().max = 50;
-        // go.GetComponent<Level>().current = 20;
-        // go.GetComponent<Health>().spawnFull = true;
-        // go.GetComponent<Health>().canRecover = false;
-        // go.GetComponent<Health>().baseAbility = new LinearInt(){baseValue = 2000,bonusPerLevel = 50};
-
+        
         // Player获得UnitId
         go.GetComponent<Player>().UnitId = unitId;
         return go;
@@ -74,8 +67,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
             // 设置精灵对象
             go.gameObject.transform.position = spriteInfo.Position.ToV3();
             go.gameObject.transform.rotation = Quaternion.Euler(0,spriteInfo.Rotation,0);
-            // Collider co = go.gameObject.GetComponent<Monster>().collider;
-			// Log.Info(co.bounds.center.ToString()+"/"+co.bounds.size.ToString());
             return go;
         }else return null;
     }
@@ -99,21 +90,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
 
     public void RPGStartMove(GameObject go,Move move){
         go.GetComponent<CharacterMovement>().RpcFixedMove(move);
-    }
-
-    public void RPGStartSkill(GameObject go,string state,int skillId){
-        PlayerSkills playerSkills = go.GetComponent<PlayerSkills>();
-        if(state == "") return;
-        playerSkills.RpcStartSkill(skillId);
-    }
-
-    public void RPGFinishSkill(GameObject go,string state,int skillId,int damage){
-        PlayerSkills PlayerSkills = go.GetComponent<PlayerSkills>();
-        PlayerSkills.RpcFinishSkill(skillId,damage);
-    }
-
-    public void RPGSynState(GameObject go,string state){
-        go.GetComponent<Player>().RpcNetState(state);
     }
 
 }
