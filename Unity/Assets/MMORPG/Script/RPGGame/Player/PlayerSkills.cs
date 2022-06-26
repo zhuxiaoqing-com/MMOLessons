@@ -70,7 +70,7 @@ public class PlayerSkills : SkillComponent
                 Debug.Log($"currentSkill-----{currentSkill}");
 
                 // 向服务器Send Useskill
-                CmdUseSkill(new UseSkillInfo(skills[skillIndex].skillId,skills[skillIndex].level));
+                SendSkillToServer(new UseSkillInfo(skills[skillIndex].skillId,skills[skillIndex].level));
             }
         }
     }
@@ -86,9 +86,9 @@ public class PlayerSkills : SkillComponent
         FinishCast(skill,currentSkill,damage);
     }
 
-    void CmdUseSkill(UseSkillInfo useSkill)
+    void SendSkillToServer(UseSkillInfo useSkill)
     {
-        // 调用网络层RpcSendSkilloServer方法,向附近所有玩家广播
+        // 调用网络层RpcSendSkillToServer方法,向附近所有玩家广播
         NetworkScene.singleton.NetworkAttack(useSkill);
     }
 
