@@ -54,13 +54,6 @@ public class PlayerSkills : SkillComponent
                 }
             }
         }
-        // 并不取消当前技能，在施放技能的过程中施放的其它技能
-        // 有的技能是可以移动中施放的，这样就可以不中断此技能的施放再施放另一个技能，
-        // 这样就会挂起一个技能，当此技能施放完后，施放挂起的技能
-        else
-        {
-            pendingSkill = skillIndex;
-        }
     }
 
     /// <summary>执行技能</summary>

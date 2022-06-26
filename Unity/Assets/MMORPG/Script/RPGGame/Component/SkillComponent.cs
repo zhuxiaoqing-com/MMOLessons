@@ -12,9 +12,9 @@ public abstract class SkillComponent : NetworkBehaviourNonAlloc, ICombat
 {
     [Header("Components")]
     [HideInInspector]public Entity entity;
-    // 角色等级
+    // 角色等级组件
     [HideInInspector]public Level level;
-    // 角色生命
+    // 角色生命组件
     [HideInInspector]public Health health;
     // SkillAbility
     [HideInInspector]public Mana mana;
@@ -28,13 +28,6 @@ public abstract class SkillComponent : NetworkBehaviourNonAlloc, ICombat
     /// 角色当前技能
     /// </summary>
     [HideInInspector] public int currentSkill = -1;
-
-    /// <summary>
-    /// 角色挂起技能
-    /// </summary>
-    [HideInInspector] public int pendingSkill = -1;
-    [HideInInspector] public Vector3 pendingDestination;
-    [HideInInspector] public bool pendingDestinationValid;
 
 
     [Header("Skills & Buffs")]
@@ -149,7 +142,7 @@ public abstract class SkillComponent : NetworkBehaviourNonAlloc, ICombat
         // skill属性改变，保存到List中的引用
         skills[currentSkill] = skill;
 
-        // 这里是直接调用前端要执行的方法，实际在服务端这是向前端发消息
+        // 直接调用前端要执行的方法
         RpcCastStarted(skill);
     }
 
