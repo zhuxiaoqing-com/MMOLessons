@@ -14,4 +14,15 @@ namespace ET
             self.UI = GameObject.Find("/Global/UI").transform;
         }
     }
+
+    public static class GlobalComponentSystem
+    {
+        public static void RemoveUnit(this GlobalComponent self)
+        {
+            for (int i = self.Unit.childCount - 1; i >= 0; i--) {
+                GameObject go = self.Unit.GetChild(i).gameObject;
+                if(go!=null) GameObject.Destroy(go);
+            }
+        }
+    }
 }

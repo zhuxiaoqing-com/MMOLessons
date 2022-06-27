@@ -71,9 +71,9 @@ public partial class Player : Entity
     {
         if(RPGManager.Instance.gateState == GateState.World){
             // animator.SetBool("MOVING", movement.IsMoving());
-            animator.SetBool("CASTING", state == "CASTING");
-            animator.SetBool("STUNNED", state == "STUNNED");
-            animator.SetBool("DEAD", state == "DEAD");
+            // animator.SetBool("CASTING", state == "CASTING");
+            // animator.SetBool("STUNNED", state == "STUNNED");
+            // animator.SetBool("DEAD", state == "DEAD");
 
             // 遍历技能动画参数
             for (int i=0;i<skillComponent.skills.Count;i++){

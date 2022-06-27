@@ -34,6 +34,7 @@ namespace MMOGame
 				Unit unit = UnitFactory.Create(room,unitInfo,go);
 				unit.UserId = unitInfo.UserId;
 				unit.GameObject = go;
+				go.transform.SetParent(GlobalComponent.Instance.Unit);
 
 				// 调用本地角色进入场景方法
 				UserComponent userComponent =  NetMgr.zoneScene.GetComponent<UserComponent>();
