@@ -66,6 +66,32 @@ public partial class Player : Entity
         // ...
     }
 
+
+    void LateUpdate()
+    {
+        if(RPGManager.Instance.gateState == GateState.World){
+            // animator.SetBool("MOVING", movement.IsMoving());
+            // animator.SetBool("CASTING", state == "CASTING");
+            // animator.SetBool("STUNNED", state == "STUNNED");
+            // animator.SetBool("DEAD", state == "DEAD");
+
+            // 遍历技能动画参数
+            for (int i=0;i<skillComponent.skills.Count;i++){
+                Skill skill = skillComponent.skills[i];
+                if (skill.level > 0 && HasAnimatorParameter(skill.name) && !(skill.data is PassiveSkill)){
+                    animator.SetBool(skill.name, skill.CastTimeRemaining() > 0);
+                }
+            }      
+        }
+    }
+
+    bool HasAnimatorParameter(string paramName){
+        foreach(AnimatorControllerParameter p in animator.parameters){
+            if(p.name == paramName) return true;
+        }
+        return false;
+    }
+
     // CmdSetTarget /////////////////////////////////////////////////////////////
     /// -><summary> 切换设置角色目标的方法。</summary>
     public void CmdSetTarget(NetworkIdentity ni)

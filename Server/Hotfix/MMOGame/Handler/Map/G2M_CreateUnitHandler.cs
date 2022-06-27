@@ -15,7 +15,7 @@ namespace MMOGame
 
 			// 查询玩家角色信息中是否已有地图与位置坐标数据
 			Unit unit = UnitFactory.Create(room,IdGenerater.Instance.GenerateId(),UnitType.Player);
-			unit.Position = new Vector3(-10, 0, -10);
+			unit.Position = new Vector3(364.19f, 8.92f, 434.30f);
 			unit.GActorId = request.GActorId;
 			unit.CActorId = request.CActorId;
 			unit.UserId = request.UserId;
