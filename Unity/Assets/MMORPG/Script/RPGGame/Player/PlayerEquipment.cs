@@ -129,7 +129,7 @@ public class PlayerEquipment : Equipment
             RefreshLocation(index);
 
             // 请求网络保存装备数据
-            NetworkScene.singleton.SaveEquipment(this);
+            // ...
         }
     }
 
@@ -212,7 +212,7 @@ public class PlayerEquipment : Equipment
                 inventory.slots[inventoryIndex] = temp;
                 
                 // 请求网络保存背包数据
-                NetworkScene.singleton.SaveInventory(player.inventory);
+                // ...
             }
         }
     }
@@ -267,7 +267,7 @@ public class PlayerEquipment : Equipment
                     inventory.slots[inventoryIndex] = slotTo;
                     
                     // 请求网络保存背包数据
-                    NetworkScene.singleton.SaveInventory(player.inventory);
+                    // ...
                 }
             }
         }

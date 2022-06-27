@@ -33,10 +33,6 @@ namespace Mirror
 
         void RpcQuitWorld();
 
-        void SaveCharacterEquipment(ItemInfo[] equipments,long charaId);
-
-        void SaveCharatcerInventory(ItemInfo[] items,long charaId);
-
         void RpcSendTargetToServer(uint netId);
 
         GameObject[] FindUnitPrefabs();

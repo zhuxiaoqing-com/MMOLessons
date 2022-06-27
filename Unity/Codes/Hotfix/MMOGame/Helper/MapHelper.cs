@@ -38,38 +38,6 @@ namespace MMOGame
         }
 
 
-        public static async ETTask SaveCharacterEquipment(ItemInfo[] equipments,long charaId)
-        {
-            List<ET.ItemInfo> datas = new List<ET.ItemInfo>();
-            foreach (ItemInfo itemInfo in equipments)
-			{
-				ET.ItemInfo data = MapHelper.ItemToMessage(itemInfo);
-                datas.Add(data);
-			}
-
-            SaveEquipment_M2C saveEquip = (SaveEquipment_M2C)await NetMgr.Gate.Call(
-                new SaveEquipment_C2M(){
-                    CharaId = charaId,
-                    Equipments = datas,
-                });
-        }
-
-        public static async ETTask SaveCharatcerInventory(ItemInfo[] items,long charaId)
-        {
-            List<ET.ItemInfo> datas = new List<ET.ItemInfo>();
-            foreach (ItemInfo itemInfo in items)
-			{
-				ET.ItemInfo data = MapHelper.ItemToMessage(itemInfo);
-                datas.Add(data);
-			}
-            
-            SaveInventory_M2C g2cEntmap = (SaveInventory_M2C)await NetMgr.Gate.Call(
-                new SaveInventory_C2M(){
-                    CharaId = charaId,
-                    Items = datas,
-                });
-        }
-
         public static ET.ItemInfo ItemToMessage(ItemInfo info){
             // 将类转换为结构
             string json = JsonHelper.ToJson(info);
