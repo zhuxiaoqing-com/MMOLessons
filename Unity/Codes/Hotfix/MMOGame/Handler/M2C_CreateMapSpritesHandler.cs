@@ -17,6 +17,7 @@ namespace MMOGame
 			{
 				SpriteInfo spriteInfo = MapHelper.SpriteFromMessage(spriteData);
 				GameObject go = Mgr.RPG.CreateNetSprite(spriteInfo.Class,spriteInfo);
+				go.transform.SetParent(GlobalComponent.Instance.Unit);
 			}
 			
 			await ETTask.CompletedTask;

@@ -26,6 +26,8 @@ namespace ET
 
         public static void Broadcast(Unit unit, IActorMessage message)
         {
+            if(unit == null) return;
+            
             Dictionary<long, AOIEntity> dict = unit.GetBeSeePlayers();
             foreach (AOIEntity u in dict.Values)
             {

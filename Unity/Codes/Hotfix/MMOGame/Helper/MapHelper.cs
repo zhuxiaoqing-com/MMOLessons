@@ -25,6 +25,9 @@ namespace MMOGame
             ExitMap_M2C g2cEntmap = (ExitMap_M2C)await NetMgr.Gate.Call(
                 new ExitMap_C2M());
 
+            // 清除全局unit下的子物体
+            GlobalComponent.Instance.RemoveUnit();
+
             // 重设当前角色，移除Unit
             NetMgr.mapRoom.Remove(NetMgr.roomMgr.mapRoom.unitComponent.MyUnit);
         }

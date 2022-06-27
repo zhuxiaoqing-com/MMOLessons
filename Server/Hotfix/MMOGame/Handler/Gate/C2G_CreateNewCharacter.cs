@@ -67,6 +67,7 @@ namespace MMOGame
             //新角色默认背包
             List<GlobalInfo> inventoryInfo = await db.QueryJson<GlobalInfo>($"{{Type:'{request.Class}Inventory'}}");
             InventoryInfo inventory = DataFactory.CreateWithId<InventoryInfo>(character.Id);
+            inventory.CharaId = character.Id;
             inventory.Gold = 100;
             inventory.Items = Serializer.DeepClone(inventoryInfo[0].Items);
             inventory.SlotNum = 50;
