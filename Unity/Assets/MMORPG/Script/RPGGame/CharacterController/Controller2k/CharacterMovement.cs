@@ -258,8 +258,7 @@ public class CharacterMovement : Movement
     void CmdFixedMove(Move move)
     {
         // 调用网络层RpcSendMoveToServer方法
-        if(IsValidMove(move.position)) NetworkScene.singleton.NetworkMove(move);
-        lastMove = move;
+        // ...
     }
 
     Queue<Move> pendingMoves = new Queue<Move>();

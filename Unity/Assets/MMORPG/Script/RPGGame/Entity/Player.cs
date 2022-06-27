@@ -92,28 +92,6 @@ public partial class Player : Entity
         return false;
     }
 
-    // CmdSetTarget /////////////////////////////////////////////////////////////
-    /// -><summary> 切换设置角色目标的方法。</summary>
-    public void CmdSetTarget(NetworkIdentity ni)
-    {
-        if(ni == null){
-            // 向服务器发消息，取消选择目标
-            NetworkScene.singleton.NetworkTarget(0);
-            return;
-        }
-        // validate
-        if (ni != null)
-        {
-            // 可以直接改变，或在casting之后改变
-            if (state == "IDLE" || state == "MOVING" || state == "STUNNED")
-                target = ni.GetComponent<Entity>();
-            else if (state == "CASTING")
-                nextTarget = ni.GetComponent<Entity>();
-
-            // 向服务器发消息，选择目标
-            NetworkScene.singleton.NetworkTarget(ni.netId);
-        }
-    }
 
     /// -><summary> 是否允许移动中释放技能</summary>
     public bool IsMovementAllowed()
@@ -131,26 +109,13 @@ public partial class Player : Entity
     /// -><summary><c>GetItemCooldown</c> 获取道具的冷却时间</summary>
     public float GetItemCooldown(string cooldownCategory)
     {
-        // 获取稳定的哈希以减少带宽
-        int hash = cooldownCategory.GetStableHashCode();
-
-        // 查找同类物品冷确
-        if (itemCooldowns.TryGetValue(hash, out double cooldownEnd))
-        {
-            return NetworkTime.time >= cooldownEnd ? 0 : (float)(cooldownEnd - NetworkTime.time);
-        }
-
-        // none found
+        // ...
         return 0;
     }
     /// -><summary><c>SetItemCooldown</c> 设置道具的冷却时间</summary>
     public void SetItemCooldown(string cooldownCategory, float cooldown)
     {
-        // 获取稳定的哈希以减少带宽
-        int hash = cooldownCategory.GetStableHashCode();
-
-        // save end time
-        itemCooldowns[hash] = NetworkTime.time + cooldown;
+        // ...
     }
 
     /// -><summary><c>OnDeath</c> 玩家死亡时调用的方法，重写了基类方法。</summary>

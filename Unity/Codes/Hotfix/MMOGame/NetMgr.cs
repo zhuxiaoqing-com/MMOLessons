@@ -12,10 +12,6 @@ namespace ET
         // zoneScene
         public static Scene zoneScene;
 
-        // roomMgr
-        public static RoomManagerComponent roomMgr;
-        public static Room mapRoom;
-
         public static bool pingMap = false;
 
         // NetComponent

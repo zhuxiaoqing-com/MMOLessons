@@ -27,36 +27,36 @@ namespace Mirror
         }
 
         public void Login(string account, string password){
-            RealmHelper.Login(account,password).Coroutine();
+            //RealmHelper.Login(account,password).Coroutine();
         }
 
         public void Register(string account, string password){
-            RealmHelper.Register(account,password).Coroutine();
+            //RealmHelper.Register(account,password).Coroutine();
         }
 
         public void LoadCharacters(){
-            GateHelper.GetCharacters().Coroutine();
+            //GateHelper.GetCharacters().Coroutine();
         }
 
         public void CreateCharacter(string name,string className){
-            GateHelper.CreateCharacter(name,className).Coroutine();
+            //GateHelper.CreateCharacter(name,className).Coroutine();
         }
 
         public void EnterMap(){
-            MapHelper.EnterMapAsync().Coroutine();
+            //MapHelper.EnterMapAsync().Coroutine();
         }
 
         public void Logout()
         {
-            GateHelper.Logout().Coroutine();
+            //GateHelper.Logout().Coroutine();
         }
 
         public void RpcQuitWorld(){
-            MapHelper.Back2LobbyAsync().Coroutine();
+            //MapHelper.Back2LobbyAsync().Coroutine();
         }
 
         public void RpcSendTargetToServer(uint netId){
-            MapHelper.SendTargetMessage(netId).Coroutine();
+            //MapHelper.SendTargetMessage(netId).Coroutine();
         }
 
 

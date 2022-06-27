@@ -20,7 +20,8 @@ public abstract class BuffSkill : BonusSkill
             effectComponent.target = spawnTarget;
             effectComponent.buffName = name;
 
-            NetworkServer.Spawn(go);
+            // 创建物体的网络身份
+            // NetworkServer.Spawn(go);
         }
     }
 

@@ -137,12 +137,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
             Player.localPlayer.useSkillWhenCloser = -1;
             Player.localPlayer.indicator.SetViaParent(transform);
 
-            if (Player.localPlayer.target != this)
-            {
-                // target it
-                if(RPGManager.Instance.gateState == GateState.World) 
-                    Player.localPlayer.CmdSetTarget(netIdentity);
-            }
+            
         }
     }
 

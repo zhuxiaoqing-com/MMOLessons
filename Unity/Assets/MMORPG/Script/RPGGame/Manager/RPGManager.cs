@@ -24,7 +24,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
 
     // 选中的进入游戏地图场景的本地角色
     private GameObject localPlayer;
-    public static NetworkIdentity localIdentity { get; private set; }
 
     // 角色与职业预览器
     [HideInInspector] public RoleViewer roleViewer;
@@ -62,8 +61,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
             // 选角预览器
             GameObject playerObj = roleViewer.ViewRole(chara.Class,chara.Name);
 
-            // 加载网络属性
-            NetData.LoadNetPlayer(chara, playerObj);
         }
     }
 
@@ -77,7 +74,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
 
         // localPlayer
         Player.localPlayer = localPlayer.GetComponent<Player>();
-        localIdentity =  localPlayer.GetComponent<NetworkIdentity>(); 
 
         // 刷新能力条
         MapUIFramePanel mapUIFrame = mUIFacade.GetUIPanel(StringManager.MapUIFramePanel) as MapUIFramePanel;
@@ -88,9 +84,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         cameraMMO.enabled = true;
         cameraMMO.target = localPlayer.transform;
 
-        // 添加角色在场景中的同步单例
-        NetworkScene networkScene = GameObject.Find("Global").AddComponent<NetworkScene>();
-         
         // movement
         localPlayer.GetComponent<CharacterMovement>().enabled = true;
     }
@@ -107,8 +100,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         cameraMMO.enabled = false;
         cameraMMO.target = null;
         
-        // 移除角色在场景中的同步单例
-        Destroy(GameObject.Find("Global").GetComponent<NetworkScene>());
     }
 
     public void FindUnitPrefabs(GameObject[] unitPrefabs)

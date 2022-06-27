@@ -33,6 +33,6 @@ public class BuffSkillEffect : SkillEffect
         }
 
         // buff时间到移除buff技能特效物体及其网络身份对象
-        NetworkServer.Destroy(gameObject);
+        // NetworkServer.Destroy(gameObject);
     }
 }

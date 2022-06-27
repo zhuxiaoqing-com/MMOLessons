@@ -11,12 +11,9 @@ namespace Mirror
         void CreateCharaResponse(int error);
         void FindUnitPrefabs(GameObject[] prefabs);
         void EnterMapScene(int mapId = 0);
-        GameObject CreateNetPlayer(MMOGame.CharacterInfo chara,long unitId,uint netId);
-        GameObject CreateNetSprite(string className,SpriteInfo spriteInfo);
         void LoadAllPreview(MMOGame.CharacterInfo[] characters);
         void LocalPlayerToScene(GameObject playerObj=null);
         void OtherPlayersToScene(GameObject playerObj=null);
-        void RPGSelTarget(GameObject go,int targetNetId);
     }
     public interface IMMOManager
     {
@@ -32,8 +29,6 @@ namespace Mirror
         void EnterMap();
 
         void RpcQuitWorld();
-
-        void RpcSendTargetToServer(uint netId);
 
         GameObject[] FindUnitPrefabs();
     }
