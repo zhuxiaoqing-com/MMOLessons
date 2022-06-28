@@ -74,10 +74,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
 
         // localPlayer
         Player.localPlayer = localPlayer.GetComponent<Player>();
-
-        // 刷新能力条
-        MapUIFramePanel mapUIFrame = mUIFacade.GetUIPanel(StringManager.MapUIFramePanel) as MapUIFramePanel;
-        mapUIFrame.uIAbility.RefreshAbility();
         
         // 激活CameraMMO，目标设为角色
         CameraMMO cameraMMO = Camera.main.GetComponent<CameraMMO>();
