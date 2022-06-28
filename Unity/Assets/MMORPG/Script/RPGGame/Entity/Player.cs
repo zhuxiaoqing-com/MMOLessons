@@ -18,9 +18,6 @@ public partial class Player : Entity
     /// 获取基类绑定的装备组件
     public PlayerEquipment equipment => baseEquipment as PlayerEquipment;
 
-    /// 获取绑定的技能工具条组件
-    public PlayerSkillbar skillbar;
-
 
     /// 玩家目标选择指示器
     public PlayerIndicator indicator;
@@ -75,13 +72,6 @@ public partial class Player : Entity
             // animator.SetBool("STUNNED", state == "STUNNED");
             // animator.SetBool("DEAD", state == "DEAD");
 
-            // 遍历技能动画参数
-            for (int i=0;i<skillComponent.skills.Count;i++){
-                Skill skill = skillComponent.skills[i];
-                if (skill.level > 0 && HasAnimatorParameter(skill.name) && !(skill.data is PassiveSkill)){
-                    animator.SetBool(skill.name, skill.CastTimeRemaining() > 0);
-                }
-            }      
         }
     }
 
@@ -96,13 +86,9 @@ public partial class Player : Entity
     /// -><summary> 是否允许移动中释放技能</summary>
     public bool IsMovementAllowed()
     {
-        // 有些技能允许移动中施放
-        bool castingAndAllowed = state == "CASTING" &&
-                                 skillComponent.currentSkill != -1 &&
-                                 skillComponent.skills[skillComponent.currentSkill].allowMovement;
-
+        
         // 是否有任何输入
-        return (state == "IDLE" || state == "MOVING" || castingAndAllowed) &&
+        return (state == "IDLE" || state == "MOVING") &&
                !UIUtils.AnyInputActive();
     }
 

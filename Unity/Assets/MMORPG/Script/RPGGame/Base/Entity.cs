@@ -25,8 +25,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     /// 基类绑定装备组件  
     public Equipment baseEquipment;
 
-    /// 基类绑定技能组件
-    public SkillComponent skillComponent;
 
     [HideInInspector]public Movement movement;
     [HideInInspector]public Combat combat;
@@ -41,11 +39,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
 
     /// 角色能力组件
     [HideInInspector]public BaseAbility[] abilitys;
-
-    /// <summary>
-    /// 角色智能大脑控制组件
-    /// </summary>
-    public ScriptableBrain brain;
 
     // 角色战斗或脱战状态  
     public bool inbattle = false; 
@@ -77,17 +70,8 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     {
         get
         {
-            float passiveBonus = 0;
-            foreach (Skill skill in skillComponent.skills)
-                if (skill.level > 0 && skill.data is PassiveSkill passiveSkill)
-                    passiveBonus += passiveSkill.speedBonus.Get(skill.level);
-
-            float buffBonus = 0;
-            foreach (Buff buff in skillComponent.buffs)
-                buffBonus += buff.speedBonus;
-
             // base + passives + buffs
-            return _speed.Get(level.current) + passiveBonus + buffBonus;
+            return _speed.Get(level.current);
         }
     }
 
@@ -116,11 +100,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
             if (movement != null)
                 // 角色行动速度更新
                 movement.SetSpeed(speed);
-
-            if(brain !=null ){
-                // 角色行为逻辑更新
-                brain.UpdateClient(this);
-            }
             
         }
     }
