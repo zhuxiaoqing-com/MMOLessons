@@ -9,8 +9,6 @@ public partial class Player : Entity
     public long CharaId;
     public string nickName;
     
-    /// 绑定经验组件
-    public Experience experience;
 
     /// 玩家目标选择指示器
     public PlayerIndicator indicator;

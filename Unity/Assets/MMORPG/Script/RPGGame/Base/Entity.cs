@@ -21,16 +21,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
 
     [HideInInspector]public Movement movement;
 
-    // 角色等级
-    [HideInInspector]public Level level;
-    // 角色生命
-    [HideInInspector]public Health health;
-    // SkillAbility
-    [HideInInspector]public BaseAbility skillAbility;
-
-    /// 角色能力组件
-    [HideInInspector]public BaseAbility[] abilitys;
-
     // 角色战斗或脱战状态  
     public bool inbattle = false; 
 
@@ -62,7 +52,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
         get
         {
             // base + passives + buffs
-            return _speed.Get(level.current);
+            return _speed.Get(5);
         }
     }
 
@@ -70,16 +60,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     public UnityEvent OnCancelAction; 
 
     protected void Awake(){
-        level = GetComponent<Level>();
-        health = GetComponent<Health>();
-
         if(GetComponent<Movement>()!=null) movement = GetComponent<Movement>();
-
-        abilitys = GetComponents<BaseAbility>();
-        
-        if(GetComponent<Mana>()!=null) skillAbility = GetComponent<Mana>();
-        else if(GetComponent<Rage>()!=null) skillAbility = GetComponent<Rage>();
-        else if(GetComponent<Energy>()!=null) skillAbility = GetComponent<Energy>();
 
     }
 
@@ -118,9 +99,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     /// -><summary>判断是否可攻击目标。主要是判断双方都存活，并且不是攻击自己</summary>
     public virtual bool CanAttack(Entity entity)
     {
-        return health.current > 0 && 
-               entity.health.current > 0 &&
-               entity != this ;
+        return true;
     }
 
     /// -><summary><c>OnDeath</c> 角色死亡时可以被子类调用的虚方法,
@@ -136,7 +115,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     // Revive 
     public void Revive(float healthPercentage = 1,float manaPercentage = 1)
     {
-        health.current = Mathf.RoundToInt(health.max * healthPercentage);
-        skillAbility.current = Mathf.RoundToInt(health.max * manaPercentage);
+        
     }
 }

@@ -10,7 +10,6 @@ public class MapUIFramePanel : BasePanel
 
     public GameObject chatContent;
     
-    public UIAbility uIAbility;
     public UIMessageSlot messageSlot;
     public MinimapRenderer minimapRenderer;
     public MinimapRenderer bigmapRenderer;
