@@ -26,40 +26,6 @@ namespace Mirror
             }
         }
 
-        public void Login(string account, string password){
-            //RealmHelper.Login(account,password).Coroutine();
-        }
-
-        public void Register(string account, string password){
-            //RealmHelper.Register(account,password).Coroutine();
-        }
-
-        public void LoadCharacters(){
-            //GateHelper.GetCharacters().Coroutine();
-        }
-
-        public void CreateCharacter(string name,string className){
-            //GateHelper.CreateCharacter(name,className).Coroutine();
-        }
-
-        public void EnterMap(){
-            //MapHelper.EnterMapAsync().Coroutine();
-        }
-
-        public void Logout()
-        {
-            //GateHelper.Logout().Coroutine();
-        }
-
-        public void RpcQuitWorld(){
-            //MapHelper.Back2LobbyAsync().Coroutine();
-        }
-
-        public void RpcSendTargetToServer(uint netId){
-            //MapHelper.SendTargetMessage(netId).Coroutine();
-        }
-
-
         /// 从资源中取得玩家,怪物等角色预制对象
         public GameObject[] FindUnitPrefabs()
         {

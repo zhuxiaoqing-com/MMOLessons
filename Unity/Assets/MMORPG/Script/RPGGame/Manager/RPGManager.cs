@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using System.Collections.Generic;
 using MMOGame;
@@ -18,19 +19,10 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     public Transform create_camLoaction;
     public Transform select_spawnLoaction;
 
-    // 可选角色类集
-    [HideInInspector] public List<Player> playerClasses = new List<Player>(); 
-    [HideInInspector] public List<Entity> entityClasses = new List<Entity>(); 
 
     // 选中的进入游戏地图场景的本地角色
     private GameObject localPlayer;
 
-    // 角色与职业预览器
-    [HideInInspector] public RoleViewer roleViewer;
-    [HideInInspector] public ClassViewer classViewer;
-
-    // 网关状态
-    public GateState gateState = GateState.Offline;
 
     private void Awake()
     {
@@ -48,27 +40,13 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         mUIFacade = UIManager.mUIFacade;
         mUIFacade.currentScene.EnterScene();
 
-        // 职业与角色预览器初始
-        roleViewer = gameObject.AddComponent<RoleViewer>();
-        classViewer = gameObject.AddComponent<ClassViewer>();
-    }
-
-    // 被网络层调用，登录后加载所有创建的角色进行预览
-    public void LoadAllPreview(MMOGame.CharacterInfo[] characters)
-    {
-        foreach (MMOGame.CharacterInfo chara in characters)
-        {
-            // 选角预览器
-            GameObject playerObj = roleViewer.ViewRole(chara.Class,chara.Name);
-
-        }
+        
     }
 
 
     public void FindUnitPrefabs(GameObject[] unitPrefabs)
     {
-        playerClasses = FindUnitClasses<Player>(unitPrefabs);
-        entityClasses = FindUnitClasses<Entity>(unitPrefabs);
+        // ...
     }
 
     public List<T> FindUnitClasses<T>(GameObject[] prefabs)
@@ -94,11 +72,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     {
         if(prefab!=null) return FactoryManager.factoryDict[factoryType].GetItem(itemName,prefab);
         else return FactoryManager.factoryDict[factoryType].GetItem(itemName);
-    }
-
-    public void CamLocation(Transform location){
-        Camera.main.transform.position = location.position;
-        Camera.main.transform.rotation = location.rotation;
     }
 
     // 实例化游戏物体的方法

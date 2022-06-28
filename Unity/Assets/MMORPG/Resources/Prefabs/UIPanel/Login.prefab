@@ -1224,7 +1224,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5161940788826928336}
   - component: {fileID: 5161940788826928338}
-  - component: {fileID: 8792255603820124682}
   m_Layer: 5
   m_Name: Login
   m_TagString: Untagged
@@ -1266,21 +1265,3 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5161940788826928337}
   m_CullTransparentMesh: 0
---- !u!114 &8792255603820124682
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5161940788826928337}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 99de773ecc43b1847a9647f03f2eec86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  account: {fileID: 3376840405530518732}
-  password: {fileID: 3376840405549138136}
-  prompt: {fileID: 6293058462495216238}
-  btn_submit: {fileID: 3376840405555568120}
-  btn_register: {fileID: 3376840406389690748}
-  isLogining: 0
