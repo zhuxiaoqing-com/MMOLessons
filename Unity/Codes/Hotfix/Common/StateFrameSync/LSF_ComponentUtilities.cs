@@ -64,7 +64,7 @@ namespace ET
                 foreach (var frameCmd in frameCmdsQueue)
                 {
                     // 其他玩家的指令直接执行
-                    if (frameCmd.UnitId != myUnit.Id || frameCmd is LSF_DamageCmd)
+                    if (frameCmd.UnitId != myUnit.Id)
                     {
                         // Log.Info($"------------处理第{self.CurrentFrame}帧指令");
                         LSF_CmdDispatcherComponent.Instance.Handle(self.GetParent<Room>(), frameCmd);

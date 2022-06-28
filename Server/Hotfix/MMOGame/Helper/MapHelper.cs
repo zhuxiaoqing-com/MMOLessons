@@ -16,7 +16,6 @@ namespace MMOGame
             sprite.AddComponent<Level>();
             sprite.AddComponent<Mana>();
             sprite.AddComponent<Health>();
-            sprite.AddComponent<CombatComponent>();
             sprite.Start();
 
             // 属性
@@ -26,8 +25,6 @@ namespace MMOGame
 			sprite.mana = sprite.GetComponent<Mana>();
 			sprite.health = sprite.GetComponent<Health>();
 			
-            //sprite.combat = sprite.GetComponent<CombatComponent>();
-            //sprite.AddComponent<CharacterMoveComponent>();
         }
 
         /// <summary>

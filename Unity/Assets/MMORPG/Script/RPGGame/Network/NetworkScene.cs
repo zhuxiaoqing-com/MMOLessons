@@ -22,7 +22,7 @@ namespace Mirror
 
         public void NetworkAttack(UseSkillInfo useSkill)
         {
-            Mgr.MMO.RpcSendSkillToServer(useSkill.skillId);
+            // ...
         }
 
         public void NetworkTarget(uint netId){
