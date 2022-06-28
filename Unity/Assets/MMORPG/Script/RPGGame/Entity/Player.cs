@@ -12,9 +12,6 @@ public partial class Player : Entity
     /// 绑定经验组件
     public Experience experience;
 
-    /// 获取基类绑定的背包组件
-    public PlayerInventory inventory => baseInventory as PlayerInventory;
-
     /// 玩家目标选择指示器
     public PlayerIndicator indicator;
 

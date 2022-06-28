@@ -13,9 +13,7 @@ public abstract class BaseAbility : Ability
     public LinearInt baseAbility = new LinearInt{baseValue=100};
 
     // 从其它组件获得的额外能力值（装备，技能，buff）
-    protected IAbility[] _bonusComponents;
-    protected IAbility[] bonusComponents =>
-        _bonusComponents ?? (_bonusComponents = GetComponents<IAbility>());
+    // ...
     
     // 基础的单位时间回复量
     public int baseRecovery = 2;

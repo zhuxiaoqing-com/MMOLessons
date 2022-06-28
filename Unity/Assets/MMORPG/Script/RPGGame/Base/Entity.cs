@@ -19,9 +19,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     new public Collider collider;
     public AudioSource audioSource;
 
-    /// 基类绑定背包组件  
-    public Inventory baseInventory;
-
     [HideInInspector]public Movement movement;
 
     // 角色等级
