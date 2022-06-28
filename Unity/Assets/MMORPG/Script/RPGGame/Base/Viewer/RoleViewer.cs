@@ -37,7 +37,6 @@ public class RoleViewer :MonoBehaviour
             go.transform.parent = viewRoot.transform;
             go.transform.position = sp+=Vector3.left*1.2f;
             go.transform.rotation = RPGManager.Instance.select_spawnLoaction.rotation;
-            go.GetComponent<CharacterMovement>().enabled = false;
         }
     }
     

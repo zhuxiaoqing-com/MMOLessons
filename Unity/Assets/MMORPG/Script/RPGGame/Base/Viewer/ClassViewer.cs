@@ -29,9 +29,6 @@ public class ClassViewer :MonoBehaviour
             go.transform.rotation = RPGManager.Instance.create_spawnLoaction.rotation;
             go.name = "CV"+className;
             current = go;
-
-            CharacterMovement movement = go.GetComponent<CharacterMovement>();
-            if(movement!=null)movement.enabled = false;
         }else Debug.LogError("no prefab found for class: " + className);;
         return null;
     }

@@ -19,8 +19,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     new public Collider collider;
     public AudioSource audioSource;
 
-    [HideInInspector]public Movement movement;
-
     // 角色战斗或脱战状态  
     public bool inbattle = false; 
 
@@ -60,19 +58,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     public UnityEvent OnCancelAction; 
 
     protected void Awake(){
-        if(GetComponent<Movement>()!=null) movement = GetComponent<Movement>();
-
-    }
-
-    void Update()
-    {
-        // 只有角色已处于世界地图时才需要移动或智能大脑控制
-        if(RPGManager.Instance.gateState == GateState.World){
-            if (movement != null)
-                // 角色行动速度更新
-                movement.SetSpeed(speed);
-            
-        }
+       
     }
 
     void OnMouseDown()

@@ -10,10 +10,7 @@ namespace Mirror
         void LoginResponse(int error);
         void CreateCharaResponse(int error);
         void FindUnitPrefabs(GameObject[] prefabs);
-        void EnterMapScene(int mapId = 0);
         void LoadAllPreview(MMOGame.CharacterInfo[] characters);
-        void LocalPlayerToScene(GameObject playerObj=null);
-        void OtherPlayersToScene(GameObject playerObj=null);
     }
     public interface IMMOManager
     {

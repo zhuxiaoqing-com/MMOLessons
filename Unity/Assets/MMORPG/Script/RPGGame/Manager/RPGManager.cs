@@ -64,39 +64,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         }
     }
 
-    public void LocalPlayerToScene(GameObject playerObj=null){
-        Player player = playerObj.GetComponent<Player>();
-        localPlayer =  playerObj;
-        
-        // location
-        localPlayer.transform.position = select_spawnLoaction.position;
-        localPlayer.transform.rotation = select_spawnLoaction.rotation;
-
-        // localPlayer
-        Player.localPlayer = localPlayer.GetComponent<Player>();
-        
-        // 激活CameraMMO，目标设为角色
-        CameraMMO cameraMMO = Camera.main.GetComponent<CameraMMO>();
-        cameraMMO.enabled = true;
-        cameraMMO.target = localPlayer.transform;
-
-        // movement
-        localPlayer.GetComponent<CharacterMovement>().enabled = true;
-    }
-
-    public void OtherPlayersToScene(GameObject playerObj=null){
-        playerObj.transform.position = select_spawnLoaction.position;
-        playerObj.transform.rotation = select_spawnLoaction.rotation;
-        // 激活角色的移动控制组件
-        playerObj.GetComponent<CharacterMovement>().enabled = true;
-    }
-
-    public void ClearLoaclPlayer(){
-        CameraMMO cameraMMO = Camera.main.GetComponent<CameraMMO>();
-        cameraMMO.enabled = false;
-        cameraMMO.target = null;
-        
-    }
 
     public void FindUnitPrefabs(GameObject[] unitPrefabs)
     {
