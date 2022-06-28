@@ -22,10 +22,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     /// 基类绑定背包组件  
     public Inventory baseInventory;
 
-    /// 基类绑定装备组件  
-    public Equipment baseEquipment;
-
-
     [HideInInspector]public Movement movement;
 
     // 角色等级

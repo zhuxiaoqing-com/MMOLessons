@@ -15,10 +15,6 @@ public partial class Player : Entity
     /// 获取基类绑定的背包组件
     public PlayerInventory inventory => baseInventory as PlayerInventory;
 
-    /// 获取基类绑定的装备组件
-    public PlayerEquipment equipment => baseEquipment as PlayerEquipment;
-
-
     /// 玩家目标选择指示器
     public PlayerIndicator indicator;
 
