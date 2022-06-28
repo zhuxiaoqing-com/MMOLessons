@@ -8,18 +8,8 @@ using UnityEngine;
 // Inventory - PlayerInventory
 
 [DisallowMultipleComponent]
-public abstract class Equipment : ItemContainer,ICombat
+public abstract class Equipment : ItemContainer
 {
-    public int GetIntBonus(ItemValueType type)
-    {
-        return GetEquipIntBonus(type);
-    }
-
-    public float GetFloatBonus(ItemValueType type)
-    {
-        return GetEquipFloatBonus(type);
-    }
-    
     ////////////////////////////////////////////////////////////////////////////
     // 帮助函数
     /// <summary>查找武器装备的索引,如果没有武器装备，返回-1。</summary>
@@ -42,20 +32,4 @@ public abstract class Equipment : ItemContainer,ICombat
         int index = GetEquippedWeaponIndex();
         return index != -1 ? ((WeaponItem)slots[index].item.data).category : "";
     }
-
-    private int GetEquipIntBonus(ItemValueType type){
-        int bonus = 0;
-        foreach (ItemSlot slot in slots)
-            if (slot.amount > 0 && slot.item.CheckDurability())
-                bonus += ItemHelper.GetItemIntValue(type,slot.item);
-        return bonus;
-    }
-    private float GetEquipFloatBonus(ItemValueType type){
-        float bonus = 0;
-        foreach (ItemSlot slot in slots)
-            if (slot.amount > 0 && slot.item.CheckDurability())
-                bonus += ItemHelper.GetItemFloatValue(type,slot.item);
-        return bonus;
-    }
-    
 }

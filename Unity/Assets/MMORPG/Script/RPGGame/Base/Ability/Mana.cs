@@ -14,8 +14,6 @@ public class Mana : BaseAbility
         {
             int bonus = 0;
             int baseThisLevel = baseOnLevel? baseAbility.Get(level.current):baseAbility.Get();
-            foreach (IAbility bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetIntBonus(ItemValueType.Mana);
             return baseThisLevel + bonus  + intellect*perMana;
         }
     }
@@ -26,8 +24,6 @@ public class Mana : BaseAbility
         get
         {
             int bonus = 0;
-            foreach (IAbility bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetIntBonus(ItemValueType.Intellect);
             return bonus;
         }
     }
@@ -37,8 +33,6 @@ public class Mana : BaseAbility
         get
         {
             int bonus = 0;
-            foreach (IAbility bonusComponent in bonusComponents)
-                bonus += bonusComponent.GetIntBonus(ItemValueType.manaRecovery);
             if(reduce) return -baseRecovery + bonus;
             else return baseRecovery + bonus;
         }

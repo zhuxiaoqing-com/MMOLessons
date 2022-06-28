@@ -27,8 +27,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
 
 
     [HideInInspector]public Movement movement;
-    [HideInInspector]public Combat combat;
-
 
     // 角色等级
     [HideInInspector]public Level level;
@@ -83,7 +81,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
         health = GetComponent<Health>();
 
         if(GetComponent<Movement>()!=null) movement = GetComponent<Movement>();
-        if(GetComponent<Combat>()!=null) combat = GetComponent<Combat>();
 
         abilitys = GetComponents<BaseAbility>();
         
