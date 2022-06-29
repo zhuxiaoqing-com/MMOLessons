@@ -52,14 +52,7 @@ namespace MMOGame
 
         public override void Start()
         {
-            level = GetComponent<Level>();
-            health = GetComponent<Health>();
-            mana = GetComponent<Mana>();
-            health.spawnFull = true;
-
-            movement = Unit.GetComponent<MoveComponent>();
-            skillsComponent = GetComponent<PlayerSkillsComponent>();
-            combat = GetComponent<CombatComponent>();
+            
             
             base.childrenStart();
         }

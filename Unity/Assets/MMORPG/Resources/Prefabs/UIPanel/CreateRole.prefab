@@ -853,8 +853,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7508223603349190968}
   - component: {fileID: 7508223603349190974}
-  - component: {fileID: 3991816361030091984}
-  - component: {fileID: 4169201726320020340}
   m_Layer: 5
   m_Name: CreateRole
   m_TagString: Untagged
@@ -894,44 +892,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7508223603349190971}
   m_CullTransparentMesh: 0
---- !u!114 &3991816361030091984
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7508223603349190971}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3d58a783f9e60f4e87c435fab9b4592, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  prompt: {fileID: 4951979941422784975}
-  btn_Submit: {fileID: 8330289041352314996}
-  btn_back: {fileID: 1631654919515768699}
-  info: {fileID: 3615943923442466609}
-  inputName: {fileID: 3214120514423069922}
-  classViewer: {fileID: 0}
---- !u!114 &4169201726320020340
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7508223603349190971}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 176bd1a2f20c29c4ea9577d91e171998, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  tabName: 
-  content: {fileID: 3086486126343912377}
-  tabPrefab: {fileID: 8735223519018726748, guid: e01fa347ee2317841880144841867384,
-    type: 3}
-  downSprite: {fileID: 0}
-  normalSprite: {fileID: 0}
-  downColor: {r: 0.8490566, g: 0.44313726, b: 0.31764707, a: 1}
-  normalColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!1 &7865544867290113159
 GameObject:
   m_ObjectHideFlags: 0

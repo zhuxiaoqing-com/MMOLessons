@@ -29,7 +29,7 @@ public class LoginPanel : BasePanel
             }
             
             // >>process account 网络层判断登录
-            Mgr.MMO.Login(account.text,password.text);
+            
         });
 
         btn_register.onClick.SetListener(() => {

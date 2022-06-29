@@ -330,7 +330,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3596499607442601069}
-  - component: {fileID: 5389524280779959383}
   m_Layer: 5
   m_Name: Skills
   m_TagString: Untagged
@@ -358,24 +357,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &5389524280779959383
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3596499607442601068}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c868f5e7aa09c8f4aaa2ee04dca45a91, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hotKey: 114
-  panel: {fileID: 3596499608389156525}
-  slotPrefab: {fileID: 3338324882669909401, guid: 2efa2d1e1d3cb0e4cbcbb48989b8f5d8,
-    type: 3}
-  content: {fileID: 7656010378861746151}
-  skillExperienceText: {fileID: 1070587966466162105}
 --- !u!1 &3596499608389156525
 GameObject:
   m_ObjectHideFlags: 0

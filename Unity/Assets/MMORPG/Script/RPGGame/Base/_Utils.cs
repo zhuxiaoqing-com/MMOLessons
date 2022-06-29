@@ -100,51 +100,7 @@ public static class Utils
     public static float BoundsRadius(Bounds bounds) =>
         (bounds.extents.x + bounds.extents.z) / 2;
 
-    // 两个闭合点之间的距离
-    // Vector3.Distance(a.transform.position, b.transform.position):
-    //    _____        _____
-    //   |     |      |     |
-    //   |  x==|======|==x  |
-    //   |_____|      |_____|
-    //
-    //
-    // Utils.ClosestDistance(a.collider, b.collider):
-    //    _____        _____
-    //   |     |      |     |
-    //   |     |x====x|     |
-    //   |_____|      |_____|
-    public static float ClosestDistance(Entity a, Entity b)
-    {
-        float distance = Vector3.Distance(a.transform.position, b.transform.position);
-
-        // 两个碰撞体的半径
-        float radiusA = BoundsRadius(a.collider.bounds);
-        float radiusB = BoundsRadius(b.collider.bounds);
-
-        // 减去两个半径
-        float distanceInside = distance - radiusA - radiusB;
-
-        // 返回距离。如果它小于0，它们在彼此内部，那么返回0
-        return Mathf.Max(distanceInside, 0);
-    }
-
-    // 从实体的碰撞器到另一个点的最近点
-    public static Vector3 ClosestPoint(Entity entity, Vector3 point)
-    {
-        float radius = BoundsRadius(entity.collider.bounds);
-
-        Vector3 direction = entity.transform.position - point;
-        //Debug.DrawLine(point, point + direction, Color.red, 1, false);
-
-        // 从direction length减去半径
-        Vector3 directionSubtracted = Vector3.ClampMagnitude(direction, direction.magnitude - radius);
-
-        // return the point
-        //Debug.DrawLine(point, point + directionSubtracted, Color.green, 1, false);
-        return point + directionSubtracted;
-    }
-
-
+    
     static Dictionary<Transform, int> castBackups = new Dictionary<Transform, int>();
 
     // 忽略自身时进行光线投射（首先将层设置为“忽略光线投射”）

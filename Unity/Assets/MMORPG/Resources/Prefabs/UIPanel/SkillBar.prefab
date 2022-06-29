@@ -85,7 +85,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5964758329067583295}
-  - component: {fileID: 4959421539351248428}
   m_Layer: 5
   m_Name: Experience
   m_TagString: Untagged
@@ -114,21 +113,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 2.4999924}
   m_SizeDelta: {x: -40, y: 8}
   m_Pivot: {x: 0.5, y: 0}
---- !u!114 &4959421539351248428
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1677115351429587687}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5b80c49313828984389af69792a0c0ce, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  panel: {fileID: 1677115351429587687}
-  slider: {fileID: 2557349281925240720}
-  statusText: {fileID: 2498807080190201854}
 --- !u!1 &2142026882204779169
 GameObject:
   m_ObjectHideFlags: 0
@@ -288,7 +272,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4006592688887024895}
   - component: {fileID: 4006592688887024893}
-  - component: {fileID: 1918094924067721392}
   m_Layer: 5
   m_Name: SkillBar
   m_TagString: Untagged
@@ -324,25 +307,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4006592688887024894}
   m_CullTransparentMesh: 0
---- !u!114 &1918094924067721392
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4006592688887024894}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5ced95a6ea4798442a1820f02865dbf5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  panel: {fileID: 59848911667875}
-  slotPrefab: {fileID: 4586218477218272132, guid: 18e66b3a188997047905adc470b58d4b,
-    type: 3}
-  content: {fileID: 4006592688567648000}
-  brokenDurabilityColor: {r: 1, g: 0, b: 0, a: 1}
-  lowDurabilityColor: {r: 1, g: 0, b: 1, a: 1}
-  lowDurabilityThreshold: 0.1
 --- !u!1 &5596465262850306007
 GameObject:
   m_ObjectHideFlags: 0

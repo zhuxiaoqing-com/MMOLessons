@@ -1284,7 +1284,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2815326363984826794}
-  - component: {fileID: 277570131815530102}
   m_Layer: 5
   m_Name: Equipment
   m_TagString: Untagged
@@ -1312,27 +1311,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &277570131815530102
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2815326363984826795}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b89348cd6af0cf747a99083740391270, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hotKey: 117
-  panel: {fileID: 2815326363689052543}
-  slotPrefab: {fileID: 583966139976869389, guid: 761ffbba4cdfca841ba4eeb20dba0707,
-    type: 3}
-  content: {fileID: 4821312289350173814}
-  exHide: {fileID: 8586167152620675614}
-  brokenDurabilityColor: {r: 1, g: 0, b: 0, a: 1}
-  lowDurabilityColor: {r: 1, g: 0, b: 1, a: 1}
-  lowDurabilityThreshold: 0.2
 --- !u!1 &2815326364006390667
 GameObject:
   m_ObjectHideFlags: 0

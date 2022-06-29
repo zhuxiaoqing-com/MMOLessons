@@ -32,7 +32,7 @@ public class RegisterPanel : BasePanel
             }
 
             // >>process account 网络层请求注册
-            Mgr.MMO.Register(account.text,password.text);
+            
         });
 
         btn_back.onClick.SetListener(() => {

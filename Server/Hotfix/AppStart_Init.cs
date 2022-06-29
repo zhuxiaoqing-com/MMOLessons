@@ -36,9 +36,6 @@ namespace ET
             
             Game.Scene.AddComponent<NavmeshComponent, Func<string, byte[]>>(RecastFileReader.Read);
             
-            // StateFrameSync
-            Game.Scene.AddComponent<LSF_CmdDispatcherComponent>();
-            Game.Scene.AddComponent<LSF_TickDispatcherComponent>();
             
             switch (Game.Options.AppType)
             {

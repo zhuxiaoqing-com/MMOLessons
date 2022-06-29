@@ -1546,7 +1546,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5806980225790106661}
-  - component: {fileID: 1429818674458951731}
   m_Layer: 5
   m_Name: UIProperty
   m_TagString: Untagged
@@ -1574,41 +1573,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 270, y: 285}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1429818674458951731
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5806980225790106662}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5eb4f655a1573f3439f65dc7bbffeab4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  panel: {fileID: 5806980226428434142}
-  hotKey: 111
-  level: {fileID: 5806980225181739980}
-  health: {fileID: 5806980226971132106}
-  mana: {fileID: 5806980226971132106}
-  endurance: {fileID: 5806980226889916344}
-  intellect: {fileID: 5806980226516167565}
-  strength: {fileID: 5806980227185913749}
-  spirit: {fileID: 5806980226707220875}
-  agility: {fileID: 5806980225445871417}
-  attack: {fileID: 5806980227211863594}
-  physical: {fileID: 5806980226761149068}
-  magic: {fileID: 5806980225881917028}
-  armor: {fileID: 5806980225674983875}
-  dePhysical: {fileID: 5806980226725844459}
-  deMagic: {fileID: 5806980225583719027}
-  dodge: {fileID: 5806980225381211220}
-  magicHit: {fileID: 5806980226185589064}
-  physicHit: {fileID: 1737337048595997619}
-  magicCrit: {fileID: 1737337049557207561}
-  physicCrit: {fileID: 1737337048342252227}
-  healthRecover: {fileID: 5806980226877808658}
-  manaRecover: {fileID: 5806980225782211467}
 --- !u!1 &5806980225881917030
 GameObject:
   m_ObjectHideFlags: 0

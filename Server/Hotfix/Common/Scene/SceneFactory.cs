@@ -29,7 +29,6 @@ namespace ET
                 case SceneType.Realm:
                     Entity kcpRealm = scene.AddComponent<NetKcpComponent, IPEndPoint, int>(startSceneConfig.OuterIPPort, SessionStreamDispatcherType.SessionStreamDispatcherServerOuter);
                     NetMgr.NetComponents.Add(name,kcpRealm);
-                    scene.AddComponent<OnlineComponent>().Clear();
                     break;
                 case SceneType.Gate:
                     Entity kcpGate = scene.AddComponent<NetKcpComponent, IPEndPoint, int>(startSceneConfig.OuterIPPort, SessionStreamDispatcherType.SessionStreamDispatcherServerOuter);
@@ -38,8 +37,6 @@ namespace ET
                     scene.AddComponent<UserComponent>();
                     break;
                 case SceneType.Map:
-                    scene.AddComponent<RoomManagerComponent>();
-                    scene.AddComponent<MMOConfigComponent>();
                     scene.AddComponent<AOIManagerComponent>();
                     break;
                 case SceneType.Location:
