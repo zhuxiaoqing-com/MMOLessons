@@ -10,8 +10,6 @@ namespace MMOGame
         public Unit Unit;
         public Entity target { get; set; }
 
-        public MoveComponent movement;
-
         [BsonIgnore]
         public Bounds bounds;
 

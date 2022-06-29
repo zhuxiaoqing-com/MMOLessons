@@ -32,9 +32,6 @@ namespace ET
             Game.Scene.AddComponent<NumericWatcherComponent>();
             Game.Scene.AddComponent<AIDispatcherComponent>();
 
-            // StateFrameSync
-            Game.Scene.AddComponent<LSF_CmdDispatcherComponent>();
-            Game.Scene.AddComponent<LSF_TickDispatcherComponent>();
 
             await ResourcesComponent.Instance.LoadBundleAsync("unit.unity3d");
             

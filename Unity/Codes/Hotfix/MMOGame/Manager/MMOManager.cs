@@ -69,11 +69,6 @@ namespace Mirror
             MapHelper.SendTargetMessage(netId).Coroutine();
         }
 
-        public void RpcSendMoveToServer(Move move)
-        {
-            MapHelper.AddMoveCmdToSendQueue(move);
-        }
-
         /// 从资源中取得玩家,怪物等角色预制对象
         public GameObject[] FindUnitPrefabs()
         {

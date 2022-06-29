@@ -3,39 +3,6 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
-	[Message(TestOpcode.C2M_FrameCmd)]
-	[ProtoContract]
-	public partial class C2M_FrameCmd: Object, IActorLocationMessage
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(92)]
-		public ALSF_Cmd CmdContent { get; set; }
-
-	}
-
-	[Message(TestOpcode.M2C_FrameCmd)]
-	[ProtoContract]
-	public partial class M2C_FrameCmd: Object, IActorMessage
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(94)]
-		public long ServerTimeSnap { get; set; }
-
-		[ProtoMember(92)]
-		public ALSF_Cmd CmdContent { get; set; }
-
-	}
-
 	[ProtoContract]
 	public enum StateInfo: ushort
 	{ IDLE = 0, RUNNING = 1, AIRBORNE = 2, SWIMMING = 3, MOUNTED = 4, MOUNTED_AIRBORNE = 5, MOUNTED_SWIMMING = 6, DEAD = 7, }
