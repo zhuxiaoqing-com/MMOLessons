@@ -20,7 +20,7 @@ public abstract class BuffSkill : BonusSkill
             effectComponent.target = spawnTarget;
             effectComponent.buffName = name;
 
-            NetworkServer.Spawn(go);
+            // NetworkServer.Spawn(go);
         }
     }
 

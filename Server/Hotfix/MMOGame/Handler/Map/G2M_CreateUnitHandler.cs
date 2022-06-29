@@ -21,10 +21,6 @@ namespace MMOGame
 			unit.UserId = request.UserId;
 			unit.CharaId = request.CharaId;
 
-			// unit添加unit状态组件与角色移动组件
-			unit.AddComponent<NetworkIdentity>();
-			unit.GetComponent<NetworkIdentity>().OnSpawned();
-
 			// unit添加MailBoxComponent
 			unit.AddComponent<MailBoxComponent>();
 			await unit.AddLocation();
@@ -60,7 +56,6 @@ namespace MMOGame
 			Unit[] units = room.unitComponent.GetAll();
 			foreach (Unit u in units)
 			{
-				NetworkIdentity identity = u.GetComponent<NetworkIdentity>();
 				Unit_Info unitInfo = new Unit_Info();
 				unitInfo.X = u.Position.x;
 				unitInfo.Y = u.Position.y;	
@@ -68,7 +63,6 @@ namespace MMOGame
 				unitInfo.UnitId = u.Id;
 				unitInfo.UserId = u.UserId;
 				unitInfo.CharaId = u.CharaId;
-				unitInfo.NetId = (int)identity.netId;
 				unitInfo.MapId = 7001;
 				createUnits_M2C.Units.Add(unitInfo);
 			}

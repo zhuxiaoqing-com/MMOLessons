@@ -24,7 +24,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
 
     // 选中的进入游戏地图场景的本地角色
     private GameObject localPlayer;
-    public static NetworkIdentity localIdentity { get; private set; }
 
     // 角色与职业预览器
     [HideInInspector] public RoleViewer roleViewer;
@@ -77,7 +76,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
 
         // localPlayer
         Player.localPlayer = localPlayer.GetComponent<Player>();
-        localIdentity =  localPlayer.GetComponent<NetworkIdentity>(); 
 
         // 刷新能力条
         MapUIFramePanel mapUIFrame = mUIFacade.GetUIPanel(StringManager.MapUIFramePanel) as MapUIFramePanel;

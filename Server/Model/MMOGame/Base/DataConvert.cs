@@ -29,23 +29,6 @@ namespace MMOGame
             };
         }
 
-        public static SpriteInfo ToSpriteInfo(this Sprite sprite)
-        {
-            return new SpriteInfo()
-            {
-                Class = sprite.Class,
-                Name = sprite.Name,
-                Type = sprite.type,
-                Position = sprite.Position.ToV3Info(),
-                Rotation = sprite.Rotation.ToYF(),
-                MapId = sprite.mapId,
-                TaskId = sprite.taskId,
-                BattleState = sprite.battleState,
-                PickingsId = sprite.pickingsId,
-                NetId =  (int)sprite.netId
-            };
-        }
-
         public static Quaternion ToYQ(this float rotation)
         {
             return Quaternion.Euler(new Vector3(0,rotation,0));
@@ -56,21 +39,5 @@ namespace MMOGame
             return Quaternion.QuaternionToEuler(rotation).y;
         }
 
-        public static Sprite ToSprite(this SpriteInfo info)
-        {
-            return new Sprite()
-            {
-                Class = info.Class,
-                Name = info.Name,
-                type = info.Type,
-                Position = info.Position.ToV3(),
-                Rotation = info.Rotation.ToYQ(),
-                mapId = info.MapId,
-                taskId = info.TaskId,
-                battleState = info.BattleState,
-                pickingsId = info.PickingsId,
-                netId = (uint)info.NetId
-            };
-        }
     }
 }

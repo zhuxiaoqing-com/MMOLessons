@@ -46,18 +46,6 @@ namespace Mirror
             MapHelper.EnterMapAsync().Coroutine();
         }
 
-        public void Logout()
-        {
-            GateHelper.Logout().Coroutine();
-        }
-
-        public void RpcQuitWorld(){
-            MapHelper.Back2LobbyAsync().Coroutine();
-        }
-
-        public void RpcSendTargetToServer(uint netId){
-            MapHelper.SendTargetMessage(netId).Coroutine();
-        }
 
         /// 从资源中取得玩家,怪物等角色预制对象
         public GameObject[] FindUnitPrefabs()

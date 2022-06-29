@@ -7,15 +7,6 @@ namespace MMOGame
 {
     public static class GateHelper
     {
-        public static async ETTask Logout()
-        {
-            UserComponent userComponent =  NetMgr.zoneScene.GetComponent<UserComponent>();
-            NetMgr.Gate.Send(new Logout_C2G(){UserId = userComponent.MyId});
-
-            userComponent.Remove(userComponent.MyId);
-            userComponent.MyId = 0;
-            await ETTask.CompletedTask;
-        }
         
         public static async ETTask GetCharacters()
         {

@@ -15,10 +15,7 @@ public class SelectableCharacter : MonoBehaviour
         if (lastSigned!=null) lastSigned.gameObject.GetComponent<PlayerIndicator>().Clear();
 
         GetComponent<PlayerIndicator>().SetViaParent(transform);
-        if(RPGManager.Instance.gateState == GateState.World) 
-        {
-            Player.localPlayer.CmdSetTarget(entity.netIdentity);
-        }  
+        
         if(RPGManager.Instance.gateState == GateState.Lobby)
         {
             Player player = entity as Player;

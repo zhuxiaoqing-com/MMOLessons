@@ -92,29 +92,7 @@ public partial class Player : Entity
         return false;
     }
 
-    // CmdSetTarget /////////////////////////////////////////////////////////////
-    /// -><summary> 切换设置角色目标的方法。</summary>
-    public void CmdSetTarget(NetworkIdentity ni)
-    {
-        if(ni == null){
-            // 向服务器发消息，取消选择目标
-            NetworkScene.singleton.NetworkTarget(0);
-            return;
-        }
-        // validate
-        if (ni != null)
-        {
-            // 可以直接改变，或在casting之后改变
-            if (state == "IDLE" || state == "MOVING" || state == "STUNNED")
-                target = ni.GetComponent<Entity>();
-            else if (state == "CASTING")
-                nextTarget = ni.GetComponent<Entity>();
-
-            // 向服务器发消息，选择目标
-            NetworkScene.singleton.NetworkTarget(ni.netId);
-        }
-    }
-
+    
     /// -><summary> 是否允许移动中释放技能</summary>
     public bool IsMovementAllowed()
     {

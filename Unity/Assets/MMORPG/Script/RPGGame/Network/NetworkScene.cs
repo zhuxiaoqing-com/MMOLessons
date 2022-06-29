@@ -26,7 +26,7 @@ namespace Mirror
         }
 
         public void NetworkTarget(uint netId){
-            Mgr.MMO.RpcSendTargetToServer(netId);
+            // ...
         }
         
 

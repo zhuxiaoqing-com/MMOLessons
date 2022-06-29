@@ -36,7 +36,7 @@ public class SelectRolePanel : BasePanel
 
         btn_back.onClick.SetListener(() => {
             // >>process account 大厅返回登录界面
-            Mgr.MMO.Logout();
+            // Mgr.MMO.Logout();
             RPGManager.Instance.Back2LoginScene();
         });
     }

@@ -80,7 +80,7 @@ public partial class UIShortcuts : MonoBehaviour
             quitButton.interactable = true;
             quitButton.onClick.SetListener(() => {
                 // 调用网络层RpcQuitWorld
-                Mgr.MMO.RpcQuitWorld();
+                // Mgr.MMO.RpcQuitWorld();
             });
             
         }

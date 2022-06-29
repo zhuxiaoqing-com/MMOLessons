@@ -18,41 +18,11 @@ namespace MMOGame
             Mgr.RPG.EnterMapScene();
         }
 
-        public static async ETTask Back2LobbyAsync()
-        {
-            NetMgr.pingMap = false;
-            
-            ExitMap_M2C g2cEntmap = (ExitMap_M2C)await NetMgr.Gate.Call(
-                new ExitMap_C2M());
-
-            // 清除全局unit下的子物体
-            GlobalComponent.Instance.RemoveUnit();
-
-            // 重设当前角色，移除Unit
-            NetMgr.mapRoom.Remove(NetMgr.roomMgr.mapRoom.unitComponent.MyUnit);
-        }
-
-        public static async ETTask SendTargetMessage(uint netId)
-        {
-            NetMgr.Gate.Send(new SelectTarget_C2M(){
-                TargetNetId = (int)netId
-            });
-            await ETTask.CompletedTask;
-        }
-
-
         public static ET.ItemInfo ItemToMessage(ItemInfo info){
             // 将类转换为结构
             string json = JsonHelper.ToJson(info);
             ET.ItemInfo data = JsonHelper.FromJson<ET.ItemInfo>(json);
             return data;
-        }
-        
-        public static SpriteInfo SpriteFromMessage(ET.SpriteInfo info){
-            // 将类转换为结构
-            string json = JsonHelper.ToJson(info);
-            SpriteInfo sprite = JsonHelper.FromJson<SpriteInfo>(json);
-            return sprite;
         }
 
         /// <summary>

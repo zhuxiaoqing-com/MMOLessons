@@ -6,27 +6,6 @@ namespace MMOGame
 {
     public static class MapHelper
     {
-        public static void WrapSprite(Sprite sprite){
-            sprite.AddComponent<NetworkIdentity>();
-            sprite.GetComponent<NetworkIdentity>().OnSpawned();
-            sprite.identity = sprite.GetComponent<NetworkIdentity>();
-            sprite.netId = sprite.identity.netId;
-
-            // 组件
-            sprite.AddComponent<Level>();
-            sprite.AddComponent<Mana>();
-            sprite.AddComponent<Health>();
-            sprite.Start();
-
-            // 属性
-            sprite.GetComponent<Mana>().canRecover = false;
-            sprite.GetComponent<Health>().canRecover = false;
-            sprite.level = sprite.GetComponent<Level>();
-			sprite.mana = sprite.GetComponent<Mana>();
-			sprite.health = sprite.GetComponent<Health>();
-			
-        }
-
         /// <summary>
         /// 获取Map 配置信息
         /// </summary>
