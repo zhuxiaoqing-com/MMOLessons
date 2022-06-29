@@ -84,7 +84,7 @@ public class PlayerInventory : Inventory
             slots[toIndex] = temp;
 
             // 请求网络保存背包数据
-            NetworkScene.singleton.SaveInventory(this);
+            // ...
         }
     }
 
@@ -110,7 +110,7 @@ public class PlayerInventory : Inventory
                 slots[toIndex] = slotTo;
 
                 // 请求网络保存背包数据
-                NetworkScene.singleton.SaveInventory(this);
+                // ...
             }
         }
     }
@@ -139,7 +139,7 @@ public class PlayerInventory : Inventory
                     slots[toIndex] = slotTo;
 
                     // 请求网络保存背包数据
-                    NetworkScene.singleton.SaveInventory(this);
+                    // ...
                 }
             }
         }
