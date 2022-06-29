@@ -42,11 +42,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     /// 角色能力组件
     [HideInInspector]public BaseAbility[] abilitys;
 
-    /// <summary>
-    /// 角色智能大脑控制组件
-    /// </summary>
-    public ScriptableBrain brain;
-
     // 角色战斗或脱战状态  
     public bool inbattle = false; 
 
@@ -116,11 +111,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
             if (movement != null)
                 // 角色行动速度更新
                 movement.SetSpeed(speed);
-
-            if(brain !=null ){
-                // 角色行为逻辑更新
-                brain.UpdateClient(this);
-            }
             
         }
     }
