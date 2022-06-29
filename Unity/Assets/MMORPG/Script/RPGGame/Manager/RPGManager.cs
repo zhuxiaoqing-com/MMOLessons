@@ -53,61 +53,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         classViewer = gameObject.AddComponent<ClassViewer>();
     }
 
-    // 被网络层调用，登录后加载所有创建的角色进行预览
-    public void LoadAllPreview(MMOGame.CharacterInfo[] characters)
-    {
-        foreach (MMOGame.CharacterInfo chara in characters)
-        {
-            // 选角预览器
-            GameObject playerObj = roleViewer.ViewRole(chara.Class,chara.Name);
-
-            // 加载网络属性
-            NetData.LoadNetPlayer(chara, playerObj);
-        }
-    }
-
-    public void LocalPlayerToScene(GameObject playerObj=null){
-        Player player = playerObj.GetComponent<Player>();
-        localPlayer =  playerObj;
-        
-        // location
-        localPlayer.transform.position = select_spawnLoaction.position;
-        localPlayer.transform.rotation = select_spawnLoaction.rotation;
-
-        // localPlayer
-        Player.localPlayer = localPlayer.GetComponent<Player>();
-
-        // 刷新能力条
-        MapUIFramePanel mapUIFrame = mUIFacade.GetUIPanel(StringManager.MapUIFramePanel) as MapUIFramePanel;
-        mapUIFrame.uIAbility.RefreshAbility();
-        
-        // 激活CameraMMO，目标设为角色
-        CameraMMO cameraMMO = Camera.main.GetComponent<CameraMMO>();
-        cameraMMO.enabled = true;
-        cameraMMO.target = localPlayer.transform;
-
-        // 添加角色在场景中的同步单例
-        NetworkScene networkScene = GameObject.Find("Global").AddComponent<NetworkScene>();
-         
-        // movement
-        localPlayer.GetComponent<CharacterMovement>().enabled = true;
-    }
-
-    public void OtherPlayersToScene(GameObject playerObj=null){
-        playerObj.transform.position = select_spawnLoaction.position;
-        playerObj.transform.rotation = select_spawnLoaction.rotation;
-        // 激活角色的移动控制组件
-        playerObj.GetComponent<CharacterMovement>().enabled = true;
-    }
-
-    public void ClearLoaclPlayer(){
-        CameraMMO cameraMMO = Camera.main.GetComponent<CameraMMO>();
-        cameraMMO.enabled = false;
-        cameraMMO.target = null;
-        
-        // 移除角色在场景中的同步单例
-        Destroy(GameObject.Find("Global").GetComponent<NetworkScene>());
-    }
 
     public void FindUnitPrefabs(GameObject[] unitPrefabs)
     {

@@ -8,13 +8,8 @@ namespace Mirror
     {
         void RegisterResponse(int error);
         void LoginResponse(int error);
-        void CreateCharaResponse(int error);
+        
         void FindUnitPrefabs(GameObject[] prefabs);
-        void EnterMapScene(int mapId = 0);
-        GameObject CreateNetPlayer(MMOGame.CharacterInfo chara,long unitId,uint netId);
-        void LoadAllPreview(MMOGame.CharacterInfo[] characters);
-        void LocalPlayerToScene(GameObject playerObj=null);
-        void OtherPlayersToScene(GameObject playerObj=null);
 
     }
     public interface IMMOManager
@@ -23,12 +18,7 @@ namespace Mirror
         
         void Register(string account, string password);
 
-        void LoadCharacters();
-        void CreateCharacter(string name,string ClassName);
-
         long CharaId{get;set;}
-
-        void EnterMap();
 
         GameObject[] FindUnitPrefabs();
     }

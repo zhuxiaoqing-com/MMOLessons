@@ -34,18 +34,6 @@ namespace Mirror
             RealmHelper.Register(account,password).Coroutine();
         }
 
-        public void LoadCharacters(){
-            GateHelper.GetCharacters().Coroutine();
-        }
-
-        public void CreateCharacter(string name,string className){
-            GateHelper.CreateCharacter(name,className).Coroutine();
-        }
-
-        public void EnterMap(){
-            MapHelper.EnterMapAsync().Coroutine();
-        }
-
 
         /// 从资源中取得玩家,怪物等角色预制对象
         public GameObject[] FindUnitPrefabs()
