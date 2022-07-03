@@ -19,6 +19,9 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     public Transform create_camLoaction;
     public Transform select_spawnLoaction;
 
+    // 可选角色类集
+    [HideInInspector] public List<Player> playerClasses = new List<Player>(); // 所有玩家 
+    [HideInInspector] public List<Entity> entityClasses = new List<Entity>(); // 所有角色
 
     // 选中的进入游戏地图场景的本地角色
     private GameObject localPlayer;
@@ -43,10 +46,11 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         
     }
 
-
+    // 游戏层通过网络层接口获取角色预制体对象
     public void FindUnitPrefabs(GameObject[] unitPrefabs)
     {
-        // ...
+        playerClasses = FindUnitClasses<Player>(unitPrefabs);
+        entityClasses = FindUnitClasses<Entity>(unitPrefabs);
     }
 
     public List<T> FindUnitClasses<T>(GameObject[] prefabs)
