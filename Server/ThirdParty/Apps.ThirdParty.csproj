@@ -30,33 +30,12 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Compile Include="..\..\Unity\Assets\ETFramework\ThirdParty\ETTask\**\*.cs">
-          <Link>ETTask/%(RecursiveDir)%(FileName)%(Extension)</Link>
-      </Compile>
-
-      <Compile Include="..\..\Unity\Assets\ETFramework\ThirdParty\ShareLib\Kcp\Kcp.cs">
-        <Link>Kcp\Kcp.cs</Link>
-      </Compile>
-
-      <Compile Include="..\..\Unity\Assets\ETFramework\ThirdParty\ShareLib\Recast\Recast.cs">
-        <Link>Recast\Recast.cs</Link>
-      </Compile>
-    </ItemGroup>
-
-    <ItemGroup>
-      <Content Include="..\..\Unity\Assets\Plugins\MacOS\libkcp.dylib">
-        <Link>libkcp.dylib</Link>
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="..\..\Unity\Assets\Plugins\MacOS\libRecastDll.dylib">
-        <Link>libRecastDll.dylib</Link>
-        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      </Content>
-      <Content Include="..\..\Unity\Assets\Plugins\x86_64\kcp.dll">
+      
+      <Content Include=".\ShareLib\x86_64\kcp.dll">
         <Link>kcp.dll</Link>
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </Content>
-      <Content Include="..\..\Unity\Assets\Plugins\x86_64\RecastDll.dll">
+      <Content Include=".\ShareLib\x86_64\RecastDll.dll">
         <Link>RecastDll.dll</Link>
         <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       </Content>
