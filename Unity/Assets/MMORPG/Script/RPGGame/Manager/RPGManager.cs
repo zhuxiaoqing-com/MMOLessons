@@ -35,10 +35,10 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         ItemPool.name = "ItemPool";
         ItemPool.transform.SetParent(Global.transform, false);
 
-        UIManager = new UIManager();
-        FactoryManager = new FactoryManager();
-        mUIFacade = UIManager.mUIFacade;
-        mUIFacade.currentScene.EnterScene();
+        // UIManager = new UIManager();
+        // FactoryManager = new FactoryManager();
+        // mUIFacade = UIManager.mUIFacade;
+        // mUIFacade.currentScene.EnterScene();
 
         
     }
