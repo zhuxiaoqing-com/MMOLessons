@@ -19,30 +19,7 @@
     <OutputPath>..\..\Bin\</OutputPath>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Include="..\..\Unity\Codes\Hotfix\Common\**\*.cs">
-      <Link>Module\AI\%(RecursiveDir)%(FileName)%(Extension)</Link>
-    </Compile>
-    
-    <Compile Include="..\..\Unity\Codes\Hotfix\Module\Config\ConfigComponentSystem.cs">
-      <Link>Module\Config\ConfigComponentSystem.cs</Link>
-    </Compile>
-    <Compile Include="..\..\Unity\Codes\Hotfix\Module\Numeric\**\*.cs">
-      <Link>Module\Numeric\%(RecursiveDir)%(FileName)%(Extension)</Link>
-    </Compile>
 
-    <Compile Include="..\..\Unity\Codes\Hotfix\Module\AI\**\*.cs">
-      <Link>Module\AI\%(RecursiveDir)%(FileName)%(Extension)</Link>
-    </Compile>
-
-    <Compile Include="..\..\Unity\Codes\Hotfix\Module\Recast\**\*.cs">
-      <Link>Module\Recast\%(RecursiveDir)%(FileName)%(Extension)</Link>
-    </Compile>
-
-    <Compile Include="..\..\Unity\Codes\Hotfix\Module\Message\**\*.cs">
-      <Link>Module\Message\%(RecursiveDir)%(FileName)%(Extension)</Link>
-    </Compile>
-  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Tools\Analyzer\Analyzer.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
     <ProjectReference Include="..\Model\Apps.Model.csproj" />
