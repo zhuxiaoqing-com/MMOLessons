@@ -1,0 +1,12 @@
+# unity files #  
+######################
+Library/
+Packages/
+Temp/
+ResLibrary/
+ResLibrary.meta
+
+# unity proj files #  
+######################
+*.csproj
+*.sln
