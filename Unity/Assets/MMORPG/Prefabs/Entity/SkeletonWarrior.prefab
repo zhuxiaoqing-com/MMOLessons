@@ -2094,6 +2094,7 @@ GameObject:
   - component: {fileID: 4620877098605011025}
   - component: {fileID: 4290206573775157265}
   - component: {fileID: 7007157974107245349}
+  - component: {fileID: 2253647638503183478}
   m_Layer: 0
   m_Name: SkeletonWarrior
   m_TagString: Untagged
@@ -2263,6 +2264,43 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2253647638503183478
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83abeeb6d2acc804d8c043a9de327779, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isLocalPlayer: 1
+  UnitId: 0
+  CNName: "\u9AB7\u9AC5\u6218\u58EB"
+  ClassName: SkeletonWarrior
+  animator: {fileID: 3983742242988334867}
+  collider: {fileID: 4620877098605011025}
+  audioSource: {fileID: 7007157974107245349}
+  inbattle: 0
+  _gold: 0
+  _state: IDLE
+  _speed:
+    baseValue: 5
+    bonusPerLevel: 0
+  OnCancelAction:
+    m_PersistentCalls:
+      m_Calls: []
+  CharaId: 0
+  nickName: "\u9AB7\u9AC5\u6218\u58EB"
+  indicator: {fileID: 0}
+  classIcon: {fileID: 21300000, guid: 82820054f599c59459ad32f702781337, type: 3}
+  portraitIcon: {fileID: 21300000, guid: 82820054f599c59459ad32f702781337, type: 3}
+  toolTip: 
+  attackToMoveRangeRatio: 0.8
+  useSkillWhenCloser: -1
+  cancelActionKey: 27
 --- !u!1 &8026988193104672097
 GameObject:
   m_ObjectHideFlags: 0

@@ -1924,6 +1924,7 @@ GameObject:
   - component: {fileID: 8188789827248509266}
   - component: {fileID: 348847531651252120}
   - component: {fileID: 4795102938355519398}
+  - component: {fileID: -1005974544013426121}
   m_Layer: 0
   m_Name: GoblinArcher
   m_TagString: Untagged
@@ -2094,6 +2095,43 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &-1005974544013426121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5412984697602160155}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83abeeb6d2acc804d8c043a9de327779, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isLocalPlayer: 1
+  UnitId: 0
+  CNName: "\u54E5\u5E03\u6797\u5C04\u624B"
+  ClassName: GoblinArcher
+  animator: {fileID: 1636271897744127707}
+  collider: {fileID: 8188789827248509266}
+  audioSource: {fileID: 4795102938355519398}
+  inbattle: 0
+  _gold: 0
+  _state: IDLE
+  _speed:
+    baseValue: 5
+    bonusPerLevel: 0
+  OnCancelAction:
+    m_PersistentCalls:
+      m_Calls: []
+  CharaId: 0
+  nickName: "\u54E5\u5E03\u6797\u5C04\u624B"
+  indicator: {fileID: 0}
+  classIcon: {fileID: 21300000, guid: cf089a667d14ae04fb9cf5513a1dc82a, type: 3}
+  portraitIcon: {fileID: 21300000, guid: cf089a667d14ae04fb9cf5513a1dc82a, type: 3}
+  toolTip: 
+  attackToMoveRangeRatio: 0.8
+  useSkillWhenCloser: -1
+  cancelActionKey: 27
 --- !u!1 &5581099153243140364
 GameObject:
   m_ObjectHideFlags: 0
