@@ -10,7 +10,3 @@ ResLibrary.meta
 ######################
 *.csproj
 *.sln
-!Unity.Hotfix.csproj
-!Unity.HotfixView.csproj
-!Unity.Model.csproj
-!Unity.ModelView.csproj
