@@ -2886,6 +2886,7 @@ GameObject:
   - component: {fileID: 7691534259300508876}
   - component: {fileID: 5276002778846474381}
   - component: {fileID: 832598038125338906}
+  - component: {fileID: 7796485440536636162}
   m_Layer: 0
   m_Name: Mage
   m_TagString: Untagged
@@ -3055,6 +3056,43 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &7796485440536636162
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8025812999803196927}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83abeeb6d2acc804d8c043a9de327779, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isLocalPlayer: 1
+  UnitId: 0
+  CNName: "\u6CD5\u5E08"
+  ClassName: Mage
+  animator: {fileID: 3659902705087206719}
+  collider: {fileID: 7691534259300508876}
+  audioSource: {fileID: 832598038125338906}
+  inbattle: 0
+  _gold: 0
+  _state: IDLE
+  _speed:
+    baseValue: 5
+    bonusPerLevel: 0
+  OnCancelAction:
+    m_PersistentCalls:
+      m_Calls: []
+  CharaId: 0
+  nickName: "\u6CD5\u5E08"
+  indicator: {fileID: 0}
+  classIcon: {fileID: 21300000, guid: 45398acbfd407a14cb7992a5945b6f6b, type: 3}
+  portraitIcon: {fileID: 21300000, guid: 45398acbfd407a14cb7992a5945b6f6b, type: 3}
+  toolTip: 
+  attackToMoveRangeRatio: 0.8
+  useSkillWhenCloser: -1
+  cancelActionKey: 27
 --- !u!1 &8059275347862543768
 GameObject:
   m_ObjectHideFlags: 0

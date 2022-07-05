@@ -38,4 +38,14 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         // ...
     }
 
+    // 创建赋值网络数据的角色对象
+    public GameObject CreateNetPlayer(MMOGame.CharacterInfo chara,long unitId,uint netId){
+        // 加载网络属性
+        GameObject go = NetData.LoadNetPlayer(chara,true);
+        
+        // Player获得UnitId
+        go.GetComponent<Player>().UnitId = unitId;
+        return go;
+    }
+
 }
