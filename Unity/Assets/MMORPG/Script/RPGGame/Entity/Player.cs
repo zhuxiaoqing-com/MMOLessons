@@ -10,10 +10,7 @@ public partial class Player : Entity
     public string nickName;
     
     /// 绑定经验组件
-    public Experience experience;
-
-    /// 获取基类绑定的背包组件
-    public PlayerInventory inventory => baseInventory as PlayerInventory;
+    [HideInInspector]public Experience experience;
 
     /// 玩家目标选择指示器
     public PlayerIndicator indicator;
@@ -46,6 +43,8 @@ public partial class Player : Entity
     
     void Start()
     {
+        experience = GetComponent<Experience>();
+        
         Animator ani = GetComponent<Animator>();
         foreach(AnimatorControllerParameter p in ani.parameters){
            // Debug.Log(p.name);
