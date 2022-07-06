@@ -1757,6 +1757,7 @@ GameObject:
   - component: {fileID: 5333261793946711475}
   - component: {fileID: 3773903382118392784}
   - component: {fileID: 8248664618261922582}
+  - component: {fileID: 2767703733916545446}
   - component: {fileID: 5906731451483784852}
   - component: {fileID: 5104397001025371424}
   - component: {fileID: 9111270528006750520}
@@ -1817,34 +1818,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83abeeb6d2acc804d8c043a9de327779, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isLocalPlayer: 1
   UnitId: 0
   CNName: "\u5A1C\u8FE6\u76D7\u8D3C"
   ClassName: PaladinWoman
   animator: {fileID: 2444945091862742447}
   collider: {fileID: 5104397001025371424}
   audioSource: {fileID: 6616782063894952463}
-  baseInventory: {fileID: 0}
-  baseEquipment: {fileID: 0}
-  skillComponent: {fileID: 0}
   movement: {fileID: 0}
-  combat: {fileID: 0}
   level: {fileID: 3899589564617462139}
   health: {fileID: 0}
   skillAbility: {fileID: 0}
   abilitys: []
-  brain: {fileID: 11400000, guid: 7976e1f43938ec742982275ef268ab40, type: 2}
   inbattle: 0
   _gold: 0
   _state: IDLE
   _speed:
     baseValue: 5
     bonusPerLevel: 0
-  onAggro:
-    m_PersistentCalls:
-      m_Calls: []
-  onSelect:
-    m_PersistentCalls:
-      m_Calls: []
   OnCancelAction:
     m_PersistentCalls:
       m_Calls: []
@@ -1852,7 +1843,6 @@ MonoBehaviour:
   nickName: 
   experience: {fileID: 5333261793946711475}
   indicator: {fileID: 0}
-  skillbar: {fileID: 0}
   classIcon: {fileID: 0}
   portraitIcon: {fileID: 21300000, guid: bf343ea033f224f4ba6f8fcfe6875e1c, type: 3}
   toolTip: "\u6218\u7532\u5305\u88F9\u4E0D\u4F4F\u90A3\u4EE4\u4EBA\u9050\u60F3\u7684\u66F2\u7EBF\uFF0C\u9ED1\u8272\u7684\u795E\u79D8\u4E0E\u8BE1\u5F02\u5374\u66F4\u7A81\u663E\u51FA\u5176\u4E3B\u4EBA\u7684\u4E0D\u51E1\uFF0C\u6CA1\u6709\u8FC7\u591A\u7684\u4FEE\u9970\u5374\u663E\u73B0\u51FA\u9AD8\u8D35\u3002\n\u5934\u76D4\u4E4B\u4E0B\u662F\u4E00\u53CC\u5982\u5927\u6D77\u822C\u6DF1\u9083\u773C\u775B\uFF0C\u8BA9\u4EBA\u5FCD\u4E0D\u4F4F\u6DF1\u9677\u5176\u4E2D\u3002\u51B0\u971C\u822C\u7684\u4FCF\u8138\u4F7F\u4EBA\uFF0C\u4E0D\u6562\u5BF9\u5176\u6000\u6709\u54EA\u6015\u4E00\u4E1D\u7684\u4EB5\u6E0E\u4E4B\u610F\u3002"
@@ -1871,6 +1861,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f1b242a98ced694881cdae6a66028c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isLocalPlayer: 1
   canRecover: 1
   spawnFull: 1
   health: {fileID: 0}
@@ -1898,6 +1889,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb6d83fe2821bda4481bdb4c502bf9c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isLocalPlayer: 1
   canRecover: 1
   spawnFull: 0
   health: {fileID: 0}
@@ -1924,6 +1916,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8a22984086336d459004746a4dcf099, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isLocalPlayer: 1
   current: 25
   max: 50
 --- !u!114 &5333261793946711475
@@ -1938,6 +1931,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a0606d4803396f4cba91e68b80daf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isLocalPlayer: 1
   level: {fileID: 0}
   _current: 0
   _max:
@@ -1990,6 +1984,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb4adf6f58fe2bf4e867d06943ebbadf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isLocalPlayer: 1
   player: {fileID: 751118595611850981}
   animator: {fileID: 2444945091862742447}
   controllerCollider: {fileID: 5104397001025371424}
@@ -2028,6 +2023,20 @@ MonoBehaviour:
   rubberDistance: 1
   validSpeedTolerance: 0.2
   turnSmoothing: 0.5
+--- !u!114 &2767703733916545446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8954788711306741103}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc124aa6081fff2409baa6ec5970ccef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  indicatorPrefab: {fileID: 120922, guid: c01ac87c8e492ea41a635386742befce, type: 3}
+  indicator: {fileID: 0}
 --- !u!114 &5906731451483784852
 MonoBehaviour:
   m_ObjectHideFlags: 0

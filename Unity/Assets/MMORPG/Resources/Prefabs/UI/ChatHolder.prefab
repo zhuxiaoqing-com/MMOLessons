@@ -1327,8 +1327,8 @@ GameObject:
   - component: {fileID: 6047747588912324660}
   - component: {fileID: 6047747588912324662}
   - component: {fileID: 6047747588912324663}
-  - component: {fileID: 3745265857874172999}
   - component: {fileID: 7372061690606952072}
+  - component: {fileID: 3745265857874172999}
   m_Layer: 5
   m_Name: ChatHolder
   m_TagString: Untagged
@@ -1393,6 +1393,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7372061690606952072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6047747588912324661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 176bd1a2f20c29c4ea9577d91e171998, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  tabName: 
+  content: {fileID: 3437266875335675447}
+  tabPrefab: {fileID: 0}
+  downSprite: {fileID: 21300000, guid: 7e77a24d350ba6641a2c7d5e033fa10c, type: 3}
+  normalSprite: {fileID: 21300000, guid: f233feeb1eabdb542adc42b01a696cd8, type: 3}
+  downColor: {r: 0, g: 0, b: 0, a: 0}
+  normalColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &3745265857874172999
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1444,25 +1463,6 @@ MonoBehaviour:
     textColor: {r: 0, g: 0, b: 0, a: 0}
   activationKeys: 0d0000000f010000
   keepHistory: 100
---- !u!114 &7372061690606952072
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6047747588912324661}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 176bd1a2f20c29c4ea9577d91e171998, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  tabName: 
-  content: {fileID: 3437266875335675447}
-  tabPrefab: {fileID: 0}
-  downSprite: {fileID: 21300000, guid: 7e77a24d350ba6641a2c7d5e033fa10c, type: 3}
-  normalSprite: {fileID: 21300000, guid: f233feeb1eabdb542adc42b01a696cd8, type: 3}
-  downColor: {r: 0, g: 0, b: 0, a: 0}
-  normalColor: {r: 0, g: 0, b: 0, a: 0}
 --- !u!1 &6047747588947637408
 GameObject:
   m_ObjectHideFlags: 0

@@ -56,6 +56,3 @@ MonoBehaviour:
   - key: GoblinArcher
     gameObject: {fileID: 5412984697602160155, guid: faaa85d3e91f1fc4396c9d6f47ec6727,
       type: 3}
-  - key: Bandit
-    gameObject: {fileID: 6515859526209149746, guid: fe6459514e25b5e49807b4ba9af8ff01,
-      type: 3}
