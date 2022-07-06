@@ -11,6 +11,7 @@ namespace ET
 
             zoneScene.AddComponent<ObjectWait>();
             zoneScene.AddComponent<UserComponent>();
+            NetMgr.roomMgr = zoneScene.AddComponent<RoomManagerComponent>();
             NetMgr.zoneScene = zoneScene;
             
             //Game.EventSystem.Publish(new EventType.AfterCreateZoneScene() {ZoneScene = zoneScene});
