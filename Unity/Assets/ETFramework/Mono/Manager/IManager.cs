@@ -11,6 +11,7 @@ namespace Mirror
         void CreateCharaResponse(int error);
         void FindUnitPrefabs(GameObject[] prefabs);
         void EnterMapScene(int mapId = 0);
+        GameObject CreateNetPlayer(MMOGame.CharacterInfo chara,long unitId,uint netId);
         void LoadAllPreview(MMOGame.CharacterInfo[] characters);
         void LocalPlayerToScene(GameObject playerObj=null);
         void OtherPlayersToScene(GameObject playerObj=null);
