@@ -2091,15 +2091,15 @@ GameObject:
   m_Component:
   - component: {fileID: 7037213763458844009}
   - component: {fileID: 3983742242988334867}
-  - component: {fileID: -3163768673985515898}
-  - component: {fileID: 6119928916834678379}
-  - component: {fileID: 5925031356890120635}
-  - component: {fileID: 753294454179782743}
-  - component: {fileID: 3317107248307051524}
-  - component: {fileID: -1144842242942757420}
   - component: {fileID: 4620877098605011025}
   - component: {fileID: 4290206573775157265}
   - component: {fileID: 7007157974107245349}
+  - component: {fileID: -3163768673985515898}
+  - component: {fileID: 6119928916834678379}
+  - component: {fileID: 5925031356890120635}
+  - component: {fileID: 7168661669299892123}
+  - component: {fileID: 3317107248307051524}
+  - component: {fileID: -1144842242942757420}
   m_Layer: 0
   m_Name: SkeletonWarrior
   m_TagString: Untagged
@@ -2143,183 +2143,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!114 &-3163768673985515898
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 83abeeb6d2acc804d8c043a9de327779, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isLocalPlayer: 1
-  UnitId: 0
-  CNName: "\u9AB7\u9AC5\u6218\u58EB"
-  ClassName: SkeletonWarrior
-  animator: {fileID: 3983742242988334867}
-  collider: {fileID: 4620877098605011025}
-  audioSource: {fileID: 7007157974107245349}
-  movement: {fileID: 5925031356890120635}
-  inbattle: 0
-  _gold: 0
-  _state: IDLE
-  _speed:
-    baseValue: 5
-    bonusPerLevel: 0
-  OnCancelAction:
-    m_PersistentCalls:
-      m_Calls: []
-  CharaId: 0
-  nickName: 
-  indicator: {fileID: 753294454179782743}
-  classIcon: {fileID: 0}
-  portraitIcon: {fileID: 21300000, guid: 82820054f599c59459ad32f702781337, type: 3}
-  toolTip: "\u9AB7\u9AC5\u6218\u58EB\u662F\u4EA1\u7075\u4E16\u754C\u6700\u53EF\u6015\u7684\u9AD8\u7206\u53D1\u6597\u58EB\uFF0C\u80FD\u77AC\u95F4\u4EA7\u751F\u5927\u91CF\u7269\u7406\u4F24\u5BB3\uFF0C\u4F46\u9632\u5FA1\u6781\u4F4E\uFF0C\u6B7B\u4EA1\u540E\u77ED\u6682\u7B49\u5F85\u540E\u53EF\u590D\u751F\u3002
-    \u7531\u4EA1\u7075\u65CF\u5DEB\u5E08\u53EC\u5524\u51FA\u7684\u5355\u4F4D\uFF0C\u5355\u5175\u6218\u6597\u529B\u6781\u5F3A\uFF0C\u53EF\u4EE5\u83B7\u5F97\u90AA\u6076\u529B\u91CF\u3001\u90AA\u6076\u88C5\u7532\u3001\u9AA8\u8D28\u589E\u5F3A\u672F\u7684\u5347\u7EA7\uFF0C\u6709\u6218\u672F\u9AB7\u9AC5\u6D77\u3002"
-  attackToMoveRangeRatio: 0.8
-  useSkillWhenCloser: -1
-  cancelActionKey: 27
---- !u!114 &6119928916834678379
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e9ed8580e8039845853fd93833497b2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  playerRootTransform: {fileID: 0}
-  rootTransformOffset: {x: 0, y: 0, z: 0}
-  slopeLimit: 45
-  stepOffset: 0.3
-  skinWidth: 0.025
-  groundedTestDistance: 0.005
-  center: {x: 0, y: 0.75, z: 0}
-  radius: 0.3
-  height: 1.46
-  collisionLayerMask:
-    serializedVersion: 2
-    m_Bits: 1
-  isLocalHuman: 1
-  slideAlongCeiling: 1
-  slowAgainstWalls: 1
-  minSlowAgainstWallsAngle: 10
-  triggerQuery: 1
-  slideDownSlopes: 1
-  slideMaxSpeed: 10
-  slideGravityMultiplier: 1
-  slideStartDelay: 0.1
-  slideStopDelay: 0.1
---- !u!114 &5925031356890120635
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bb4adf6f58fe2bf4e867d06943ebbadf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isLocalPlayer: 1
-  player: {fileID: -3163768673985515898}
-  animator: {fileID: 3983742242988334867}
-  controllerCollider: {fileID: 4620877098605011025}
-  controller: {fileID: 6119928916834678379}
-  directionDampening: 0.05
-  turnDampening: 0.1
-  state: 0
-  moveDir: {x: 0, y: 0, z: 0}
-  runStepLength: 0.7
-  runStepInterval: 3
-  runCycleLegOffset: 0.2
-  moveSpeed: 2
-  walkSpeed: 2
-  sprintSpeed: 7.5
-  speedDampTime: 0.1
-  runWhileBothMouseButtonsPressed: 1
-  rotationSpeed: 190
-  mountedRotationSpeed: 100
-  gravityMultiplier: 2
-  swimSpeed: 4
-  swimSurfaceOffset: 0.25
-  canStandInWaterCheckLayers:
-    serializedVersion: 2
-    m_Bits: 1
-  underwaterThreshold: 0.7
-  jumpSpeed: 7
-  jumpLeg: 0
-  airborneSteering: 1
-  fallMinimumMagnitude: 6
-  fallDamageMinimumMagnitude: 13
-  fallDamageMultiplier: 2
-  lastFall: {x: 0, y: 0, z: 0}
-  minMoveBuffer: 2
-  combineMovesAfter: 3
-  maxMoveBuffer: 10
-  rubberDistance: 1
-  validSpeedTolerance: 0.2
-  turnSmoothing: 0.5
---- !u!114 &753294454179782743
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: dc124aa6081fff2409baa6ec5970ccef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  indicatorPrefab: {fileID: 120922, guid: c01ac87c8e492ea41a635386742befce, type: 3}
-  indicator: {fileID: 0}
---- !u!114 &3317107248307051524
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce2e7af9bebb2ef48affa4fa82b14619, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &-1144842242942757420
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2f709c7dd788d4e4a9177a93761ce7c6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  itemSprite: {fileID: 21300000, guid: 33e6b5d853d27c04a902f52c4d3028ee, type: 3}
-  spriteColor: {r: 1, g: 0.9681714, b: 0.0990566, a: 1}
-  flipInX: 0
-  flipInY: 1
-  raycastTarget: 1
-  sizeOnMinimap: {x: 20, y: 0, z: 20}
-  sizeOnHighlight: 20
-  orderInLayer: 5
-  particlesHighlightMode: 0
-  particlesSprite: {fileID: 0}
-  particlesColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-  particlesSizeMultiplier: 1
-  followRotationOf: 0
-  customGameObjectToFollowRotation: {fileID: 0}
-  movementsSmoothing: 14
 --- !u!136 &4620877098605011025
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -2446,6 +2269,183 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &-3163768673985515898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83abeeb6d2acc804d8c043a9de327779, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isLocalPlayer: 1
+  UnitId: 0
+  CNName: "\u9AB7\u9AC5\u6218\u58EB"
+  ClassName: SkeletonWarrior
+  animator: {fileID: 3983742242988334867}
+  collider: {fileID: 4620877098605011025}
+  audioSource: {fileID: 7007157974107245349}
+  movement: {fileID: 5925031356890120635}
+  inbattle: 0
+  _gold: 0
+  _state: IDLE
+  _speed:
+    baseValue: 5
+    bonusPerLevel: 0
+  OnCancelAction:
+    m_PersistentCalls:
+      m_Calls: []
+  CharaId: 0
+  nickName: "\u9AB7\u9AC5\u6218\u58EB"
+  indicator: {fileID: 0}
+  classIcon: {fileID: 0}
+  portraitIcon: {fileID: 21300000, guid: 82820054f599c59459ad32f702781337, type: 3}
+  toolTip: "\u9AB7\u9AC5\u6218\u58EB\u662F\u4EA1\u7075\u4E16\u754C\u6700\u53EF\u6015\u7684\u9AD8\u7206\u53D1\u6597\u58EB\uFF0C\u80FD\u77AC\u95F4\u4EA7\u751F\u5927\u91CF\u7269\u7406\u4F24\u5BB3\uFF0C\u4F46\u9632\u5FA1\u6781\u4F4E\uFF0C\u6B7B\u4EA1\u540E\u77ED\u6682\u7B49\u5F85\u540E\u53EF\u590D\u751F\u3002
+    \u7531\u4EA1\u7075\u65CF\u5DEB\u5E08\u53EC\u5524\u51FA\u7684\u5355\u4F4D\uFF0C\u5355\u5175\u6218\u6597\u529B\u6781\u5F3A\uFF0C\u53EF\u4EE5\u83B7\u5F97\u90AA\u6076\u529B\u91CF\u3001\u90AA\u6076\u88C5\u7532\u3001\u9AA8\u8D28\u589E\u5F3A\u672F\u7684\u5347\u7EA7\uFF0C\u6709\u6218\u672F\u9AB7\u9AC5\u6D77\u3002"
+  attackToMoveRangeRatio: 0.8
+  useSkillWhenCloser: -1
+  cancelActionKey: 27
+--- !u!114 &6119928916834678379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e9ed8580e8039845853fd93833497b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerRootTransform: {fileID: 0}
+  rootTransformOffset: {x: 0, y: 0, z: 0}
+  slopeLimit: 45
+  stepOffset: 0.3
+  skinWidth: 0.025
+  groundedTestDistance: 0.005
+  center: {x: 0, y: 0.75, z: 0}
+  radius: 0.3
+  height: 1.46
+  collisionLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  isLocalHuman: 1
+  slideAlongCeiling: 1
+  slowAgainstWalls: 1
+  minSlowAgainstWallsAngle: 10
+  triggerQuery: 1
+  slideDownSlopes: 1
+  slideMaxSpeed: 10
+  slideGravityMultiplier: 1
+  slideStartDelay: 0.1
+  slideStopDelay: 0.1
+--- !u!114 &5925031356890120635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb4adf6f58fe2bf4e867d06943ebbadf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isLocalPlayer: 1
+  player: {fileID: -3163768673985515898}
+  animator: {fileID: 3983742242988334867}
+  controllerCollider: {fileID: 4620877098605011025}
+  controller: {fileID: 6119928916834678379}
+  directionDampening: 0.05
+  turnDampening: 0.1
+  state: 0
+  moveDir: {x: 0, y: 0, z: 0}
+  runStepLength: 0.7
+  runStepInterval: 3
+  runCycleLegOffset: 0.2
+  moveSpeed: 2
+  walkSpeed: 2
+  sprintSpeed: 7.5
+  speedDampTime: 0.1
+  runWhileBothMouseButtonsPressed: 1
+  rotationSpeed: 190
+  mountedRotationSpeed: 100
+  gravityMultiplier: 2
+  swimSpeed: 4
+  swimSurfaceOffset: 0.25
+  canStandInWaterCheckLayers:
+    serializedVersion: 2
+    m_Bits: 1
+  underwaterThreshold: 0.7
+  jumpSpeed: 7
+  jumpLeg: 0
+  airborneSteering: 1
+  fallMinimumMagnitude: 6
+  fallDamageMinimumMagnitude: 13
+  fallDamageMultiplier: 2
+  lastFall: {x: 0, y: 0, z: 0}
+  minMoveBuffer: 2
+  combineMovesAfter: 3
+  maxMoveBuffer: 10
+  rubberDistance: 1
+  validSpeedTolerance: 0.2
+  turnSmoothing: 0.5
+--- !u!114 &7168661669299892123
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc124aa6081fff2409baa6ec5970ccef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  indicatorPrefab: {fileID: 0}
+  indicator: {fileID: 0}
+--- !u!114 &3317107248307051524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce2e7af9bebb2ef48affa4fa82b14619, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &-1144842242942757420
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2f709c7dd788d4e4a9177a93761ce7c6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  itemSprite: {fileID: 21300000, guid: 33e6b5d853d27c04a902f52c4d3028ee, type: 3}
+  spriteColor: {r: 1, g: 0.9681714, b: 0.0990566, a: 1}
+  flipInX: 0
+  flipInY: 1
+  raycastTarget: 1
+  sizeOnMinimap: {x: 20, y: 0, z: 20}
+  sizeOnHighlight: 20
+  orderInLayer: 5
+  particlesHighlightMode: 0
+  particlesSprite: {fileID: 0}
+  particlesColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+  particlesSizeMultiplier: 1
+  followRotationOf: 0
+  customGameObjectToFollowRotation: {fileID: 0}
+  movementsSmoothing: 14
 --- !u!1 &8026988193104672097
 GameObject:
   m_ObjectHideFlags: 0
