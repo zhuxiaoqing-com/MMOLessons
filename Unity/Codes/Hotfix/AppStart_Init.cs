@@ -37,7 +37,9 @@ namespace ET
             
             Scene zoneScene = SceneFactory.CreateZoneScene(1, "Game", Game.Scene);
 
+            // 给Global物体挂上MMOManager脚本，这样Mgr.RPG，Mgr.MMO就都拿到实例了
             GlobalComponent.Instance.Global.gameObject.AddComponent<MMOManager>();
+            // 先由网络层加载获取到角色预制体，再由游戏层缓存角色预制体
             Mgr.RPG.FindUnitPrefabs(MMOManager.Instance.FindUnitPrefabs());
             
             Log.Debug($"MMO localCharaId:{Mgr.MMO.CharaId}");

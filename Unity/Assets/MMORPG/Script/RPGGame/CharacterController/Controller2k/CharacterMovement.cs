@@ -133,12 +133,6 @@ public class CharacterMovement : Movement
             animator.SetFloat("DirX", dir.x, directionDampening, Time.deltaTime); // smooth idle<->run transitions
             animator.SetFloat("DirY", dir.y, directionDampening, Time.deltaTime); // smooth idle<->run transitions
             animator.SetFloat("DirZ", dir.z, directionDampening, Time.deltaTime); // smooth idle<->run transitions
-            // animator.SetFloat("LastFallY", lastFall.y);
-            // animator.SetFloat("Turn", turnAngle, turnDampening, Time.deltaTime); // smooth turn
-            // animator.SetBool("SWIMMING", state == MoveState.SWIMMING);
-
-            // animator.SetBool("Grounded", state != MoveState.AIRBORNE);
-            // if (controller.isGrounded) animator.SetFloat("JumpLeg", GetJumpLeg());
         }
     }
 
