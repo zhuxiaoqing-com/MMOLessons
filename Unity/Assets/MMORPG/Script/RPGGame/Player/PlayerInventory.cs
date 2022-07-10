@@ -88,62 +88,6 @@ public class PlayerInventory : Inventory
         }
     }
 
-    // CmdInventorySplit ////////////////////////////////////////////////////
-    /// -><summary> 在背包中拆分道具堆叠调用的方法。</summary>
-    public void CmdInventorySplit(int fromIndex, int toIndex)
-    {
-        if (InventoryOperationsAllowed() &&
-            0 <= fromIndex && fromIndex < slots.Count &&
-            0 <= toIndex && toIndex < slots.Count &&
-            fromIndex != toIndex)
-        {
-            ItemSlot slotFrom = slots[fromIndex];
-            ItemSlot slotTo = slots[toIndex];
-            if (slotFrom.amount >= 2 && slotTo.amount == 0)
-            {
-                slotTo = slotFrom; // copy the value
-
-                slotTo.amount = slotFrom.amount / 2;
-                slotFrom.amount -= slotTo.amount; 
-
-                slots[fromIndex] = slotFrom;
-                slots[toIndex] = slotTo;
-
-                // 请求网络保存背包数据
-                // ...
-            }
-        }
-    }
-
-    // CmdInventoryMerge ////////////////////////////////////////////////////
-    /// -><summary> 在背包中合并道具堆叠调用的方法。</summary>
-    public void CmdInventoryMerge(int fromIndex, int toIndex)
-    {
-        if (InventoryOperationsAllowed() &&
-            0 <= fromIndex && fromIndex < slots.Count &&
-            0 <= toIndex && toIndex < slots.Count &&
-            fromIndex != toIndex)
-        {
-            ItemSlot slotFrom = slots[fromIndex];
-            ItemSlot slotTo = slots[toIndex];
-            if (slotFrom.amount > 0 && slotTo.amount > 0)
-            {
-                if (slotFrom.item.Equals(slotTo.item))
-                {
-                    // merge from -> to
-                    int put = slotTo.IncreaseAmount(slotFrom.amount);
-                    slotFrom.DecreaseAmount(put);
-
-                    // put back into the list
-                    slots[fromIndex] = slotFrom;
-                    slots[toIndex] = slotTo;
-
-                    // 请求网络保存背包数据
-                    // ...
-                }
-            }
-        }
-    }
     
     // CmdUseItem /////////////////////////////////////////////////////////////
     /// -><summary> 判断道具是否可用和使用道具的方法。</summary>
@@ -164,21 +108,7 @@ public class PlayerInventory : Inventory
     /// -><summary> 放下拖放道具到格子的事件方法。</summary>
     void OnDragAndDrop_InventorySlot_InventorySlot(int[] slotIndices)
     {
-        if (slots[slotIndices[0]].amount > 0 && slots[slotIndices[1]].amount > 0 &&
-            slots[slotIndices[0]].item.Equals(slots[slotIndices[1]].item))
-        {
-            CmdInventoryMerge(slotIndices[0], slotIndices[1]);
-        }
-        // split?
-        else if (Utils.AnyKeyPressed(splitKeys))
-        {
-            CmdInventorySplit(slotIndices[0], slotIndices[1]);
-        }
-        // swap?
-        else
-        {
-            CmdSwapInventoryInventory(slotIndices[0], slotIndices[1]);
-        }
+        CmdSwapInventoryInventory(slotIndices[0], slotIndices[1]);
     }
 
 }

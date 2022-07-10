@@ -43,9 +43,7 @@ public partial class UIInventory : MonoBehaviour
                     ItemSlot slot = player.inventory.slots[i];
                     if(slot.amount>0){
                         ScriptableItem itemData = slot.item.data as ScriptableItem;
-                        uislot.dragAndDropable.itemCat = (int)itemData.itemCat;
                     }
-                    uislot.dragAndDropable.name = i.ToString(); // drag and drop index
 
                     /********************************************************************/
                     /* 刷新有道具格子                                                      *                        
@@ -66,20 +64,9 @@ public partial class UIInventory : MonoBehaviour
                         uislot.tooltip.enabled = true;
                         if (uislot.tooltip.IsVisible())
                             uislot.tooltip.text = slot.ToolTip();
-                        // 道具可拖拽
-                        uislot.dragAndDropable.dragable = true;
 
                         // 装备类道具，根据不同的耐久度显示不同的颜色效果
-                        if (slot.item.maxDurability > 0)
-                        {
-                            if (slot.item.durability == 0)
-                                uislot.image.color = brokenDurabilityColor;
-                            else if (slot.item.DurabilityPercent() < lowDurabilityThreshold)
-                                uislot.image.color = lowDurabilityColor;
-                            else
-                                uislot.image.color = Color.white;
-                        }
-                        else uislot.image.color = Color.white; 
+                        uislot.image.color = Color.white; 
                         uislot.image.sprite = slot.item.image;
 
                         // 有冷确时间的道具的冷确效果cooldown
@@ -90,9 +77,6 @@ public partial class UIInventory : MonoBehaviour
                         }
                         else uislot.cooldownCircle.fillAmount = 0;
                         
-                        // 道具堆叠数量，如果只是一件不显示堆叠数量
-                        uislot.amountOverlay.SetActive(slot.amount > 1);
-                        uislot.amountText.text = slot.amount.ToString();
                     }
                     /********************************************************************/
                     /* 刷新无道具格子                                                      *                        
@@ -102,11 +86,9 @@ public partial class UIInventory : MonoBehaviour
                         // 刷新无效项
                         uislot.button.onClick.RemoveAllListeners();
                         uislot.tooltip.enabled = false;
-                        uislot.dragAndDropable.dragable = false;
                         uislot.image.color = Color.clear;
                         uislot.image.sprite = null;
                         uislot.cooldownCircle.fillAmount = 0;
-                        uislot.amountOverlay.SetActive(false);
                     }
                 }
 
