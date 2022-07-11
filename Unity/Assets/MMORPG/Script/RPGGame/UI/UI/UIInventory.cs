@@ -65,18 +65,6 @@ public partial class UIInventory : MonoBehaviour
                         if (uislot.tooltip.IsVisible())
                             uislot.tooltip.text = slot.ToolTip();
 
-                        // 装备类道具，根据不同的耐久度显示不同的颜色效果
-                        uislot.image.color = Color.white; 
-                        uislot.image.sprite = slot.item.image;
-
-                        // 有冷确时间的道具的冷确效果cooldown
-                        if (slot.item.data is UsableItem usable2)
-                        {
-                            float cooldown = player.GetItemCooldown(usable2.cooldownCategory);
-                            uislot.cooldownCircle.fillAmount = usable2.cooldown > 0 ? cooldown / usable2.cooldown : 0;
-                        }
-                        else uislot.cooldownCircle.fillAmount = 0;
-                        
                     }
                     /********************************************************************/
                     /* 刷新无道具格子                                                      *                        
@@ -88,7 +76,6 @@ public partial class UIInventory : MonoBehaviour
                         uislot.tooltip.enabled = false;
                         uislot.image.color = Color.clear;
                         uislot.image.sprite = null;
-                        uislot.cooldownCircle.fillAmount = 0;
                     }
                 }
 
