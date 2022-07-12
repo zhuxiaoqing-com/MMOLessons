@@ -25,6 +25,34 @@ public class PlayerEquipment : Equipment
         player = GetComponent<Player>();
         animator = GetComponent<Animator>();
         inventory = GetComponent<PlayerInventory>();
+
+        // 写死一份默认装备道具数据在此用于练习
+        ItemInfo[] itemsDefault = new ItemInfo[]{
+            new ItemInfo(){
+                CatType = "Head",ItemId = 20006,Amount = 1,
+                Strength = 5,Agility = 2,Endurance = 20,Intellect = 0,Spirit = 0
+            },
+            new ItemInfo(){
+                CatType = "Shoulder",ItemId = 20008,Amount = 1,
+                Strength = 5,Agility = 2,Endurance = 20,Intellect = 0,Spirit = 0
+            },
+            new ItemInfo(){
+                CatType = "Chest",ItemId = 20004,Amount = 1,
+                Strength = 5,Agility = 2,Endurance = 20,Intellect = 0,Spirit = 0
+            },
+            new ItemInfo(){
+                CatType = "Weapon",ItemId = 20003,Amount = 1,
+                Strength = 5,Agility = 2,Endurance = 20,Intellect = 0,Spirit = 0
+            }
+        };
+
+        // 如果\Unity\Assets\MMORPG\Script\RPGGame\Network\NetDataHelper.cs
+        // 没有加载装备道具数据，则在这里使用默认数据
+        // 不练习的时候在NetDataHelper.cs中加载装备道具数据，把LoadPlayerEquipDatas方法注释掉
+        LoadPlayerEquipDatas(itemsDefault);
+        
+        // 测试,直接设置chest装备耐久为负，观察取下或带上这个装备
+        // SetEquipDurability("Chest",-1);
         
     }
 
@@ -145,6 +173,125 @@ public class PlayerEquipment : Equipment
         {
             Item item = slots[index].item;
             usable.Use(player, index,item.itemValue,1);
+        }
+    }
+
+    // drag & drop /////////////////////////////////////////////////////////////
+    /// -><summary> 从背包拖放装备到装备格子的事件方法。</summary>
+    void OnDragAndDrop_InventorySlot_EquipmentSlot(int[] slotIndices)
+    {
+        // 合并可堆叠装备到装备格子或从背包到装备格子交换装备
+        if (inventory.slots[slotIndices[0]].amount > 0 && slots[slotIndices[1]].amount > 0 
+            && inventory.slots[slotIndices[0]].item.maxStack > 1
+            && inventory.slots[slotIndices[0]].item.Equals(slots[slotIndices[1]].item))
+        {
+            MergeInventoryEquip(slotIndices[0], slotIndices[1]);
+        }
+        // swap?
+        else
+        {
+            SwapInventoryEquip(slotIndices[0], slotIndices[1]);
+        }
+        
+    }
+    /// -><summary> 从装备界面拖放装备到背包格子的事件方法。</summary>
+    void OnDragAndDrop_EquipmentSlot_InventorySlot(int[] slotIndices)
+    {
+        // 合并可堆叠装备到背包或从装备格子到背包交换装备
+        if (slots[slotIndices[0]].amount > 0 && inventory.slots[slotIndices[1]].amount > 0 
+            && slots[slotIndices[0]].item.maxStack > 1 
+            && slots[slotIndices[0]].item.Equals(inventory.slots[slotIndices[1]].item))
+        {
+            MergeEquipInventory(slotIndices[0], slotIndices[1]);
+        }
+        // swap?
+        else
+        {
+            SwapInventoryEquip(slotIndices[1], slotIndices[0]);
+        }
+    }
+
+
+    // SwapInventoryEquip ///////////////////////////////////////////////////////
+    /// -><summary> 从背包到装备界面交互装备道具。</summary>
+    public void SwapInventoryEquip(int inventoryIndex, int equipmentIndex)
+    {
+        if (inventory.InventoryOperationsAllowed() &&
+            0 <= inventoryIndex && inventoryIndex < inventory.slots.Count &&
+            0 <= equipmentIndex && equipmentIndex < slots.Count)
+        {
+            // 格子必须是空的或道具是可装备的
+            ItemSlot slot = inventory.slots[inventoryIndex];
+            if (slot.amount == 0 ||
+                slot.item.data is EquipmentItem itemData &&
+                itemData.CanEquip(player, inventoryIndex, equipmentIndex))
+            {
+                // 交换
+                ItemSlot temp = slots[equipmentIndex];
+                slot.item.equiped = true;
+                temp.item.equiped = false;
+                slots[equipmentIndex] = slot;
+                inventory.slots[inventoryIndex] = temp;
+                
+                // 请求网络保存背包数据
+                // ...
+            }
+        }
+    }
+
+    // MergeInventoryEquip //////////////////////////////////////////////////////
+    /// -><summary> 合并堆叠背包道具到装备界面格子。</summary>
+    public void MergeInventoryEquip(int inventoryIndex, int equipmentIndex)
+    {
+        if (inventory.InventoryOperationsAllowed() &&
+            0 <= inventoryIndex && inventoryIndex < inventory.slots.Count &&
+            0 <= equipmentIndex && equipmentIndex < slots.Count)
+        {
+            ItemSlot slotFrom = inventory.slots[inventoryIndex];
+            ItemSlot slotTo = slots[equipmentIndex];
+            if (slotFrom.amount > 0 && slotTo.amount > 0)
+            {
+                if (slotFrom.item.Equals(slotTo.item))
+                {
+                    // 尽可能的放入堆叠数量
+                    int put = slotTo.IncreaseAmount(slotFrom.amount);
+                    slotFrom.DecreaseAmount(put);
+
+                    // 更新数据容器 list
+                    inventory.slots[inventoryIndex] = slotFrom;
+                    slots[equipmentIndex] = slotTo;
+                }
+            }
+        }
+    }
+    
+    // MergeEquipInventory ////////////////////////////////////////////////////////
+    /// -><summary> 合并堆叠装备道具到背包。</summary>
+    public void MergeEquipInventory(int equipmentIndex, int inventoryIndex)
+    {
+        if (inventory.InventoryOperationsAllowed() &&
+            0 <= inventoryIndex && inventoryIndex < inventory.slots.Count &&
+            0 <= equipmentIndex && equipmentIndex < slots.Count)
+        {
+            ItemSlot slotFrom = slots[equipmentIndex];
+            ItemSlot slotTo = inventory.slots[inventoryIndex];
+            if (slotFrom.amount > 0 && slotTo.amount > 0)
+            {
+                // 确定是同样的类型
+                if (slotFrom.item.Equals(slotTo.item))
+                {
+                    // 尽可能的放入堆叠数量
+                    int put = slotTo.IncreaseAmount(slotFrom.amount);
+                    slotFrom.DecreaseAmount(put);
+
+                    // 更新数据容器 list
+                    slots[equipmentIndex] = slotFrom;
+                    inventory.slots[inventoryIndex] = slotTo;
+                    
+                    // 请求网络保存背包数据
+                    // ...
+                }
+            }
         }
     }
 

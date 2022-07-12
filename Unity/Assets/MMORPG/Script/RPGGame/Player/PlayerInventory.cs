@@ -17,6 +17,23 @@ public class PlayerInventory : Inventory
 
     void Awake(){
         player = GetComponent<Player>();
+
+        // 写死一份默认背包道具信息数据在此用于练习
+        ItemInfo[] itemsDefault = new ItemInfo[6]{
+            new ItemInfo{ItemId = 12001,Amount = 30},
+            new ItemInfo{ItemId = 12002,Amount = 15},
+            new ItemInfo{ItemId = 12004,Amount = 10},
+            new ItemInfo{ItemId = 12005,Amount = 6},
+            
+            // 测试交互装备和可堆叠装备
+            new ItemInfo{ItemId = 10011,Amount = 16},
+            new ItemInfo{ItemId = 20003,Amount = 1}
+        };
+
+        // 如果\Unity\Assets\MMORPG\Script\RPGGame\Network\NetDataHelper.cs
+        // 没有加载背包道具数据，则在这里使用默认数据
+        // 不练习的时候在NetDataHelper.cs中加载背包道具数据，把LoadPlayerInventoryDatas方法注释掉
+        LoadPlayerInventory(itemsDefault);
     }
 
     // LoadPlayerInventory /////////////////////////////////////////////////
