@@ -25,19 +25,11 @@ public class PlayerEquipment : Equipment
         player = GetComponent<Player>();
         animator = GetComponent<Animator>();
         inventory = GetComponent<PlayerInventory>();
-        // 遍历缓存骨骼数据
-        foreach (SkinnedMeshRenderer skin in GetComponentsInChildren<SkinnedMeshRenderer>())
-            foreach (Transform bone in skin.bones)
-                skinBones[bone.name] = bone;
     }
 
     void Start()
     {
         slots.Callback += OnEquipmentChanged;
-        
-        // 初始刷新一次装备部件的骨骼蒙皮与动画
-        for (int i = 0; i < slots.Count; ++i)
-            RefreshLocation(i);
     }
 
 
@@ -126,7 +118,7 @@ public class PlayerEquipment : Equipment
         if (oldItem != newItem)
         {
             // 更新装备模型
-            RefreshLocation(index);
+            // RefreshLocation(index);
 
             // 请求网络保存装备数据
             // ...
@@ -271,89 +263,6 @@ public class PlayerEquipment : Equipment
                 }
             }
         }
-    }
-
-    /// 刷新装备部件的骨骼蒙皮与动画
-    public void RefreshLocation(int index)
-    {
-        ItemSlot slot = slots[index];
-        EquipSlotInfo info = slotInfos[index];
-
-        // 有效部件类别和有效位置
-        if (info.CatType != "" && info.location != null)
-        {
-            // 装备模型在info.location下面，刷新，需要清除之前的装备部件
-            if (info.location.childCount > 0) Destroy(info.location.GetChild(0).gameObject);
-
-            if (slot.amount > 0)
-            {
-                // 有装备模型，则进行设置
-                EquipmentItem itemData = (EquipmentItem)slot.item.data;
-                if (itemData.modelPrefab != null)
-                {
-                    // 加载模型半作为 info.location 的子物体
-                    GameObject go = Instantiate(itemData.modelPrefab, info.location, false);
-                    go.name = itemData.modelPrefab.name; 
-
-                    BonesAndRebind(go);
-
-                    // 多模型组合成的装备部件，把下面的子物体模型也进行BonesAndRebind
-                    if(go.GetComponentsInChildren<Transform>().Length>=1){
-                        foreach (Transform child in go.transform)
-                        {
-                            BonesAndRebind(child.gameObject);
-                        }
-                    }
-                }
-            }
-        }
-    }
-
-    void BonesAndRebind(GameObject go){
-        // 生个模型都带有骨骼绑定数据，更换为此模型部件的骨骼数据
-        SkinnedMeshRenderer equipmentSkin = go.GetComponentInChildren<SkinnedMeshRenderer>();
-        if (equipmentSkin != null && CanReplaceAllBones(equipmentSkin))
-            ReplaceAllBones(equipmentSkin);
-        
-        // 重新绑定骨骼与模型网格蒙皮动画
-        Animator anim = go.GetComponent<Animator>();
-        if (anim != null)
-        {
-            anim.runtimeAnimatorController = animator.runtimeAnimatorController;
-            RebindAnimators();
-        }
-    }
-
-    bool CanReplaceAllBones(SkinnedMeshRenderer equipmentSkin)
-    {
-        foreach (Transform bone in equipmentSkin.bones)
-            if (!skinBones.ContainsKey(bone.name))
-                return false;
-        return true;
-    }
-
-
-    void ReplaceAllBones(SkinnedMeshRenderer equipmentSkin)
-    {
-        // 获取装备骨骼
-        Transform[] bones = equipmentSkin.bones;
-
-        // 更换每一个
-        for (int i = 0; i < bones.Length; ++i)
-        {
-            string boneName = bones[i].name;
-            if (!skinBones.TryGetValue(boneName, out bones[i]))
-                Debug.LogWarning(equipmentSkin.name + " bone " + boneName + " not found in original player bones. Make sure to check CanReplaceAllBones before.");
-        }
-
-        // 重新指定骨骼
-        equipmentSkin.bones = bones;
-    }
-
-    void RebindAnimators()
-    {
-        foreach (Animator anim in GetComponentsInChildren<Animator>())
-            anim.Rebind();
     }
 
 }
