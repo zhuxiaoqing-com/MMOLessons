@@ -25,30 +25,7 @@ public class EquipmentItem : UsableItem
         ItemHelper.UseItem(player,itemValue);
 
         // 找到一个接受这个类别的装备格子，然后装备它
-        ItemSlot inventorySlot = player.inventory.slots[index];
-        int equipmentIndex = FindEquipSlot(player);
-        //Debug.Log("-----"+equipmentIndex);
-        
-        if (equipmentIndex != -1)
-        {
-            ItemSlot equipmentSlot = player.equipment.slots[equipmentIndex];
-            if(from==1 && equipmentSlot.item.equiped) return;
-            
-            // => merge 比如把箭矢，弹丸放到投射类弹药的格子
-            // 是合并还是交换判断的标准: 同种道具，且可堆叠
-            if (inventorySlot.amount > 0 && equipmentSlot.amount > 0 
-                && inventorySlot.item.maxStack >1 
-                && inventorySlot.item.Equals(equipmentSlot.item))
-            {
-                player.equipment.MergeInventoryEquip(index, equipmentIndex);
-            }
-            // 从背包到装备界面交换装备
-            else
-            {
-                player.equipment.SwapInventoryEquip(index, equipmentIndex);
-                Debug.Log("换上装备");
-            }  
-        }
+        // ...
     }
 
     // CanUse /////////////////////////////////////////////////////////////
