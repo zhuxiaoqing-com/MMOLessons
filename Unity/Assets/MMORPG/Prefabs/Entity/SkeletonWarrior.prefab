@@ -2093,6 +2093,9 @@ GameObject:
   - component: {fileID: 3983742242988334867}
   - component: {fileID: -3163768673985515898}
   - component: {fileID: 5340402137284538415}
+  - component: {fileID: -340409084866525112}
+  - component: {fileID: 2629512401758464041}
+  - component: {fileID: -6158518398857678184}
   - component: {fileID: 7080113285787823481}
   - component: {fileID: -1238002396128182060}
   - component: {fileID: 5331687695324632616}
@@ -2160,7 +2163,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83abeeb6d2acc804d8c043a9de327779, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isLocalPlayer: 1
   UnitId: 0
   CNName: "\u9AB7\u9AC5\u6218\u58EB"
   ClassName: SkeletonWarrior
@@ -2168,11 +2170,15 @@ MonoBehaviour:
   collider: {fileID: 4620877098605011025}
   audioSource: {fileID: 7007157974107245349}
   baseInventory: {fileID: 5340402137284538415}
+  baseEquipment: {fileID: -340409084866525112}
+  skillComponent: {fileID: 2629512401758464041}
   movement: {fileID: 5925031356890120635}
+  combat: {fileID: 0}
   level: {fileID: 7080113285787823481}
   health: {fileID: 0}
   skillAbility: {fileID: 0}
   abilitys: []
+  brain: {fileID: 0}
   inbattle: 0
   _gold: 0
   _state: IDLE
@@ -2185,6 +2191,7 @@ MonoBehaviour:
   CharaId: 0
   nickName: 
   experience: {fileID: 2717548704373455050}
+  skillbar: {fileID: -6158518398857678184}
   indicator: {fileID: 753294454179782743}
   classIcon: {fileID: 0}
   portraitIcon: {fileID: 21300000, guid: 82820054f599c59459ad32f702781337, type: 3}
@@ -2205,10 +2212,93 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea1893017a72d934995840675562f304, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isLocalPlayer: 1
   player: {fileID: -3163768673985515898}
   size: 70
   splitKeys: 300100002f010000
+--- !u!114 &-340409084866525112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38f34b289983cde43b86b1d66731b123, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  animator: {fileID: 0}
+  inventory: {fileID: 0}
+  slotInfos: []
+--- !u!114 &2629512401758464041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa74d123c4c9cbf4081a398f14ee3fe3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entity: {fileID: 0}
+  level: {fileID: 0}
+  health: {fileID: 0}
+  mana: {fileID: 0}
+  rage: {fileID: 0}
+  energy: {fileID: 0}
+  skillExperience: 0
+  currentSkill: -1
+  _effectMount: {fileID: 0}
+  onSkillCastStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onSkillCastFinished:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &-6158518398857678184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 776ed11912fb16246814a5b84aa35a1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  equipment: {fileID: 0}
+  inventory: {fileID: 0}
+  skills: {fileID: 0}
+  slots:
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
 --- !u!114 &7080113285787823481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2221,7 +2311,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8a22984086336d459004746a4dcf099, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isLocalPlayer: 1
   current: 30
   max: 50
 --- !u!114 &-1238002396128182060
@@ -2236,7 +2325,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f1b242a98ced694881cdae6a66028c1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isLocalPlayer: 1
   canRecover: 1
   spawnFull: 1
   health: {fileID: 0}
@@ -2264,7 +2352,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c052e61c55d0fe4b8f43a21e6dc908a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isLocalPlayer: 1
   canRecover: 1
   spawnFull: 0
   health: {fileID: 0}
@@ -2291,7 +2378,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a0606d4803396f4cba91e68b80daf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isLocalPlayer: 1
   level: {fileID: 0}
   _current: 55
   _max:
@@ -2344,7 +2430,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb4adf6f58fe2bf4e867d06943ebbadf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isLocalPlayer: 1
   player: {fileID: -3163768673985515898}
   animator: {fileID: 3983742242988334867}
   controllerCollider: {fileID: 4620877098605011025}
