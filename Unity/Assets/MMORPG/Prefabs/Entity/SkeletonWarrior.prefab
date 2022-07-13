@@ -2093,6 +2093,9 @@ GameObject:
   - component: {fileID: 3983742242988334867}
   - component: {fileID: -3163768673985515898}
   - component: {fileID: 5340402137284538415}
+  - component: {fileID: -8949821796114250688}
+  - component: {fileID: -8514363816833922821}
+  - component: {fileID: 2524047960488312427}
   - component: {fileID: 7080113285787823481}
   - component: {fileID: -1238002396128182060}
   - component: {fileID: 5331687695324632616}
@@ -2168,11 +2171,15 @@ MonoBehaviour:
   collider: {fileID: 4620877098605011025}
   audioSource: {fileID: 7007157974107245349}
   baseInventory: {fileID: 5340402137284538415}
+  baseEquipment: {fileID: -8949821796114250688}
+  skillComponent: {fileID: 2524047960488312427}
   movement: {fileID: 5925031356890120635}
+  combat: {fileID: 0}
   level: {fileID: 7080113285787823481}
   health: {fileID: 0}
   skillAbility: {fileID: 0}
   abilitys: []
+  brain: {fileID: 0}
   inbattle: 0
   _gold: 0
   _state: IDLE
@@ -2185,6 +2192,7 @@ MonoBehaviour:
   CharaId: 0
   nickName: 
   experience: {fileID: 2717548704373455050}
+  skillbar: {fileID: -8514363816833922821}
   indicator: {fileID: 753294454179782743}
   classIcon: {fileID: 0}
   portraitIcon: {fileID: 21300000, guid: 82820054f599c59459ad32f702781337, type: 3}
@@ -2209,6 +2217,93 @@ MonoBehaviour:
   player: {fileID: -3163768673985515898}
   size: 70
   splitKeys: 300100002f010000
+--- !u!114 &-8949821796114250688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38f34b289983cde43b86b1d66731b123, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isLocalPlayer: 1
+  player: {fileID: 0}
+  animator: {fileID: 0}
+  inventory: {fileID: 0}
+  slotInfos: []
+--- !u!114 &-8514363816833922821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 776ed11912fb16246814a5b84aa35a1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isLocalPlayer: 1
+  player: {fileID: 0}
+  equipment: {fileID: 0}
+  inventory: {fileID: 0}
+  skills: {fileID: 0}
+  slots:
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+  - reference: 
+    hotKey: 0
+--- !u!114 &2524047960488312427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa74d123c4c9cbf4081a398f14ee3fe3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isLocalPlayer: 1
+  entity: {fileID: 0}
+  level: {fileID: 0}
+  health: {fileID: 0}
+  mana: {fileID: 0}
+  rage: {fileID: 0}
+  energy: {fileID: 0}
+  skillExperience: 0
+  currentSkill: -1
+  _effectMount: {fileID: 0}
+  onSkillCastStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onSkillCastFinished:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &7080113285787823481
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -4,6 +4,17 @@ namespace MMOGame
 {
 	public static class NetData
 	{
+        public static void LoadEquipment(Player player,CharacterInfo chara)
+        {
+            PlayerEquipment playerEquipment = player.equipment;
+            playerEquipment.LoadPlayerEquipDatas(chara.Equipments);
+        }
+
+        public static void LoadInventory(Player player,CharacterInfo chara)
+        {
+            PlayerInventory playerInventory = player.inventory;
+            playerInventory.LoadPlayerInventory(chara.Inventory.Items);
+        }
         
         public static void LoadNetPlayer(CharacterInfo row, GameObject go,bool more = false)
         {
@@ -31,7 +42,20 @@ namespace MMOGame
             player.CharaId                                = row.Id;
             player.nickName                               = row.Name;
             Vector3 position                              = new Vector3(row.X, row.Y, row.Z);
+            player.level.current                          = Mathf.Min(row.Level, player.level.max); // limit to max level in case we changed it
+            player.experience.current                     = row.Experience;
             player.gold                                   = row.Money;
+
+            // 加载装备数据到角色装备组件中
+            LoadEquipment(player,row);
+
+            // 如果是非预览，加载更多组件数据
+            if(more){
+                LoadInventory(player,row);
+                //LoadSkills(player,row);
+                //LoadBusf(player,row);
+                // ...
+            }
 
         }
     }
