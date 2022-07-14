@@ -2103,6 +2103,7 @@ GameObject:
   - component: {fileID: 6119928916834678379}
   - component: {fileID: 5925031356890120635}
   - component: {fileID: 753294454179782743}
+  - component: {fileID: 1280787117841191904}
   - component: {fileID: 3317107248307051524}
   - component: {fileID: -1144842242942757420}
   - component: {fileID: 4620877098605011025}
@@ -2482,6 +2483,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   indicatorPrefab: {fileID: 120922, guid: c01ac87c8e492ea41a635386742befce, type: 3}
   indicator: {fileID: 0}
+--- !u!114 &1280787117841191904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20ec45aad4470254b85d29ea577a9bb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  indicator: {fileID: 0}
+  key_tab: 9
+  key_esc: 27
+  po: {fileID: 2913502245235811548}
+  detectObjs: []
+  radius: 18
+  selectDistance: 15
 --- !u!114 &3317107248307051524
 MonoBehaviour:
   m_ObjectHideFlags: 0
