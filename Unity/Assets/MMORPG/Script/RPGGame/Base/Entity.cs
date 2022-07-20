@@ -12,7 +12,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
 {
     [Header("Entity Property")]
     public long UnitId;
-    public string CNName;
+    public string nickName;
     public string ClassName;
 
     public Animator animator;
@@ -130,8 +130,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
             if (Player.localPlayer.target != this)
             {
                 // target it
-                if(RPGManager.Instance.gateState == GateState.World) 
-                    Player.localPlayer.CmdSetTarget(netIdentity);
+                
             }
         }
     }
