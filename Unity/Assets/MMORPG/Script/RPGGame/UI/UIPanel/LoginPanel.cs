@@ -27,6 +27,10 @@ public class LoginPanel : BasePanel
                 prompt.text = CDesc.AccNull;
                 return;
             }
+
+            // 本章测试用,直接进入地图场景
+            ExitPanel();
+            mUIFacade.ChangeScene(new MapScene(mUIFacade));
             
             // >>process account 网络层判断登录
             
