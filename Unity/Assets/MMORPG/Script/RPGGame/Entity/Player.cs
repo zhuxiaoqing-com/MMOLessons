@@ -1,0 +1,77 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using Mirror;
+
+public partial class Player : Entity
+{
+    [Header("Player Property")]
+    public long CharaId;
+    
+    /// 绑定经验组件
+    public Experience experience;
+
+    /// 角色职业图标
+    public Sprite classIcon; 
+
+    /// 角色头像
+    public Sprite portraitIcon;
+
+    /// 全局本地玩家
+    public static Player localPlayer;
+    [TextArea(1, 30)] public string toolTip; 
+
+    /// 角色道具CD的数据容器，他是一个SyncDictionary<int, double>
+    SyncDictionaryIntDouble itemCooldowns = new SyncDictionaryIntDouble();
+
+    GameObject _nextTarget;
+    public Entity nextTarget
+    {
+        get { return _nextTarget != null  ? _nextTarget.GetComponent<Entity>() : null; }
+        set { _nextTarget = value != null ? value.gameObject : null; }
+    }
+
+    // 当移动到目标的攻击范围时，总是要移动
+    // 比需要的更近一点，以容忍延迟和目标可能已经又移动了一点。
+    [Header("Movement")]
+    [Range(0.1f, 1)] public float attackToMoveRangeRatio = 0.8f;
+    [HideInInspector] public int useSkillWhenCloser = -1;
+    
+    void Start()
+    {
+        Animator ani = GetComponent<Animator>();
+        foreach(AnimatorControllerParameter p in ani.parameters){
+           // Debug.Log(p.name);
+        }
+    }
+
+
+    public KeyCode cancelActionKey = KeyCode.Escape;
+    public void CmdCancelAction() { 
+        OnCancelAction.Invoke();
+        // ...
+    }
+
+
+    bool HasAnimatorParameter(string paramName){
+        foreach(AnimatorControllerParameter p in animator.parameters){
+            if(p.name == paramName) return true;
+        }
+        return false;
+    }
+
+    public void SetAnimatorParameter(string paramName, float value){
+        if(!HasAnimatorParameter(paramName)) return;
+        animator.SetFloat(paramName, value);
+    }
+    
+    /// -><summary><c>OnDeath</c> 玩家死亡时调用的方法，重写了基类方法。</summary>
+    public override void OnDeath()
+    {
+        //调用基类方法
+        base.OnDeath();
+        //输出自己的死亡宣言
+        Debug.Log("光荣战死...");
+    }
+}
+

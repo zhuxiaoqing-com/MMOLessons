@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-using Mirror;
+using MMOGame;
 /// <summary>
 /// 登录面板
 /// </summary>
@@ -31,6 +31,19 @@ public class LoginPanel : BasePanel
             // 本章测试用,直接进入地图场景
             ExitPanel();
             mUIFacade.ChangeScene(new MapScene(mUIFacade));
+
+            MMOGame.CharacterInfo info = new MMOGame.CharacterInfo();
+            info.Class = "SkeletonWarrior";
+            info.Name = "testSkeleton";
+            info.Id = 543453;
+            info.Level = 5;
+            info.Experience = 200;
+            info.Money = 0;
+            info.X = 364.19f;
+            info.Y = 8.92f;
+            info.Z = 434.30f;
+            GameObject go =  NetData.LoadNetPlayer(info);
+            RPGManager.Instance.LocalPlayerToScene(go);
             
             // >>process account 网络层判断登录
             
