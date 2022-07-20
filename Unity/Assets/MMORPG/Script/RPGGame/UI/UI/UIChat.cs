@@ -120,7 +120,6 @@ public partial class UIChat : MonoBehaviour
                 UIUtils.DeselectCarefully();
             });
         }
-        else panel.SetActive(false);
     }
 
     void AutoScroll()

@@ -2165,7 +2165,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   UnitId: 0
-  CNName: "\u9AB7\u9AC5\u6218\u58EB"
+  nickName: "\u9AB7\u9AC5\u6218\u58EB"
   ClassName: SkeletonWarrior
   animator: {fileID: 3983742242988334867}
   collider: {fileID: 4620877098605011025}
@@ -2179,7 +2179,6 @@ MonoBehaviour:
   health: {fileID: 0}
   skillAbility: {fileID: 0}
   abilitys: []
-  brain: {fileID: 11400000, guid: 7976e1f43938ec742982275ef268ab40, type: 2}
   inbattle: 0
   _gold: 0
   _state: IDLE
@@ -2190,7 +2189,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   CharaId: 0
-  nickName: 
   experience: {fileID: 2717548704373455050}
   skillbar: {fileID: 8886458991757108285}
   indicator: {fileID: 753294454179782743}

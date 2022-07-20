@@ -23,7 +23,8 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     [HideInInspector] public List<Entity> entityClasses = new List<Entity>(); 
 
     // 选中的进入游戏地图场景的本地角色
-    private GameObject localPlayer;
+    private GameObject localObj;
+    public static NetworkIdentity localIdentity { get; private set; }
 
     // 角色与职业预览器
     [HideInInspector] public RoleViewer roleViewer;
@@ -66,16 +67,16 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         }
     }
 
-    public void LocalPlayerToScene(GameObject playerObj=null){
-        Player player = playerObj.GetComponent<Player>();
-        localPlayer =  playerObj;
+    public void LocalPlayerToScene(GameObject playerObj){
+        localObj =  playerObj;
         
         // location
-        localPlayer.transform.position = select_spawnLoaction.position;
-        localPlayer.transform.rotation = select_spawnLoaction.rotation;
+        localObj.transform.position = select_spawnLoaction.position;
+        localObj.transform.rotation = select_spawnLoaction.rotation;
 
         // localPlayer
-        Player.localPlayer = localPlayer.GetComponent<Player>();
+        Player.localPlayer = localObj.GetComponent<Player>();
+        localIdentity =  localObj.GetComponent<NetworkIdentity>(); // 获取网络身份属性
 
         // 刷新能力条
         MapUIFramePanel mapUIFrame = mUIFacade.GetUIPanel(StringManager.MapUIFramePanel) as MapUIFramePanel;
@@ -84,18 +85,19 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         // 激活CameraMMO，目标设为角色
         CameraMMO cameraMMO = Camera.main.GetComponent<CameraMMO>();
         cameraMMO.enabled = true;
-        cameraMMO.target = localPlayer.transform;
+        cameraMMO.target = localObj.transform;
 
         // 添加角色在场景中的同步单例
         NetworkScene networkScene = GameObject.Find("Global").AddComponent<NetworkScene>();
          
         // movement
-        localPlayer.GetComponent<CharacterMovement>().enabled = true;
+        localObj.GetComponent<CharacterMovement>().enabled = true;
     }
 
     public void OtherPlayersToScene(GameObject playerObj=null){
         playerObj.transform.position = select_spawnLoaction.position;
         playerObj.transform.rotation = select_spawnLoaction.rotation;
+        
         // 激活角色的移动控制组件
         playerObj.GetComponent<CharacterMovement>().enabled = true;
     }
@@ -107,8 +109,12 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         
         // 移除角色在场景中的同步单例
         Destroy(GameObject.Find("Global").GetComponent<NetworkScene>());
+        localObj = null;
+        localIdentity = null;
     }
 
+    // 获取unit bundle上的角色预制体对象
+    // Assets/MMORPG/Bundles/Unit/Unit.prefab
     public void FindUnitPrefabs(GameObject[] unitPrefabs)
     {
         playerClasses = FindUnitClasses<Player>(unitPrefabs);
