@@ -7,7 +7,6 @@ public partial class Player : Entity
 {
     [Header("Player Property")]
     public long CharaId;
-    public string nickName;
     
     /// 绑定经验组件
     public Experience experience;
@@ -20,7 +19,6 @@ public partial class Player : Entity
 
     /// 获取绑定的技能工具条组件
     public PlayerSkillbar skillbar;
-
 
     /// 玩家目标选择指示器
     public PlayerIndicator indicator;
@@ -67,24 +65,6 @@ public partial class Player : Entity
     }
 
 
-    void LateUpdate()
-    {
-        if(RPGManager.Instance.gateState == GateState.World){
-            // animator.SetBool("MOVING", movement.IsMoving());
-            // animator.SetBool("CASTING", state == "CASTING");
-            // animator.SetBool("STUNNED", state == "STUNNED");
-            // animator.SetBool("DEAD", state == "DEAD");
-
-            // 遍历技能动画参数
-            for (int i=0;i<skillComponent.skills.Count;i++){
-                Skill skill = skillComponent.skills[i];
-                if (skill.level > 0 && HasAnimatorParameter(skill.name) && !(skill.data is PassiveSkill)){
-                    animator.SetBool(skill.name, skill.CastTimeRemaining() > 0);
-                }
-            }      
-        }
-    }
-
     bool HasAnimatorParameter(string paramName){
         foreach(AnimatorControllerParameter p in animator.parameters){
             if(p.name == paramName) return true;
@@ -92,7 +72,11 @@ public partial class Player : Entity
         return false;
     }
 
-    
+    public void SetAnimatorParameter(string paramName, float value){
+        if(!HasAnimatorParameter(paramName)) return;
+        animator.SetFloat(paramName, value);
+    }
+
     /// -><summary> 是否允许移动中释放技能</summary>
     public bool IsMovementAllowed()
     {
@@ -130,7 +114,7 @@ public partial class Player : Entity
         // save end time
         itemCooldowns[hash] = NetworkTime.time + cooldown;
     }
-
+    
     /// -><summary><c>OnDeath</c> 玩家死亡时调用的方法，重写了基类方法。</summary>
     public override void OnDeath()
     {

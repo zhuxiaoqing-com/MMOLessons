@@ -41833,7 +41833,7 @@ MonoBehaviour:
   offset: {x: 0, y: 1.5, z: 0}
   viewBlockingLayers:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 0
   minimapCamera: {fileID: 1752370002}
   bigmapCamera: {fileID: 2132656586}
 --- !u!20 &1227195655
@@ -73687,7 +73687,6 @@ MonoBehaviour:
   select_spawnLoaction: {fileID: 536996840}
   playerClasses: []
   entityClasses: []
-  CharaId: 0
   roleViewer: {fileID: 0}
   classViewer: {fileID: 0}
   gateState: 0

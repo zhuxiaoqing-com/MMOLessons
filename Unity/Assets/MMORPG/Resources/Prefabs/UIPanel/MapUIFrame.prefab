@@ -3003,6 +3003,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4580660056132914828}
   - component: {fileID: 4580660056132914830}
+  - component: {fileID: 6167147281303557863}
   m_Layer: 5
   m_Name: Player Frame
   m_TagString: Untagged
@@ -3040,6 +3041,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4580660056132914829}
   m_CullTransparentMesh: 0
+--- !u!114 &6167147281303557863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4580660056132914829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f5ed04c75bdcb9a4c8afe22163d6a4ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  panel: {fileID: 4580660056132914829}
+  content: {fileID: 4580660056875110014}
+  offset: 30
 --- !u!1 &4580660056202535597
 GameObject:
   m_ObjectHideFlags: 0
