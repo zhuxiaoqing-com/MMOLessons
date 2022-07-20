@@ -96,8 +96,8 @@ public partial class UIChat : MonoBehaviour
 
     void Update()
     {
-        //Player player = Player.localPlayer;
-        if (true)
+        Player player = Player.localPlayer;
+        if (player)
         {
             panel.SetActive(true);
 
@@ -120,7 +120,7 @@ public partial class UIChat : MonoBehaviour
                 UIUtils.DeselectCarefully();
             });
         }
-        //else panel.SetActive(false);
+        else panel.SetActive(false);
     }
 
     void AutoScroll()
