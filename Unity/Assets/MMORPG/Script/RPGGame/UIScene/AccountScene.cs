@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,6 +16,14 @@ public class AccountScene : UIScene
         // 打开LoginPanel
         mUIFacade.GetUIPanel(StringManager.LoginPanel).EnterPanel();
         Camera.main.GetComponent<Animator>().enabled = true;
+    }
+
+    public override void ExitScene()
+    {
+        base.ExitScene();
+
+        // 关闭登录注册界面,相机动画
+        Camera.main.GetComponent<Animator>().enabled = false;
     }
 
 }
