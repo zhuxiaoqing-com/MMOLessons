@@ -2102,7 +2102,7 @@
 													"font": "Arial;13;0",
 													"left": 112,
 													"top": -166,
-													"width": 68.68798828125,
+													"width": 68.8466796875,
 													"height": 13,
 													"text": "«interface»"
 												},
@@ -2480,7 +2480,7 @@
 													"font": "Arial;13;0",
 													"left": 240,
 													"top": -8,
-													"width": 68.68798828125,
+													"width": 68.8466796875,
 													"height": 13,
 													"text": "«interface»"
 												},
@@ -2807,7 +2807,7 @@
 													"font": "Arial;13;0",
 													"left": 240,
 													"top": 72,
-													"width": 68.68798828125,
+													"width": 68.8466796875,
 													"height": 13,
 													"text": "«interface»"
 												},
@@ -3286,7 +3286,7 @@
 											"font": "Arial;13;0",
 											"left": 392,
 											"top": 688,
-											"width": 170.875,
+											"width": 171.07177734375,
 											"height": 68
 										},
 										{
@@ -3468,7 +3468,7 @@
 													"font": "Arial;13;0",
 													"left": 304,
 													"top": 104,
-													"width": 68.68798828125,
+													"width": 68.8466796875,
 													"height": 13,
 													"text": "«interface»"
 												},
@@ -4260,7 +4260,7 @@
 													"font": "Arial;13;0",
 													"left": -239.2470703125,
 													"top": 352,
-													"width": 68.68798828125,
+													"width": 68.8466796875,
 													"height": 13,
 													"text": "«interface»"
 												},
@@ -4976,7 +4976,7 @@
 													"font": "Arial;13;0",
 													"left": 192,
 													"top": 24,
-													"width": 68.68798828125,
+													"width": 68.8466796875,
 													"height": 13,
 													"text": "«interface»"
 												},
@@ -6001,7 +6001,7 @@
 													"font": "Arial;13;0",
 													"left": 112,
 													"top": -168,
-													"width": 68.68798828125,
+													"width": 68.8466796875,
 													"height": 13,
 													"text": "«interface»"
 												},
@@ -6619,7 +6619,7 @@
 													"font": "Arial;13;0",
 													"left": 224,
 													"top": 200,
-													"width": 68.68798828125,
+													"width": 68.8466796875,
 													"height": 13,
 													"text": "«interface»"
 												},
@@ -7842,7 +7842,7 @@
 					"_parent": {
 						"$ref": "AAAAAAFF+qBWK6M3Z8Y="
 					},
-					"name": "Chapter3_demo",
+					"name": "Chapter3_UML",
 					"ownedElements": [
 						{
 							"_type": "UMLClassDiagram",
@@ -8077,7 +8077,7 @@
 													"font": "Arial;13;0",
 													"left": 450,
 													"top": 150,
-													"width": 68.68798828125,
+													"width": 68.8466796875,
 													"height": 13,
 													"text": "«interface»"
 												},
@@ -9211,7 +9211,7 @@
 													"font": "Arial;13;0",
 													"left": 197,
 													"top": 357,
-													"width": 78.68798828125,
+													"width": 78.8466796875,
 													"height": 13,
 													"text": "«interface»"
 												},
@@ -9224,7 +9224,7 @@
 													"font": "Arial;13;3",
 													"left": 197,
 													"top": 372,
-													"width": 78.68798828125,
+													"width": 78.8466796875,
 													"height": 13,
 													"text": "IPanel"
 												},
@@ -9258,7 +9258,7 @@
 											"font": "Arial;13;0",
 											"left": 192,
 											"top": 352,
-											"width": 88.68798828125,
+											"width": 88.8466796875,
 											"height": 38,
 											"stereotypeLabel": {
 												"$ref": "AAAAAAF50SQtFxgUOU0="
@@ -9310,7 +9310,7 @@
 													"font": "Arial;13;2",
 													"left": 197,
 													"top": 395,
-													"width": 102.68798828125,
+													"width": 102.8466796875,
 													"height": 13,
 													"text": "+Enter()",
 													"horizontalAlignment": 0
@@ -9327,7 +9327,7 @@
 													"font": "Arial;13;2",
 													"left": 197,
 													"top": 410,
-													"width": 102.68798828125,
+													"width": 102.8466796875,
 													"height": 13,
 													"text": "+Exit()",
 													"horizontalAlignment": 0
@@ -9336,7 +9336,7 @@
 											"font": "Arial;13;0",
 											"left": 192,
 											"top": 390,
-											"width": 112.68798828125,
+											"width": 112.8466796875,
 											"height": 38
 										},
 										{
@@ -9375,7 +9375,7 @@
 									"containerChangeable": true,
 									"left": 192,
 									"top": 352,
-									"width": 112.68798828125,
+									"width": 112.8466796875,
 									"height": 76,
 									"stereotypeDisplay": "decoration-label",
 									"showProperty": false,
@@ -12213,7 +12213,6 @@
 												"reference": {
 													"$ref": "AAAAAAF50WEM0yg9A6U="
 												},
-												"navigable": false,
 												"aggregation": "shared"
 											},
 											"end2": {
@@ -12493,7 +12492,7 @@
 					"_parent": {
 						"$ref": "AAAAAAFF+qBWK6M3Z8Y="
 					},
-					"name": "RPGGame",
+					"name": "Chapter4_UIManager",
 					"ownedElements": [
 						{
 							"_type": "UMLClassDiagram",
@@ -12561,9 +12560,9 @@
 													"font": "Arial;13;0",
 													"left": -424,
 													"top": -444,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -12895,9 +12894,9 @@
 													"font": "Arial;13;0",
 													"left": -802,
 													"top": -700,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -13193,9 +13192,9 @@
 													"font": "Arial;13;0",
 													"left": -1008,
 													"top": 44,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -13458,7 +13457,7 @@
 													"font": "Arial;13;1",
 													"left": 29,
 													"top": 559,
-													"width": 327.95166015625,
+													"width": 328.072265625,
 													"height": 13,
 													"text": "FactoryManager"
 												},
@@ -13473,9 +13472,9 @@
 													"font": "Arial;13;0",
 													"left": -1180,
 													"top": 332,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -13496,7 +13495,7 @@
 											"font": "Arial;13;0",
 											"left": 24,
 											"top": 552,
-											"width": 337.95166015625,
+											"width": 338.072265625,
 											"height": 25,
 											"stereotypeLabel": {
 												"$ref": "AAAAAAF50l0pmTfd74A="
@@ -13534,7 +13533,7 @@
 													"font": "Arial;13;0",
 													"left": 29,
 													"top": 582,
-													"width": 327.95166015625,
+													"width": 328.072265625,
 													"height": 13,
 													"text": "+factoryDict: Dictionary<FactoryType, IBaseFactory>",
 													"horizontalAlignment": 0
@@ -13544,7 +13543,7 @@
 											"font": "Arial;13;0",
 											"left": 24,
 											"top": 577,
-											"width": 337.95166015625,
+											"width": 338.072265625,
 											"height": 23
 										},
 										{
@@ -13570,7 +13569,7 @@
 													"font": "Arial;13;0",
 													"left": 29,
 													"top": 605,
-													"width": 327.95166015625,
+													"width": 328.072265625,
 													"height": 13,
 													"text": "+FactoryManager()",
 													"horizontalAlignment": 0
@@ -13580,7 +13579,7 @@
 											"font": "Arial;13;0",
 											"left": 24,
 											"top": 600,
-											"width": 337.95166015625,
+											"width": 338.072265625,
 											"height": 23
 										},
 										{
@@ -13623,7 +13622,7 @@
 									"containerChangeable": true,
 									"left": 24,
 									"top": 552,
-									"width": 337.95166015625,
+									"width": 338.072265625,
 									"height": 71,
 									"nameCompartment": {
 										"$ref": "AAAAAAF50l0pmTfcjhQ="
@@ -13670,7 +13669,7 @@
 													"font": "Arial;13;0",
 													"left": 773,
 													"top": 573,
-													"width": 93.12255859375,
+													"width": 93.1923828125,
 													"height": 13,
 													"text": "«interface»"
 												},
@@ -13683,7 +13682,7 @@
 													"font": "Arial;13;3",
 													"left": 773,
 													"top": 588,
-													"width": 93.12255859375,
+													"width": 93.1923828125,
 													"height": 13,
 													"text": "IBaseFactory"
 												},
@@ -13697,9 +13696,9 @@
 													"font": "Arial;13;0",
 													"left": -194,
 													"top": 428,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -13718,7 +13717,7 @@
 											"font": "Arial;13;0",
 											"left": 768,
 											"top": 568,
-											"width": 103.12255859375,
+											"width": 103.1923828125,
 											"height": 38,
 											"stereotypeLabel": {
 												"$ref": "AAAAAAF50mPN7TgLSvw="
@@ -13771,7 +13770,7 @@
 													"font": "Arial;13;2",
 													"left": 773,
 													"top": 611,
-													"width": 117.12255859375,
+													"width": 117.1923828125,
 													"height": 13,
 													"text": "+PushItem()",
 													"horizontalAlignment": 0
@@ -13788,7 +13787,7 @@
 													"font": "Arial;13;2",
 													"left": 773,
 													"top": 626,
-													"width": 117.12255859375,
+													"width": 117.1923828125,
 													"height": 13,
 													"text": "+GetItem()",
 													"horizontalAlignment": 0
@@ -13797,7 +13796,7 @@
 											"font": "Arial;13;0",
 											"left": 768,
 											"top": 606,
-											"width": 127.12255859375,
+											"width": 127.1923828125,
 											"height": 38
 										},
 										{
@@ -13837,7 +13836,7 @@
 									"containerChangeable": true,
 									"left": 768,
 									"top": 568,
-									"width": 127.12255859375,
+									"width": 127.1923828125,
 									"height": 76,
 									"stereotypeDisplay": "decoration-label",
 									"nameCompartment": {
@@ -13898,7 +13897,7 @@
 													"font": "Arial;13;1",
 													"left": 429,
 													"top": 559,
-													"width": 287.3837890625,
+													"width": 288.40576171875,
 													"height": 13,
 													"text": "BaseFactory"
 												},
@@ -13912,9 +13911,9 @@
 													"font": "Arial;13;0",
 													"left": -760,
 													"top": 262,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -13933,7 +13932,7 @@
 											"font": "Arial;13;0",
 											"left": 424,
 											"top": 552,
-											"width": 297.3837890625,
+											"width": 298.40576171875,
 											"height": 25,
 											"stereotypeLabel": {
 												"$ref": "AAAAAAF50mRpvDg83Dk="
@@ -13970,7 +13969,7 @@
 													"font": "Arial;13;0",
 													"left": 429,
 													"top": 582,
-													"width": 287.3837890625,
+													"width": 288.40576171875,
 													"height": 13,
 													"text": "+factoryDict: Dictionary<string, GameObject>",
 													"horizontalAlignment": 0
@@ -13979,7 +13978,7 @@
 											"font": "Arial;13;0",
 											"left": 424,
 											"top": 577,
-											"width": 297.3837890625,
+											"width": 298.40576171875,
 											"height": 23
 										},
 										{
@@ -14004,7 +14003,7 @@
 													"font": "Arial;13;0",
 													"left": 429,
 													"top": 605,
-													"width": 287.3837890625,
+													"width": 288.40576171875,
 													"height": 13,
 													"text": "+BaseFactory()",
 													"horizontalAlignment": 0
@@ -14021,7 +14020,7 @@
 													"font": "Arial;13;0",
 													"left": 429,
 													"top": 620,
-													"width": 287.3837890625,
+													"width": 288.40576171875,
 													"height": 13,
 													"text": "+PushItem()",
 													"horizontalAlignment": 0
@@ -14038,7 +14037,7 @@
 													"font": "Arial;13;0",
 													"left": 429,
 													"top": 635,
-													"width": 287.3837890625,
+													"width": 288.40576171875,
 													"height": 13,
 													"text": "+GetItem()",
 													"horizontalAlignment": 0
@@ -14047,7 +14046,7 @@
 											"font": "Arial;13;0",
 											"left": 424,
 											"top": 600,
-											"width": 297.3837890625,
+											"width": 298.40576171875,
 											"height": 53
 										},
 										{
@@ -14087,7 +14086,7 @@
 									"containerChangeable": true,
 									"left": 424,
 									"top": 552,
-									"width": 297.3837890625,
+									"width": 298.40576171875,
 									"height": 101,
 									"nameCompartment": {
 										"$ref": "AAAAAAF50mRpvDg7JLM="
@@ -14187,7 +14186,7 @@
 										"$ref": "AAAAAAF50mRpvDg6k/E="
 									},
 									"lineStyle": 1,
-									"points": "721:604;767:604",
+									"points": "722:604;767:604",
 									"showVisibility": true,
 									"nameLabel": {
 										"$ref": "AAAAAAF50mXsOjiFUcA="
@@ -14254,9 +14253,9 @@
 													"font": "Arial;13;0",
 													"left": -546,
 													"top": 312,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -14451,9 +14450,9 @@
 													"font": "Arial;13;0",
 													"left": -592,
 													"top": 216,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -14648,9 +14647,9 @@
 													"font": "Arial;13;0",
 													"left": -462,
 													"top": 234,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -15505,9 +15504,9 @@
 													"font": "Arial;13;0",
 													"left": 68,
 													"top": 328,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -15754,9 +15753,9 @@
 													"font": "Arial;13;0",
 													"left": 106,
 													"top": 192,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -16112,9 +16111,9 @@
 													"font": "Arial;13;0",
 													"left": -60,
 													"top": 68,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -16326,9 +16325,9 @@
 													"font": "Arial;13;0",
 													"left": -36,
 													"top": -18,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -16540,9 +16539,9 @@
 													"font": "Arial;13;0",
 													"left": -134,
 													"top": -2,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -16754,9 +16753,9 @@
 													"font": "Arial;13;0",
 													"left": -68,
 													"top": 6,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -16968,9 +16967,9 @@
 													"font": "Arial;13;0",
 													"left": -8,
 													"top": 118,
-													"width": 104.96484375,
+													"width": 163.287109375,
 													"height": 13,
-													"text": "(from RPGGame)"
+													"text": "(from Chapter4_UIManager)"
 												},
 												{
 													"_type": "LabelView",
@@ -19336,7 +19335,7 @@
 					"_parent": {
 						"$ref": "AAAAAAFF+qBWK6M3Z8Y="
 					},
-					"name": "Entity",
+					"name": "Chapter5_Entity",
 					"ownedElements": [
 						{
 							"_type": "UMLPackage",
@@ -20155,7 +20154,7 @@
 											"subViews": [
 												{
 													"_type": "UMLAttributeView",
-													"_id": "AAAAAAF53fAIZFYqMDw=",
+													"_id": "AAAAAAGCJb++hX1DDQw=",
 													"_parent": {
 														"$ref": "AAAAAAF53fAIZFYoSRE="
 													},
@@ -20191,7 +20190,7 @@
 												},
 												{
 													"_type": "UMLAttributeView",
-													"_id": "AAAAAAF53fAIZFYsCns=",
+													"_id": "AAAAAAGCJb++hX1G/Zg=",
 													"_parent": {
 														"$ref": "AAAAAAF53fAIZFYoSRE="
 													},
@@ -20209,7 +20208,7 @@
 												},
 												{
 													"_type": "UMLAttributeView",
-													"_id": "AAAAAAF53fAIZFYttW4=",
+													"_id": "AAAAAAGCJb++hX1JfbM=",
 													"_parent": {
 														"$ref": "AAAAAAF53fAIZFYoSRE="
 													},
@@ -23222,7 +23221,7 @@
 													"font": "Arial;13;0",
 													"left": -577,
 													"top": 157,
-													"width": 70.78271484375,
+													"width": 77.44775390625,
 													"height": 13,
 													"text": "(from Entity)"
 												},
@@ -23280,7 +23279,7 @@
 													"font": "Arial;13;0",
 													"left": 602,
 													"top": 654,
-													"width": 174.5224609375,
+													"width": 189.89013671875,
 													"height": 13,
 													"text": "+player: Player",
 													"horizontalAlignment": 0
@@ -23297,7 +23296,7 @@
 													"font": "Arial;13;0",
 													"left": 602,
 													"top": 669,
-													"width": 174.5224609375,
+													"width": 189.89013671875,
 													"height": 13,
 													"text": "+level: Level",
 													"horizontalAlignment": 0
@@ -23314,7 +23313,7 @@
 													"font": "Arial;13;0",
 													"left": 602,
 													"top": 684,
-													"width": 174.5224609375,
+													"width": 189.89013671875,
 													"height": 13,
 													"text": "+health: Health",
 													"horizontalAlignment": 0
@@ -23331,7 +23330,7 @@
 													"font": "Arial;13;0",
 													"left": 602,
 													"top": 699,
-													"width": 174.5224609375,
+													"width": 189.89013671875,
 													"height": 13,
 													"text": "+mana: Mana",
 													"horizontalAlignment": 0
@@ -23348,7 +23347,7 @@
 													"font": "Arial;13;0",
 													"left": 602,
 													"top": 714,
-													"width": 174.5224609375,
+													"width": 189.89013671875,
 													"height": 13,
 													"text": "+playerSkill: PlayerSkill",
 													"horizontalAlignment": 0
@@ -23365,7 +23364,7 @@
 													"font": "Arial;13;0",
 													"left": 602,
 													"top": 729,
-													"width": 174.5224609375,
+													"width": 189.89013671875,
 													"height": 13,
 													"text": "+equipment: PlayerEquipment",
 													"horizontalAlignment": 0
@@ -23375,7 +23374,7 @@
 											"font": "Arial;13;0",
 											"left": 597,
 											"top": 649,
-											"width": 184.5224609375,
+											"width": 199.89013671875,
 											"height": 98
 										},
 										{
@@ -24023,7 +24022,7 @@
 													"font": "Arial;13;1",
 													"left": 597,
 													"top": 807,
-													"width": 179.86083984375,
+													"width": 190.29638671875,
 													"height": 13,
 													"text": "equipment: PlayerEquipment"
 												},
@@ -24058,7 +24057,7 @@
 											"font": "Arial;13;0",
 											"left": 592,
 											"top": 800,
-											"width": 189.86083984375,
+											"width": 200.29638671875,
 											"height": 25,
 											"stereotypeLabel": {
 												"$ref": "AAAAAAF53fAIZVcPFgE="
@@ -24081,7 +24080,7 @@
 									"showShadow": false,
 									"left": 592,
 									"top": 800,
-									"width": 189.86083984375,
+									"width": 200.29638671875,
 									"height": 25,
 									"showVisibility": false,
 									"nameCompartment": {
@@ -25802,7 +25801,7 @@
 													"font": "Arial;13;3",
 													"left": 193,
 													"top": 189,
-													"width": 86.099609375,
+													"width": 86.39794921875,
 													"height": 13,
 													"text": "BaseAbility"
 												},
@@ -25837,7 +25836,7 @@
 											"font": "Arial;13;0",
 											"left": 188,
 											"top": 182,
-											"width": 96.099609375,
+											"width": 96.39794921875,
 											"height": 25,
 											"stereotypeLabel": {
 												"$ref": "AAAAAAF53fBVNlpfCkM="
@@ -25874,7 +25873,7 @@
 													"font": "Arial;13;0",
 													"left": 193,
 													"top": 212,
-													"width": 86.099609375,
+													"width": 86.39794921875,
 													"height": 13,
 													"text": "+max: int",
 													"horizontalAlignment": 0
@@ -25891,7 +25890,7 @@
 													"font": "Arial;13;0",
 													"left": 193,
 													"top": 227,
-													"width": 86.099609375,
+													"width": 86.39794921875,
 													"height": 13,
 													"text": "+recovery: int",
 													"horizontalAlignment": 0
@@ -25900,7 +25899,7 @@
 											"font": "Arial;13;0",
 											"left": 188,
 											"top": 207,
-											"width": 96.099609375,
+											"width": 96.39794921875,
 											"height": 38
 										},
 										{
@@ -25956,7 +25955,7 @@
 									"containerChangeable": true,
 									"left": 188,
 									"top": 182,
-									"width": 96.099609375,
+									"width": 96.39794921875,
 									"height": 65,
 									"nameCompartment": {
 										"$ref": "AAAAAAF53fBVNlpecI8="
