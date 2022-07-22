@@ -60,14 +60,14 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     // 将游戏物体放回对象池的方法
     public void PushItem(FactoryType factoryType, string itemName, GameObject item)
     {
-        FactoryManager.factoryDict[factoryType].PushItem(itemName, item);
+        FactoryManager.GetFactory(factoryType).PushItem(itemName, item);
     }
 
     // 获取游戏物体的方法
     public GameObject GetItem(FactoryType factoryType, string itemName,GameObject prefab=null)
     {
-        if(prefab!=null) return FactoryManager.factoryDict[factoryType].GetItem(itemName,prefab);
-        else return FactoryManager.factoryDict[factoryType].GetItem(itemName);
+        if(prefab!=null) return FactoryManager.GetFactory(factoryType).GetItem(itemName,prefab);
+        else return FactoryManager.GetFactory(factoryType).GetItem(itemName);
     }
 
     // 实例化游戏物体的方法
