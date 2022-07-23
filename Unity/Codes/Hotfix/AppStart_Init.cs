@@ -40,6 +40,11 @@ namespace ET
             Mgr.RPG.FindUnitPrefabs(MMOManager.Instance.FindUnitPrefabs());
             
             Log.Debug($"MMO localCharaId:{Mgr.MMO.CharaId}");
+
+            TestMessage_S2C serverMessage = (TestMessage_S2C)await NetMgr.CallRealm(
+                new TestMessage_C2S(){  Info = "初次见面，你好Server..."});
+            Log.Info(serverMessage.Message);
+
             
             Game.EventSystem.Publish(new EventType.AppStartInitFinish() { ZoneScene = zoneScene });
         }

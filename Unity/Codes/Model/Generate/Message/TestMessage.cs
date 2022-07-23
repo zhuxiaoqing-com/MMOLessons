@@ -3,6 +3,34 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
+	[ResponseType(nameof(TestMessage_S2C))]
+	[Message(TestOpcode.TestMessage_C2S)]
+	[ProtoContract]
+	public partial class TestMessage_C2S: Object, IRequest
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(1)]
+		public string Info { get; set; }
+
+	}
+
+	[Message(TestOpcode.TestMessage_S2C)]
+	[ProtoContract]
+	public partial class TestMessage_S2C: Object, IResponse
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(91)]
+		public int Error { get; set; }
+
+		[ProtoMember(1)]
+		public string Message { get; set; }
+
+	}
+
 	[ProtoContract]
 	public enum StateInfo: ushort
 	{ IDLE = 0, RUNNING = 1, AIRBORNE = 2, SWIMMING = 3, MOUNTED = 4, MOUNTED_AIRBORNE = 5, MOUNTED_SWIMMING = 6, DEAD = 7, }
