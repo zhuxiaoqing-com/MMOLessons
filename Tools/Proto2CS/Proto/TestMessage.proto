@@ -1,0 +1,17 @@
+syntax = "proto3";
+package ETModel;
+
+
+//测试向服务器发送消息
+message TestMessage_C2S  // IRequest
+{
+	int32 RpcId = 90;
+	string Info = 1;
+}
+//测试向服务器返回消息
+message TestMessage_S2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 1;
+}
