@@ -41,9 +41,18 @@ namespace ET
             
             Log.Debug($"MMO localCharaId:{Mgr.MMO.CharaId}");
 
+            // 向服务端发送一条打招呼消息
             TestMessage_S2C serverMessage = (TestMessage_S2C)await NetMgr.CallRealm(
                 new TestMessage_C2S(){  Info = "初次见面，你好Server..."});
             Log.Info(serverMessage.Message);
+
+            // 向服务端发送获取指定用户id，角色id的角色信息数据
+            TestCharacter_G2C charaMsg = (TestCharacter_G2C)await NetMgr.CallRealm(
+                new TestGetCharacter_C2G(){
+                    UserId = 101656316712,
+                    CharaId = 101656316731
+                }
+            );
 
             
             Game.EventSystem.Publish(new EventType.AppStartInitFinish() { ZoneScene = zoneScene });

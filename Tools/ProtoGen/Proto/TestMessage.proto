@@ -1,39 +1,36 @@
 syntax = "proto3";
-package ET;
-import "google/protobuf/struct.proto";
+package ETModel;
 
 
-message C2M_FrameCmd // IActorLocationMessage
+//ResponseType TestMessage_S2C
+message TestMessage_C2S  // IRequest
 {
-  int32 RpcId = 90;
-  int64 ActorId = 93;
-  
-  ALSF_Cmd CmdContent = 92;
+	int32 RpcId = 90;
+	string Info = 1;
 }
 
-message M2C_FrameCmd // IActorMessage
+message TestMessage_S2C // IResponse
 {
-  int32 RpcId = 90;
-  int64 ActorId = 93;
-  
-  int64 ServerTimeSnap = 94;
-  
-  ALSF_Cmd CmdContent = 92;
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 1;
 }
 
-
-enum StateInfo // ushort
+//ResponseType TestCharacter_G2C
+message TestGetCharacter_C2G // IRequest
 {
-	IDLE = 0;
-	RUNNING = 1;
-	AIRBORNE = 2;
-	SWIMMING = 3;
-	MOUNTED = 4;
-	MOUNTED_AIRBORNE = 5;
-	MOUNTED_SWIMMING = 6;
-	DEAD = 7;
+	int32 RpcId = 90;
+	int64 UserId = 1;
+	int64 CharaId = 2;
 }
-	
+message TestCharacter_G2C // IResponse
+{
+	int32 RpcId = 90;
+	int32 Error = 91;
+	string Message = 92;
+	CharacterInfo Character = 1;
+}
+
 message Unit_Info
 {
 	int64 UnitId  = 1;
@@ -51,74 +48,34 @@ message Unit_Info
 
 message CharacterInfo
 {
-	int64 Id = 1;
-	int64 UserId = 2;
-	int32 Zone = 3;
-	string Name = 4;
-	string Sex = 5;
-	string Class = 6;
-	string Race = 7;
-	int32 Level = 8;
-	int64 Experience = 9;
-	int32 Money = 10;
-	int32 Mail = 11;
-	string Title = 12;
-	int64 Map = 13;
-	int64 Region = 14;
-	float X = 15;
-	float Y = 16;
-	float Z = 17;
-	int64 SkillExperience = 18;
-	int32 Health = 19;
-	int32 Mana = 20;
-	repeated ItemInfo Equipments = 21;
-	InventoryInfo Inventory = 22;
+	int64 UserId = 1;
+	int64 CharaId = 2;
+	string Name = 3;
+	string Sex = 4;
+	string Class = 5;
+	string Race = 6;
+	int32 Level = 7;
+	int64 Experience = 8;
+	int32 Money = 9;
+	int32 Mail = 10;
+	string Title = 11;
+	int64 Map = 12;
+	int64 Region = 13;
+	float X = 14;
+	float Y = 15;
+	float Z = 16;
+	int32 Index = 17;
+	repeated ItemInfo Equipments = 18;
 }
 
 message ItemInfo
 {
-	int32 ItemId = 1;
-	string ItemType = 2;
-	string CatType = 3;
-	string Name = 4;
-	int32 Durability = 5;
-	int32 Amount = 6;
-	int32 Index = 7;
-	int32 Endurance = 8;
-	int32 Strength = 9;
-	int32 Intellect = 10;
-	int32 Agility = 11;
-	int32 Spirit = 12;
-	int32 Health = 13;
-	int32 Mana = 14;
-	int32 Rage = 15;
-	int32 Energy = 16;
-	int32 Experience = 71;
-}
-
-message InventoryInfo
-{
-	int64 CharaId = 1;
-	int32 Gold = 2;
-	int32 SlotNum = 3;
-	repeated ItemInfo Items = 4;
-}
-
-message UserInfo
-{
-	int64 UserId = 1; 
-}
-
-message SpriteInfo
-{
-	string Class = 1;
-	string Name = 2;
-	string Type = 3;
-	Vector3Info Position = 4;
-	float Rotation = 5;
-	int32 MapId = 6;
-	int32 TaskId = 7;
-	int32 BattleState = 8;
-	int64 PickingsId = 9;
-	int32 NetId = 10;
+	int32 ItemID = 1;
+	string CatType = 2;
+	string Name = 3;
+	int32 Endurance = 4;
+	int32 Strength = 5;
+	int32 Intellect = 6;
+	int32 Agility = 7;
+	int32 Amount = 8;
 }

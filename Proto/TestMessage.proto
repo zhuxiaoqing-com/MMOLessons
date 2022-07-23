@@ -31,6 +31,21 @@ message TestCharacter_G2C // IResponse
 	CharacterInfo Character = 1;
 }
 
+message Unit_Info
+{
+	int64 UnitId  = 1;
+	int64 UserId = 2;
+	int64 CharaId = 3;
+	float X = 4;
+	float Y = 5;
+	float Z = 6;
+	repeated int32 Ks = 7;
+	repeated int64 Vs = 8;
+	int32 ConfigId = 9;
+	int32 NetId = 10;
+	int32 MapId = 11;
+}
+
 message CharacterInfo
 {
 	int64 UserId = 1;
