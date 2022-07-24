@@ -2,32 +2,6 @@ syntax = "proto3";
 package ET;
 
 
-//ResponseType TestMessage_G2C
-message TestMessage_C2G  // IRequest
-{
-	int32 RpcId = 90;
-	string Info = 91;
-}
-message TestMessage_G2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-}
-
-//ResponseType TestMessage_R2C
-message TestMessage_C2R  // IRequest
-{
-	int32 RpcId = 90;
-	string Message = 1;
-}
-message TestMessage_R2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 1;
-}
-
 //ResponseType LoginGate_G2C
 message LoginGate_C2G // IRequest
 {
@@ -103,140 +77,15 @@ message EnterMap_G2C // IResponse
 	int32 MapId = 2;
 }
 
-//ResponseType ExitMap_M2C
-message ExitMap_C2M // IActorLocationRequest
+//ResponseType Actor_TransferResponse_M2C
+message Actor_TransferRequest_C2M // IActorLocationRequest
 {
 	int32 RpcId = 90;
 	int64 ActorId = 93;
+	int32 MapId = 1;
 }
 
-message ExitMap_M2C // IActorLocationResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-}
-
-message ExitMap_M2G // IActorMessage
-{
-	int32 RpcId = 90;
-	int64 ActorId = 93;
-}
-
-//ResponseType SaveEquipment_M2C
-message SaveEquipment_C2M // IActorLocationRequest
-{
-	int32 RpcId = 90;
-	int64 ActorId = 93;
-	int64 CharaId = 1;
-	repeated ItemInfo Equipments = 2;
-}
-message SaveEquipment_M2C // IActorLocationResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-}
-//ResponseType SaveInventory_M2C
-message SaveInventory_C2M // IActorLocationRequest
-{
-	int32 RpcId = 90;
-	int64 ActorId = 93;
-	int64 CharaId = 1;
-	repeated ItemInfo Items = 2;
-}
-message SaveInventory_M2C // IActorLocationResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-}
-
-message CreateUnits_M2C // IActorMessage
-{
-	int32 RpcId = 90;
-	int64 ActorId = 93;
-	repeated Unit_Info Units = 1;
-}
-
-message SelectTarget_C2M // IActorLocationMessage
-{
-    int32 RpcId = 90;
-	int64 ActorId = 93;
-	int64 Id = 94;
-
-	int32 TargetNetId = 1;
-}
-message SelectTarget_M2C // IActorMessage
-{
-	int64 ActorId = 93;
-	int64 Id = 94;
-	
-	int64 UnitId = 1;
-	int32 TargetNetId = 2;
-}
-message CreateSprites_M2C // IActorMessage
-{
-	int64 ActorId = 93;
-	int64 Id = 94;
-	
-	repeated SpriteInfo SpriteInfos = 1;
-}
-
-//ResponseType CharacterMessage_G2C
-message CreateNewCharacter_C2G // IRequest
-{
-	int32 RpcId = 90;
-	int64 UserId = 1;
-	string Class = 2;
-	string Race = 3;
-	string Name = 4;
-	int32 Index = 5;
-	string Sex = 6;
-	int32 Max = 7;
-	float X = 8;
-	float Y = 9;
-	float Z = 10;
-	string Region = 11;
-}
-message CharacterMessage_G2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-	CharacterInfo Character = 1;
-}
-
-//ResponseType GetCharacters_G2C
-message GetCharacters_C2G // IRequest
-{
-	int32 RpcId = 90;
-}
-message GetCharacters_G2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-	repeated CharacterInfo Characters = 1;
-}
-
-//ResponseType CharacterInfo
-message GetCharacter_C2G // IRequest
-{
-	int32 RpcId = 90;
-	int64 UserId = 1;
-	int64 CharaId = 2;
-}
-
-//ResponseType TransferResponse_Actor
-message TransferRequest_Actor // IActorLocationRequest
-{
-	int32 RpcId = 90;
-	int64 ActorId = 93;
-	int32 MapIndex = 1;
-}
-
-message TransferResponse_Actor // IActorLocationResponse
+message Actor_TransferResponse_M2C // IActorLocationResponse
 {
 	int32 RpcId = 90;
 	int32 Error = 91;
@@ -258,6 +107,7 @@ message M2C_Ping // IActorLocationResponse
   int64 Time = 1;
   uint32 ServerFrame = 2;
 }
+
 
 //ET---
 //ResponseType M2C_TestResponse

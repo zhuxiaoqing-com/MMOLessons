@@ -3,21 +3,6 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
-	[Message(InnerOpcode.EnterMapSucess_M2G)]
-	[ProtoContract]
-	public partial class EnterMapSucess_M2G: Object, IActorMessage
-	{
-		[ProtoMember(94)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(1)]
-		public long PlayerActorId { get; set; }
-
-		[ProtoMember(2)]
-		public long UnitId { get; set; }
-
-	}
-
 	[ResponseType(nameof(GetLoginKey_G2R))]
 	[Message(InnerOpcode.GetLoginKey_R2G)]
 	[ProtoContract]
@@ -174,7 +159,10 @@ namespace ET
 		public long ActorId { get; set; }
 
 		[ProtoMember(1)]
-		public Unit Unit { get; set; }
+		public long UnitId { get; set; }
+
+		[ProtoMember(2)]
+		public int MapId { get; set; }
 
 	}
 

@@ -38,6 +38,7 @@ namespace ET
                     scene.AddComponent<UserComponent>();
                     break;
                 case SceneType.Map:
+                    scene.AddComponent<UnitComponent>();
                     scene.AddComponent<AOIManagerComponent>();
                     break;
                 case SceneType.Location:

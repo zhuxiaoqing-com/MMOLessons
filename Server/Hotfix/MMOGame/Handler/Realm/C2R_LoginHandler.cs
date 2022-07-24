@@ -12,9 +12,6 @@ namespace MMOGame
         protected override async ETTask Run(Session session, Login_C2R request,Login_R2C response,Action reply)
         {
             DBComponent db = NetMgr.db(session);
-            //有多种操作数据库的方式 Json字符串模式可以提供多个条件/ID查找模式可以以Entity.Id查找：
-            //UserInfo userInfo = await dbProxy.Query<UserInfo>(gamer.UserID, false);
-            //先声明一个数据库操作Entity对象AccountInfo
 
             //验证请求的账号和密码
             List<AccountInfo> result = await db.QueryJson<AccountInfo>($"{{Account:'{request.Account}',Password:'{request.Password}'}}");
@@ -42,11 +39,12 @@ namespace MMOGame
                 await RealmHelper.KickOutPlayer(scene,account.Id); //User以account.Id为UserId
             }
 
+            string outerAddress = config.OuterIPPort.ToString();
+            Log.Info($"Gate OuterIPProt........................ {config.OuterIPPort}");
             
             GetLoginKey_G2R message = (GetLoginKey_G2R) await MessageHelper.CallActor(config.InstanceId,
                 new GetLoginKey_R2G() { Account = account.Id });
             
-            string outerAddress = config.OuterIPPort.ToString();
             response.Address = outerAddress;
             response.Key = message.Key;
             response.GateApp = message.GateApp;

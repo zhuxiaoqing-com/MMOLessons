@@ -7,11 +7,7 @@ namespace MMOGame
 {
     public static class RealmHelper
     {
-        /// <summary>
         /// 将已在线的玩家踢下线
-        /// </summary>
-        /// <param name="userId"></param>
-        /// <returns></returns>
         public static async ETTask KickOutPlayer(Scene scene,long userId)
         {
             //获取此User其它客户端与网关连接session
