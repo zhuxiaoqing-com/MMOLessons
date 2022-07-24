@@ -17,4 +17,11 @@ public class AccountScene : UIScene
         Camera.main.GetComponent<Animator>().enabled = true;
     }
 
+    public override void ExitScene()
+    {
+        base.ExitScene();
+
+        // 关闭登录注册界面,相机动画
+        Camera.main.GetComponent<Animator>().enabled = false;
+    }
 }
