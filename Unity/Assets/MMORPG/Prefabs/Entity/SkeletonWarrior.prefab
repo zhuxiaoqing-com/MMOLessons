@@ -2167,7 +2167,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   UnitId: 0
-  CNName: "\u9AB7\u9AC5\u6218\u58EB"
+  nickName: "\u9AB7\u9AC5\u6218\u58EB"
   ClassName: SkeletonWarrior
   animator: {fileID: 3983742242988334867}
   collider: {fileID: 4620877098605011025}
@@ -2181,7 +2181,6 @@ MonoBehaviour:
   health: {fileID: 0}
   skillAbility: {fileID: 0}
   abilitys: []
-  brain: {fileID: 11400000, guid: 7976e1f43938ec742982275ef268ab40, type: 2}
   inbattle: 0
   _gold: 0
   _state: IDLE
@@ -2192,10 +2191,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   CharaId: 0
-  nickName: 
   experience: {fileID: 2717548704373455050}
-  indicator: {fileID: 753294454179782743}
   skillbar: {fileID: 8886458991757108285}
+  indicator: {fileID: 753294454179782743}
   classIcon: {fileID: 0}
   portraitIcon: {fileID: 21300000, guid: 82820054f599c59459ad32f702781337, type: 3}
   toolTip: "\u9AB7\u9AC5\u6218\u58EB\u662F\u4EA1\u7075\u4E16\u754C\u6700\u53EF\u6015\u7684\u9AD8\u7206\u53D1\u6597\u58EB\uFF0C\u80FD\u77AC\u95F4\u4EA7\u751F\u5927\u91CF\u7269\u7406\u4F24\u5BB3\uFF0C\u4F46\u9632\u5FA1\u6781\u4F4E\uFF0C\u6B7B\u4EA1\u540E\u77ED\u6682\u7B49\u5F85\u540E\u53EF\u590D\u751F\u3002
@@ -2254,11 +2252,6 @@ MonoBehaviour:
   energy: {fileID: 0}
   skillExperience: 50
   currentSkill: -1
-  pendingSkill: -1
-  pendingDestination: {x: 0, y: 0, z: 0}
-  pendingDestinationValid: 0
-  skills: []
-  buffs: []
   _effectMount: {fileID: 0}
   onSkillCastStarted:
     m_PersistentCalls:
@@ -2541,7 +2534,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 0}
   indicator: {fileID: 0}
-  key: 9
+  key_tab: 9
+  key_esc: 27
   po: {fileID: 7283567094468990553}
   detectObjs: []
   radius: 18

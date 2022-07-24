@@ -12,7 +12,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
 {
     [Header("Entity Property")]
     public long UnitId;
-    public string CNName;
+    public string nickName;
     public string ClassName;
 
     public Animator animator;

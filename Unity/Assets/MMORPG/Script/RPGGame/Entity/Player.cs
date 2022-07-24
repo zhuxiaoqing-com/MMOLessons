@@ -7,7 +7,6 @@ public partial class Player : Entity
 {
     [Header("Player Property")]
     public long CharaId;
-    public string nickName;
     
     /// 绑定经验组件
     public Experience experience;
