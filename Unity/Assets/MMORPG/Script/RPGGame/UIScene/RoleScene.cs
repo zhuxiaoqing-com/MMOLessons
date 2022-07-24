@@ -15,7 +15,6 @@ public class RoleScene : UIScene
         
         // 打开SelectRolePanel
         mUIFacade.GetUIPanel(StringManager.SelectRolePanel).EnterPanel();
-        Camera.main.GetComponent<Animator>().enabled = false;
     }
 
 }
