@@ -34,6 +34,9 @@
     <Compile Include="..\..\Unity\Codes\Model\Common\**\*.cs">
       <Link>Module\AI\%(RecursiveDir)%(FileName)%(Extension)</Link>
     </Compile>
+    <Compile Include="..\..\Unity\Codes\Model\Generate\Message\**\*.cs">
+      <Link>Module\Message\%(RecursiveDir)%(FileName)%(Extension)</Link>
+    </Compile>
 
     <Compile Include="..\..\Unity\Codes\Model\Other\**\*.cs">
       <Link>Module\Other\%(RecursiveDir)%(FileName)%(Extension)</Link>
