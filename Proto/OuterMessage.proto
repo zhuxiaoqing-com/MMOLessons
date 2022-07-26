@@ -33,11 +33,6 @@ message Login_R2C // IResponse
 	string GateApp = 3;
 }
 
-message Logout_C2G // IMessage
-{
-	int32 RpcId = 90;
-	int64 UserId = 1;
-}
 message KickOutPlayer_R2C // IMessage
 {
 	int32 RpcId = 90;

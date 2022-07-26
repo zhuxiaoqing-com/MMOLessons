@@ -74,18 +74,6 @@ namespace ET
 
 	}
 
-	[Message(OuterOpcode.Logout_C2G)]
-	[ProtoContract]
-	public partial class Logout_C2G: Object, IMessage
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public long UserId { get; set; }
-
-	}
-
 	[Message(OuterOpcode.KickOutPlayer_R2C)]
 	[ProtoContract]
 	public partial class KickOutPlayer_R2C: Object, IMessage
