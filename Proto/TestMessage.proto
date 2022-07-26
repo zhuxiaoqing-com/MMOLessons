@@ -3,52 +3,6 @@ package ET;
 import "google/protobuf/struct.proto";
 
 
-message C2M_FrameCmd // IActorLocationMessage
-{
-  int32 RpcId = 90;
-  int64 ActorId = 93;
-  
-  ALSF_Cmd CmdContent = 92;
-}
-
-message M2C_FrameCmd // IActorMessage
-{
-  int32 RpcId = 90;
-  int64 ActorId = 93;
-  
-  int64 ServerTimeSnap = 94;
-  
-  ALSF_Cmd CmdContent = 92;
-}
-
-
-enum StateInfo // ushort
-{
-	IDLE = 0;
-	RUNNING = 1;
-	AIRBORNE = 2;
-	SWIMMING = 3;
-	MOUNTED = 4;
-	MOUNTED_AIRBORNE = 5;
-	MOUNTED_SWIMMING = 6;
-	DEAD = 7;
-}
-	
-message Unit_Info
-{
-	int64 UnitId  = 1;
-	int64 UserId = 2;
-	int64 CharaId = 3;
-	float X = 4;
-	float Y = 5;
-	float Z = 6;
-	repeated int32 Ks = 7;
-	repeated int64 Vs = 8;
-	int32 ConfigId = 9;
-	int32 NetId = 10;
-	int32 MapId = 11;
-}
-
 message CharacterInfo
 {
 	int64 Id = 1;
@@ -103,22 +57,23 @@ message InventoryInfo
 	int32 SlotNum = 3;
 	repeated ItemInfo Items = 4;
 }
+	
+message Unit_Info
+{
+	int64 UnitId  = 1;
+	int64 UserId = 2;
+	int64 CharaId = 3;
+	float X = 4;
+	float Y = 5;
+	float Z = 6;
+	repeated int32 Ks = 7;
+	repeated int64 Vs = 8;
+	int32 ConfigId = 9;
+	int32 NetId = 10;
+	int32 MapId = 11;
+}
 
 message UserInfo
 {
 	int64 UserId = 1; 
-}
-
-message SpriteInfo
-{
-	string Class = 1;
-	string Name = 2;
-	string Type = 3;
-	Vector3Info Position = 4;
-	float Rotation = 5;
-	int32 MapId = 6;
-	int32 TaskId = 7;
-	int32 BattleState = 8;
-	int64 PickingsId = 9;
-	int32 NetId = 10;
 }

@@ -31,7 +31,7 @@ public class SelectRolePanel : BasePanel
 
         btn_enterMap.onClick.SetListener(() => {
             // >>process map  进入地图
-            Mgr.MMO.EnterMap();
+            // Mgr.MMO.EnterMap();
         });
 
         btn_back.onClick.SetListener(() => {

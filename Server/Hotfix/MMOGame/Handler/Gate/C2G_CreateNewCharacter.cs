@@ -26,7 +26,6 @@ namespace MMOGame
             int zone = session.DomainZone();
 
             //检查角色名是否可用
-            //得到全区服的此名称角色，需遍历排除不能同zone
             List<CharacterInfo> result = await db.QueryJson<CharacterInfo>($"{{Name:'{request.Name}'}}");
             foreach(var a in result)
             {
@@ -78,8 +77,9 @@ namespace MMOGame
 
             //存储数据
             await db.Save(character);
-            await db.Save(userInfo);
             await db.Save(inventory);
+
+            await db.Save(userInfo);
 
             reply();
             await ETTask.CompletedTask;

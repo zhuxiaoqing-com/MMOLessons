@@ -28,8 +28,6 @@ namespace Mirror
 
         long CharaId{get;set;}
 
-        void EnterMap();
-
         GameObject[] FindUnitPrefabs();
     }
 }

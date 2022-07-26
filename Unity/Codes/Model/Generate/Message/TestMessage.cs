@@ -3,10 +3,6 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
-	[ProtoContract]
-	public enum StateInfo: ushort
-	{ IDLE = 0, RUNNING = 1, AIRBORNE = 2, SWIMMING = 3, MOUNTED = 4, MOUNTED_AIRBORNE = 5, MOUNTED_SWIMMING = 6, DEAD = 7, }
-
 	[Message(TestOpcode.Unit_Info)]
 	[ProtoContract]
 	public partial class Unit_Info: Object
@@ -199,42 +195,6 @@ namespace ET
 	{
 		[ProtoMember(1)]
 		public long UserId { get; set; }
-
-	}
-
-	[Message(TestOpcode.SpriteInfo)]
-	[ProtoContract]
-	public partial class SpriteInfo: Object
-	{
-		[ProtoMember(1)]
-		public string Class { get; set; }
-
-		[ProtoMember(2)]
-		public string Name { get; set; }
-
-		[ProtoMember(3)]
-		public string Type { get; set; }
-
-		[ProtoMember(4)]
-		public Vector3Info Position { get; set; }
-
-		[ProtoMember(5)]
-		public float Rotation { get; set; }
-
-		[ProtoMember(6)]
-		public int MapId { get; set; }
-
-		[ProtoMember(7)]
-		public int TaskId { get; set; }
-
-		[ProtoMember(8)]
-		public int BattleState { get; set; }
-
-		[ProtoMember(9)]
-		public long PickingsId { get; set; }
-
-		[ProtoMember(10)]
-		public int NetId { get; set; }
 
 	}
 
