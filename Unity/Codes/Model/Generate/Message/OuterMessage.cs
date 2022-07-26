@@ -3,133 +3,6 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
-	[ResponseType(nameof(TestMessage_G2C))]
-	[Message(OuterOpcode.TestMessage_C2G)]
-	[ProtoContract]
-	public partial class TestMessage_C2G: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public string Info { get; set; }
-
-	}
-
-	[Message(OuterOpcode.TestMessage_G2C)]
-	[ProtoContract]
-	public partial class TestMessage_G2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-	}
-
-	[ResponseType(nameof(TestMessage_R2C))]
-	[Message(OuterOpcode.TestMessage_C2R)]
-	[ProtoContract]
-	public partial class TestMessage_C2R: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public string Message { get; set; }
-
-	}
-
-	[Message(OuterOpcode.TestMessage_R2C)]
-	[ProtoContract]
-	public partial class TestMessage_R2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(1)]
-		public string Message { get; set; }
-
-	}
-
-	[ResponseType(nameof(LoginGate_G2C))]
-	[Message(OuterOpcode.LoginGate_C2G)]
-	[ProtoContract]
-	public partial class LoginGate_C2G: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public long Key { get; set; }
-
-	}
-
-	[Message(OuterOpcode.LoginGate_G2C)]
-	[ProtoContract]
-	public partial class LoginGate_G2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-		[ProtoMember(1)]
-		public long UserId { get; set; }
-
-	}
-
-	[ResponseType(nameof(Login_R2C))]
-	[Message(OuterOpcode.Login_C2R)]
-	[ProtoContract]
-	public partial class Login_C2R: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public string Account { get; set; }
-
-		[ProtoMember(2)]
-		public string Password { get; set; }
-
-	}
-
-	[Message(OuterOpcode.Login_R2C)]
-	[ProtoContract]
-	public partial class Login_R2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-		[ProtoMember(1)]
-		public string Address { get; set; }
-
-		[ProtoMember(2)]
-		public long Key { get; set; }
-
-		[ProtoMember(3)]
-		public string GateApp { get; set; }
-
-	}
-
 	[Message(OuterOpcode.Logout_C2G)]
 	[ProtoContract]
 	public partial class Logout_C2G: Object, IMessage
@@ -139,55 +12,6 @@ namespace ET
 
 		[ProtoMember(1)]
 		public long UserId { get; set; }
-
-	}
-
-	[Message(OuterOpcode.KickOutPlayer_R2C)]
-	[ProtoContract]
-	public partial class KickOutPlayer_R2C: Object, IMessage
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-	}
-
-	[ResponseType(nameof(Register_R2C))]
-	[Message(OuterOpcode.Register_C2R)]
-	[ProtoContract]
-	public partial class Register_C2R: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public string Account { get; set; }
-
-		[ProtoMember(2)]
-		public string Password { get; set; }
-
-		[ProtoMember(3)]
-		public int Partition { get; set; }
-
-	}
-
-	[Message(OuterOpcode.Register_R2C)]
-	[ProtoContract]
-	public partial class Register_R2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
 
 	}
 
@@ -271,89 +95,6 @@ namespace ET
 
 	}
 
-	[ResponseType(nameof(SaveEquipment_M2C))]
-	[Message(OuterOpcode.SaveEquipment_C2M)]
-	[ProtoContract]
-	public partial class SaveEquipment_C2M: Object, IActorLocationRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(1)]
-		public long CharaId { get; set; }
-
-		[ProtoMember(2)]
-		public List<ItemInfo> Equipments = new List<ItemInfo>();
-
-	}
-
-	[Message(OuterOpcode.SaveEquipment_M2C)]
-	[ProtoContract]
-	public partial class SaveEquipment_M2C: Object, IActorLocationResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-	}
-
-	[ResponseType(nameof(SaveInventory_M2C))]
-	[Message(OuterOpcode.SaveInventory_C2M)]
-	[ProtoContract]
-	public partial class SaveInventory_C2M: Object, IActorLocationRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(1)]
-		public long CharaId { get; set; }
-
-		[ProtoMember(2)]
-		public List<ItemInfo> Items = new List<ItemInfo>();
-
-	}
-
-	[Message(OuterOpcode.SaveInventory_M2C)]
-	[ProtoContract]
-	public partial class SaveInventory_M2C: Object, IActorLocationResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-	}
-
-	[Message(OuterOpcode.CreateUnits_M2C)]
-	[ProtoContract]
-	public partial class CreateUnits_M2C: Object, IActorMessage
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(1)]
-		public List<Unit_Info> Units = new List<Unit_Info>();
-
-	}
-
 	[Message(OuterOpcode.SelectTarget_C2M)]
 	[ProtoContract]
 	public partial class SelectTarget_C2M: Object, IActorLocationMessage
@@ -390,6 +131,21 @@ namespace ET
 
 	}
 
+	[Message(OuterOpcode.CreateUnits_M2C)]
+	[ProtoContract]
+	public partial class CreateUnits_M2C: Object, IActorMessage
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(93)]
+		public long ActorId { get; set; }
+
+		[ProtoMember(1)]
+		public List<Unit_Info> Units = new List<Unit_Info>();
+
+	}
+
 	[Message(OuterOpcode.CreateSprites_M2C)]
 	[ProtoContract]
 	public partial class CreateSprites_M2C: Object, IActorMessage
@@ -402,6 +158,126 @@ namespace ET
 
 		[ProtoMember(1)]
 		public List<SpriteInfo> SpriteInfos = new List<SpriteInfo>();
+
+	}
+
+	[ResponseType(nameof(LoginGate_G2C))]
+	[Message(OuterOpcode.LoginGate_C2G)]
+	[ProtoContract]
+	public partial class LoginGate_C2G: Object, IRequest
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(1)]
+		public long Key { get; set; }
+
+	}
+
+	[Message(OuterOpcode.LoginGate_G2C)]
+	[ProtoContract]
+	public partial class LoginGate_G2C: Object, IResponse
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(91)]
+		public int Error { get; set; }
+
+		[ProtoMember(92)]
+		public string Message { get; set; }
+
+		[ProtoMember(1)]
+		public long UserId { get; set; }
+
+	}
+
+	[ResponseType(nameof(Login_R2C))]
+	[Message(OuterOpcode.Login_C2R)]
+	[ProtoContract]
+	public partial class Login_C2R: Object, IRequest
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(1)]
+		public string Account { get; set; }
+
+		[ProtoMember(2)]
+		public string Password { get; set; }
+
+	}
+
+	[Message(OuterOpcode.Login_R2C)]
+	[ProtoContract]
+	public partial class Login_R2C: Object, IResponse
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(91)]
+		public int Error { get; set; }
+
+		[ProtoMember(92)]
+		public string Message { get; set; }
+
+		[ProtoMember(1)]
+		public string Address { get; set; }
+
+		[ProtoMember(2)]
+		public long Key { get; set; }
+
+		[ProtoMember(3)]
+		public string GateApp { get; set; }
+
+	}
+
+	[Message(OuterOpcode.KickOutPlayer_R2C)]
+	[ProtoContract]
+	public partial class KickOutPlayer_R2C: Object, IMessage
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(91)]
+		public int Error { get; set; }
+
+		[ProtoMember(92)]
+		public string Message { get; set; }
+
+	}
+
+	[ResponseType(nameof(Register_R2C))]
+	[Message(OuterOpcode.Register_C2R)]
+	[ProtoContract]
+	public partial class Register_C2R: Object, IRequest
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(1)]
+		public string Account { get; set; }
+
+		[ProtoMember(2)]
+		public string Password { get; set; }
+
+		[ProtoMember(3)]
+		public int Partition { get; set; }
+
+	}
+
+	[Message(OuterOpcode.Register_R2C)]
+	[ProtoContract]
+	public partial class Register_R2C: Object, IResponse
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(91)]
+		public int Error { get; set; }
+
+		[ProtoMember(92)]
+		public string Message { get; set; }
 
 	}
 
@@ -507,37 +383,6 @@ namespace ET
 
 		[ProtoMember(2)]
 		public long CharaId { get; set; }
-
-	}
-
-	[ResponseType(nameof(TransferResponse_Actor))]
-	[Message(OuterOpcode.TransferRequest_Actor)]
-	[ProtoContract]
-	public partial class TransferRequest_Actor: Object, IActorLocationRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(1)]
-		public int MapIndex { get; set; }
-
-	}
-
-	[Message(OuterOpcode.TransferResponse_Actor)]
-	[ProtoContract]
-	public partial class TransferResponse_Actor: Object, IActorLocationResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
 
 	}
 

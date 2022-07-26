@@ -3,18 +3,52 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
-	[Message(InnerOpcode.EnterMapSucess_M2G)]
+	[ResponseType(nameof(CreateUnit_M2G))]
+	[Message(InnerOpcode.CreateUnit_G2M)]
 	[ProtoContract]
-	public partial class EnterMapSucess_M2G: Object, IActorMessage
+	public partial class CreateUnit_G2M: Object, IActorRequest
 	{
-		[ProtoMember(94)]
-		public long ActorId { get; set; }
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
 
 		[ProtoMember(1)]
-		public long PlayerActorId { get; set; }
+		public long UserId { get; set; }
 
 		[ProtoMember(2)]
+		public long CharaId { get; set; }
+
+		[ProtoMember(3)]
+		public long GActorId { get; set; }
+
+		[ProtoMember(4)]
+		public long CActorId { get; set; }
+
+		[ProtoMember(5)]
+		public string GateApp { get; set; }
+
+		[ProtoMember(6)]
+		public int MapId { get; set; }
+
+	}
+
+	[Message(InnerOpcode.CreateUnit_M2G)]
+	[ProtoContract]
+	public partial class CreateUnit_M2G: Object, IActorResponse
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(91)]
+		public int Error { get; set; }
+
+		[ProtoMember(92)]
+		public string Message { get; set; }
+
+		[ProtoMember(1)]
 		public long UnitId { get; set; }
+
+		[ProtoMember(2)]
+		public long InstanceId { get; set; }
 
 	}
 
@@ -110,89 +144,6 @@ namespace ET
 
 		[ProtoMember(1)]
 		public long UserId { get; set; }
-
-	}
-
-	[ResponseType(nameof(CreateUnit_M2G))]
-	[Message(InnerOpcode.CreateUnit_G2M)]
-	[ProtoContract]
-	public partial class CreateUnit_G2M: Object, IActorRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public long UserId { get; set; }
-
-		[ProtoMember(2)]
-		public long CharaId { get; set; }
-
-		[ProtoMember(3)]
-		public long GActorId { get; set; }
-
-		[ProtoMember(4)]
-		public long CActorId { get; set; }
-
-		[ProtoMember(5)]
-		public string GateApp { get; set; }
-
-		[ProtoMember(6)]
-		public int MapId { get; set; }
-
-	}
-
-	[Message(InnerOpcode.CreateUnit_M2G)]
-	[ProtoContract]
-	public partial class CreateUnit_M2G: Object, IActorResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-		[ProtoMember(1)]
-		public long UnitId { get; set; }
-
-		[ProtoMember(2)]
-		public long InstanceId { get; set; }
-
-	}
-
-	[ResponseType(nameof(TrasferUnitResponse_M2M))]
-	[Message(InnerOpcode.TrasferUnitRequest_M2M)]
-	[ProtoContract]
-	public partial class TrasferUnitRequest_M2M: Object, IActorRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(1)]
-		public Unit Unit { get; set; }
-
-	}
-
-	[Message(InnerOpcode.TrasferUnitResponse_M2M)]
-	[ProtoContract]
-	public partial class TrasferUnitResponse_M2M: Object, IActorResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-		[ProtoMember(1)]
-		public long InstanceId { get; set; }
 
 	}
 
