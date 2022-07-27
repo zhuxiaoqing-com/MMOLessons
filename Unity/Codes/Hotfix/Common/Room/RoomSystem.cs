@@ -37,6 +37,25 @@ namespace MMOGame
             
             self.mapSprites.Add(mapId,roomSprites);
         }
+
+        /// 向整个房间广播消息
+        public static void Broadcast(this Room self, IActorMessage message)
+        {
+            foreach (Unit unit in self.unitComponent.GetAll())
+            {
+                //如果玩家不存在或者不在线
+                if (unit == null) continue;
+                
+                //向客户端User发送Actor消息
+                MessageHelper.SendActor(unit.CActorId,message);
+            }
+        }
+    
+        /// 向unit附近广播消息
+        public static void Broadcast(this Room self, IActorMessage message,long unitId)
+        {
+            MessageHelper.Broadcast(self.Get(unitId),message);
+        }
 #endif
 
         public static void Add(this Room self, Unit unit)
@@ -67,31 +86,6 @@ namespace MMOGame
         public static Unit Get(this Room self, long id)
         {
             return self.unitComponent.Get(id);
-        }
-
-        /// <summary>
-        /// 向整个房间广播消息
-        /// </summary>
-        /// <param name="message"></param>
-        public static void Broadcast(this Room self, IActorMessage message)
-        {
-            foreach (Unit unit in self.unitComponent.GetAll())
-            {
-                //如果玩家不存在或者不在线
-                if (unit == null) continue;
-                
-                //向客户端User发送Actor消息
-                MessageHelper.SendActor(unit.CActorId,message);
-            }
-        }
-    
-        /// <summary>
-        /// 向unit附近广播消息
-        /// </summary>
-        /// <param name="message"></param>
-        public static void Broadcast(this Room self, IActorMessage message,long unitId)
-        {
-            MessageHelper.Broadcast(self.Get(unitId),message);
         }
     }
 }
