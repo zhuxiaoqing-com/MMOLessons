@@ -1999,7 +1999,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   UnitId: 0
-  CNName: "\u54E5\u6797\u730E\u624B"
+  nickName: "\u54E5\u6797\u5C04\u624B"
   ClassName: GoblinArcher
   animator: {fileID: 1636271897744127707}
   collider: {fileID: 8188789827248509266}
@@ -2020,20 +2020,13 @@ MonoBehaviour:
   _speed:
     baseValue: 5
     bonusPerLevel: 0
-  onAggro:
-    m_PersistentCalls:
-      m_Calls: []
-  onSelect:
-    m_PersistentCalls:
-      m_Calls: []
   OnCancelAction:
     m_PersistentCalls:
       m_Calls: []
   CharaId: 0
-  nickName: 
   experience: {fileID: 6156570017036892944}
-  indicator: {fileID: 8568484635769261917}
   skillbar: {fileID: 7815028108649933780}
+  indicator: {fileID: 8568484635769261917}
   classIcon: {fileID: 0}
   portraitIcon: {fileID: 21300000, guid: cf089a667d14ae04fb9cf5513a1dc82a, type: 3}
   toolTip: "\u54E5\u5E03\u6797\u730E\u4EBA\u5386\u7ECF\u53D8\u6545\u78E8\u96BE\uFF0C\u9003\u8FC7\u4E86\u54E5\u5E03\u6797\u5C60\u6751\u4E8B\u4EF6\uFF0C\u9690\u8EAB\u4E8E\u4E1B\u6797\uFF0C\u5177\u6709\u8F7B\u76C8\u654F\u6377\u7684\u7279\u70B9\u3002\n\u54E5\u5E03\u6797\u5929\u751F\u5C31\u662F\u70F9\u996A\u9AD8\u624B\uFF0C\u80FD\u505A\u51FA\u975E\u5E38\u73CD\u8D35\u548C\u7F8E\u5473\u7684\u4E0A\u7B49\u5976\u916A\uFF0C\u8FD9\u662F\u54E5\u6740\u7684\u4E16\u754C\u4E2D\u975E\u5E38\u96BE\u5F97\u7684\u6781\u54C1\u7F8E\u98DF\uFF0C\u53EA\u53EF\u60DC\u54E5\u5E03\u6797\u6740\u624B\u6839\u672C\u773C\u4E2D\u6CA1\u6709\u4E00\u4E2A\u7F8E\u5973\u3002"
@@ -2091,11 +2084,6 @@ MonoBehaviour:
   energy: {fileID: 0}
   skillExperience: 50
   currentSkill: -1
-  pendingSkill: -1
-  pendingDestination: {x: 0, y: 0, z: 0}
-  pendingDestinationValid: 0
-  skills: []
-  buffs: []
   _effectMount: {fileID: 0}
   onSkillCastStarted:
     m_PersistentCalls:
@@ -2365,7 +2353,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   player: {fileID: 0}
   indicator: {fileID: 0}
-  key: 9
+  key_tab: 9
+  key_esc: 27
   po: {fileID: 689888788706675988}
   detectObjs: []
   radius: 18
