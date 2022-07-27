@@ -59,10 +59,6 @@ namespace MMOGame
             //新角色默认装备
             List<GlobalInfo> equipInfo = await db.QueryJson<GlobalInfo>($"{{Type:'{request.Class}Equip'}}");
             character.Equipments = Serializer.DeepClone(equipInfo[0].Items);
-            
-            //构建同样的返回数据,减少前端再查询一次此角色数据
-            // response.Character = DataHelper.CharacterMsgByData(character);
-            
 
             //新角色默认背包
             List<GlobalInfo> inventoryInfo = await db.QueryJson<GlobalInfo>($"{{Type:'{request.Class}Inventory'}}");
@@ -78,8 +74,9 @@ namespace MMOGame
 
             //存储数据
             await db.Save(character);
-            await db.Save(userInfo);
             await db.Save(inventory);
+
+            await db.Save(userInfo);
 
             reply();
             await ETTask.CompletedTask;

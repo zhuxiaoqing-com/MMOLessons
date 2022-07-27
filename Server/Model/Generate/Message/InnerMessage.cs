@@ -3,21 +3,6 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
-	[Message(InnerOpcode.EnterMapSucess_M2G)]
-	[ProtoContract]
-	public partial class EnterMapSucess_M2G: Object, IActorMessage
-	{
-		[ProtoMember(94)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(1)]
-		public long PlayerActorId { get; set; }
-
-		[ProtoMember(2)]
-		public long UnitId { get; set; }
-
-	}
-
 	[ResponseType(nameof(GetLoginKey_G2R))]
 	[Message(InnerOpcode.GetLoginKey_R2G)]
 	[ProtoContract]
@@ -158,40 +143,6 @@ namespace ET
 		public long UnitId { get; set; }
 
 		[ProtoMember(2)]
-		public long InstanceId { get; set; }
-
-	}
-
-	[ResponseType(nameof(TrasferUnitResponse_M2M))]
-	[Message(InnerOpcode.TrasferUnitRequest_M2M)]
-	[ProtoContract]
-	public partial class TrasferUnitRequest_M2M: Object, IActorRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(1)]
-		public Unit Unit { get; set; }
-
-	}
-
-	[Message(InnerOpcode.TrasferUnitResponse_M2M)]
-	[ProtoContract]
-	public partial class TrasferUnitResponse_M2M: Object, IActorResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-		[ProtoMember(1)]
 		public long InstanceId { get; set; }
 
 	}

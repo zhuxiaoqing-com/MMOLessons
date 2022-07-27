@@ -3,10 +3,6 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
-	[ProtoContract]
-	public enum StateInfo: ushort
-	{ IDLE = 0, RUNNING = 1, AIRBORNE = 2, SWIMMING = 3, MOUNTED = 4, MOUNTED_AIRBORNE = 5, MOUNTED_SWIMMING = 6, DEAD = 7, }
-
 	[Message(TestOpcode.Unit_Info)]
 	[ProtoContract]
 	public partial class Unit_Info: Object

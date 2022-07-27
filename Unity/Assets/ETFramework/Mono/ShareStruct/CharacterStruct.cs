@@ -24,8 +24,8 @@ namespace MMOGame
 		public long SkillExperience { get; set; }
 		public int Health { get;set;}
 		public int Mana {get;set;}
+		
 		public ItemInfo[] Equipments {get;set;}
-
 		public InventoryInfo Inventory {get;set;}
 	}
 }

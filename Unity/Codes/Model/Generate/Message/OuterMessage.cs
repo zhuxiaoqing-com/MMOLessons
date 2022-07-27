@@ -510,37 +510,6 @@ namespace ET
 
 	}
 
-	[ResponseType(nameof(TransferResponse_Actor))]
-	[Message(OuterOpcode.TransferRequest_Actor)]
-	[ProtoContract]
-	public partial class TransferRequest_Actor: Object, IActorLocationRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(1)]
-		public int MapIndex { get; set; }
-
-	}
-
-	[Message(OuterOpcode.TransferResponse_Actor)]
-	[ProtoContract]
-	public partial class TransferResponse_Actor: Object, IActorLocationResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-	}
-
 	[ResponseType(nameof(M2C_Ping))]
 	[Message(OuterOpcode.C2M_Ping)]
 	[ProtoContract]

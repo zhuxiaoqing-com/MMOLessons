@@ -228,21 +228,6 @@ message GetCharacter_C2G // IRequest
 	int64 CharaId = 2;
 }
 
-//ResponseType TransferResponse_Actor
-message TransferRequest_Actor // IActorLocationRequest
-{
-	int32 RpcId = 90;
-	int64 ActorId = 93;
-	int32 MapIndex = 1;
-}
-
-message TransferResponse_Actor // IActorLocationResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-}
-
 //ResponseType M2C_Ping
 message C2M_Ping // IActorLocationRequest
 {
@@ -258,6 +243,7 @@ message M2C_Ping // IActorLocationResponse
   int64 Time = 1;
   uint32 ServerFrame = 2;
 }
+
 
 //ET---
 //ResponseType M2C_TestResponse
