@@ -2,32 +2,6 @@ syntax = "proto3";
 package ET;
 
 
-//ResponseType TestMessage_G2C
-message TestMessage_C2G  // IRequest
-{
-	int32 RpcId = 90;
-	string Info = 91;
-}
-message TestMessage_G2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-}
-
-//ResponseType TestMessage_R2C
-message TestMessage_C2R  // IRequest
-{
-	int32 RpcId = 90;
-	string Message = 1;
-}
-message TestMessage_R2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 1;
-}
-
 //ResponseType LoginGate_G2C
 message LoginGate_C2G // IRequest
 {
@@ -226,21 +200,6 @@ message GetCharacter_C2G // IRequest
 	int32 RpcId = 90;
 	int64 UserId = 1;
 	int64 CharaId = 2;
-}
-
-//ResponseType TransferResponse_Actor
-message TransferRequest_Actor // IActorLocationRequest
-{
-	int32 RpcId = 90;
-	int64 ActorId = 93;
-	int32 MapIndex = 1;
-}
-
-message TransferResponse_Actor // IActorLocationResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
 }
 
 //ResponseType M2C_Ping

@@ -162,40 +162,6 @@ namespace ET
 
 	}
 
-	[ResponseType(nameof(TrasferUnitResponse_M2M))]
-	[Message(InnerOpcode.TrasferUnitRequest_M2M)]
-	[ProtoContract]
-	public partial class TrasferUnitRequest_M2M: Object, IActorRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(1)]
-		public Unit Unit { get; set; }
-
-	}
-
-	[Message(InnerOpcode.TrasferUnitResponse_M2M)]
-	[ProtoContract]
-	public partial class TrasferUnitResponse_M2M: Object, IActorResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-		[ProtoMember(1)]
-		public long InstanceId { get; set; }
-
-	}
-
 	[ResponseType(nameof(ObjectQueryResponse))]
 	[Message(InnerOpcode.ObjectQueryRequest)]
 	[ProtoContract]

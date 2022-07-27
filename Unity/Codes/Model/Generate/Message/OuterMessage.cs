@@ -3,62 +3,6 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
-	[ResponseType(nameof(TestMessage_G2C))]
-	[Message(OuterOpcode.TestMessage_C2G)]
-	[ProtoContract]
-	public partial class TestMessage_C2G: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public string Info { get; set; }
-
-	}
-
-	[Message(OuterOpcode.TestMessage_G2C)]
-	[ProtoContract]
-	public partial class TestMessage_G2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-	}
-
-	[ResponseType(nameof(TestMessage_R2C))]
-	[Message(OuterOpcode.TestMessage_C2R)]
-	[ProtoContract]
-	public partial class TestMessage_C2R: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public string Message { get; set; }
-
-	}
-
-	[Message(OuterOpcode.TestMessage_R2C)]
-	[ProtoContract]
-	public partial class TestMessage_R2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(1)]
-		public string Message { get; set; }
-
-	}
-
 	[ResponseType(nameof(LoginGate_G2C))]
 	[Message(OuterOpcode.LoginGate_C2G)]
 	[ProtoContract]
@@ -507,37 +451,6 @@ namespace ET
 
 		[ProtoMember(2)]
 		public long CharaId { get; set; }
-
-	}
-
-	[ResponseType(nameof(TransferResponse_Actor))]
-	[Message(OuterOpcode.TransferRequest_Actor)]
-	[ProtoContract]
-	public partial class TransferRequest_Actor: Object, IActorLocationRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(93)]
-		public long ActorId { get; set; }
-
-		[ProtoMember(1)]
-		public int MapIndex { get; set; }
-
-	}
-
-	[Message(OuterOpcode.TransferResponse_Actor)]
-	[ProtoContract]
-	public partial class TransferResponse_Actor: Object, IActorLocationResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
 
 	}
 
