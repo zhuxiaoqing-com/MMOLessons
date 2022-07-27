@@ -6,6 +6,7 @@ namespace MMOGame
 {
     public static class RoomSystem
     {
+#if NOT_UNITY
         public static void SendSprits(this Room self,Unit unit){
             CreateSprites_M2C createSprites = new CreateSprites_M2C();
             if(self.mapSprites.TryGetValue(self.roomId,out List<Sprite> sprites)){
@@ -36,6 +37,7 @@ namespace MMOGame
             
             self.mapSprites.Add(mapId,roomSprites);
         }
+#endif
 
         public static void Add(this Room self, Unit unit)
         {
@@ -58,29 +60,5 @@ namespace MMOGame
             return self.unitComponent.Get(id);
         }
 
-        /// <summary>
-        /// 向整个房间广播消息
-        /// </summary>
-        /// <param name="message"></param>
-        public static void Broadcast(this Room self, IActorMessage message)
-        {
-            foreach (Unit unit in self.unitComponent.GetAll())
-            {
-                //如果玩家不存在或者不在线
-                if (unit == null) continue;
-                
-                //向客户端User发送Actor消息
-                MessageHelper.SendActor(unit.CActorId,message);
-            }
-        }
-    
-        /// <summary>
-        /// 向unit附近广播消息
-        /// </summary>
-        /// <param name="message"></param>
-        public static void Broadcast(this Room self, IActorMessage message,long unitId)
-        {
-            MessageHelper.Broadcast(self.Get(unitId),message);
-        }
     }
 }
