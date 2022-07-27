@@ -5,12 +5,12 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": ".NET Core Launch (console)",
+            "name": "APP (console)",
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build",
             "program": "${workspaceFolder}/Bin/App.dll",
-            "args": [],
+            "args": ["--Develop","1"],
             "cwd": "${workspaceFolder}/Bin",
             "console": "internalConsole",
             "logging": {
