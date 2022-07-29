@@ -23,7 +23,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     [HideInInspector] public List<Entity> entityClasses = new List<Entity>(); 
 
     // 选中的进入游戏地图场景的本地角色
-    private GameObject localPlayer;
+    private GameObject localObj;
     public static NetworkIdentity localIdentity { get; private set; }
 
     // 角色与职业预览器
@@ -67,17 +67,17 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         }
     }
 
-    public void LocalPlayerToScene(GameObject playerObj=null){
-        Player player = playerObj.GetComponent<Player>();
-        localPlayer =  playerObj;
+    public void LocalPlayerToScene(GameObject playerObj)
+    {
+        localObj =  playerObj;
         
         // location
-        localPlayer.transform.position = select_spawnLoaction.position;
-        localPlayer.transform.rotation = select_spawnLoaction.rotation;
+        localObj.transform.position = select_spawnLoaction.position;
+        localObj.transform.rotation = select_spawnLoaction.rotation;
 
         // localPlayer
-        Player.localPlayer = localPlayer.GetComponent<Player>();
-        localIdentity =  localPlayer.GetComponent<NetworkIdentity>(); 
+        Player.localPlayer = localObj.GetComponent<Player>();
+        localIdentity =  localObj.GetComponent<NetworkIdentity>(); 
 
         // 刷新能力条
         MapUIFramePanel mapUIFrame = mUIFacade.GetUIPanel(StringManager.MapUIFramePanel) as MapUIFramePanel;
@@ -86,18 +86,20 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         // 激活CameraMMO，目标设为角色
         CameraMMO cameraMMO = Camera.main.GetComponent<CameraMMO>();
         cameraMMO.enabled = true;
-        cameraMMO.target = localPlayer.transform;
+        cameraMMO.target = localObj.transform;
 
         // 添加角色在场景中的同步单例
         NetworkScene networkScene = GameObject.Find("Global").AddComponent<NetworkScene>();
          
         // movement
-        localPlayer.GetComponent<CharacterMovement>().enabled = true;
+        localObj.GetComponent<CharacterMovement>().enabled = true;
     }
 
-    public void OtherPlayersToScene(GameObject playerObj=null){
+    public void OtherPlayersToScene(GameObject playerObj)
+    {
         playerObj.transform.position = select_spawnLoaction.position;
         playerObj.transform.rotation = select_spawnLoaction.rotation;
+
         // 激活角色的移动控制组件
         playerObj.GetComponent<CharacterMovement>().enabled = true;
     }
@@ -109,14 +111,17 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         
         // 移除角色在场景中的同步单例
         Destroy(GameObject.Find("Global").GetComponent<NetworkScene>());
+        localObj = null;
+        localIdentity = null;
     }
 
+    // 获取unit bundle上的角色预制体对象
+    // Assets/MMORPG/Bundles/Unit/Unit.prefab
     public void FindUnitPrefabs(GameObject[] unitPrefabs)
     {
         playerClasses = FindUnitClasses<Player>(unitPrefabs);
         entityClasses = FindUnitClasses<Entity>(unitPrefabs);
     }
-
     public List<T> FindUnitClasses<T>(GameObject[] prefabs)
     {
         List<T> classes = new List<T>();
@@ -132,14 +137,14 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     // 将游戏物体放回对象池的方法
     public void PushItem(FactoryType factoryType, string itemName, GameObject item)
     {
-        FactoryManager.factoryDict[factoryType].PushItem(itemName, item);
+        FactoryManager.GetFactory(factoryType).PushItem(itemName, item);
     }
 
     // 获取游戏物体的方法
     public GameObject GetItem(FactoryType factoryType, string itemName,GameObject prefab=null)
     {
-        if(prefab!=null) return FactoryManager.factoryDict[factoryType].GetItem(itemName,prefab);
-        else return FactoryManager.factoryDict[factoryType].GetItem(itemName);
+        if(prefab!=null) return FactoryManager.GetFactory(factoryType).GetItem(itemName,prefab);
+        else return FactoryManager.GetFactory(factoryType).GetItem(itemName);
     }
 
     public void CamLocation(Transform location){
