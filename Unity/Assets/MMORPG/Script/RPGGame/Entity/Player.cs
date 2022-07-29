@@ -91,6 +91,11 @@ public partial class Player : Entity
         return false;
     }
 
+    public void SetAnimatorParameter(string paramName, float value){
+        if(!HasAnimatorParameter(paramName)) return;
+        animator.SetFloat(paramName, value);
+    }
+
     
     /// -><summary> 是否允许移动中释放技能</summary>
     public bool IsMovementAllowed()
