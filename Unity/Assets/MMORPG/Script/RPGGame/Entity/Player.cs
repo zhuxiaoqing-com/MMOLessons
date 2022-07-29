@@ -91,6 +91,11 @@ public partial class Player : Entity
         return false;
     }
 
+    public void SetAnimatorParameter(string paramName, float value){
+        if(!HasAnimatorParameter(paramName)) return;
+        animator.SetFloat(paramName, value);
+    }
+
     // CmdSetTarget /////////////////////////////////////////////////////////////
     /// -><summary> 切换设置角色目标的方法。</summary>
     public void CmdSetTarget(NetworkIdentity ni)
