@@ -15,7 +15,19 @@ public class BaseFactory : IBaseFactory
         loadPath = "Prefabs/";
     }
 
-    // 放入对象池的方法
+    /// <summary>
+    /// 获取，从对象池中取出
+    /// </summary>
+    public GameObject GetItem(string itemName,GameObject prefab=null)
+    {
+        GameObject item = GetItemFromPool(itemName,prefab);
+        if (item != null) item.SetActive(true);
+        return item;
+    }
+
+    /// <summary>
+    /// 回收，放入对象池
+    /// </summary>
     public void PushItem(string itemName, GameObject item)
     {
         item.SetActive(false); // 将要放入对象池的游戏物体失效
@@ -32,62 +44,51 @@ public class BaseFactory : IBaseFactory
         }
     }
 
-    // 从对象池中取得实例的方法
-    public GameObject GetItem(string itemName,GameObject prefab=null){
-        if(prefab!=null) return TryPool(itemName,prefab);
-        else return TryPool(itemName);
+    /// <summary>
+    /// 实例化游戏物体的方法
+    /// </summary>
+    public GameObject CreateItem(GameObject prefab)
+    {
+        GameObject item = null;
+        if (prefab != null)
+        {
+            item = GameObject.Instantiate(prefab);
+        }
+        else
+        {
+            Debug.LogWarning(string.Format("实例化游戏物体异常: 不存在{0}预制体", prefab.name));
+        }
+        return item;
     }
 
-    //**********************************************************************//
-    // ** 对象池方法
-    // ** 有预制体参数从预制体实例化物体，无则从资源加载
-    //***********************************************************************//
-    private GameObject TryPool(string itemName,GameObject prefab=null){
-        GameObject itemGO = null;
-        if (objectPoolDict.ContainsKey(itemName)) // 有对象池
-        {
-            if (objectPoolDict[itemName].Count == 0) // 对象池为空实例化物体
-            {
-                GameObject go;
-                if (prefab != null) go = prefab;
-                else go = GetResource(itemName); 
-                 
-                if (go != null){
-                    itemGO = RPGManager.Instance.CreateItem(go);
-                }
-            }
-            else // 对象池不为空取出实例
-            {
-                itemGO = objectPoolDict[itemName].Pop();
-                itemGO.SetActive(true); 
-            }
-        }
-        else // 没有对象池时创建对象池
+    /// <summary>
+    /// 尝试从对象池中取得实例或创建实例
+    /// </summary>
+    private GameObject GetItemFromPool(string itemName,GameObject prefab = null){
+        GameObject item = null;
+
+        // 如果不存在该对象池则创建
+        if (!objectPoolDict.ContainsKey(itemName)) 
         {
             objectPoolDict.Add(itemName, new Stack<GameObject>());
-
-            GameObject go;
-            if (prefab != null) go = prefab;
-            else go = GetResource(itemName); 
-                
-            if (go != null){
-                itemGO = RPGManager.Instance.CreateItem(go);
-            }
         }
-
-        if (itemGO == null) //异常处理
+        
+        // 对象池为空则创建实例，否则取出对象池中的实例
+        if (objectPoolDict[itemName].Count == 0) 
         {
-            Debug.LogError(string.Format("对象池获取异常: 获取对象池实例{0}失败!", itemName));
+            item = CreateItem(prefab != null?prefab:GetResource(itemName));
         }
-        return itemGO;
+        else
+        {
+            item = objectPoolDict[itemName].Pop();
+        }
+
+        return item;
     }
 
-    // 从Resources加载资源
-    //**********************************************************************//
-    // ** 整个对象池的实现有一个明显待完善的地方，就是这个获取资源的方式
-    // ** 这里判断池中没有时，就直接从Resources资源目录中加载资源了，
-    // ** 但其实资源加载是有多种方式的
-    //***********************************************************************//
+    /// <summary>
+    /// 从Resources加载资源的方法
+    /// </summary>
     private GameObject GetResource(string itemName)
     {
         GameObject itemGO = null;

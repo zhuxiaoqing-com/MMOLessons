@@ -29,7 +29,7 @@ namespace MMOGame
             GlobalComponent.Instance.RemoveUnit();
 
             // 重设当前角色，移除Unit
-            NetMgr.mapRoom.Remove(NetMgr.roomMgr.mapRoom.unitComponent.MyUnit);
+            NetMgr.mapRoom.Remove(NetMgr.mapRoom.unitComponent.MyUnit);
         }
 
         public static async ETTask SendTargetMessage(uint netId)

@@ -152,10 +152,4 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         Camera.main.transform.rotation = location.rotation;
     }
 
-    // 实例化游戏物体的方法
-    public GameObject CreateItem(GameObject prefab)
-    {
-        return Instantiate(prefab);
-    }
-
 }
