@@ -1,6 +1,8 @@
 {
     "name": "MinimapSystem",
-    "references": [],
+    "references": [
+        "GUID:41d444373a777fd46bf0224ddf95a033"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": true,
