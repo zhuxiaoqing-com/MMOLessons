@@ -105,18 +105,30 @@ namespace ET
 		public float Z { get; set; }
 
 		[ProtoMember(7)]
-		public List<int> Ks = new List<int>();
+		public float RotA { get; set; }
 
 		[ProtoMember(8)]
-		public List<long> Vs = new List<long>();
+		public float RotB { get; set; }
 
 		[ProtoMember(9)]
-		public int ConfigId { get; set; }
+		public float RotC { get; set; }
 
 		[ProtoMember(10)]
-		public int NetId { get; set; }
+		public float RotW { get; set; }
 
 		[ProtoMember(11)]
+		public List<int> Ks = new List<int>();
+
+		[ProtoMember(12)]
+		public List<long> Vs = new List<long>();
+
+		[ProtoMember(13)]
+		public int ConfigId { get; set; }
+
+		[ProtoMember(14)]
+		public int NetId { get; set; }
+
+		[ProtoMember(15)]
 		public int MapId { get; set; }
 
 	}

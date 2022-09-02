@@ -54,11 +54,15 @@ message Unit_Info
 	float X = 4;
 	float Y = 5;
 	float Z = 6;
-	repeated int32 Ks = 7;
-	repeated int64 Vs = 8;
-	int32 ConfigId = 9;
-	int32 NetId = 10;
-	int32 MapId = 11;
+	float RotA = 7;
+    float RotB = 8;
+    float RotC = 9;
+    float RotW = 10;
+	repeated int32 Ks = 11;
+	repeated int64 Vs = 12;
+	int32 ConfigId = 13;
+	int32 NetId = 14;
+	int32 MapId = 15;
 }
 
 message CharacterInfo

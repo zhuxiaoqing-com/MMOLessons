@@ -13,10 +13,16 @@ namespace MMOGame
             // 向服务器请求进入地图场景，从map服务返回到前端CreateUnitsHandler
             EnterMap_G2C g2cEntmap = await NetMgr.Gate.Call(
                 new EnterMap_C2G(){CharaId = Mgr.MMO.CharaId,MapId = 7001}) as EnterMap_G2C;
-            
-            // 创建本地unit
-            UnitHelper.LocalUnitToScene(g2cEntmap.Unit).Coroutine();
 
+            // 创建本地unit
+            NetCharaHelper.LocalUnitToScene(g2cEntmap.LocalUnit).Coroutine();
+
+            // 创建附近其他unit
+            foreach (Unit_Info unitInfo in g2cEntmap.Units)
+			{
+                NetCharaHelper.OtherUnitToScene(unitInfo).Coroutine();
+            }
+            
             // >>process map  进入地图场景
             Mgr.RPG.EnterMapScene();
         }
@@ -29,7 +35,7 @@ namespace MMOGame
                 new ExitMap_C2M());
 
             // 清除全局unit下的子物体
-            GlobalComponent.Instance.RemoveUnit();
+            GlobalComponent.Instance.RemoveUnits();
 
             // 重设当前角色，移除Unit
             NetMgr.mapRoom.Remove(NetMgr.mapRoom.unitComponent.MyUnit);

@@ -74,7 +74,8 @@ message EnterMap_G2C // IResponse
 	string Message = 92;
 	int64 UnitId = 1;
 	int32 MapId = 2;
-	Unit_Info Unit = 3;
+	Unit_Info LocalUnit = 3;
+	repeated Unit_Info Units = 4;
 }
 
 //ResponseType ExitMap_M2C
@@ -131,6 +132,11 @@ message CreateUnits_M2C // IActorMessage
 	int32 RpcId = 90;
 	int64 ActorId = 93;
 	repeated Unit_Info Units = 1;
+}
+
+message RemoveUnits_M2C // IActorMessage
+{
+	repeated int64 Units = 1;
 }
 
 message SelectTarget_C2M // IActorLocationMessage

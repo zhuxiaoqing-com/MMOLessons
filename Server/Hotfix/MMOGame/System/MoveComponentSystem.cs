@@ -26,7 +26,7 @@ namespace ET
             self.NeedTime = 0;
             self.Targets.Clear();
             self.Speed = 0;
-            self.TurnTime = 0;
+            self.TurnTime = 1;
         }
     }
 
@@ -79,11 +79,8 @@ namespace ET
 #if !NOT_UNITY
             if(NetMgr.mapRoom.unitComponent.MyUnit == unit) return;
             
-            // 非本地unit，调用CharacterMovement.RpcFixedMove
-            Mgr.RPG.RPGStartMove(unit.GameObject,new Move{
-                position = unit.Position,
-                yRotation = unit.Rotation.eulerAngles.y,
-            });
+            unit.GameObject.transform.position = unit.Position;
+            unit.GameObject.transform.rotation = unit.Rotation;
 #endif
         }
 

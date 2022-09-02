@@ -63,7 +63,8 @@ message CreateUnit_M2G // IActorResponse
     string Message = 92;
     int64 UnitId = 1;
     int64 InstanceId = 2;
-	Unit_Info Unit = 3;
+	Unit_Info localUnit = 3;
+	repeated Unit_Info Units = 4;
 }
 
 //ResponseType TrasferUnitResponse_M2M

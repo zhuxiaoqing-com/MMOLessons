@@ -174,7 +174,10 @@ namespace ET
 		public int MapId { get; set; }
 
 		[ProtoMember(3)]
-		public Unit_Info Unit { get; set; }
+		public Unit_Info LocalUnit { get; set; }
+
+		[ProtoMember(4)]
+		public List<Unit_Info> Units = new List<Unit_Info>();
 
 	}
 
@@ -298,6 +301,15 @@ namespace ET
 
 		[ProtoMember(1)]
 		public List<Unit_Info> Units = new List<Unit_Info>();
+
+	}
+
+	[Message(OuterOpcode.RemoveUnits_M2C)]
+	[ProtoContract]
+	public partial class RemoveUnits_M2C: Object, IActorMessage
+	{
+		[ProtoMember(1)]
+		public List<long> Units = new List<long>();
 
 	}
 

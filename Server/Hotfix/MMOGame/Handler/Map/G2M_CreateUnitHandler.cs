@@ -1,6 +1,6 @@
 ﻿using System;
 using UnityEngine;
-
+using System.Collections.Generic;
 using ET;
 namespace MMOGame
 {
@@ -14,8 +14,7 @@ namespace MMOGame
 			Room room = roomComponent.GetMapRoom(7001); // 暂时用黎明镇的地图编号
 
 			// 查询玩家角色信息中是否已有地图与位置坐标数据
-			Unit unit = UnitFactory.Create(room,IdGenerater.Instance.GenerateId(),UnitType.Player);
-			unit.Position = new Vector3(364.19f, 8.92f, 434.30f);
+			Unit unit = UnitFactory.Create(room,IdGenerater.Instance.GenerateId(),new Vector3(364.19f, 8.92f, 434.30f));
 			unit.GActorId = request.GActorId;
 			unit.CActorId = request.CActorId;
 			unit.UserId = request.UserId;
@@ -61,9 +60,24 @@ namespace MMOGame
 			// 用于更新网关user的ActorId
 			response.InstanceId = unit.InstanceId;
 			response.UnitId = unit.Id;
-			response.Unit = UnitHelper.CreateUnitInfo(unit);
-			reply();
 
+			// 附近玩家的unit信息
+			List<Unit_Info> infos = new List<Unit_Info>();
+			Dictionary<long, AOIEntity> dict = unit.GetBeSeePlayers();
+            foreach (AOIEntity u in dict.Values)
+            {
+				if (u.Unit == unit) continue;
+                infos.Add(UnitHelper.CreateUnitInfo(u.Unit));
+            }
+			response.localUnit = UnitHelper.CreateUnitInfo(unit);
+			response.Units = infos;
+
+			// 自己的unit信息广播给附近其它玩家
+			CreateUnits_M2C msg = new CreateUnits_M2C();
+            msg.Units.Add(UnitHelper.CreateUnitInfo(unit));
+			MessageHelper.BroadcastToOther(unit,msg);
+
+			reply();
 			await ETTask.CompletedTask;
 		}
 	}
