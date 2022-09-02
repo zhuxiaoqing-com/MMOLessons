@@ -22,12 +22,10 @@ namespace ET
         public override void Awake(MoveComponent self)
         {
             self.StartTime = 0;
-            self.StartPos = Vector3.zero;
+            self.StartPos = self.GetParent<Unit>().Position;
             self.NeedTime = 0;
-            self.Callback = null;
             self.Targets.Clear();
             self.Speed = 0;
-            self.NextPointIndex = 0;
             self.TurnTime = 0;
         }
     }
@@ -51,16 +49,12 @@ namespace ET
             long moveTime = TimeHelper.ClientNow()- self.StartTime;
 
             if (moveTime <= 0) return;
-            
 
             // 计算位置插值
             if (moveTime >= self.NeedTime)
             {
                 unit.Position = self.Target;
-                if (self.TurnTime > 0)
-                {
-                    unit.Rotation = self.To;
-                }
+                unit.Rotation = self.To; 
             }
             else
             {
@@ -94,24 +88,18 @@ namespace ET
         }
 
         // 更新单个移动目标
-        public static bool MoveTarget(this MoveComponent self, Vector3 target, float speed, int turnTime = 0,
-            bool isTurnHorizontal = false)
+        public static void MoveTarget(this MoveComponent self, Vector3 target, float speed,Quaternion rotation)
         {
             Unit unit = self.GetParent<Unit>();
 
             float distance = Vector3.Distance(unit.Position, target);
-            if (distance >15) {
-                unit.Position = target;
-                return false;
-            }
-
-            self.IsTurnHorizontal = isTurnHorizontal;
-            self.TurnTime = turnTime;
+            if (distance >15) unit.Position = target;
+            
             self.Target = target;
+            self.To = rotation;
             self.Speed = self.baseMoveSpeed;
 
             self.StartMove();
-            return true;
         }
 
 
@@ -125,80 +113,28 @@ namespace ET
             // 插值的起始点要以unit的真实位置来算
             self.StartPos = unit.Position;
 
-            Vector3 v = self.GetFaceV();
-            float distance = v.magnitude;
+            float distance = Vector3.Distance(unit.Position, self.Target);
+
             self.NeedTime = (long) (distance / self.Speed * 1000);
 
-            if (self.TurnTime > 0)
-            {
-                // 要用unit的位置
-                Vector3 faceV = self.GetFaceV();
-                if (faceV.sqrMagnitude < 0.0001f)
-                {
-                    return;
-                }
-
-                self.From = unit.Rotation;
-
-                if (self.IsTurnHorizontal)
-                {
-                    faceV.y = 0;
-                }
-
-                if (Math.Abs(faceV.x) > 0.01 || Math.Abs(faceV.z) > 0.01)
-                {
-                    self.To = Quaternion.LookRotation(faceV, Vector3.up);
-                }
-
-                return;
-            }
-
-            if (self.TurnTime == 0) // turn time == 0 立即转向
-            {
-                Vector3 faceV = self.GetFaceV();
-                if (self.IsTurnHorizontal)
-                {
-                    faceV.y = 0;
-                }
-
-                if (Math.Abs(faceV.x) > 0.01 || Math.Abs(faceV.z) > 0.01)
-                {
-                    self.To = Quaternion.LookRotation(faceV, Vector3.up);
-                    unit.Rotation = self.To;
-                }
-            }
             self.ShouldMove = true;
         }
 
         public static void Stop(this MoveComponent self, bool result = false)
         {
-            self.Clear(result);
+            self.Clear();
         }
 
-        private static Vector3 GetFaceV(this MoveComponent self)
-        {
-            return self.Target - self.StartPos;
-        }
-
-        public static void Clear(this MoveComponent self, bool result = false)
+        public static void Clear(this MoveComponent self)
         {
             self.StartTime = 0;
-            self.StartPos = Vector3.zero;
+            //self.StartPos = Vector3.zero;
             self.BeginTime = 0;
             self.NeedTime = 0;
             self.Targets.Clear();
             self.Speed = 0;
-            self.NextPointIndex = 0;
             self.TurnTime = 0;
-            self.IsTurnHorizontal = false;
             self.ShouldMove = false;
-
-            if (self.Callback != null)
-            {
-                Action<bool> callback = self.Callback;
-                self.Callback = null;
-                callback.Invoke(result);
-            }
         }
     }
 }

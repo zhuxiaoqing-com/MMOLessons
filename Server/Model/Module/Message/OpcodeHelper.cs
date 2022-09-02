@@ -10,8 +10,6 @@ namespace ET
             OuterOpcode.G2C_Ping,
             OuterOpcode.C2M_Ping,
             OuterOpcode.M2C_Ping,
-            TestOpcode.C2M_FrameCmd,
-            TestOpcode.M2C_FrameCmd,
             
         };
 

@@ -6,14 +6,9 @@ namespace ET
 {
     public class MoveComponent : Entity,IAwake,IDestroy,IUpdate
     {
-        public Vector3 PreTarget
+        public bool IsMoving
         {
-            get { return this.Targets[this.NextPointIndex - 1]; }
-        }
-
-        public Vector3 NextTarget
-        {
-            get { return this.Targets[this.NextPointIndex]; }
+            get {return this.ShouldMove;}
         }
 
         // 开启一次移动协程的时间点
@@ -46,19 +41,9 @@ namespace ET
         public float Speed; // m/s
         public float baseMoveSpeed = 6f; 
 
-        public Action<bool> Callback;
-
         public Vector3 Target;
 
         public List<Vector3> Targets = new List<Vector3>();
-
-        /// <summary>
-        /// 维护一个历史运动轨迹，一旦发现模拟结果同服务器不一致就进行回滚，也用于服务端的脏数据检查
-        /// </summary>
-        /// <returns></returns>
-        public Dictionary<uint, LSF_MoveCmd> HistroyMoveStates = new Dictionary<uint, LSF_MoveCmd>();
-
-        public LSF_MoveCmd lastMoveCmd;
 
         public Vector3 FinalTarget
         {

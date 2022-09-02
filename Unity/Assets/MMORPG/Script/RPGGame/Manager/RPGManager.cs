@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using MTAssets.EasyMinimapSystem;
 using MMOGame;
 using Mirror;
 
@@ -93,12 +94,12 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
          
         // movement
         localObj.GetComponent<CharacterMovement>().enabled = true;
+        localObj.GetComponent<MinimapItem>().enabled = true;
     }
 
-    public void OtherPlayersToScene(GameObject playerObj)
+    public void OtherPlayersToScene(GameObject playerObj,Vector3 pos)
     {
-        playerObj.transform.position = select_spawnLoaction.position;
-        playerObj.transform.rotation = select_spawnLoaction.rotation;
+        playerObj.transform.position = pos;
 
         // 激活角色的移动控制组件
         playerObj.GetComponent<CharacterMovement>().enabled = true;

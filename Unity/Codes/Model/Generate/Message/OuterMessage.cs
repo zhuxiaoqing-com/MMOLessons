@@ -3,62 +3,6 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
-	[ResponseType(nameof(TestMessage_G2C))]
-	[Message(OuterOpcode.TestMessage_C2G)]
-	[ProtoContract]
-	public partial class TestMessage_C2G: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public string Info { get; set; }
-
-	}
-
-	[Message(OuterOpcode.TestMessage_G2C)]
-	[ProtoContract]
-	public partial class TestMessage_G2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(92)]
-		public string Message { get; set; }
-
-	}
-
-	[ResponseType(nameof(TestMessage_R2C))]
-	[Message(OuterOpcode.TestMessage_C2R)]
-	[ProtoContract]
-	public partial class TestMessage_C2R: Object, IRequest
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(1)]
-		public string Message { get; set; }
-
-	}
-
-	[Message(OuterOpcode.TestMessage_R2C)]
-	[ProtoContract]
-	public partial class TestMessage_R2C: Object, IResponse
-	{
-		[ProtoMember(90)]
-		public int RpcId { get; set; }
-
-		[ProtoMember(91)]
-		public int Error { get; set; }
-
-		[ProtoMember(1)]
-		public string Message { get; set; }
-
-	}
-
 	[ResponseType(nameof(LoginGate_G2C))]
 	[Message(OuterOpcode.LoginGate_C2G)]
 	[ProtoContract]
@@ -228,6 +172,9 @@ namespace ET
 
 		[ProtoMember(2)]
 		public int MapId { get; set; }
+
+		[ProtoMember(3)]
+		public Unit_Info Unit { get; set; }
 
 	}
 

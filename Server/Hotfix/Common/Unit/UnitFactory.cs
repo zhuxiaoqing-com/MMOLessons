@@ -7,8 +7,7 @@ namespace ET
     {
         public static Unit CreateUnit(Room room, long id)
         {
-            UnitComponent unitComponent = room.GetComponent<UnitComponent>();
-            Unit unit = unitComponent.AddChildWithId<Unit, int>(id,1001);
+            Unit unit = room.unitComponent.AddChildWithId<Unit, int>(id,1001);
             unit.room = room;
             return unit;
         }
@@ -24,29 +23,6 @@ namespace ET
             
             return unit;
         }
-
-        public static Unit Create(Scene currentScene, UnitInfo unitInfo)
-        {
-	        UnitComponent unitComponent = currentScene.GetComponent<UnitComponent>();
-	        Unit unit = unitComponent.AddChildWithId<Unit, int>(unitInfo.UnitId, unitInfo.ConfigId);
-	        unitComponent.Add(unit);
-	        
-	        unit.Position = new Vector3(unitInfo.X, unitInfo.Y, unitInfo.Z);
-	        unit.Forward = new Vector3(unitInfo.ForwardX, unitInfo.ForwardY, unitInfo.ForwardZ);
-	        
-	        NumericComponent numericComponent = unit.AddComponent<NumericComponent>();
-	        for (int i = 0; i < unitInfo.Ks.Count; ++i)
-	        {
-		        numericComponent.Set(unitInfo.Ks[i], unitInfo.Vs[i]);
-	        }
-	        
-	        // MoveComponent
-			// unit.AddComponent<MoveComponent>();
-
-	        unit.AddComponent<ObjectWait>();
-
-            return unit;
-        }
 #else
         // 本课程服务端使用的Unit Create
         public static Unit Create(Room room, long id, UnitType unitType)
@@ -58,7 +34,6 @@ namespace ET
                     Unit unit = CreateUnit(room, id);
                     unit.Position = new Vector3(-10, 0, -10);
 
-                    unit.AddComponent<LSF_TickComponent>();
                     unit.AddComponent<MoveComponent>();
 			
                     NumericComponent numericComponent = unit.AddComponent<NumericComponent>();

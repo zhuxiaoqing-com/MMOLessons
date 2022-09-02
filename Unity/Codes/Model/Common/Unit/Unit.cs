@@ -23,7 +23,7 @@ namespace ET
 #if NOT_UNITY
 		public MMOGame.Player player {get;set;}
 #else
-        public LSF_MoveCmd lastMoveCmd;
+        public Vector3 LastPosition;
         public GameObject GameObject;
         public void Awake(GameObject gameObject)
 		{

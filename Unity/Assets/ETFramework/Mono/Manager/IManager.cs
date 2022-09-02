@@ -14,8 +14,8 @@ namespace Mirror
         GameObject CreateNetPlayer(MMOGame.CharacterInfo chara,long unitId,uint netId);
         GameObject CreateNetSprite(string className,SpriteInfo spriteInfo);
         void LoadAllPreview(MMOGame.CharacterInfo[] characters);
-        void LocalPlayerToScene(GameObject playerObj=null);
-        void OtherPlayersToScene(GameObject playerObj=null);
+        void LocalPlayerToScene(GameObject playerObj);
+        void OtherPlayersToScene(GameObject playerObj,Vector3 pos);
         void RPGStartMove(GameObject go,Move move);
 
         void RPGStartSkill(GameObject go,string state,int skillId);
@@ -45,8 +45,6 @@ namespace Mirror
         void SaveCharatcerInventory(ItemInfo[] items,long charaId);
 
         void RpcSendTargetToServer(uint netId);
-
-        void RpcSendMoveToServer(Move move);
 
         void RpcSendSkillToServer(int skillId);
 

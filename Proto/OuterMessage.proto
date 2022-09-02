@@ -1,33 +1,6 @@
 syntax = "proto3";
 package ET;
 
-
-//ResponseType TestMessage_G2C
-message TestMessage_C2G  // IRequest
-{
-	int32 RpcId = 90;
-	string Info = 91;
-}
-message TestMessage_G2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 92;
-}
-
-//ResponseType TestMessage_R2C
-message TestMessage_C2R  // IRequest
-{
-	int32 RpcId = 90;
-	string Message = 1;
-}
-message TestMessage_R2C // IResponse
-{
-	int32 RpcId = 90;
-	int32 Error = 91;
-	string Message = 1;
-}
-
 //ResponseType LoginGate_G2C
 message LoginGate_C2G // IRequest
 {
@@ -101,6 +74,7 @@ message EnterMap_G2C // IResponse
 	string Message = 92;
 	int64 UnitId = 1;
 	int32 MapId = 2;
+	Unit_Info Unit = 3;
 }
 
 //ResponseType ExitMap_M2C

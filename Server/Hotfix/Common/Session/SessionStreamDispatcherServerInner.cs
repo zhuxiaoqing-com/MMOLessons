@@ -54,7 +54,7 @@ namespace ET
                     return;
                 }
 
-                OpcodeHelper.LogMsg(session.DomainZone(), opcode, message);
+                // OpcodeHelper.LogMsg(session.DomainZone(), opcode, message);
 
                 // 收到actor消息,放入actor队列
                 switch (message)

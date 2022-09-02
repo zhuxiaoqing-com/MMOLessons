@@ -3,9 +3,9 @@ using ProtoBuf;
 using System.Collections.Generic;
 namespace ET
 {
-	[Message(TestOpcode.C2M_FrameCmd)]
+	[Message(TestOpcode.UnitOperation)]
 	[ProtoContract]
-	public partial class C2M_FrameCmd: Object, IActorLocationMessage
+	public partial class UnitOperation: Object, IActorLocationMessage
 	{
 		[ProtoMember(90)]
 		public int RpcId { get; set; }
@@ -13,14 +13,35 @@ namespace ET
 		[ProtoMember(93)]
 		public long ActorId { get; set; }
 
-		[ProtoMember(92)]
-		public ALSF_Cmd CmdContent { get; set; }
+		[ProtoMember(1)]
+		public float X { get; set; }
+
+		[ProtoMember(2)]
+		public float Y { get; set; }
+
+		[ProtoMember(3)]
+		public float Z { get; set; }
+
+		[ProtoMember(4)]
+		public float RotA { get; set; }
+
+		[ProtoMember(5)]
+		public float RotB { get; set; }
+
+		[ProtoMember(6)]
+		public float RotC { get; set; }
+
+		[ProtoMember(7)]
+		public float RotW { get; set; }
+
+		[ProtoMember(8)]
+		public float Speed { get; set; }
 
 	}
 
-	[Message(TestOpcode.M2C_FrameCmd)]
+	[Message(TestOpcode.M2c_UnitOperation)]
 	[ProtoContract]
-	public partial class M2C_FrameCmd: Object, IActorMessage
+	public partial class M2c_UnitOperation: Object, IActorMessage
 	{
 		[ProtoMember(90)]
 		public int RpcId { get; set; }
@@ -28,11 +49,32 @@ namespace ET
 		[ProtoMember(93)]
 		public long ActorId { get; set; }
 
-		[ProtoMember(94)]
-		public long ServerTimeSnap { get; set; }
+		[ProtoMember(1)]
+		public float X { get; set; }
 
-		[ProtoMember(92)]
-		public ALSF_Cmd CmdContent { get; set; }
+		[ProtoMember(2)]
+		public float Y { get; set; }
+
+		[ProtoMember(3)]
+		public float Z { get; set; }
+
+		[ProtoMember(4)]
+		public float RotA { get; set; }
+
+		[ProtoMember(5)]
+		public float RotB { get; set; }
+
+		[ProtoMember(6)]
+		public float RotC { get; set; }
+
+		[ProtoMember(7)]
+		public float RotW { get; set; }
+
+		[ProtoMember(8)]
+		public float Speed { get; set; }
+
+		[ProtoMember(9)]
+		public long UnitId { get; set; }
 
 	}
 

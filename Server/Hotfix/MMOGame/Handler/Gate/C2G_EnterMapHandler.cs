@@ -35,6 +35,7 @@ namespace MMOGame
 			
 			response.MapId = request.MapId;
 			response.UnitId = result.UnitId;
+			response.Unit = result.Unit;
 			reply();
 			
 			await ETTask.CompletedTask;

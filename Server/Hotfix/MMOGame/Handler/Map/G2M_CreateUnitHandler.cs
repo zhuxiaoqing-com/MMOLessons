@@ -58,28 +58,10 @@ namespace MMOGame
 			unit.player = player;
 			unit.room = room;
 
-			// 广播创建的units
-			CreateUnits_M2C createUnits_M2C = new CreateUnits_M2C();
-			Unit[] units = room.unitComponent.GetAll();
-			foreach (Unit u in units)
-			{
-				NetworkIdentity identity = u.GetComponent<NetworkIdentity>();
-				Unit_Info unitInfo = new Unit_Info();
-				unitInfo.X = u.Position.x;
-				unitInfo.Y = u.Position.y;	
-				unitInfo.Z = u.Position.z;
-				unitInfo.UnitId = u.Id;
-				unitInfo.UserId = u.UserId;
-				unitInfo.CharaId = u.CharaId;
-				unitInfo.NetId = (int)identity.netId;
-				unitInfo.MapId = 7001;
-				createUnits_M2C.Units.Add(unitInfo);
-			}
-			MessageHelper.Broadcast(unit, createUnits_M2C);
-
 			// 用于更新网关user的ActorId
 			response.InstanceId = unit.InstanceId;
 			response.UnitId = unit.Id;
+			response.Unit = UnitHelper.CreateUnitInfo(unit);
 			reply();
 
 			await ETTask.CompletedTask;
