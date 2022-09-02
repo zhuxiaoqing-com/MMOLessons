@@ -100,15 +100,15 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     public void OtherPlayersToScene(GameObject playerObj,Vector3 pos)
     {
         playerObj.transform.position = pos;
-
-        // 激活角色的移动控制组件
-        playerObj.GetComponent<CharacterMovement>().enabled = true;
     }
 
     public void ClearLoaclPlayer(){
         CameraMMO cameraMMO = Camera.main.GetComponent<CameraMMO>();
         cameraMMO.enabled = false;
         cameraMMO.target = null;
+
+        localObj.GetComponent<CharacterMovement>().enabled = false;
+        localObj.GetComponent<MinimapItem>().enabled = false;
         
         // 移除角色在场景中的同步单例
         Destroy(GameObject.Find("Global").GetComponent<NetworkScene>());

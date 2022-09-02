@@ -23,7 +23,6 @@ public class CharacterMovement : Movement
 
     [Header("State")]
     public StateInfo state = StateInfo.IDLE;
-    StateInfo lastState = StateInfo.IDLE;
     [HideInInspector] public Vector3 moveDir;
 
     // 支持movement (WASD) and rotations (QE)
@@ -98,11 +97,6 @@ public class CharacterMovement : Movement
     {
         playerCamera = Camera.main.transform;
     }
-
-    // public void StartNetwork()
-    // {
-    //     NetworkScene.singleton.StartNetwork();
-    // }
 
     void Update(){
         // 当输入与交易等状态时，不允许移动
@@ -187,9 +181,6 @@ public class CharacterMovement : Movement
             // 不管发生什么，都要重置keys
             jumpKeyPressed = false;
         }
-
-        // 在所有其他操作完成后设置最后一个状态
-        lastState = state;
     }
 
     void JumpManagement()
@@ -250,33 +241,6 @@ public class CharacterMovement : Movement
 			transform.rotation = newRotation;
 		}
 	}
-
-    // 被网络层调用,传入Move数据
-    public void RpcFixedMove(Move move)
-    {        
-        // scale character collider to pose if not local player.
-        // -> correct collider is needed both on server and on clients
-        if (lastState != state)
-            AdjustControllerCollider();
-
-        // 缓存此移动的状态，以便下次检测着陆等
-        if (!controller.isGrounded) lastFall = controller.velocity;
-            
-        Vector3 next = move.position - transform.position; // calculate the delta before each move. using .position is 100% accurate and never gets out of sync.
-
-        moveSpeed = speed = move.nSpeed;
-        state = move.state;
-        transform.rotation = Quaternion.Euler(0, move.yRotation, 0);
-        controller.Move(next);
-        Debug.Log($"------------>>>>>{next}");
-        
-        float runCycle = Mathf.Repeat(animator.GetCurrentAnimatorStateInfo(0).normalizedTime + runCycleLegOffset, 1);
-        jumpLeg = (runCycle < 0.5f ? 1 : -1); 
-
-        // 在所有其他操作完成后设置最后一个状态
-        lastState = state;
-    }
-
 
     // rotate with QE keys
     void RotateWithKeys()
