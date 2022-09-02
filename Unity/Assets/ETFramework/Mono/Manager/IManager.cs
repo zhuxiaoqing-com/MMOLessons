@@ -16,7 +16,6 @@ namespace Mirror
         void LoadAllPreview(MMOGame.CharacterInfo[] characters);
         void LocalPlayerToScene(GameObject playerObj);
         void OtherPlayersToScene(GameObject playerObj,Vector3 pos);
-        void RPGStartMove(GameObject go,Move move);
 
         void RPGStartSkill(GameObject go,string state,int skillId);
         void RPGFinishSkill(GameObject go,string state,int skillId,int damage);
