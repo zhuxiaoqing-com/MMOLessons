@@ -17,12 +17,17 @@ namespace ET
 
     public static class GlobalComponentSystem
     {
-        public static void RemoveUnit(this GlobalComponent self)
+        public static void RemoveUnits(this GlobalComponent self)
         {
             for (int i = self.Unit.childCount - 1; i >= 0; i--) {
                 GameObject go = self.Unit.GetChild(i).gameObject;
                 if(go!=null) GameObject.Destroy(go);
             }
+        }
+
+        public static void RemoveUnit(this GlobalComponent self,GameObject go)
+        {
+            if(go!=null) GameObject.Destroy(go);
         }
     }
 }

@@ -7,8 +7,7 @@ namespace ET
     {
         public static Unit CreateUnit(Room room, long id)
         {
-            UnitComponent unitComponent = room.GetComponent<UnitComponent>();
-            Unit unit = unitComponent.AddChildWithId<Unit, int>(id,1001);
+            Unit unit = room.unitComponent.AddChildWithId<Unit, int>(id,1001);
             unit.room = room;
             return unit;
         }
@@ -19,32 +18,25 @@ namespace ET
         {
 	        Unit unit = CreateUnit(room, unitInfo.UnitId);
             unit.Position = new Vector3(unitInfo.X, unitInfo.Y, unitInfo.Z);
-			
+            unit.Rotation = new Quaternion(unitInfo.RotA,unitInfo.RotB,unitInfo.RotC,unitInfo.RotW);
             return unit;
         }
 #else
         // 本课程服务端使用的Unit Create
-        public static Unit Create(Room room, long id, UnitType unitType)
+        public static Unit Create(Room room, long id, Vector3 pos)
         {
-            switch (unitType)
-            {
-                case UnitType.Player:
-                {
-                    Unit unit = CreateUnit(room, id);
-                    unit.Position = new Vector3(-10, 0, -10);
-                    unit.AddComponent<MoveComponent>();
-			
-                    NumericComponent numericComponent = unit.AddComponent<NumericComponent>();
-                    numericComponent.Set(NumericType.Speed, 6f); // 速度是6米每秒
-                    numericComponent.Set(NumericType.AOI, 15000); // 视野15米
+            Unit unit = CreateUnit(room, id);
+            unit.Position = new Vector3(pos.x, pos.y, pos.z);
 
-                    // 加入aoi
-                    unit.AddComponent<AOIEntity, int, Vector3>(9 * 1000, unit.Position);
-                    return unit;
-                }
-                default:
-                    throw new Exception($"not such unit type: {unitType}");
-            }
+            unit.AddComponent<MoveComponent>();
+    
+            NumericComponent numericComponent = unit.AddComponent<NumericComponent>();
+            numericComponent.Set(NumericType.Speed, 6f); // 速度是6米每秒
+            numericComponent.Set(NumericType.AOI, 15000); // 视野15米
+
+            // 加入aoi
+            unit.AddComponent<AOIEntity, int, Vector3>(9 * 1000, unit.Position);
+            return unit;   
         }
 #endif
     }

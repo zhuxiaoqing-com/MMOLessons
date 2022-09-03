@@ -42,8 +42,7 @@ namespace ET
             Dictionary<long, AOIEntity> dict = unit.GetBeSeePlayers();
             foreach (AOIEntity u in dict.Values)
             {
-                if (u.Unit == unit)
-                    continue;
+                if (u.Unit == unit) continue;
                 SendActor(u.Unit, message);
             }
         }

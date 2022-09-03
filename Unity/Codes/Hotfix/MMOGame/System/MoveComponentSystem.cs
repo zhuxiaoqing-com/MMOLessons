@@ -26,7 +26,7 @@ namespace ET
             self.NeedTime = 0;
             self.Targets.Clear();
             self.Speed = 0;
-            self.TurnTime = 0;
+            self.TurnTime = 1;
         }
     }
 

@@ -146,7 +146,10 @@ namespace ET
 		public long InstanceId { get; set; }
 
 		[ProtoMember(3)]
-		public Unit_Info Unit { get; set; }
+		public Unit_Info localUnit { get; set; }
+
+		[ProtoMember(4)]
+		public List<Unit_Info> Units = new List<Unit_Info>();
 
 	}
 

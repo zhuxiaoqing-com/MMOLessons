@@ -27,4 +27,42 @@ namespace MMOGame
 			await ETTask.CompletedTask;
 		}
 	}
+
+    [MessageHandler]
+	public class M2C_CreateUnitsHandler : AMHandler<CreateUnits_M2C>
+	{
+		protected override void Run(Session session, CreateUnits_M2C message)
+		{
+			RunAsync(session,message).Coroutine();
+		}
+		protected async ETTask RunAsync(Session session, CreateUnits_M2C message)
+		{	
+			// 将unit添加到地图房间
+			foreach (Unit_Info unitInfo in message.Units)
+			{
+				NetCharaHelper.OtherUnitToScene(unitInfo).Coroutine();
+			}
+			
+			await ETTask.CompletedTask;
+		}
+	}
+
+    [MessageHandler]
+	public class M2C_RemoveUnitsHandler : AMHandler<RemoveUnits_M2C>
+	{
+		protected override void Run(Session session, RemoveUnits_M2C message)
+		{
+			RunAsync(session,message).Coroutine();
+		}
+		protected async ETTask RunAsync(Session session, RemoveUnits_M2C message)
+		{	
+            // 将unit从地图房间移除
+			foreach (long unitId in message.Units)
+			{
+				NetCharaHelper.UnitLeaveScene(unitId).Coroutine();
+			}
+			
+			await ETTask.CompletedTask;
+		}
+	}
 }
