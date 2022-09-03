@@ -25,6 +25,7 @@ namespace ET
 #else
         public Vector3 LastPosition;
         public GameObject GameObject;
+
         public void Awake(GameObject gameObject)
 		{
 			this.GameObject = gameObject;
@@ -43,6 +44,10 @@ namespace ET
         [BsonIgnore]
 #endif
         public UnitConfig Config => UnitConfigCategory.Instance.Get(this.ConfigId);
+
+        public float MoveSpeed;
+
+        public MMOGame.MoveState MoveState;
 
         private Vector3 position; //坐标
 

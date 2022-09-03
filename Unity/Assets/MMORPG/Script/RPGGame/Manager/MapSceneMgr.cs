@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using MMOGame;
 using ET;
@@ -11,6 +12,25 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
             if(_mapUIFrame == null) _mapUIFrame = RPGManager.Instance.mUIFacade.GetUIPanel(StringManager.MapUIFramePanel) as MapUIFramePanel;
             return _mapUIFrame;
         }
+    }
+
+    void Update() 
+    {
+        UpdateLocalUnitState();
+    }
+
+    // >>>!! 刷新localUnitState
+    void UpdateLocalUnitState()
+    {
+        if (localObj == null) return;
+        UnitState unitState = new UnitState(){
+            Position = localMovement.transform.position,
+            Rotation = localMovement.transform.rotation,
+            MoveSpeed = localMovement.moveSpeed,
+            MoveState = localMovement.state,
+        };
+
+        Mgr.localUnitState = unitState;
     }
 
     public void EnterMapScene(int mapId = 0){
@@ -44,7 +64,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         GameObject go = NetData.LoadNetPlayer(chara,true);
         go.GetComponent<NetworkIdentity>().OnSpawned(netId);
         
-        // Player获得UnitId
+        // 获得UnitId
         go.GetComponent<Player>().UnitId = unitId;
         return go;
     }
@@ -86,6 +106,11 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         // 角色选中目标
         player.target = target;
         
+    }
+
+    public void RpcSyncUnitState(GameObject go,UnitState UnitState)
+    {
+        go.GetComponent<NetCharaMovement>().RpcSyncUnitState(UnitState);
     }
 
     public void RPGStartSkill(GameObject go,string state,int skillId){

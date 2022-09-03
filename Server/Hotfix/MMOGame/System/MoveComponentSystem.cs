@@ -85,15 +85,17 @@ namespace ET
         }
 
         // 更新单个移动目标
-        public static void MoveTarget(this MoveComponent self, Vector3 target, float speed,Quaternion rotation)
+        public static void MoveTarget(this MoveComponent self, UnitState unitState)
         {
             Unit unit = self.GetParent<Unit>();
+            unit.MoveSpeed = self.baseMoveSpeed;
+            unit.MoveState = unitState.MoveState;
 
-            float distance = Vector3.Distance(unit.Position, target);
-            if (distance >15) unit.Position = target;
+            float distance = Vector3.Distance(unit.Position, unitState.Position);
+            if (distance >15) unit.Position = unitState.Position;
             
-            self.Target = target;
-            self.To = rotation;
+            self.Target = unitState.Position;
+            self.To = unitState.Rotation;
             self.Speed = self.baseMoveSpeed;
 
             self.StartMove();

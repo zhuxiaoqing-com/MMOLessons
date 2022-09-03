@@ -35,7 +35,10 @@ namespace ET
 		public float RotW { get; set; }
 
 		[ProtoMember(8)]
-		public float Speed { get; set; }
+		public float MoveSpeed { get; set; }
+
+		[ProtoMember(9)]
+		public MoveState MoveState { get; set; }
 
 	}
 
@@ -71,15 +74,18 @@ namespace ET
 		public float RotW { get; set; }
 
 		[ProtoMember(8)]
-		public float Speed { get; set; }
+		public float MoveSpeed { get; set; }
 
 		[ProtoMember(9)]
+		public MoveState MoveState { get; set; }
+
+		[ProtoMember(10)]
 		public long UnitId { get; set; }
 
 	}
 
 	[ProtoContract]
-	public enum StateInfo: ushort
+	public enum MoveState: ushort
 	{ IDLE = 0, RUNNING = 1, AIRBORNE = 2, SWIMMING = 3, MOUNTED = 4, MOUNTED_AIRBORNE = 5, MOUNTED_SWIMMING = 6, DEAD = 7, }
 
 	[Message(TestOpcode.Unit_Info)]
