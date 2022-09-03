@@ -64,7 +64,7 @@ namespace ILRuntime.Runtime.Generated
             __intp.Free(ptr_of_this_method);
 
 
-            var result_of_this_method = LitJson.JsonMapper.ToObject(@type, @json);
+            var result_of_this_method = LitJson.JsonMapper.ToObject(@json,@type);
 
             object obj_result_of_this_method = result_of_this_method;
             if(obj_result_of_this_method is CrossBindingAdaptorType)
