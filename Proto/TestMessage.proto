@@ -14,7 +14,8 @@ message UnitOperation // IActorLocationMessage
   float RotB = 5;
   float RotC = 6;
   float RotW = 7;
-  float Speed = 8;
+  float MoveSpeed = 8;
+  MoveState MoveState = 9;
 }
 
 message M2c_UnitOperation // IActorMessage
@@ -29,12 +30,13 @@ message M2c_UnitOperation // IActorMessage
   float RotB = 5;
   float RotC = 6;
   float RotW = 7;
-  float Speed = 8;
-  int64 UnitId = 9;
+  float MoveSpeed = 8;
+  MoveState MoveState = 9;
+  int64 UnitId = 10;
 }
 
 
-enum StateInfo // ushort
+enum MoveState // ushort
 {
 	IDLE = 0;
 	RUNNING = 1;

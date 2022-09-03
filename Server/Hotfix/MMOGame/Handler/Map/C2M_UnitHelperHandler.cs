@@ -8,22 +8,30 @@ namespace MMOGame
         {
             MoveComponent moveComponent = unit.GetComponent<MoveComponent>();
             
-            Vector3 target = new Vector3(message.X / 100f, message.Y  / 100f, message.Z  / 100f);
+            Vector3 pos = new Vector3(message.X / 1000f, message.Y  / 1000f, message.Z  / 1000f);
             Quaternion rotation = new Quaternion(message.RotA,message.RotB,message.RotC,message.RotW);
             
-            // >>>!! moveComponent更新移动目标点
-            moveComponent.MoveTarget(target,message.Speed,rotation);
-            Log.Info($"-------------move target {target}");
+            UnitState unitState = new UnitState{
+                Position = pos,
+                Rotation = rotation,
+                MoveSpeed = message.MoveSpeed,
+                MoveState = (MMOGame.MoveState)message.MoveState
+            };
+
+            // >>>!! moveComponent更新移动状态
+            moveComponent.MoveTarget(unitState);
+            Log.Info($"-------------move target {pos}");
 
             M2c_UnitOperation msg = new M2c_UnitOperation{
-                X = message.X,
-                Y = message.Y,
-                Z = message.Z,
+                X = pos.x,
+                Y = pos.y,
+                Z = pos.z,
                 RotA = rotation.x,
                 RotB = rotation.y,
                 RotC = rotation.z,
                 RotW = rotation.w,
-                Speed = message.Speed,
+                MoveSpeed = message.MoveSpeed,
+                MoveState = message.MoveState,
                 UnitId = unit.Id
             };
 

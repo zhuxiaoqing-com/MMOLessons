@@ -49,17 +49,6 @@ namespace MMOGame
             await ETTask.CompletedTask;
         }
 
-        public static void AddSkillCmdToSendQueue(int skillId)
-        {
-            Unit unit = NetMgr.mapRoom.unitComponent.MyUnit;
-
-            // LSF_AttackCmd attackCmd =
-            //     ReferencePool.Acquire<LSF_AttackCmd>().Init(unit.Id) as LSF_AttackCmd;
-            // attackCmd.SkillId = skillId;
-
-            // unit.room.GetComponent<LSF_Component>().AddCmdToSendQueue(attackCmd);
-        }
-
         public static async ETTask SaveCharacterEquipment(ItemInfo[] equipments,long charaId)
         {
             List<ET.ItemInfo> datas = new List<ET.ItemInfo>();

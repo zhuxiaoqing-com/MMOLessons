@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using System.Collections.Generic;
 using MTAssets.EasyMinimapSystem;
@@ -24,8 +25,10 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     [HideInInspector] public List<Entity> entityClasses = new List<Entity>(); 
 
     // 选中的进入游戏地图场景的本地角色
-    private GameObject localObj;
+    public GameObject localObj;
     public static NetworkIdentity localIdentity { get; private set; }
+
+    public CharacterMovement localMovement { get; private set; }
 
     // 角色与职业预览器
     [HideInInspector] public RoleViewer roleViewer;
@@ -70,6 +73,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
 
     public void LocalPlayerToScene(GameObject playerObj){
         localObj =  playerObj;
+        localMovement = localObj.GetComponent<CharacterMovement>();
         
         // location
         localObj.transform.position = select_spawnLoaction.position;
@@ -77,7 +81,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
 
         // localPlayer
         Player.localPlayer = localObj.GetComponent<Player>();
-        localIdentity =  localObj.GetComponent<NetworkIdentity>(); 
+        localIdentity =  localObj.GetComponent<NetworkIdentity>();
 
         // 刷新能力条
         MapUIFramePanel mapUIFrame = mUIFacade.GetUIPanel(StringManager.MapUIFramePanel) as MapUIFramePanel;
@@ -99,6 +103,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     public void OtherPlayersToScene(GameObject playerObj,Vector3 pos)
     {
         playerObj.transform.position = pos;
+        playerObj.AddComponent<NetCharaMovement>();
     }
 
     public void ClearLoaclPlayer(){

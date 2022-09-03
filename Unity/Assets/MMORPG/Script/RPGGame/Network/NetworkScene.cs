@@ -9,6 +9,7 @@ namespace Mirror
     {
 
         public static NetworkScene singleton { get; private set; }
+        
 
         void Awake()
         {

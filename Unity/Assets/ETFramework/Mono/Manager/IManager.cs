@@ -20,7 +20,7 @@ namespace Mirror
         void RPGStartSkill(GameObject go,string state,int skillId);
         void RPGFinishSkill(GameObject go,string state,int skillId,int damage);
 
-        void RPGSynState(GameObject go,string state);
+        void RpcSyncUnitState(GameObject go,UnitState UnitState);
 
         void RPGSelTarget(GameObject go,int targetNetId);
     }

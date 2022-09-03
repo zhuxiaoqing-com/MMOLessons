@@ -17,12 +17,22 @@ namespace MMOGame
             {
                 MoveComponent moveComponent = unit.GetComponent<MoveComponent>();
                 
-                Vector3 target = new Vector3(message.X / 100f, message.Y / 100f, message.Z / 100f);
+                Vector3 pos = new Vector3(message.X, message.Y, message.Z);
                 Quaternion rotation = new Quaternion(message.RotA,message.RotB,message.RotC,message.RotW);
 
-                // >>>!! moveComponent更新移动目标点
-                moveComponent.MoveTarget(target,message.Speed,rotation);
-                Log.Info($"-------------move target {target}");
+                UnitState unitState = new UnitState{
+                    Position = pos,
+                    Rotation = rotation,
+                    MoveSpeed = message.MoveSpeed,
+                    MoveState = (MMOGame.MoveState)message.MoveState
+                };
+
+                // >>>!! 网络角色unitState同步到NetCharaMovement
+                Mgr.RPG.RpcSyncUnitState(unit.GameObject,unitState);
+                
+                // >>>!! moveComponent更新移动状态
+                moveComponent.MoveTo(unitState);
+                Log.Info($"-------------move target {pos}");
             }
 			await ETTask.CompletedTask;
 		}
