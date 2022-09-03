@@ -1,13 +1,6 @@
 syntax = "proto3";
 package ET;
 
-
-message EnterMapSucess_M2G // IActorMessage
-{
-	int64 ActorId = 94;
-	int64 PlayerActorId = 1;
-	int64 UnitId = 2;
-}
 //ResponseType GetLoginKey_G2R
 message GetLoginKey_R2G // IActorRequest
 {
@@ -70,6 +63,7 @@ message CreateUnit_M2G // IActorResponse
     string Message = 92;
     int64 UnitId = 1;
     int64 InstanceId = 2;
+	Unit_Info Unit = 3;
 }
 
 

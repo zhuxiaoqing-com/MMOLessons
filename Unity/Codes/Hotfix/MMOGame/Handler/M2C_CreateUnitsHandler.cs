@@ -36,27 +36,15 @@ namespace MMOGame
 				unit.GameObject = go;
 				go.transform.SetParent(GlobalComponent.Instance.Unit);
 
-				// 调用本地角色进入场景方法
-				UserComponent userComponent =  NetMgr.zoneScene.GetComponent<UserComponent>();
-				Log.Info($"local userId:---------{userComponent.MyId}");
-
-				// !>>> 更新本地角色所在房间
-				NetMgr.roomMgr.mapRoom = room;
-				NetMgr.mapRoom = room;
-				NetMgr.pingMap = true;
+				// 调用非本地角色进入场景方法
+				Mgr.RPG.OtherPlayersToScene(go,new Vector3(unitInfo.X,unitInfo.Y,unitInfo.Z));
 				
-				if(userComponent.MyId == unitInfo.UserId){
-					// !>>> 更新本地角色MyUnit
-					room.unitComponent.MyUnit = unit;	
-					Mgr.RPG.LocalPlayerToScene(go);
-				}else{
-					unit.AddComponent<MoveComponent>();
-					Mgr.RPG.OtherPlayersToScene(go);
-				}
-
 				// !>>> 添加到房间，房间同步也将开始
 				room.Add(unit);
+				Log.Info("----------------->>>other");
 
+				unit.AddComponent<MoveComponent>();
+				unit.AddComponent<NumericComponent>();
 			}
 			
 			await ETTask.CompletedTask;

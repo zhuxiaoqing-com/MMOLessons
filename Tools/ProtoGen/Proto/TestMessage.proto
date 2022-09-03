@@ -2,23 +2,35 @@ syntax = "proto3";
 package ET;
 import "google/protobuf/struct.proto";
 
-
-message C2M_FrameCmd // IActorLocationMessage
+message UnitOperation // IActorLocationMessage
 {
   int32 RpcId = 90;
   int64 ActorId = 93;
   
-  ALSF_Cmd CmdContent = 92;
+  float X = 1;
+  float Y = 2;
+  float Z = 3;
+  float RotA = 4;
+  float RotB = 5;
+  float RotC = 6;
+  float RotW = 7;
+  float Speed = 8;
 }
 
-message M2C_FrameCmd // IActorMessage
+message M2c_UnitOperation // IActorMessage
 {
   int32 RpcId = 90;
   int64 ActorId = 93;
   
-  int64 ServerTimeSnap = 94;
-  
-  ALSF_Cmd CmdContent = 92;
+  float X = 1;
+  float Y = 2;
+  float Z = 3;
+  float RotA = 4;
+  float RotB = 5;
+  float RotC = 6;
+  float RotW = 7;
+  float Speed = 8;
+  int64 UnitId = 9;
 }
 
 

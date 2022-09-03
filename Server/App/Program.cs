@@ -8,8 +8,6 @@ namespace ET
 {
 	internal static class Program
 	{
-		private static FixedUpdate m_FixedUpdate;
-
 		private static void Main(string[] args)
 		{
 			AppDomain.CurrentDomain.UnhandledException += (sender, e) =>
@@ -44,9 +42,6 @@ namespace ET
 				
 				Log.Info($"server start........................ {Game.Scene.Id}");
 
-				// 注册FixedUpdate，注意必须是在这实例化，否则会因为初始化时间与下一个Tick时间间隔过长而产生追帧操作，造成大量的重复执行后果
-                m_FixedUpdate = new FixedUpdate() {UpdateCallback = Game.FixedUpdate};
-
 				Game.EventSystem.Publish(new EventType.AppStart());
 				
 				while (true)
@@ -54,7 +49,6 @@ namespace ET
 					try
 					{
 						Thread.Sleep(1);
-						m_FixedUpdate.Tick();
 						Game.Update();
 						Game.LateUpdate();
 						Game.FrameFinish();

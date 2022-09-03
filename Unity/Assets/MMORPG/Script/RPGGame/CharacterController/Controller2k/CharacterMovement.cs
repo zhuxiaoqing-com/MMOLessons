@@ -186,9 +186,6 @@ public class CharacterMovement : Movement
             jumpLeg = 0; 
             // 不管发生什么，都要重置keys
             jumpKeyPressed = false;
-
-            // 向服务器send Move
-            CmdFixedMove(new Move(state, transform.position, transform.rotation.eulerAngles.y,moveSpeed,jumpLeg));
         }
 
         // 在所有其他操作完成后设置最后一个状态
@@ -254,15 +251,6 @@ public class CharacterMovement : Movement
 		}
 	}
 
-    // 调用网络层,传出Move数据
-    void CmdFixedMove(Move move)
-    {
-        // 调用网络层RpcSendMoveToServer方法
-        if(IsValidMove(move.position)) NetworkScene.singleton.NetworkMove(move);
-        lastMove = move;
-    }
-
-    Queue<Move> pendingMoves = new Queue<Move>();
     // 被网络层调用,传入Move数据
     public void RpcFixedMove(Move move)
     {        
@@ -280,13 +268,14 @@ public class CharacterMovement : Movement
         state = move.state;
         transform.rotation = Quaternion.Euler(0, move.yRotation, 0);
         controller.Move(next);
+        Debug.Log($"------------>>>>>{next}");
         
         float runCycle = Mathf.Repeat(animator.GetCurrentAnimatorStateInfo(0).normalizedTime + runCycleLegOffset, 1);
         jumpLeg = (runCycle < 0.5f ? 1 : -1); 
 
         // 在所有其他操作完成后设置最后一个状态
         lastState = state;
-}
+    }
 
 
     // rotate with QE keys
@@ -310,12 +299,12 @@ public class CharacterMovement : Movement
 
     // check if a movement vector is valid (the 'rubber' part)
     // ('move' is a movement vector, NOT a position!)
-    bool IsValidMove(Vector3 move)
+    bool IsValidMove(Move move)
     {
         if (lastMove.Equals(move)) return false;
         // 玩家发送Vector3.Zero,包括空闲，施放、旋转、改变状态等。
         // ->这些应该总是被允许的。否则我们将发送无效的移动消息到控制台。
-        if (move.magnitude <= epsilon)
+        if (move.position.magnitude <= epsilon)
             return true;
 
         // 我们是否处于允许移动的状态（没有死亡等）？

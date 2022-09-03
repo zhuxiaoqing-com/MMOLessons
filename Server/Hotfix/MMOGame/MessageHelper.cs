@@ -34,6 +34,19 @@ namespace ET
                 SendActor(u.Unit, message);
             }
         }
+
+        public static void BroadcastToOther(Unit unit, IActorMessage message)
+        {
+            if(unit == null) return;
+            
+            Dictionary<long, AOIEntity> dict = unit.GetBeSeePlayers();
+            foreach (AOIEntity u in dict.Values)
+            {
+                if (u.Unit == unit)
+                    continue;
+                SendActor(u.Unit, message);
+            }
+        }
         
         /// <summary>
         /// 发送协议给ActorLocation

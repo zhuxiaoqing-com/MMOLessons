@@ -69,11 +69,6 @@ namespace Mirror
             MapHelper.SendTargetMessage(netId).Coroutine();
         }
 
-        public void RpcSendMoveToServer(Move move)
-        {
-            MapHelper.AddMoveCmdToSendQueue(move);
-        }
-
         public void RpcSendSkillToServer(int skillId)
         {
             MapHelper.AddSkillCmdToSendQueue(skillId);

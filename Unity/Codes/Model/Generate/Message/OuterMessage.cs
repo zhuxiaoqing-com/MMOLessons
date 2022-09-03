@@ -173,6 +173,9 @@ namespace ET
 		[ProtoMember(2)]
 		public int MapId { get; set; }
 
+		[ProtoMember(3)]
+		public Unit_Info Unit { get; set; }
+
 	}
 
 	[ResponseType(nameof(ExitMap_M2C))]

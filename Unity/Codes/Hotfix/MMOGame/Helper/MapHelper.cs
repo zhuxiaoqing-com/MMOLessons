@@ -14,6 +14,9 @@ namespace MMOGame
             EnterMap_G2C g2cEntmap = await NetMgr.Gate.Call(
                 new EnterMap_C2G(){CharaId = Mgr.MMO.CharaId,MapId = 7001}) as EnterMap_G2C;
             
+            // 创建本地unit
+            UnitHelper.LocalUnitToScene(g2cEntmap.Unit).Coroutine();
+
             // >>process map  进入地图场景
             Mgr.RPG.EnterMapScene();
         }
@@ -40,44 +43,15 @@ namespace MMOGame
             await ETTask.CompletedTask;
         }
 
-
-        public static void AddMoveCmdToSendQueue(Move move)
-        {
-            Unit unit = NetMgr.mapRoom.unitComponent.MyUnit;
-
-            LSF_MoveCmd moveCmd =
-                ReferencePool.Acquire<LSF_MoveCmd>().Init(unit.Id) as LSF_MoveCmd;
-            moveCmd.IsMoveStartCmd = false;
-            moveCmd.TargetPosX = move.position.x;
-            moveCmd.TargetPosY = move.position.y;
-            moveCmd.TargetPosZ = move.position.z;
-
-            Quaternion rotation = Quaternion.Euler(0, move.yRotation, 0);
-            moveCmd.RotA = rotation.x;
-            moveCmd.RotB = rotation.y;
-            moveCmd.RotC = rotation.z;
-            moveCmd.RotW = rotation.w;
-            moveCmd.Speed = move.nSpeed;
-
-            if(unit.lastMoveCmd==null) unit.lastMoveCmd = moveCmd;
-            bool result = moveCmd.CheckConsistency(unit.lastMoveCmd);
-            if(result) return;
-
-            moveCmd.IsMoveStartCmd = true;
-
-            unit.room.GetComponent<LSF_Component>().AddCmdToSendQueue(moveCmd);
-            unit.lastMoveCmd = moveCmd;
-        }
-
         public static void AddSkillCmdToSendQueue(int skillId)
         {
             Unit unit = NetMgr.mapRoom.unitComponent.MyUnit;
 
-            LSF_AttackCmd attackCmd =
-                ReferencePool.Acquire<LSF_AttackCmd>().Init(unit.Id) as LSF_AttackCmd;
-            attackCmd.SkillId = skillId;
+            // LSF_AttackCmd attackCmd =
+            //     ReferencePool.Acquire<LSF_AttackCmd>().Init(unit.Id) as LSF_AttackCmd;
+            // attackCmd.SkillId = skillId;
 
-            unit.room.GetComponent<LSF_Component>().AddCmdToSendQueue(attackCmd);
+            // unit.room.GetComponent<LSF_Component>().AddCmdToSendQueue(attackCmd);
         }
 
         public static async ETTask SaveCharacterEquipment(ItemInfo[] equipments,long charaId)
