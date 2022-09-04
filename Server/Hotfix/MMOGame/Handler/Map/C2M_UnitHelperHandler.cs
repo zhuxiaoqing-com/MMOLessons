@@ -19,7 +19,7 @@ namespace MMOGame
             };
 
             // >>>!! moveComponent更新移动状态
-            moveComponent.MoveTarget(unitState);
+            moveComponent.MoveTo(unitState);
             Log.Info($"-------------move target {pos}");
 
             M2c_UnitOperation msg = new M2c_UnitOperation{
