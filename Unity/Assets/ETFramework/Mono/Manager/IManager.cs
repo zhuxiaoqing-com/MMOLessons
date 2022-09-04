@@ -17,10 +17,12 @@ namespace Mirror
         void LocalPlayerToScene(GameObject playerObj);
         void OtherPlayersToScene(GameObject playerObj,Vector3 pos);
 
-        void RPGStartSkill(GameObject go,string state,int skillId);
-        void RPGFinishSkill(GameObject go,string state,int skillId,int damage);
+        void RpcStartSkill(GameObject go,string state,int skillId);
+        void RpcFinishSkill(GameObject go,string state,int skillId,int damage);
 
         void RpcSyncUnitState(GameObject go,UnitState UnitState);
+
+        void RpcSynSkillState(GameObject go,string state);
 
         void RPGSelTarget(GameObject go,int targetNetId);
     }
@@ -43,9 +45,9 @@ namespace Mirror
 
         void SaveCharatcerInventory(ItemInfo[] items,long charaId);
 
-        void RpcSendTargetToServer(uint netId);
+        void SendTargetToServer(uint netId);
 
-        void RpcSendSkillToServer(int skillId);
+        void SendSkillToServer(int skillId);
 
         GameObject[] FindUnitPrefabs();
     }

@@ -42,9 +42,9 @@ namespace ET
 
 	}
 
-	[Message(TestOpcode.M2c_UnitOperation)]
+	[Message(TestOpcode.UnitOperation_M2C)]
 	[ProtoContract]
-	public partial class M2c_UnitOperation: Object, IActorMessage
+	public partial class UnitOperation_M2C: Object, IActorMessage
 	{
 		[ProtoMember(90)]
 		public int RpcId { get; set; }

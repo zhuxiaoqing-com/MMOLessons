@@ -22,7 +22,7 @@ namespace MMOGame
             moveComponent.MoveTo(unitState);
             Log.Info($"-------------move target {pos}");
 
-            M2c_UnitOperation msg = new M2c_UnitOperation{
+            UnitOperation_M2C msg = new UnitOperation_M2C{
                 X = pos.x,
                 Y = pos.y,
                 Z = pos.z,

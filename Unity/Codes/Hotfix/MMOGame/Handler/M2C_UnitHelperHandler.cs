@@ -4,13 +4,13 @@ using Mirror;
 namespace MMOGame
 {
 	[MessageHandler]
-	public class C2M_UnitOperationHandler : AMHandler<M2c_UnitOperation>
+	public class C2M_UnitOperationHandler : AMHandler<UnitOperation_M2C>
 	{
-		protected override void Run(Session session, M2c_UnitOperation message)
+		protected override void Run(Session session, UnitOperation_M2C message)
 		{
 			RunAsync(session,message).Coroutine();
 		}
-		protected async ETTask RunAsync(Session session, M2c_UnitOperation message)
+		protected async ETTask RunAsync(Session session, UnitOperation_M2C message)
 		{	
 			Unit unit = NetMgr.mapRoom.Get(message.UnitId);
             if(unit !=null)

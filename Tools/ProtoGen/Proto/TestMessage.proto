@@ -18,7 +18,7 @@ message UnitOperation // IActorLocationMessage
   MoveState MoveState = 9;
 }
 
-message M2c_UnitOperation // IActorMessage
+message UnitOperation_M2C // IActorMessage
 {
   int32 RpcId = 90;
   int64 ActorId = 93;

@@ -349,6 +349,105 @@ namespace ET
 
 	}
 
+	[Message(OuterOpcode.SkillStartCast_C2M)]
+	[ProtoContract]
+	public partial class SkillStartCast_C2M: Object, IActorLocationMessage
+	{
+		[ProtoMember(90)]
+		public int RpcId { get; set; }
+
+		[ProtoMember(93)]
+		public long ActorId { get; set; }
+
+		[ProtoMember(94)]
+		public long Id { get; set; }
+
+		[ProtoMember(1)]
+		public long TargetUnitId { get; set; }
+
+		[ProtoMember(2)]
+		public long TargetNetId { get; set; }
+
+		[ProtoMember(3)]
+		public int SkillId { get; set; }
+
+	}
+
+	[Message(OuterOpcode.SkillStartCast_M2C)]
+	[ProtoContract]
+	public partial class SkillStartCast_M2C: Object, IActorMessage
+	{
+		[ProtoMember(93)]
+		public long ActorId { get; set; }
+
+		[ProtoMember(94)]
+		public long Id { get; set; }
+
+		[ProtoMember(1)]
+		public long UnitId { get; set; }
+
+		[ProtoMember(2)]
+		public long TargetUnitId { get; set; }
+
+		[ProtoMember(3)]
+		public long TargetNetId { get; set; }
+
+		[ProtoMember(4)]
+		public int SkillId { get; set; }
+
+		[ProtoMember(5)]
+		public string State { get; set; }
+
+	}
+
+	[Message(OuterOpcode.SkillFinishCast_M2C)]
+	[ProtoContract]
+	public partial class SkillFinishCast_M2C: Object, IActorMessage
+	{
+		[ProtoMember(93)]
+		public long ActorId { get; set; }
+
+		[ProtoMember(94)]
+		public long Id { get; set; }
+
+		[ProtoMember(1)]
+		public long UnitId { get; set; }
+
+		[ProtoMember(2)]
+		public long TargetUnitId { get; set; }
+
+		[ProtoMember(3)]
+		public long TargetNetId { get; set; }
+
+		[ProtoMember(4)]
+		public int SkillId { get; set; }
+
+		[ProtoMember(5)]
+		public string State { get; set; }
+
+		[ProtoMember(6)]
+		public int Damage { get; set; }
+
+	}
+
+	[Message(OuterOpcode.SyncSkillState_M2C)]
+	[ProtoContract]
+	public partial class SyncSkillState_M2C: Object, IActorMessage
+	{
+		[ProtoMember(93)]
+		public long ActorId { get; set; }
+
+		[ProtoMember(94)]
+		public long Id { get; set; }
+
+		[ProtoMember(1)]
+		public long UnitId { get; set; }
+
+		[ProtoMember(2)]
+		public string State { get; set; }
+
+	}
+
 	[Message(OuterOpcode.CreateSprites_M2C)]
 	[ProtoContract]
 	public partial class CreateSprites_M2C: Object, IActorMessage

@@ -155,6 +155,52 @@ message SelectTarget_M2C // IActorMessage
 	int64 UnitId = 1;
 	int32 TargetNetId = 2;
 }
+
+message SkillStartCast_C2M // IActorLocationMessage
+{
+    int32 RpcId = 90;
+	int64 ActorId = 93;
+	int64 Id = 94;
+
+	int64 TargetUnitId = 1;
+	int64 TargetNetId = 2;
+	int32 SkillId = 3;
+}
+
+message SkillStartCast_M2C // IActorMessage
+{
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	int64 UnitId = 1;
+	int64 TargetUnitId = 2;
+	int64 TargetNetId = 3;
+	int32 SkillId = 4;
+	string State = 5;
+}
+
+message SkillFinishCast_M2C // IActorMessage
+{
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	int64 UnitId = 1;
+	int64 TargetUnitId = 2;
+	int64 TargetNetId = 3;
+	int32 SkillId = 4;
+	string State = 5;
+	int32 Damage = 6;
+}
+
+message SyncSkillState_M2C // IActorMessage
+{
+	int64 ActorId = 93;
+	int64 Id = 94;
+	
+	int64 UnitId = 1;
+	string State = 2;
+}
+
 message CreateSprites_M2C // IActorMessage
 {
 	int64 ActorId = 93;

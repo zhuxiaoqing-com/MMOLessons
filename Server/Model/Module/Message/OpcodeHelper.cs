@@ -10,7 +10,7 @@ namespace ET
             OuterOpcode.G2C_Ping,
             OuterOpcode.C2M_Ping,
             OuterOpcode.M2C_Ping,
-            
+            OuterOpcode.SyncSkillState_M2C,
         };
 
         private static bool IsNeedLogMessage(ushort opcode)
