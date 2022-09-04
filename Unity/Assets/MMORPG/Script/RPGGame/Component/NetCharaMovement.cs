@@ -15,6 +15,9 @@ public class NetCharaMovement : NetworkBehaviourNonAlloc
 
     public float swimSpeed = 4;
 
+    private Vector3 position;
+    private Quaternion rotation;
+
     void Start()
     {
         animator = GetComponent<Animator>();
@@ -43,8 +46,8 @@ public class NetCharaMovement : NetworkBehaviourNonAlloc
     public void RpcSyncUnitState(UnitState UnitState)
     {
         state = UnitState.MoveState;
-        transform.position = UnitState.Position;
-        transform.rotation = UnitState.Rotation;
+        position = UnitState.Position;
+        rotation = UnitState.Rotation;
         MoveSpeed = UnitState.MoveSpeed;
     }
 
