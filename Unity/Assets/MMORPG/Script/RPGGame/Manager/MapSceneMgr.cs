@@ -113,19 +113,4 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         go.GetComponent<NetCharaMovement>().RpcSyncUnitState(UnitState);
     }
 
-    public void RPGStartSkill(GameObject go,string state,int skillId){
-        PlayerSkills playerSkills = go.GetComponent<PlayerSkills>();
-        if(state == "") return;
-        playerSkills.RpcStartSkill(skillId);
-    }
-
-    public void RPGFinishSkill(GameObject go,string state,int skillId,int damage){
-        PlayerSkills PlayerSkills = go.GetComponent<PlayerSkills>();
-        PlayerSkills.RpcFinishSkill(skillId,damage);
-    }
-
-    public void RPGSynState(GameObject go,string state){
-        go.GetComponent<Player>().RpcNetState(state);
-    }
-
 }

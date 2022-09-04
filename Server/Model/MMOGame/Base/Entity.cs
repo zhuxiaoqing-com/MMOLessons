@@ -12,13 +12,6 @@ namespace MMOGame
 
         public MoveComponent movement;
 
-        public SkillsComponent skillsComponent;
-        public CombatComponent combat;
-
-        // public Inventory baseInventory;
-        // public Equipment baseEquipment;
-        // public Experience experience;
-
 
         [BsonIgnore]
         public Bounds bounds;
