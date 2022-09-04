@@ -4,7 +4,7 @@ namespace ET
 	public static partial class TestOpcode
 	{
 		 public const ushort UnitOperation = 5001;
-		 public const ushort M2c_UnitOperation = 5002;
+		 public const ushort UnitOperation_M2C = 5002;
 		 public const ushort Unit_Info = 5003;
 		 public const ushort CharacterInfo = 5004;
 		 public const ushort ItemInfo = 5005;

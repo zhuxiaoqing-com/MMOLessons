@@ -147,7 +147,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     }
 
     /// -><summary>可被调用更新角色的行动状态</summary>
-    public void RpcNetState(string state){
+    public void RpcSkillState(string state){
         _state = state;
     }
 

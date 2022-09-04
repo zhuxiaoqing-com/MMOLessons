@@ -65,13 +65,13 @@ namespace Mirror
             MapHelper.SaveCharatcerInventory(items,charaId).Coroutine();;
         }
 
-        public void RpcSendTargetToServer(uint netId){
-            MapHelper.SendTargetMessage(netId).Coroutine();
+        public void SendTargetToServer(uint netId){
+            MapHelper.SendTargetMessage(netId);
         }
 
-        public void RpcSendSkillToServer(int skillId)
+        public void SendSkillToServer(int skillId)
         {
-            // MapHelper.AddSkillCmdToSendQueue(skillId);
+            MapHelper.SendSkillToServer(skillId);
         }
 
         /// 从资源中取得玩家,怪物等角色预制对象

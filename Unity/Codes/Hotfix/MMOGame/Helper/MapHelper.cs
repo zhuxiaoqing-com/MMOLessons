@@ -41,12 +41,18 @@ namespace MMOGame
             NetMgr.mapRoom.Remove(NetMgr.mapRoom.unitComponent.MyUnit);
         }
 
-        public static async ETTask SendTargetMessage(uint netId)
+        public static void SendTargetMessage(uint netId)
         {
             NetMgr.Gate.Send(new SelectTarget_C2M(){
                 TargetNetId = (int)netId
             });
-            await ETTask.CompletedTask;
+        }
+
+        public static void SendSkillToServer(int skillId)
+        {
+            NetMgr.Gate.Send(new SkillStartCast_C2M(){
+                SkillId = skillId
+            });
         }
 
         public static async ETTask SaveCharacterEquipment(ItemInfo[] equipments,long charaId)

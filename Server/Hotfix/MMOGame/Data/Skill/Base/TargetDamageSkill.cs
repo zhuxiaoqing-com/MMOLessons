@@ -40,17 +40,16 @@ namespace MMOGame
                                     stunChance.Get(skillLevel),
                                     stunTime.Get(skillLevel));
 
-            // 向客户端发送技能伤害消息
-            // (这里没有传目标id,因客户端攻击者也有目标属性的,但最好是传,要以服务端当前的目标为准
-            // LSF_DamageCmd damageCmd = ReferencePool.Acquire<LSF_DamageCmd>().Init(caster.Unit.Id) as LSF_DamageCmd;
-            // damageCmd.UnitId = caster.Unit.Id;
-            // damageCmd.SkillId = skillId;
-            // damageCmd.State = caster.state;
-            // damageCmd.Damage = d;
-
             // 广播技能伤害消息
-            // LSF_Component lsfComponent = caster.Unit.room.GetComponent<LSF_Component>();
-            // lsfComponent.AddCmdToSendQueue(damageCmd);
+            SkillFinishCast_M2C msg = new SkillFinishCast_M2C{
+                UnitId = caster.Unit.Id,
+                // TargetUnitId = caster.target.Unit.Id,
+                SkillId = skillId,
+                State = caster.state,
+                Damage = d,
+            };
+            
+            MessageHelper.Broadcast(caster.Unit,msg);
         }
     }
 }

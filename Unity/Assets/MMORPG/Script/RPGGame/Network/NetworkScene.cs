@@ -18,11 +18,11 @@ namespace Mirror
 
         public void NetworkAttack(UseSkillInfo useSkill)
         {
-            Mgr.MMO.RpcSendSkillToServer(useSkill.skillId);
+            Mgr.MMO.SendSkillToServer(useSkill.skillId);
         }
 
         public void NetworkTarget(uint netId){
-            Mgr.MMO.RpcSendTargetToServer(netId);
+            Mgr.MMO.SendTargetToServer(netId);
         }
         
         public void SaveEquipment(PlayerEquipment equipment)
