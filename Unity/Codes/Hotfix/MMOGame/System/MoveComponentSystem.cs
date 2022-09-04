@@ -27,44 +27,34 @@ namespace ET
         }
     }
 
-    public class MoveComponent : Entity,IAwake,IDestroy,IUpdate
+    public static class MoveComponentSystem
     {
-#if !NOT_UNITY
-        public Transform transform { get; set; }
-#endif
-        public Vector3 lastPosition { get; set; } = Vector3.zero;
-		public Vector3 position { get; set; } = Vector3.zero;
-		public Quaternion rotation { get; set; } = Quaternion.identity;
-    
-        private Unit unit;
-
-        public void Awake()
+        public static void Awake(this MoveComponent self)
         {
-            unit = GetParent<Unit>();
+            self.unit = self.GetParent<Unit>();
         }
 
-        public void Update()
+        public static void Update(this MoveComponent self)
 		{
 #if !NOT_UNITY
-			position = transform.position;
+			self.position = self.transform.position;
 #endif
-            unit.Position = position;
-            unit.Rotation = rotation;
+            self.unit.Position = self.position;
+            self.unit.Rotation = self.rotation;
 		}
 
-        public void MoveTo(UnitState unitState)
+        public static void MoveTo(this MoveComponent self, UnitState unitState)
         {
-            unit.MoveSpeed = unitState.MoveSpeed;
-            unit.MoveState = unitState.MoveState;
-            position = unitState.Position;
-            rotation = unitState.Rotation;
+            self.unit.MoveSpeed = unitState.MoveSpeed;
+            self.unit.MoveState = unitState.MoveState;
+            self.position = unitState.Position;
+            self.rotation = unitState.Rotation;
 #if !NOT_UNITY
-			if (transform) {
-                transform.DORotateQuaternion(rotation, 0.1f);
-                transform.DOMove(position, 0.2f);
+			if (self.transform) {
+                self.transform.DORotateQuaternion(self.rotation, 0.1f);
+                self.transform.DOMove(self.position, 0.2f);
             }
 #endif
         }
-
     }
 }
