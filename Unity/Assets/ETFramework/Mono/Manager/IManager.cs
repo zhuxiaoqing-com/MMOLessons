@@ -22,7 +22,7 @@ namespace Mirror
 
         void RpcSyncUnitState(GameObject go,UnitState UnitState);
 
-        void RPGSelTarget(GameObject go,int targetNetId);
+        void RpcSelectTarget(GameObject go,int targetNetId);
     }
     public interface IMMOManager
     {
