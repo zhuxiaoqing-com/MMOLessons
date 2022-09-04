@@ -24,7 +24,7 @@ namespace Mirror
 
         void RpcSynSkillState(GameObject go,string state);
 
-        void RPGSelTarget(GameObject go,int targetNetId);
+        void RpcSelectTarget(GameObject go,int targetNetId);
     }
     public interface IMMOManager
     {
