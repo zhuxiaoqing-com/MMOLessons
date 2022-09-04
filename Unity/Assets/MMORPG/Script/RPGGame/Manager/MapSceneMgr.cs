@@ -91,7 +91,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         }else return null;
     }
 
-    public void RPGSelTarget(GameObject go,int targetNetId){
+    public void RpcSelectTarget(GameObject go,int targetNetId){
         Player player = go.GetComponent<Player>();
         // 角色取消选中目标
         if(targetNetId<=0)
