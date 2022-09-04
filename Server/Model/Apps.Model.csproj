@@ -31,11 +31,15 @@
       <Link>Module\Recast\%(RecursiveDir)%(FileName)%(Extension)</Link>
     </Compile>
 
+    <Compile Include="..\..\Unity\Codes\Model\MMOGame\Component\**\*.cs">
+      <Link>MMOGame\Component\%(RecursiveDir)%(FileName)%(Extension)</Link>
+    </Compile>
+
     <Compile Include="..\..\Unity\Codes\Model\Common\**\*.cs">
-      <Link>Module\AI\%(RecursiveDir)%(FileName)%(Extension)</Link>
+      <Link>Common\%(RecursiveDir)%(FileName)%(Extension)</Link>
     </Compile>
     <Compile Include="..\..\Unity\Codes\Model\Generate\Message\**\*.cs">
-      <Link>Module\Message\%(RecursiveDir)%(FileName)%(Extension)</Link>
+      <Link>Generate\Message\%(RecursiveDir)%(FileName)%(Extension)</Link>
     </Compile>
 
     <Compile Include="..\..\Unity\Codes\Model\Other\**\*.cs">
