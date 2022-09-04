@@ -14,7 +14,7 @@ namespace MMOGame
 		{	
 			Unit unit = NetMgr.mapRoom.Get(message.UnitId);
 
-            if (unit != null) Mgr.RPG.RPGSelTarget(unit.GameObject,message.TargetNetId);
+            if (unit != null) Mgr.RPG.RpcSelectTarget(unit.GameObject,message.TargetNetId);
             
 
 			await ETTask.CompletedTask;

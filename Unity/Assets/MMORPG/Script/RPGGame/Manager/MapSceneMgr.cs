@@ -91,7 +91,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         }else return null;
     }
 
-    public void RPGSelTarget(GameObject go,int targetNetId){
+    public void RpcSelectTarget(GameObject go,int targetNetId){
         Player player = go.GetComponent<Player>();
         // 角色取消选中目标
         if(targetNetId<=0)
@@ -112,20 +112,4 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     {
         go.GetComponent<NetCharaMovement>().RpcSyncUnitState(UnitState);
     }
-
-    public void RPGStartSkill(GameObject go,string state,int skillId){
-        PlayerSkills playerSkills = go.GetComponent<PlayerSkills>();
-        if(state == "") return;
-        playerSkills.RpcStartSkill(skillId);
-    }
-
-    public void RPGFinishSkill(GameObject go,string state,int skillId,int damage){
-        PlayerSkills PlayerSkills = go.GetComponent<PlayerSkills>();
-        PlayerSkills.RpcFinishSkill(skillId,damage);
-    }
-
-    public void RPGSynState(GameObject go,string state){
-        go.GetComponent<Player>().RpcNetState(state);
-    }
-
 }

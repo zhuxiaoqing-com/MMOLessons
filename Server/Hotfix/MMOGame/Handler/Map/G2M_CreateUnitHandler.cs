@@ -48,9 +48,6 @@ namespace MMOGame
 			player.AddComponent<Mana>();
 			player.AddComponent<TimeInvokeComponent>();
 			
-			player.AddComponent<PlayerSkillsComponent>();
-			player.AddComponent<CombatComponent>();
-			player.AddComponent<PlayerBrainComponent>();
 			player.Start();
 			
 			// 更新unit的entity与room

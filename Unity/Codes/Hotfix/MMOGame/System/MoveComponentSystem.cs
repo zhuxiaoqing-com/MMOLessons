@@ -41,6 +41,9 @@ namespace ET
 #endif
             self.unit.Position = self.position;
             self.unit.Rotation = self.rotation;
+#if NOT_UNITY
+            if(self.unit.player!=null) self.unit.player.Position = self.unit.Position;
+#endif
 		}
 
         public static void MoveTo(this MoveComponent self, UnitState unitState)

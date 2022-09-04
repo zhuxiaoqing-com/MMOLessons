@@ -16,11 +16,6 @@ namespace Mirror
             if (singleton == null) singleton = this;
         }
 
-        public void NetworkAttack(UseSkillInfo useSkill)
-        {
-            Mgr.MMO.RpcSendSkillToServer(useSkill.skillId);
-        }
-
         public void NetworkTarget(uint netId){
             Mgr.MMO.RpcSendTargetToServer(netId);
         }

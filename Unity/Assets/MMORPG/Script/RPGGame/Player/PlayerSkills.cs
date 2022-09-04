@@ -89,7 +89,7 @@ public class PlayerSkills : SkillComponent
     void SendSkillToServer(UseSkillInfo useSkill)
     {
         // 调用网络层RpcSendSkillToServer方法,向附近所有玩家广播
-        NetworkScene.singleton.NetworkAttack(useSkill);
+        // 
     }
 
     public bool HasLearned(string skillName)
