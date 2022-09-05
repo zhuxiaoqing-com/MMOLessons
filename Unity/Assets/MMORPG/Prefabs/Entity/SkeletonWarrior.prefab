@@ -2127,7 +2127,7 @@ Transform:
   m_GameObject: {fileID: 7701969063848976339}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 2913502245235811548}
   - {fileID: 472422649091885929}
@@ -2424,9 +2424,9 @@ MonoBehaviour:
   stepOffset: 0.3
   skinWidth: 0.025
   groundedTestDistance: 0.005
-  center: {x: 0, y: 0.75, z: 0}
+  center: {x: 0, y: 0.74, z: 0}
   radius: 0.3
-  height: 1.46
+  height: 1.5
   collisionLayerMask:
     serializedVersion: 2
     m_Bits: 1
@@ -2467,7 +2467,6 @@ MonoBehaviour:
   walkSpeed: 2
   sprintSpeed: 7.5
   speedDampTime: 0.1
-  runWhileBothMouseButtonsPressed: 1
   rotationSpeed: 190
   mountedRotationSpeed: 100
   gravityMultiplier: 2
@@ -2593,7 +2592,7 @@ CapsuleCollider:
   m_Radius: 0.35
   m_Height: 1.5
   m_Direction: 1
-  m_Center: {x: 0, y: 0.725, z: 0}
+  m_Center: {x: 0, y: 0.74, z: 0}
 --- !u!54 &4290206573775157265
 Rigidbody:
   m_ObjectHideFlags: 0
