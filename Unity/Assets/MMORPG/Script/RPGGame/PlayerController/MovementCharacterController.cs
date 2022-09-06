@@ -442,9 +442,14 @@ namespace PlatformCharacterController
             Debug.Log("Fuel +" + fuel);
         }
 
-        public bool IsMoving()
+        public override bool IsMoving()
         {
             return (Math.Abs(_horizontal) > 0 || Math.Abs(_vertical) > 0); 
+        }
+
+        public override void Navigate(Vector3 destination, float stoppingDistance)
+        {
+            // character controller movement doesn't allow navigation (yet)
         }
 
         public void ResetOriginalSpeed()
@@ -467,7 +472,7 @@ namespace PlatformCharacterController
         }
 
         //change the speed for the player
-        public void ChangeSpeed(float speed)
+        public override void ChangeSpeed(float speed)
         {
             RunningSpeed = speed;
         }
