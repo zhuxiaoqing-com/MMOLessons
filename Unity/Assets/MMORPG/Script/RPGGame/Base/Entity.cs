@@ -2,6 +2,8 @@
 using UnityEngine;
 using UnityEngine.Events;
 using Mirror;
+using PlatformCharacterController;
+
 //Player，NPC，Monster等实体的父对象类
 [RequireComponent(typeof(Animator))]
 [RequireComponent(typeof(Rigidbody))] 
@@ -28,7 +30,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     /// 基类绑定技能组件
     public SkillComponent skillComponent;
 
-    [HideInInspector]public Movement movement;
+    [HideInInspector]public MovementState movement;
     [HideInInspector]public Combat combat;
 
 
@@ -98,7 +100,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
         level = GetComponent<Level>();
         health = GetComponent<Health>();
 
-        if(GetComponent<Movement>()!=null) movement = GetComponent<Movement>();
+        if(GetComponent<MovementState>()!=null) movement = GetComponent<MovementState>();
         if(GetComponent<Combat>()!=null) combat = GetComponent<Combat>();
 
         abilitys = GetComponents<BaseAbility>();
@@ -115,7 +117,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
         if(RPGManager.Instance.gateState == GateState.World){
             if (movement != null)
                 // 角色行动速度更新
-                movement.SetSpeed(speed);
+                movement.ChangeSpeed(speed);
 
             if(brain !=null ){
                 // 角色行为逻辑更新

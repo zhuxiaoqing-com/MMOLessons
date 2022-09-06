@@ -51,8 +51,8 @@ public class PlayerBrain : CommonBrain
         else if (player.state == "CASTING")
         {
             // 保持面向目标
-            if (player.target && player.movement.DoCombatLookAt())
-                player.movement.LookAtY(player.target.transform.position);
+            // if (player.target && player.movement.DoCombatLookAt())
+            //     player.movement.LookAtY(player.target.transform.position);
 
             if (player.isLocalPlayer)
             {
