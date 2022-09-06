@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Controller2k;
 using MMOGame;
 using Mirror;
 [RequireComponent(typeof(AudioSource))]
