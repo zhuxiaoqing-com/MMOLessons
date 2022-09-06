@@ -86,7 +86,7 @@ namespace ET
 
 	[ProtoContract]
 	public enum MoveState: ushort
-	{ IDLE = 0, RUNNING = 1, AIRBORNE = 2, SWIMMING = 3, MOUNTED = 4, MOUNTED_AIRBORNE = 5, MOUNTED_SWIMMING = 6, DEAD = 7, }
+	{ IDLE = 0, RUNNING = 1, AIRBORNE = 2, SWIMMING = 3, JUMP = 4, SWIMMINGIDLE = 5, MOUNTED = 6, MOUNTED_AIRBORNE = 7, MOUNTED_SWIMMING = 8, DEAD = 9, }
 
 	[Message(TestOpcode.Unit_Info)]
 	[ProtoContract]

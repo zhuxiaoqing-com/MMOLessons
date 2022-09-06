@@ -31,13 +31,26 @@ public class NetCharaMovement : NetworkBehaviourNonAlloc
         // 将动画参数应用于所有动画，角色使用了多个蒙皮网格的装备道具。
         foreach (Animator animator in GetComponentsInChildren<Animator>())
         {
-            animator.SetFloat("Speed", MoveSpeed, speedDampTime, Time.deltaTime);
+            animator.SetBool("Running", Runing());
             
-            // animator.SetFloat("LastFallY", lastFall.y);
-            // animator.SetBool("SWIMMING", state == MoveState.SWIMMING);
-            // animator.SetBool("Grounded", state != MoveState.AIRBORNE);
-            // if (controller.isGrounded) animator.SetFloat("JumpLeg", GetJumpLeg());
+            if (state == MoveState.JUMP)
+                animator.SetTrigger("Jump");
+
+            animator.SetBool("Swimming", Swiming());
+            
         }
+    }
+
+    bool Runing(){
+        if (state == MoveState.RUNNING || state == MoveState.SWIMMING) 
+            return true;
+        return false;
+    }
+
+    bool Swiming(){
+        if (state == MoveState.SWIMMING || state == MoveState.SWIMMINGIDLE) 
+            return true;
+        return false;
     }
 
     public void RpcSyncUnitState(UnitState UnitState)
