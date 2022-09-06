@@ -4,7 +4,7 @@ using UnityEngine;
 using MMOGame;
 namespace PlatformCharacterController
 {
-    public class MovementState : MonoBehaviour
+    public abstract class MovementState : MonoBehaviour
     {
         public LayerMask canStandInWaterCheckLayers = Physics.DefaultRaycastLayers; // 可站立在水中的层
         public float underwaterThreshold = 0.7f; 
@@ -24,6 +24,13 @@ namespace PlatformCharacterController
         protected CharacterController _controller;
 
         protected SwimmingController _swimmingController;
+
+        public abstract void ChangeSpeed(float speed);
+
+        public abstract bool IsMoving();
+
+        public abstract void Navigate(Vector3 destination, float stoppingDistance);
+
         
         protected bool EventDied()
         {
