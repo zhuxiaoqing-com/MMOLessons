@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Linq;
-
+using PlatformCharacterController;
 /// <summary>
 /// 角色职业预览
 /// </summary>
@@ -25,13 +25,11 @@ public class ClassViewer :MonoBehaviour
         {
             GameObject go =  RPGManager.Instance.GetItem(FactoryType.GameObject,"CV"+className,prefab.gameObject);
             go.transform.parent = viewRoot.transform;
-            go.transform.position = RPGManager.Instance.create_spawnLoaction.position;
+            Vector3 p = RPGManager.Instance.create_spawnLoaction.position;
+            go.transform.position = p;
             go.transform.rotation = RPGManager.Instance.create_spawnLoaction.rotation;
             go.name = "CV"+className;
             current = go;
-
-            CharacterMovement movement = go.GetComponent<CharacterMovement>();
-            if(movement!=null)movement.enabled = false;
         }else Debug.LogError("no prefab found for class: " + className);;
         return null;
     }

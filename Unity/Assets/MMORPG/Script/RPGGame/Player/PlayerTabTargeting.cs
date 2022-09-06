@@ -25,6 +25,7 @@ public class PlayerTabTargeting : NetworkBehaviourNonAlloc
     void Awake(){
         player = GetComponent<Player>();
         indicator = GetComponent<PlayerIndicator>();
+        if(po == null) po = transform;
     }
 
     void Update()

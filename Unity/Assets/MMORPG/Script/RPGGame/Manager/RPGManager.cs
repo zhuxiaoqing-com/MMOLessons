@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using MTAssets.EasyMinimapSystem;
 using MMOGame;
 using Mirror;
-
+using PlatformCharacterController;
 // RPGManager单例，对游戏层的管理与调用
 public partial class RPGManager : MonoBehaviour,IRPGManager
 {
@@ -28,7 +28,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     public GameObject localObj;
     public static NetworkIdentity localIdentity { get; private set; }
 
-    public CharacterMovement localMovement { get; private set; }
+    public MovementCharacterController localMovement { get; private set; }
 
     // 角色与职业预览器
     [HideInInspector] public RoleViewer roleViewer;
@@ -73,7 +73,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
 
     public void LocalPlayerToScene(GameObject playerObj){
         localObj =  playerObj;
-        localMovement = localObj.GetComponent<CharacterMovement>();
+        localMovement = localObj.GetComponent<MovementCharacterController>();
         
         // location
         localObj.transform.position = select_spawnLoaction.position;
@@ -96,7 +96,8 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         NetworkScene networkScene = GameObject.Find("Global").AddComponent<NetworkScene>();
          
         // movement
-        localObj.GetComponent<CharacterMovement>().enabled = true;
+        localObj.GetComponent<CharacterController>().enabled = true;
+        localObj.GetComponent<MovementCharacterController>().CanControl = true;
         localObj.GetComponent<MinimapItem>().enabled = true;
     }
 
@@ -111,7 +112,8 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         cameraMMO.enabled = false;
         cameraMMO.target = null;
 
-        localObj.GetComponent<CharacterMovement>().enabled = false;
+        localObj.GetComponent<CharacterController>().enabled = false;
+        localObj.GetComponent<MovementCharacterController>().CanControl = false;
         localObj.GetComponent<MinimapItem>().enabled = false;
         
         // 移除角色在场景中的同步单例
