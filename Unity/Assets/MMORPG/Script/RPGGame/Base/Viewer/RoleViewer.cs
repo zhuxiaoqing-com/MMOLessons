@@ -1,6 +1,6 @@
 using UnityEngine;
 using System.Linq;
-
+using PlatformCharacterController;
 /// <summary>
 /// 玩家角色预览
 /// </summary>
@@ -32,12 +32,13 @@ public class RoleViewer :MonoBehaviour
     private void RefreshLoaction(){
         Vector3 sp = RPGManager.Instance.select_spawnLoaction.position;
         // 刷新角色位置
-        for(int i=0;i<viewRoot.transform.childCount;++i){
+        for(int i=0;i<viewRoot.transform.childCount;++i)
+        {
             GameObject go =  viewRoot.transform.GetChild(i).gameObject;
             go.transform.parent = viewRoot.transform;
-            go.transform.position = sp+=Vector3.left*1.2f;
+            Vector3 p = sp+=Vector3.left*1.2f;
+            go.transform.position = p;
             go.transform.rotation = RPGManager.Instance.select_spawnLoaction.rotation;
-            go.GetComponent<CharacterMovement>().enabled = false;
         }
     }
     
