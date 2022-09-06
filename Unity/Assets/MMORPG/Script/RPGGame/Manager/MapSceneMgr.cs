@@ -26,7 +26,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         UnitState unitState = new UnitState(){
             Position = localMovement.transform.position,
             Rotation = localMovement.transform.rotation,
-            MoveSpeed = localMovement.moveSpeed,
+            MoveSpeed = localMovement.RunningSpeed,
             MoveState = localMovement.state,
         };
 
