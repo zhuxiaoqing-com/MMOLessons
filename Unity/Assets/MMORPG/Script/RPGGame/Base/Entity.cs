@@ -1,8 +1,11 @@
 ﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 using Mirror;
 using PlatformCharacterController;
+using GameFramework;
+using GameFramework.Fsm;
 
 //Player，NPC，Monster等实体的父对象类
 [RequireComponent(typeof(Animator))]
@@ -30,7 +33,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     /// 基类绑定技能组件
     public SkillComponent skillComponent;
 
-    [HideInInspector]public MovementState movement;
+    [HideInInspector]public Movement movement;
     [HideInInspector]public Combat combat;
 
 
@@ -100,7 +103,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
         level = GetComponent<Level>();
         health = GetComponent<Health>();
 
-        if(GetComponent<MovementState>()!=null) movement = GetComponent<MovementState>();
+        if(GetComponent<Movement>()!=null) movement = GetComponent<Movement>();
         if(GetComponent<Combat>()!=null) combat = GetComponent<Combat>();
 
         abilitys = GetComponents<BaseAbility>();
@@ -109,6 +112,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
         else if(GetComponent<Rage>()!=null) skillAbility = GetComponent<Rage>();
         else if(GetComponent<Energy>()!=null) skillAbility = GetComponent<Energy>();
 
+        OnInit(SupIsLocal());
     }
 
     void Update()
@@ -177,4 +181,62 @@ public abstract class Entity : NetworkBehaviourNonAlloc
         health.current = Mathf.RoundToInt(health.max * healthPercentage);
         skillAbility.current = Mathf.RoundToInt(health.max * manaPercentage);
     }
+
+    // 超前在RPGManager.LocalPlayerToScene前判断是否是本地角色
+    bool SupIsLocal()
+    {
+        string localName = $"{Player.localName}(Clone)";
+        if(localName == gameObject.name || Player.localName == gameObject.name)
+            return true;
+        else
+            return false;
+    }
+
+    // 显示与隐藏相关
+    void OnEnable()
+    {
+        OnShow(SupIsLocal());
+    }
+
+    void OnDisable()
+    {
+        OnHide(SupIsLocal());
+    }
+    public virtual void OnInit(bool local = false) {
+        
+    }
+    public virtual void OnShow(bool local = false)
+    {
+    }
+    public virtual void OnHide(bool local = false)
+    {
+    }
+
+    // Fsm 相关
+    protected IFsm<Entity> Fsm;
+    protected List<FsmState<Entity>> StateList;
+    private void CreateFsm()
+    {
+        if(RPGManager.Instance.Fsm == null) return;
+        AddFsmState();
+        Fsm = RPGManager.Instance.Fsm.CreateFsm(gameObject.name, this, StateList);
+        StartFsm();
+    }
+
+    private void DestroyFsm()
+    {
+        if(RPGManager.Instance.Fsm == null) return;
+        RPGManager.Instance.Fsm.DestroyFsm(Fsm);
+        foreach (var item in StateList)
+        {
+            ReferencePool.Release((IReference) item);
+        }
+
+        StateList.Clear();
+        Fsm = null;
+    }
+
+    protected virtual void AddFsmState(){}
+
+    protected virtual void StartFsm(){}
 }

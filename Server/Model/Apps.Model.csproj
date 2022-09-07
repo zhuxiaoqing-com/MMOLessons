@@ -47,7 +47,15 @@
     </Compile>
 
     <Compile Include="..\..\Unity\Assets\ETFramework\Mono\Other\**\*.cs">
-      <Link>Module\Other\%(RecursiveDir)%(FileName)%(Extension)</Link>
+      <Link>Mono\Other\%(RecursiveDir)%(FileName)%(Extension)</Link>
+    </Compile>
+
+    <Compile Include="..\..\Unity\Assets\ETFramework\Mono\Fsm\**\*.cs">
+      <Link>Mono\Fsm\%(RecursiveDir)%(FileName)%(Extension)</Link>
+    </Compile>
+
+    <Compile Include="..\..\Unity\Assets\ETFramework\Mono\ReferencePool\**\*.cs">
+      <Link>Mono\ReferencePool\%(RecursiveDir)%(FileName)%(Extension)</Link>
     </Compile>
 
     <Compile Include="..\..\Unity\Codes\Model\Module\Config\**\*.cs">

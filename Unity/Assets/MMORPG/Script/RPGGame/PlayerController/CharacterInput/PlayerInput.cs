@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace PlatformCharacterController
 {
-    [RequireComponent(typeof(MovementCharacterController))]
+    [RequireComponent(typeof(CharacterMovement))]
     public class PlayerInput : Inputs
     {
         public override float GetHorizontal()
@@ -34,7 +34,7 @@ namespace PlatformCharacterController
 
         public override bool Parachute()
         {
-            return Input.GetKeyDown(KeyCode.R);
+            return Input.GetKeyDown(KeyCode.T);
         }
 
         public override bool DropCarryItem()

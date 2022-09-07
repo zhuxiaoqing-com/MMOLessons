@@ -26,7 +26,7 @@ public class ClassViewer :MonoBehaviour
             GameObject go =  RPGManager.Instance.GetItem(FactoryType.GameObject,"CV"+className,prefab.gameObject);
             go.transform.parent = viewRoot.transform;
             Vector3 p = RPGManager.Instance.create_spawnLoaction.position;
-            go.transform.position = p;
+            go.GetComponent<Movement>().SetPosition(p);
             go.transform.rotation = RPGManager.Instance.create_spawnLoaction.rotation;
             go.name = "CV"+className;
             current = go;

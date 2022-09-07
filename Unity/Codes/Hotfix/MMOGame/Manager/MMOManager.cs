@@ -51,7 +51,7 @@ namespace Mirror
             GateHelper.Logout().Coroutine();
         }
 
-        public void RpcQuitWorld(){
+        public void QuitWorld(){
             MapHelper.Back2LobbyAsync().Coroutine();
         }
 
@@ -65,7 +65,7 @@ namespace Mirror
             MapHelper.SaveCharatcerInventory(items,charaId).Coroutine();;
         }
 
-        public void RpcSendTargetToServer(uint netId){
+        public void SendTargetToServer(uint netId){
             MapHelper.SendTargetMessage(netId).Coroutine();
         }
 
