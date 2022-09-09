@@ -66,7 +66,7 @@ namespace Mirror
         }
 
         public void SendTargetToServer(uint netId){
-            MapHelper.SendTargetMessage(netId).Coroutine();
+            MapHelper.SendTargetMessage(netId);
         }
 
         /// 从资源中取得玩家,怪物等角色预制对象
