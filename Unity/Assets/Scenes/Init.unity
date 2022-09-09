@@ -73690,6 +73690,7 @@ MonoBehaviour:
   localObj: {fileID: 0}
   roleViewer: {fileID: 0}
   classViewer: {fileID: 0}
+  Fsm: {fileID: 0}
   gateState: 0
 --- !u!114 &2121701866
 MonoBehaviour:

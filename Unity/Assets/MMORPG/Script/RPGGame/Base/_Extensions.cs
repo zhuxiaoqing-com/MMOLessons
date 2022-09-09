@@ -7,6 +7,22 @@ using System.Linq;
 
 public static class Extensions
 {
+    public static void SetActiveX(this GameObject go, bool state)
+    {
+        if (go && go.activeSelf != state)
+        {
+            go.SetActive(state);
+        }
+    }
+
+    public static void SetActive(this Component go, bool state)
+    {
+        if (go && go.gameObject && go.gameObject.activeSelf != state)
+        {
+            go.gameObject.SetActive(state);
+        }
+    }
+
     // string to int 
     public static int ToInt(this string value, int errVal=0)
     {

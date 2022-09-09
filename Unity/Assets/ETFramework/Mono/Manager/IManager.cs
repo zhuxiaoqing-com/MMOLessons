@@ -6,12 +6,13 @@ namespace Mirror
 { 
     public interface IRPGManager
     {
+        void Back2LobbyScene();
         void RegisterResponse(int error);
         void LoginResponse(int error);
         void CreateCharaResponse(int error);
         void FindUnitPrefabs(GameObject[] prefabs);
         void EnterMapScene(int mapId = 0);
-        GameObject CreateNetPlayer(MMOGame.CharacterInfo chara,long unitId,uint netId);
+        GameObject CreateNetPlayer(MMOGame.CharacterInfo chara,bool isLocal = false);
         GameObject CreateNetSprite(string className,SpriteInfo spriteInfo);
         void LoadAllPreview(MMOGame.CharacterInfo[] characters);
         void LocalPlayerToScene(GameObject playerObj);
@@ -25,6 +26,8 @@ namespace Mirror
         void RpcSynSkillState(GameObject go,string state);
 
         void RpcSelectTarget(GameObject go,int targetNetId);
+
+        void PushUnit(GameObject go);
     }
     public interface IMMOManager
     {
@@ -39,7 +42,7 @@ namespace Mirror
 
         void EnterMap();
 
-        void RpcQuitWorld();
+        void QuitWorld();
 
         void SaveCharacterEquipment(ItemInfo[] equipments,long charaId);
 

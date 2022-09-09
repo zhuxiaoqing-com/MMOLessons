@@ -5744,8 +5744,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3088460503038322887}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.04, z: 0.027}
-  m_LocalScale: {x: 1, y: 0.19999999, z: 0.29999998}
+  m_LocalPosition: {x: -0, y: 1.059, z: 0.027}
+  m_LocalScale: {x: 0.4476454, y: 0.16190661, z: 0.29999998}
   m_Children: []
   m_Father: {fileID: 7037213763458844009}
   m_RootOrder: 2
@@ -11584,8 +11584,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7200545589808199970}
+  - component: {fileID: 8588955794954106424}
+  - component: {fileID: 4272764960785684506}
   m_Layer: 0
-  m_Name: Skeleton
+  m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11608,6 +11610,34 @@ Transform:
   m_Father: {fileID: 7037213763458844009}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &8588955794954106424
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7540902353985446808}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 0.35
+  m_Height: 1.46
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.7, z: 0}
+--- !u!114 &4272764960785684506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7540902353985446808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce2e7af9bebb2ef48affa4fa82b14619, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerIndicator: {fileID: 753294454179782743}
+  entity: {fileID: -3163768673985515898}
 --- !u!1 &7554500632103487115
 GameObject:
   m_ObjectHideFlags: 0
@@ -11648,24 +11678,20 @@ GameObject:
   m_Component:
   - component: {fileID: 7037213763458844009}
   - component: {fileID: 3983742242988334867}
-  - component: {fileID: 2309223085066816991}
   - component: {fileID: 9072602587305751024}
   - component: {fileID: 656167149111868533}
-  - component: {fileID: 8358262483076943628}
   - component: {fileID: -3163768673985515898}
-  - component: {fileID: 9059293419318225979}
-  - component: {fileID: 5340402137284538415}
-  - component: {fileID: 7727485606276285088}
-  - component: {fileID: 8886458991757108285}
-  - component: {fileID: 1221342989869638713}
   - component: {fileID: 7080113285787823481}
   - component: {fileID: -1238002396128182060}
   - component: {fileID: 5331687695324632616}
   - component: {fileID: 2717548704373455050}
-  - component: {fileID: 143216862005141023}
+  - component: {fileID: 1221342989869638713}
+  - component: {fileID: 5340402137284538415}
+  - component: {fileID: 9059293419318225979}
   - component: {fileID: 753294454179782743}
+  - component: {fileID: 7727485606276285088}
+  - component: {fileID: 8886458991757108285}
   - component: {fileID: 856450198744113979}
-  - component: {fileID: 3317107248307051524}
   - component: {fileID: -1144842242942757420}
   - component: {fileID: 7007157974107245349}
   m_Layer: 12
@@ -11713,20 +11739,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!136 &2309223085066816991
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  m_Radius: 0.35
-  m_Height: 1.46
-  m_Direction: 1
-  m_Center: {x: 0, y: 0.7, z: 0}
 --- !u!143 &9072602587305751024
 CharacterController:
   m_ObjectHideFlags: 0
@@ -11736,7 +11748,7 @@ CharacterController:
   m_GameObject: {fileID: 7701969063848976339}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_Height: 1.46
   m_Radius: 0.35
@@ -11754,13 +11766,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 7701969063848976339}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8bf897e62590c8448bba761e6cca19ea, type: 3}
+  m_Script: {fileID: 11500000, guid: d0bc931eeec1e044f8ad07635cbdec8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   canStandInWaterCheckLayers:
     serializedVersion: 2
     m_Bits: 4294967291
   underwaterThreshold: 0.7
+  state: 0
+  animator: {fileID: 0}
   RunningSpeed: 5
   SlopeLimit: 45
   SlideFriction: 0.3
@@ -11780,13 +11794,12 @@ MonoBehaviour:
   FuelConsumeSpeed: 10
   HaveSlowFall: 1
   SlowFallSpeed: 1.5
-  SlowFallForwardSpeed: 0.139
+  SlowFallForwardSpeed: 0.1
   PushInFixedDirections: 0
   PushPower: 2
   DragForce: {x: 8, y: 0, z: 8}
   HoldingObject: 0
   Swimming: 0
-  PlayerAnimator: {fileID: 3983742242988334867}
   LowZonePosition: {fileID: 7445518176797615976}
   JumpEffect: {fileID: 1451354923681886, guid: d2c6feae2c3c4d74c8e1e3553d99644e, type: 3}
   DashEffect: {fileID: 1451354923681886, guid: d2c6feae2c3c4d74c8e1e3553d99644e, type: 3}
@@ -11794,19 +11807,6 @@ MonoBehaviour:
   SlowFallObject: {fileID: 8147108536620240755}
   PlayerInputs: {fileID: 0}
   CurrentActivePlatform: {fileID: 0}
-  state: 0
---- !u!114 &8358262483076943628
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fbf0c7910faadb3449be8b46dd47ffaf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &-3163768673985515898
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11823,7 +11823,7 @@ MonoBehaviour:
   CNName: "\u9AB7\u9AC5\u6218\u58EB"
   ClassName: SkeletonWarrior
   animator: {fileID: 3983742242988334867}
-  collider: {fileID: 2309223085066816991}
+  collider: {fileID: 0}
   audioSource: {fileID: 7007157974107245349}
   baseInventory: {fileID: 5340402137284538415}
   baseEquipment: {fileID: 9059293419318225979}
@@ -11856,125 +11856,6 @@ MonoBehaviour:
   attackToMoveRangeRatio: 0.8
   useSkillWhenCloser: -1
   cancelActionKey: 27
---- !u!114 &9059293419318225979
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 38f34b289983cde43b86b1d66731b123, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  player: {fileID: -3163768673985515898}
-  animator: {fileID: 3983742242988334867}
-  inventory: {fileID: 5340402137284538415}
-  slotInfos: []
---- !u!114 &5340402137284538415
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ea1893017a72d934995840675562f304, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  player: {fileID: -3163768673985515898}
-  size: 70
-  splitKeys: 300100002f010000
---- !u!114 &7727485606276285088
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa74d123c4c9cbf4081a398f14ee3fe3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  entity: {fileID: 0}
-  level: {fileID: 0}
-  health: {fileID: 0}
-  mana: {fileID: 0}
-  rage: {fileID: 0}
-  energy: {fileID: 0}
-  skillExperience: 50
-  currentSkill: -1
-  _effectMount: {fileID: 0}
-  onSkillCastStarted:
-    m_PersistentCalls:
-      m_Calls: []
-  onSkillCastFinished:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &8886458991757108285
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 776ed11912fb16246814a5b84aa35a1f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  player: {fileID: 0}
-  equipment: {fileID: 0}
-  inventory: {fileID: 0}
-  skills: {fileID: 0}
-  slots:
-  - reference: 
-    hotKey: 49
-  - reference: 
-    hotKey: 50
-  - reference: 
-    hotKey: 51
-  - reference: 
-    hotKey: 52
-  - reference: 
-    hotKey: 53
-  - reference: 
-    hotKey: 54
-  - reference: 
-    hotKey: 55
-  - reference: 
-    hotKey: 56
-  - reference: 
-    hotKey: 57
-  - reference: 
-    hotKey: 48
-  - reference: 
-    hotKey: 278
-  - reference: 
-    hotKey: 279
---- !u!114 &1221342989869638713
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f242df4502c2d5947af6086c480375f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  invincible: 0
-  damagePopupPrefab: {fileID: 179236, guid: fc87a569920df6949add734de8ee30ee, type: 3}
-  baseArmor:
-    baseValue: 10
-    bonusPerLevel: 0
-  baseDodge:
-    baseValue: 0
-    bonusPerLevel: 0
 --- !u!114 &7080113285787823481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12060,7 +11941,7 @@ MonoBehaviour:
     multiplier: 100
     baseValue: 1.13
   deathLossPercent: 0.05
---- !u!114 &143216862005141023
+--- !u!114 &1221342989869638713
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -12069,14 +11950,48 @@ MonoBehaviour:
   m_GameObject: {fileID: 7701969063848976339}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 14ea886d0afcfc342bdec32261108560, type: 3}
+  m_Script: {fileID: 11500000, guid: f242df4502c2d5947af6086c480375f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneId: 0
-  entity: {fileID: 0}
-  netId: 0
-  hasAuthority: 0
-  hasSpawned: 0
+  invincible: 0
+  damagePopupPrefab: {fileID: 179236, guid: fc87a569920df6949add734de8ee30ee, type: 3}
+  baseArmor:
+    baseValue: 10
+    bonusPerLevel: 0
+  baseDodge:
+    baseValue: 0
+    bonusPerLevel: 0
+--- !u!114 &5340402137284538415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea1893017a72d934995840675562f304, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: -3163768673985515898}
+  size: 70
+  splitKeys: 300100002f010000
+--- !u!114 &9059293419318225979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38f34b289983cde43b86b1d66731b123, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: -3163768673985515898}
+  animator: {fileID: 3983742242988334867}
+  inventory: {fileID: 5340402137284538415}
+  slotInfos: []
 --- !u!114 &753294454179782743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12091,6 +12006,74 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   indicatorPrefab: {fileID: 120922, guid: c01ac87c8e492ea41a635386742befce, type: 3}
   indicator: {fileID: 0}
+--- !u!114 &7727485606276285088
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa74d123c4c9cbf4081a398f14ee3fe3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  entity: {fileID: 0}
+  level: {fileID: 0}
+  health: {fileID: 0}
+  mana: {fileID: 0}
+  rage: {fileID: 0}
+  energy: {fileID: 0}
+  skillExperience: 50
+  currentSkill: -1
+  _effectMount: {fileID: 0}
+  onSkillCastStarted:
+    m_PersistentCalls:
+      m_Calls: []
+  onSkillCastFinished:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &8886458991757108285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7701969063848976339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 776ed11912fb16246814a5b84aa35a1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 0}
+  equipment: {fileID: 0}
+  inventory: {fileID: 0}
+  skills: {fileID: 0}
+  slots:
+  - reference: 
+    hotKey: 49
+  - reference: 
+    hotKey: 50
+  - reference: 
+    hotKey: 51
+  - reference: 
+    hotKey: 52
+  - reference: 
+    hotKey: 53
+  - reference: 
+    hotKey: 54
+  - reference: 
+    hotKey: 55
+  - reference: 
+    hotKey: 56
+  - reference: 
+    hotKey: 57
+  - reference: 
+    hotKey: 48
+  - reference: 
+    hotKey: 278
+  - reference: 
+    hotKey: 279
 --- !u!114 &856450198744113979
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12111,18 +12094,6 @@ MonoBehaviour:
   detectObjs: []
   radius: 18
   selectDistance: 15
---- !u!114 &3317107248307051524
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7701969063848976339}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce2e7af9bebb2ef48affa4fa82b14619, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &-1144842242942757420
 MonoBehaviour:
   m_ObjectHideFlags: 0

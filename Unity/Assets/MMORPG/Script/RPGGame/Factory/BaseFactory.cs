@@ -21,7 +21,7 @@ public class BaseFactory : IBaseFactory
     public GameObject GetItem(string itemName,GameObject prefab=null)
     {
         GameObject item = GetItemFromPool(itemName,prefab);
-        if (item != null) item.SetActive(true);
+        if (item != null) item.SetActiveX(true);
         return item;
     }
 
@@ -30,7 +30,7 @@ public class BaseFactory : IBaseFactory
     /// </summary>
     public void PushItem(string itemName, GameObject item)
     {
-        item.SetActive(false); // 将要放入对象池的游戏物体失效
+        item.SetActiveX(false); // 将要放入对象池的游戏物体失效
         item.transform.SetParent(RPGManager.Instance.ItemPool.transform);
 
         if (objectPoolDict.ContainsKey(itemName)) // 如果存在该对象池才放入(安全校验)
@@ -47,11 +47,12 @@ public class BaseFactory : IBaseFactory
     /// <summary>
     /// 实例化游戏物体的方法
     /// </summary>
-    public GameObject CreateItem(GameObject prefab)
+    public GameObject CreateItem(GameObject prefab,string name)
     {
         GameObject item = null;
         if (prefab != null)
         {
+            prefab.name = name;
             item = GameObject.Instantiate(prefab);
         }
         else
@@ -76,13 +77,13 @@ public class BaseFactory : IBaseFactory
         // 对象池为空则创建实例，否则取出对象池中的实例
         if (objectPoolDict[itemName].Count == 0) 
         {
-            item = CreateItem(prefab != null?prefab:GetResource(itemName));
+            item = CreateItem(prefab != null?prefab:GetResource(itemName),itemName);
+            item.name = itemName;
         }
         else
         {
             item = objectPoolDict[itemName].Pop();
         }
-
         return item;
     }
 

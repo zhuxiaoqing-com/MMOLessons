@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using Mirror;
+using PlatformCharacterController;
+using MTAssets.EasyMinimapSystem;
 
 public partial class Player : Entity
 {
@@ -31,7 +33,9 @@ public partial class Player : Entity
     /// 角色头像
     public Sprite portraitIcon;
 
-    /// 全局本地玩家
+    /// 全局本地玩
+    [SerializeField]
+    public static string localName = "";
     public static Player localPlayer;
     [TextArea(1, 30)] public string toolTip; 
 
@@ -151,6 +155,61 @@ public partial class Player : Entity
 
         // save end time
         itemCooldowns[hash] = NetworkTime.time + cooldown;
+    }
+
+
+    bool cached = false;
+    public override void OnInit(bool local = false)
+    {
+        base.OnShow();
+        if(!cached)
+        {
+            gameObject.AddComponent<NetworkIdentity>();
+            if (local) 
+            {
+                gameObject.AddComponent<PlayerInput>();
+            }
+            else
+            {
+                if(movement!=null)Destroy(movement);
+                movement = gameObject.AddComponent<NetCharaMovement>();
+            }
+        }
+
+        movement.enabled = true;
+        GetComponent<CharacterController>().enabled = true;
+        cached = true;
+    }
+
+    public override void OnShow(bool local = false)
+    {
+        base.OnShow();
+        if(local)
+        {
+            CharacterMovement localMovement = movement as CharacterMovement;
+            GetComponent<PlayerInput>().enabled = true;
+            GetComponent<MinimapItem>().enabled = true;
+            localMovement.CanControl = true;
+            localMovement.PlayerInputs = GetComponent<PlayerInput>();
+        }
+
+        movement.enabled = true;
+        GetComponent<CharacterController>().enabled = true;
+    }
+
+    public override void OnHide(bool local = false)
+    {
+        base.OnHide();
+        Movement movement = GetComponent<Movement>();
+        if(local)
+        {
+            GetComponent<PlayerInput>().enabled = false;
+            GetComponent<CharacterController>().enabled = false;
+            GetComponent<MinimapItem>().enabled = false;
+        }
+
+        movement.enabled = false;
+        GetComponent<CharacterController>().enabled = false;
     }
 
     /// -><summary><c>OnDeath</c> 玩家死亡时调用的方法，重写了基类方法。</summary>

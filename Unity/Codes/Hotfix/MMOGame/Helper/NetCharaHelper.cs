@@ -13,8 +13,9 @@ namespace ET
             Unit unit = NetMgr.mapRoom.Get(unitId);
             if (unit == null) return;
 
-            // GlobalComponent中移除子物体
-            GlobalComponent.Instance.RemoveUnit(unit.GameObject);
+            // 回收unit.GameObject
+            Mgr.RPG.PushUnit(unit.GameObject);
+            // GlobalComponent.Instance.RemoveUnit(unit.GameObject);
             
             // 删除unit
             NetMgr.mapRoom.Remove(unit);
@@ -43,8 +44,11 @@ namespace ET
             );
 
             MMOGame.CharacterInfo chara = GateHelper.CharacterFromMessage(charaMessage.Character);
+            chara.UnitId = unitInfo.UnitId;
+            chara.NetId = (uint)unitInfo.NetId;
             
-            GameObject go = Mgr.RPG.CreateNetPlayer(chara,unitInfo.UnitId,(uint)unitInfo.NetId);
+            // !>>> 创建本地角色
+            GameObject go = Mgr.RPG.CreateNetPlayer(chara,true);
             Unit unit = UnitFactory.Create(room, unitInfo, go);
             unit.UserId = unitInfo.UserId;
             unit.GameObject = go;
@@ -84,8 +88,11 @@ namespace ET
             );
 
             MMOGame.CharacterInfo chara = GateHelper.CharacterFromMessage(charaMessage.Character);
-            
-            GameObject go = Mgr.RPG.CreateNetPlayer(chara,unitInfo.UnitId,(uint)unitInfo.NetId);
+            chara.UnitId = unitInfo.UnitId;
+            chara.NetId = (uint)unitInfo.NetId;
+
+            // !>>> 创建非本地其它网络角色
+            GameObject go = Mgr.RPG.CreateNetPlayer(chara);
             Unit unit = UnitFactory.Create(room, unitInfo, go);
             unit.UserId = unitInfo.UserId;
             unit.GameObject = go;
