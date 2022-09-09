@@ -57,5 +57,7 @@ namespace MMOGame
         // 背包
         public InventoryInfo Inventory {get; set; }
 
+        public long UnitId {get;set;}
+		public uint NetId {get;set;}
     }
 }

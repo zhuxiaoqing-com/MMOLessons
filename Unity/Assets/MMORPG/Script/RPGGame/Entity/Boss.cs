@@ -23,4 +23,13 @@ public partial class Boss : Entity
         Debug.Log("你不可能战胜我，我已经侵蚀你的灵魂，你将永远成为我的奴隶，哈哈哈...");
     }
 
+    protected override void AddFsmState()
+    {
+        StateList.Add(EnemyMoveState.Create());
+        StateList.Add(EnemyIdleState.Create());
+    }
+
+    protected override void StartFsm(){
+        Fsm.Start<EnemyIdleState>();
+    }
 }

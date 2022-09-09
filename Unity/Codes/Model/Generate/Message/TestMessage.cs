@@ -147,13 +147,13 @@ namespace ET
 		public long Id { get; set; }
 
 		[ProtoMember(2)]
-		public long UserId { get; set; }
+		public string Name { get; set; }
 
 		[ProtoMember(3)]
-		public int Zone { get; set; }
+		public long UserId { get; set; }
 
 		[ProtoMember(4)]
-		public string Name { get; set; }
+		public int Zone { get; set; }
 
 		[ProtoMember(5)]
 		public string Sex { get; set; }
@@ -208,6 +208,12 @@ namespace ET
 
 		[ProtoMember(22)]
 		public InventoryInfo Inventory { get; set; }
+
+		[ProtoMember(23)]
+		public long UnitId { get; set; }
+
+		[ProtoMember(24)]
+		public int NetId { get; set; }
 
 	}
 

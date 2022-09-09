@@ -8,14 +8,14 @@ namespace PlatformCharacterController
     public class MobilePlayerInput : Inputs
     {
         public Joystick MobileJoystick;
-        public MovementCharacterController MovementCharacterController;
+        public CharacterMovement MovementCharacterController;
         //public HoldObjects HoldObjectsController;
         private bool _jetPack;
         private bool _parachute;
 
         private void Awake()
         {
-            MovementCharacterController = GetComponent<MovementCharacterController>();
+            MovementCharacterController = GetComponent<CharacterMovement>();
             //HoldObjectsController = GetComponent<HoldObjects>();
         }
 

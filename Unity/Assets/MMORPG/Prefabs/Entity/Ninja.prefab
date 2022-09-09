@@ -10,25 +10,22 @@ GameObject:
   m_Component:
   - component: {fileID: 4519129323941598}
   - component: {fileID: 2275283872238035576}
-  - component: {fileID: 2639486232814600158}
   - component: {fileID: 6148205409317608518}
   - component: {fileID: 8947972746372585281}
-  - component: {fileID: 6867165685754104937}
   - component: {fileID: 3192746067861285881}
   - component: {fileID: 6057990174029711665}
   - component: {fileID: 5230924140739583496}
   - component: {fileID: 8758076455456236518}
-  - component: {fileID: 4254880889625723145}
   - component: {fileID: 7107527794665788926}
+  - component: {fileID: 4254880889625723145}
   - component: {fileID: 1693507645997648068}
   - component: {fileID: 3063605154552615033}
   - component: {fileID: 7525277193822431932}
   - component: {fileID: 4029519605942099618}
   - component: {fileID: 2275372109120486528}
-  - component: {fileID: 387425372892709280}
   - component: {fileID: 8326642328685186826}
-  - component: {fileID: 2385950680245320592}
   - component: {fileID: 7368899158045013743}
+  - component: {fileID: 1936538454669201482}
   m_Layer: 12
   m_Name: Ninja
   m_TagString: Untagged
@@ -70,20 +67,6 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorControllerStateOnDisable: 0
---- !u!136 &2639486232814600158
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1401641456665926}
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_Enabled: 1
-  m_Radius: 0.33
-  m_Height: 1.38
-  m_Direction: 1
-  m_Center: {x: 0, y: 0.68, z: 0}
 --- !u!143 &6148205409317608518
 CharacterController:
   m_ObjectHideFlags: 0
@@ -93,7 +76,7 @@ CharacterController:
   m_GameObject: {fileID: 1401641456665926}
   m_Material: {fileID: 0}
   m_IsTrigger: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 2
   m_Height: 1.38
   m_Radius: 0.33
@@ -111,13 +94,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 1401641456665926}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8bf897e62590c8448bba761e6cca19ea, type: 3}
+  m_Script: {fileID: 11500000, guid: d0bc931eeec1e044f8ad07635cbdec8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   canStandInWaterCheckLayers:
     serializedVersion: 2
     m_Bits: 4294967291
   underwaterThreshold: 0.7
+  state: 0
+  animator: {fileID: 0}
   RunningSpeed: 5
   SlopeLimit: 45
   SlideFriction: 0.3
@@ -137,33 +122,19 @@ MonoBehaviour:
   FuelConsumeSpeed: 10
   HaveSlowFall: 1
   SlowFallSpeed: 1.5
-  SlowFallForwardSpeed: 0.139
+  SlowFallForwardSpeed: 0.1
   PushInFixedDirections: 0
   PushPower: 2
   DragForce: {x: 8, y: 0, z: 8}
   HoldingObject: 0
   Swimming: 0
-  PlayerAnimator: {fileID: 2275283872238035576}
   LowZonePosition: {fileID: 1905367044989669444}
   JumpEffect: {fileID: 1451354923681886, guid: d2c6feae2c3c4d74c8e1e3553d99644e, type: 3}
   DashEffect: {fileID: 1451354923681886, guid: d2c6feae2c3c4d74c8e1e3553d99644e, type: 3}
   JetPackObject: {fileID: 1907282518515397606}
   SlowFallObject: {fileID: 1908947475129201952}
-  PlayerInputs: {fileID: 6867165685754104937}
+  PlayerInputs: {fileID: 0}
   CurrentActivePlatform: {fileID: 0}
-  state: 0
---- !u!114 &6867165685754104937
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1401641456665926}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fbf0c7910faadb3449be8b46dd47ffaf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &3192746067861285881
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -180,7 +151,7 @@ MonoBehaviour:
   nickName: "\u5FCD\u8005\u4E00\u53F7"
   ClassName: Ninja
   animator: {fileID: 2275283872238035576}
-  collider: {fileID: 2639486232814600158}
+  collider: {fileID: 0}
   audioSource: {fileID: 0}
   baseInventory: {fileID: 1693507645997648068}
   baseEquipment: {fileID: 3063605154552615033}
@@ -279,6 +250,24 @@ MonoBehaviour:
     bonusPerLevel: 20
   baseRecovery: 2
   perMana: 5
+--- !u!114 &7107527794665788926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1401641456665926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a0606d4803396f4cba91e68b80daf13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  level: {fileID: 0}
+  _current: 0
+  _max:
+    multiplier: 100
+    baseValue: 1.13
+  deathLossPercent: 0.05
 --- !u!114 &4254880889625723145
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -299,24 +288,6 @@ MonoBehaviour:
   baseDodge:
     baseValue: 0
     bonusPerLevel: 0
---- !u!114 &7107527794665788926
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1401641456665926}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5a0606d4803396f4cba91e68b80daf13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  level: {fileID: 0}
-  _current: 0
-  _max:
-    multiplier: 100
-    baseValue: 1.13
-  deathLossPercent: 0.05
 --- !u!114 &1693507645997648068
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -430,18 +401,6 @@ MonoBehaviour:
     hotKey: 278
   - reference: 
     hotKey: 279
---- !u!114 &387425372892709280
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1401641456665926}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ce2e7af9bebb2ef48affa4fa82b14619, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &8326642328685186826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -462,23 +421,6 @@ MonoBehaviour:
   detectObjs: []
   radius: 18
   selectDistance: 15
---- !u!114 &2385950680245320592
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1401641456665926}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 14ea886d0afcfc342bdec32261108560, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  sceneId: 0
-  entity: {fileID: 0}
-  netId: 0
-  hasAuthority: 0
-  hasSpawned: 0
 --- !u!114 &7368899158045013743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -506,6 +448,102 @@ MonoBehaviour:
   followRotationOf: 0
   customGameObjectToFollowRotation: {fileID: 0}
   movementsSmoothing: 14
+--- !u!82 &1936538454669201482
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1401641456665926}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1907282518515397606
 GameObject:
   m_ObjectHideFlags: 0
@@ -10570,6 +10608,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1904523899254950380}
+  - component: {fileID: 2308319765161303799}
+  - component: {fileID: 8694684330475220268}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -10598,6 +10638,34 @@ Transform:
   m_Father: {fileID: 4519129323941598}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!136 &2308319765161303799
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1908064662729646708}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Radius: 0.45
+  m_Height: 1.99
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.955, z: 0}
+--- !u!114 &8694684330475220268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1908064662729646708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce2e7af9bebb2ef48affa4fa82b14619, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerIndicator: {fileID: 7525277193822431932}
+  entity: {fileID: 3192746067861285881}
 --- !u!1 &1908093234899739900
 GameObject:
   m_ObjectHideFlags: 0

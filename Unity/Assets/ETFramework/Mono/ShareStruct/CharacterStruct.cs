@@ -27,5 +27,8 @@ namespace MMOGame
 		public ItemInfo[] Equipments {get;set;}
 
 		public InventoryInfo Inventory {get;set;}
+
+		public long UnitId {get;set;}
+		public uint NetId {get;set;}
 	}
 }

@@ -6,14 +6,14 @@ namespace PlatformCharacterController
 {
     public class SwimmingController : MonoBehaviour
     {
-        public MovementCharacterController MovementCharacterController;
+        public CharacterMovement MovementCharacterController;
         public Collider waterCollider;
 
         private void SetSwimmingState(bool swimming)
         {
             MovementCharacterController.Swimming = swimming;
-            MovementCharacterController.PlayerAnimator.SetTrigger("Swim");
-            MovementCharacterController.PlayerAnimator.SetBool("Swimming", swimming);
+            MovementCharacterController.animator.SetTrigger("Swim");
+            MovementCharacterController.animator.SetBool("Swimming", swimming);
         }
 
         private void OnTriggerEnter(Collider other)

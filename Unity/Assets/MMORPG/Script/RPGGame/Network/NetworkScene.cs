@@ -17,7 +17,7 @@ namespace Mirror
         }
 
         public void NetworkTarget(uint netId){
-            Mgr.MMO.RpcSendTargetToServer(netId);
+            Mgr.MMO.SendTargetToServer(netId);
         }
         
         public void SaveEquipment(PlayerEquipment equipment)

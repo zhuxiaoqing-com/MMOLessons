@@ -23,4 +23,13 @@ public partial class Monster : Entity
         Debug.Log("我就这么无声无息的死去了...");
     }
 
+    protected override void AddFsmState()
+    {
+        StateList.Add(EnemyMoveState.Create());
+        StateList.Add(EnemyIdleState.Create());
+    }
+
+    protected override void StartFsm(){
+        Fsm.Start<EnemyIdleState>();
+    }
 }

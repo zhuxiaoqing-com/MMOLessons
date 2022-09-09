@@ -3,6 +3,8 @@ using UnityEngine;
 using MMOGame;
 using ET;
 using Mirror;
+using PlatformCharacterController;
+
 public partial class RPGManager : MonoBehaviour,IRPGManager
 {
     MapUIFramePanel _mapUIFrame;
@@ -23,11 +25,12 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     void UpdateLocalUnitState()
     {
         if (localObj == null) return;
+        CharacterMovement movement = localObj.GetComponent<CharacterMovement>();
         UnitState unitState = new UnitState(){
-            Position = localMovement.transform.position,
-            Rotation = localMovement.transform.rotation,
-            MoveSpeed = localMovement.RunningSpeed,
-            MoveState = localMovement.state,
+            Position = movement.transform.position,
+            Rotation = movement.transform.rotation,
+            MoveSpeed = movement.RunningSpeed,
+            MoveState = movement.state,
         };
 
         Mgr.localUnitState = unitState;
@@ -59,13 +62,13 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     }
 
     // 创建赋值网络数据的角色对象
-    public GameObject CreateNetPlayer(MMOGame.CharacterInfo chara,long unitId,uint netId){
+    public GameObject CreateNetPlayer(MMOGame.CharacterInfo chara,bool isLocal=false){
         // 加载网络属性
-        GameObject go = NetData.LoadNetPlayer(chara,true);
-        go.GetComponent<NetworkIdentity>().OnSpawned(netId);
+        GameObject go = NetData.LoadNetPlayer(chara,isLocal);
+        go.GetComponent<NetworkIdentity>().OnSpawned(chara.NetId);
         
         // 获得UnitId
-        go.GetComponent<Player>().UnitId = unitId;
+        go.GetComponent<Player>().UnitId = chara.UnitId;
         return go;
     }
 

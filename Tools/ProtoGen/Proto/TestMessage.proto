@@ -72,9 +72,9 @@ message Unit_Info
 message CharacterInfo
 {
 	int64 Id = 1;
-	int64 UserId = 2;
-	int32 Zone = 3;
-	string Name = 4;
+	string Name = 2;
+	int64 UserId = 3;
+	int32 Zone = 4;
 	string Sex = 5;
 	string Class = 6;
 	string Race = 7;
@@ -93,6 +93,8 @@ message CharacterInfo
 	int32 Mana = 20;
 	repeated ItemInfo Equipments = 21;
 	InventoryInfo Inventory = 22;
+	int64 UnitId = 23;
+	int32 NetId = 24;
 }
 
 message ItemInfo
