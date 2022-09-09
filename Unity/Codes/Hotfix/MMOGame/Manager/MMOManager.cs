@@ -51,7 +51,7 @@ namespace Mirror
             GateHelper.Logout().Coroutine();
         }
 
-        public void RpcQuitWorld(){
+        public void QuitWorld(){
             MapHelper.Back2LobbyAsync().Coroutine();
         }
 

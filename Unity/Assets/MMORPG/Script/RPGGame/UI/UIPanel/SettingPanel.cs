@@ -17,9 +17,9 @@ public class SettingPanel : BasePanel
             ExitPanel();
 
             // >>process map 退出地图返回登录大厅
-            Mgr.MMO.RpcQuitWorld();
-            RPGManager.Instance.Back2LobbyScene();
+            Mgr.MMO.QuitWorld();
         });
+        
         btn_back.onClick.SetListener(() => {
            ExitPanel(); //局部界面返回只需要退出本界面
         });

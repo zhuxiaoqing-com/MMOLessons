@@ -16,21 +16,24 @@ namespace MMOGame
             playerInventory.LoadPlayerInventory(chara.Inventory.Items);
         }
         
-        public static void LoadNetPlayer(CharacterInfo row, GameObject go,bool more = false)
+        public static void LoadNetPlayer(CharacterInfo row, GameObject go)
         {
-            WrapPlayer(go,row,more);
+            WrapPlayer(go,row,false);
         }
         
-        public static GameObject LoadNetPlayer(CharacterInfo row, bool more = false)
+        public static GameObject LoadNetPlayer(CharacterInfo row, bool isLocal = false)
         {
+            // !>>> 在创建go实例之前赋值Player静态属性localName
+            // 这样当角色go被创建时，Awake中就可以通过localName来判断是否是本地玩家
+            if(isLocal) Player.localName = row.Name;
+
             List<Player> prefabs = RPGManager.Instance.playerClasses;
             Player prefab = prefabs.Find(p => p.ClassName == row.Class);
 
             if (prefab != null)
             {
                 GameObject go =  RPGManager.Instance.GetItem(FactoryType.GameObject,row.Name,prefab.gameObject);
-                go.name = row.Name;
-                WrapPlayer(go,row,more);
+                WrapPlayer(go,row,true);
                 return go;
             }else Debug.LogError("no prefab found for class: " + row.Class);
             return null;
@@ -41,7 +44,6 @@ namespace MMOGame
             Player player = go.GetComponent<Player>();
             player.CharaId                                = row.Id;
             player.nickName                               = row.Name;
-            Vector3 position                              = new Vector3(row.X, row.Y, row.Z);
             player.level.current                          = Mathf.Min(row.Level, player.level.max); 
             player.experience.current                     = row.Experience;
             player.skillComponent.skillExperience         = row.SkillExperience;

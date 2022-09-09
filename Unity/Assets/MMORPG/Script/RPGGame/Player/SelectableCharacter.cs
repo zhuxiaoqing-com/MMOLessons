@@ -4,17 +4,16 @@ using Mirror;
 public class SelectableCharacter : MonoBehaviour
 {
     public static Entity lastSigned;
-    private Entity entity;
-    void Awake(){
-        entity = GetComponent<Entity>();
-    }
+    public PlayerIndicator playerIndicator;
+    public Entity entity;
+   
     void OnMouseDown()
     {
         if(Utils.IsCursorOverUserInterface()) return;
 
         if (lastSigned!=null) lastSigned.gameObject.GetComponent<PlayerIndicator>().Clear();
 
-        GetComponent<PlayerIndicator>().SetViaParent(transform);
+        playerIndicator.SetViaParent(transform);
         if(RPGManager.Instance.gateState == GateState.World) 
         {
             Player.localPlayer.CmdSetTarget(entity.netIdentity);

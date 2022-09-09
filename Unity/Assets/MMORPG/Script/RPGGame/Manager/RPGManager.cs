@@ -5,6 +5,9 @@ using MTAssets.EasyMinimapSystem;
 using MMOGame;
 using Mirror;
 using PlatformCharacterController;
+using UnityGameFramework;
+using GameFramework.Fsm;
+
 // RPGManager单例，对游戏层的管理与调用
 public partial class RPGManager : MonoBehaviour,IRPGManager
 {
@@ -28,11 +31,12 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     public GameObject localObj;
     public static NetworkIdentity localIdentity { get; private set; }
 
-    public MovementCharacterController localMovement { get; private set; }
-
     // 角色与职业预览器
     [HideInInspector] public RoleViewer roleViewer;
     [HideInInspector] public ClassViewer classViewer;
+
+    // Fsm
+    public FsmComponent Fsm;
 
     // 网关状态
     public GateState gateState = GateState.Offline;
@@ -41,6 +45,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     {
         if (Instance == null) Instance = this;
         Mgr.RPG = Instance as IRPGManager;
+        Fsm = GetComponent<FsmComponent>();
 
         // ItemPool
         Global = GameObject.Find("/Global");
@@ -71,17 +76,17 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         }
     }
 
-    public void LocalPlayerToScene(GameObject playerObj){
+    public void LocalPlayerToScene(GameObject playerObj)
+    {
+        // local
         localObj =  playerObj;
-        localMovement = localObj.GetComponent<MovementCharacterController>();
+        localIdentity =  localObj.GetComponent<NetworkIdentity>();
+        Player.localPlayer = localObj.GetComponent<Player>();
         
         // location
-        localObj.transform.position = select_spawnLoaction.position;
+        CharacterMovement movement = localObj.GetComponent<CharacterMovement>();
+        movement.SetPosition(select_spawnLoaction.position);
         localObj.transform.rotation = select_spawnLoaction.rotation;
-
-        // localPlayer
-        Player.localPlayer = localObj.GetComponent<Player>();
-        localIdentity =  localObj.GetComponent<NetworkIdentity>();
 
         // 刷新能力条
         MapUIFramePanel mapUIFrame = mUIFacade.GetUIPanel(StringManager.MapUIFramePanel) as MapUIFramePanel;
@@ -93,33 +98,27 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         cameraMMO.target = localObj.transform;
 
         // 添加角色在场景中的同步单例
-        NetworkScene networkScene = GameObject.Find("Global").AddComponent<NetworkScene>();
-         
-        // movement
-        localObj.GetComponent<CharacterController>().enabled = true;
-        localObj.GetComponent<MovementCharacterController>().CanControl = true;
-        localObj.GetComponent<MinimapItem>().enabled = true;
+        NetworkScene networkScene = Global.AddComponent<NetworkScene>();
     }
 
     public void OtherPlayersToScene(GameObject playerObj,Vector3 pos)
     {
-        playerObj.transform.position = pos;
-        playerObj.AddComponent<NetCharaMovement>();
+        NetCharaMovement movement = playerObj.GetComponent<NetCharaMovement>();
+        movement.SetPosition(pos);
     }
 
-    public void ClearLoaclPlayer(){
+    public void ClearLoaclPlayer()
+    {
         CameraMMO cameraMMO = Camera.main.GetComponent<CameraMMO>();
         cameraMMO.enabled = false;
         cameraMMO.target = null;
 
-        localObj.GetComponent<CharacterController>().enabled = false;
-        localObj.GetComponent<MovementCharacterController>().CanControl = false;
-        localObj.GetComponent<MinimapItem>().enabled = false;
-        
         // 移除角色在场景中的同步单例
-        Destroy(GameObject.Find("Global").GetComponent<NetworkScene>());
+        Destroy(Global.GetComponent<NetworkScene>());
         localObj = null;
         localIdentity = null;
+        Player.localPlayer = null;
+        Player.localName = "";
     }
 
     // 获取unit bundle上的角色预制体对象
@@ -140,6 +139,11 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
                 classes.Add(entity);
         }
         return classes;
+    }
+
+    public void PushUnit(GameObject go)
+    {
+        PushItem(FactoryType.GameObject,go.name,go);
     }
 
     // 将游戏物体放回对象池的方法
