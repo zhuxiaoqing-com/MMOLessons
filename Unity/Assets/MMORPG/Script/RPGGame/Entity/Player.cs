@@ -161,7 +161,7 @@ public partial class Player : Entity
     bool cached = false;
     public override void OnInit(bool local = false)
     {
-        base.OnShow();
+        base.OnInit();
         if(!cached)
         {
             gameObject.AddComponent<NetworkIdentity>();

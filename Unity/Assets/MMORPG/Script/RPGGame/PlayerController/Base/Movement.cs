@@ -6,10 +6,7 @@ namespace PlatformCharacterController
 {
     public class Movement : NetworkBehaviourNonAlloc
     {
-        public LayerMask canStandInWaterCheckLayers = Physics.DefaultRaycastLayers; // 可站立在水中的层
-        public float underwaterThreshold = 0.7f; 
-
-        public MoveState state;
+        [HideInInspector]public MoveState state;
         [HideInInspector]public Animator animator;
 
         protected float MoveSpeed;

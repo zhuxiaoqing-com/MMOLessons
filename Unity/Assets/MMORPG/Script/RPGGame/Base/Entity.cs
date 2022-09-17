@@ -99,7 +99,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     [Header("Events")]
     public UnityEvent OnCancelAction; 
 
-    protected void Awake(){
+    void Awake(){
         level = GetComponent<Level>();
         health = GetComponent<Health>();
 
@@ -182,15 +182,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
         skillAbility.current = Mathf.RoundToInt(health.max * manaPercentage);
     }
 
-    // 超前在RPGManager.LocalPlayerToScene前判断是否是本地角色
-    bool SupIsLocal()
-    {
-        string localName = $"{Player.localName}(Clone)";
-        if(localName == gameObject.name || Player.localName == gameObject.name)
-            return true;
-        else
-            return false;
-    }
+    
 
     // 显示与隐藏相关
     void OnEnable()
@@ -202,6 +194,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     {
         OnHide(SupIsLocal());
     }
+
     public virtual void OnInit(bool local = false) {
         
     }
@@ -210,6 +203,16 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     }
     public virtual void OnHide(bool local = false)
     {
+    }
+
+    // 超前在RPGManager.LocalPlayerToScene前判断是否是本地角色
+    bool SupIsLocal()
+    {
+        string localName = $"{Player.localName}(Clone)";
+        if(localName == gameObject.name || Player.localName == gameObject.name)
+            return true;
+        else
+            return false;
     }
 
     // Fsm 相关
