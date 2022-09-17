@@ -78,10 +78,16 @@ namespace PlatformCharacterController
 
         [Tooltip("Player Status: Holds or not an object")]
         public bool HoldingObject;
+
+
+        [Header("Swimming")] 
         [Tooltip("Player Status: Swimming")]
         public bool Swimming;
+        public LayerMask canStandInWaterCheckLayers = Physics.DefaultRaycastLayers; // 可站立在水中的层
+        public float underwaterThreshold = 0.7f; 
 
-        [Header("Effects")] [Tooltip("This position is in the character feet and is use to instantiate effects.")]
+        [Header("Effects")] 
+        [Tooltip("This position is in the character feet and is use to instantiate effects.")]
         public Transform LowZonePosition;
 
         public GameObject JumpEffect;

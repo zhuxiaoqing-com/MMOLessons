@@ -3,7 +3,7 @@ using Mirror;
 [DisallowMultipleComponent]
 public class SelectableCharacter : MonoBehaviour
 {
-    public static Entity lastSigned;
+    private static Entity lastSigned;
     public PlayerIndicator playerIndicator;
     public Entity entity;
    
