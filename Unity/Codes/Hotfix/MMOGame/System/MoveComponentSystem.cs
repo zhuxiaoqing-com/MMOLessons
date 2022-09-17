@@ -38,6 +38,7 @@ namespace ET
 		{
 #if !NOT_UNITY
 			self.position = self.transform.position;
+            self.rotation = self.transform.rotation;
 #endif
             self.unit.Position = self.position;
             self.unit.Rotation = self.rotation;
