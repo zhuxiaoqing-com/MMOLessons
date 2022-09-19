@@ -15,12 +15,12 @@ namespace MMOGame
                 new EnterMap_C2G(){CharaId = Mgr.MMO.CharaId,MapId = 7001}) as EnterMap_G2C;
 
             // 创建本地unit
-            NetCharaHelper.LocalUnitToScene(g2cEntmap.LocalUnit).Coroutine();
+            CharacterHelper.LocalCharacterToScene(g2cEntmap.LocalUnit).Coroutine();
 
             // 创建附近其他unit
             foreach (Unit_Info unitInfo in g2cEntmap.Units)
 			{
-                NetCharaHelper.OtherUnitToScene(unitInfo).Coroutine();
+                CharacterHelper.OtherCharacterToScene(unitInfo).Coroutine();
             }
             
             // >>process map  进入地图场景

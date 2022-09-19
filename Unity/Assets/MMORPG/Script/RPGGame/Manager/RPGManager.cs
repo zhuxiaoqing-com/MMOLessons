@@ -101,7 +101,7 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         NetworkScene networkScene = Global.AddComponent<NetworkScene>();
     }
 
-    public void OtherPlayersToScene(GameObject playerObj,Vector3 pos)
+    public void OtherPlayerToScene(GameObject playerObj,Vector3 pos)
     {
         NetCharaMovement movement = playerObj.GetComponent<NetCharaMovement>();
         movement.SetPosition(pos);

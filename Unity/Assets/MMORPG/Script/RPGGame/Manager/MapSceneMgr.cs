@@ -36,6 +36,11 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         Mgr.localUnitState = unitState;
     }
 
+    public void RpcSyncUnitState(GameObject go,UnitState UnitState)
+    {
+        go.GetComponent<NetCharaMovement>().RpcSyncUnitState(UnitState);
+    }
+
     public void EnterMapScene(int mapId = 0){
         // >>GateState
         RPGManager.Instance.gateState = GateState.World;
@@ -62,9 +67,13 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
     }
 
     // 创建赋值网络数据的角色对象
-    public GameObject CreateNetPlayer(MMOGame.CharacterInfo chara,bool isLocal=false){
+    public GameObject CreateNetPlayer(MMOGame.CharacterInfo chara,bool isLocal = false){
+        // !>>> 在创建go实例之前赋值Player静态属性localName
+        // 这样当角色go被创建时，Awake中就可以通过localName来判断是否是本地玩家
+        if(isLocal) Player.localName = chara.Name;
+
         // 加载网络属性
-        GameObject go = NetData.LoadNetPlayer(chara,isLocal);
+        GameObject go = NetData.LoadNetPlayer(chara);
         go.GetComponent<NetworkIdentity>().OnSpawned(chara.NetId);
         
         // 获得UnitId
@@ -109,11 +118,6 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         // 角色选中目标
         player.target = target;
         
-    }
-
-    public void RpcSyncUnitState(GameObject go,UnitState UnitState)
-    {
-        go.GetComponent<NetCharaMovement>().RpcSyncUnitState(UnitState);
     }
 
     public void RpcStartSkill(GameObject go,string state,int skillId){
