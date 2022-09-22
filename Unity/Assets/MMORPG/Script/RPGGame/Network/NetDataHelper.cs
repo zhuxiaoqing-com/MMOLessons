@@ -21,12 +21,8 @@ namespace MMOGame
             WrapPlayer(go,row,false);
         }
         
-        public static GameObject LoadNetPlayer(CharacterInfo row, bool isLocal = false)
+        public static GameObject LoadNetPlayer(CharacterInfo row)
         {
-            // !>>> 在创建go实例之前赋值Player静态属性localName
-            // 这样当角色go被创建时，Awake中就可以通过localName来判断是否是本地玩家
-            if(isLocal) Player.localName = row.Name;
-
             List<Player> prefabs = RPGManager.Instance.playerClasses;
             Player prefab = prefabs.Find(p => p.ClassName == row.Class);
 

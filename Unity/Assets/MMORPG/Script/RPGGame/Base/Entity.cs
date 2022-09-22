@@ -208,8 +208,9 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     // 超前在RPGManager.LocalPlayerToScene前判断是否是本地角色
     bool SupIsLocal()
     {
-        string localName = $"{Player.localName}(Clone)";
-        if(localName == gameObject.name || Player.localName == gameObject.name)
+        string localName1 = $"{Player.localName}(Clone)";
+        string localName2 = Player.localName;
+        if(localName1 == gameObject.name || localName2 == gameObject.name)
             return true;
         else
             return false;

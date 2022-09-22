@@ -50,7 +50,7 @@ namespace MMOGame
 			// 将unit添加到地图房间
 			foreach (Unit_Info unitInfo in message.Units)
 			{
-				NetCharaHelper.OtherUnitToScene(unitInfo).Coroutine();
+				CharacterHelper.OtherCharacterToScene(unitInfo).Coroutine();
 			}
 			
 			await ETTask.CompletedTask;
@@ -69,7 +69,7 @@ namespace MMOGame
             // 将unit从地图房间移除
 			foreach (long unitId in message.Units)
 			{
-				NetCharaHelper.UnitLeaveScene(unitId).Coroutine();
+				CharacterHelper.UnitLeaveScene(unitId).Coroutine();
 			}
 			
 			await ETTask.CompletedTask;
