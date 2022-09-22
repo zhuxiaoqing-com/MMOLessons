@@ -5,7 +5,7 @@ using Mirror;
 
 namespace ET
 {
-    public static class NetCharaHelper
+    public static class CharacterHelper
     {
         public static async ETTask UnitLeaveScene(long unitId)
         {
@@ -26,7 +26,7 @@ namespace ET
             await ETTask.CompletedTask;
         }
 
-        public static async ETTask LocalUnitToScene(Unit_Info unitInfo)
+        public static async ETTask LocalCharacterToScene(Unit_Info unitInfo)
         {
             Room room = NetMgr.roomMgr.GetMapRoom(unitInfo.MapId); 
             // !>>> 更新本地角色所在房间
@@ -72,7 +72,7 @@ namespace ET
             await ETTask.CompletedTask;
         }
 
-        public static async ETTask OtherUnitToScene(Unit_Info unitInfo)
+        public static async ETTask OtherCharacterToScene(Unit_Info unitInfo)
         {
             Room room = NetMgr.mapRoom; 
 
@@ -99,7 +99,7 @@ namespace ET
             go.transform.SetParent(GlobalComponent.Instance.Unit);
 
             // 调用非本地角色进入场景方法
-            Mgr.RPG.OtherPlayersToScene(go,unit.Position);
+            Mgr.RPG.OtherPlayerToScene(go,unit.Position);
             
             // !>>> 添加到房间，房间同步也将开始
             room.Add(unit);
@@ -113,7 +113,7 @@ namespace ET
             };
 
             MoveComponent moveComponent = unit.AddComponent<MoveComponent>();
-            // 指定moveComponent的transform
+            // !>>> 指定moveComponent的transform
             moveComponent.transform = go.transform;
             moveComponent.MoveTo(unitState);
             unit.AddComponent<NumericComponent>();

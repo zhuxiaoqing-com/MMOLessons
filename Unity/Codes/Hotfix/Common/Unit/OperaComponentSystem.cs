@@ -55,8 +55,8 @@ namespace ET
         {
 			updateUnitState(Mgr.localUnitState);
 
-			var p = unit.GameObject.transform.position;
-			Quaternion rotation = unit.GameObject.transform.rotation;
+			var p = unit.Position;
+			Quaternion rotation = unit.Rotation;
 			msg.X = (int)(p.x * 1000);
 			msg.Y = (int)(p.y * 1000);
 			msg.Z = (int)(p.z * 1000);
@@ -67,10 +67,11 @@ namespace ET
 			msg.MoveSpeed = unit.MoveSpeed;
 			msg.MoveState = (MoveState)unit.MoveState;
 			
-			// 本地角色移动操作发送到服务器
+			// 本地角色移动操作按一定时间间隔发送到服务器
 			if (TimeHelper.ClientNow() - lastSendTime > 100)
 			{
 				lastSendTime = TimeHelper.ClientNow();
+				// 角色由动到不动时，再发送一次
 				if (Vector3.Distance(unit.LastPosition, p) < 0.05f)
 				{
 					if(plusSend>0) PlusSend(p);

@@ -16,7 +16,7 @@ namespace Mirror
         GameObject CreateNetSprite(string className,SpriteInfo spriteInfo);
         void LoadAllPreview(MMOGame.CharacterInfo[] characters);
         void LocalPlayerToScene(GameObject playerObj);
-        void OtherPlayersToScene(GameObject playerObj,Vector3 pos);
+        void OtherPlayerToScene(GameObject playerObj,Vector3 pos);
 
         void RpcStartSkill(GameObject go,string state,int skillId);
         void RpcFinishSkill(GameObject go,string state,int skillId,int damage);
