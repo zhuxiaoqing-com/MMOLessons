@@ -2,7 +2,7 @@
 using Mirror;
 
 [CreateAssetMenu(menuName="uMMORPG Brain/Brains/Player", order=999)]
-public class PlayerBrain : CommonBrain
+public class PlayerBrain : ScriptableBrain
 {
     public override void UpdateClient(Entity entity)
     {
