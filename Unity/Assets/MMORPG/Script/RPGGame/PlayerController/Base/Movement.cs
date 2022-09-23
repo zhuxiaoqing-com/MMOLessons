@@ -22,7 +22,7 @@ namespace PlatformCharacterController
         protected bool isGroundedWithinTolerance =>
             _isGrounded ;
         
-        public virtual void ChangeSpeed(float speed){}
+        public virtual void SetSpeed(float speed){}
 
         public virtual bool IsMoving(){return  false;}
 

@@ -485,7 +485,7 @@ namespace PlatformCharacterController
         }
 
         //change the speed for the player
-        public override void ChangeSpeed(float speed)
+        public override void SetSpeed(float speed)
         {
             RunningSpeed = speed;
         }
