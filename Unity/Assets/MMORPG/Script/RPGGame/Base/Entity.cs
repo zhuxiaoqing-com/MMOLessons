@@ -9,10 +9,7 @@ using GameFramework.Fsm;
 
 //Player，NPC，Monster等实体的父对象类
 [RequireComponent(typeof(Animator))]
-[RequireComponent(typeof(Rigidbody))] 
 [RequireComponent(typeof(AudioSource))]
-
-[Serializable] public class UnityEventEntity : UnityEvent<Entity> {}
 public abstract class Entity : NetworkBehaviourNonAlloc
 {
     [Header("Entity Property")]
@@ -46,11 +43,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
 
     /// 角色能力组件
     [HideInInspector]public BaseAbility[] abilitys;
-
-    /// <summary>
-    /// 角色智能大脑控制组件
-    /// </summary>
-    public ScriptableBrain brain;
 
     // 角色战斗或脱战状态  
     public bool inbattle = false; 
@@ -117,42 +109,20 @@ public abstract class Entity : NetworkBehaviourNonAlloc
 
     void Update()
     {
-        // 只有角色已处于世界地图时才需要移动或智能大脑控制
         if(RPGManager.Instance.gateState == GateState.World){
+            // 角色移动速度更新
             if (movement != null)
-                // 角色行动速度更新
-                movement.ChangeSpeed(speed);
+                movement.SetSpeed(speed);
 
-            if(brain !=null ){
-                // 角色行为逻辑更新
-                brain.UpdateClient(this);
-            }
-            
+            // 角色移动状态逻辑更新
+            UpdateClient(); 
         }
     }
 
-    void OnMouseDown()
-    {
-        if (Player.localPlayer != null &&
-            !Utils.IsCursorOverUserInterface() &&
-            (Player.localPlayer.state == "IDLE" ||
-             Player.localPlayer.state == "MOVING" ||
-             Player.localPlayer.state == "CASTING" ||
-             Player.localPlayer.state == "STUNNED"))
-        {
-            Player.localPlayer.useSkillWhenCloser = -1;
-            Player.localPlayer.indicator.SetViaParent(transform);
+    // 更新客户端移动状态逻辑
+    public abstract void UpdateClient();
 
-            if (Player.localPlayer.target != this)
-            {
-                // target it
-                if(RPGManager.Instance.gateState == GateState.World) 
-                    Player.localPlayer.CmdSetTarget(netIdentity);
-            }
-        }
-    }
-
-    /// -><summary>可被调用更新角色的行动状态</summary>
+    /// -><summary>可被调用更新角色的技能状态</summary>
     public void RpcSkillState(string state){
         _state = state;
     }
@@ -181,8 +151,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
         health.current = Mathf.RoundToInt(health.max * healthPercentage);
         skillAbility.current = Mathf.RoundToInt(health.max * manaPercentage);
     }
-
-    
 
     // 显示与隐藏相关
     void OnEnable()
@@ -215,6 +183,31 @@ public abstract class Entity : NetworkBehaviourNonAlloc
         else
             return false;
     }
+
+    // 鼠标选中角色
+    void OnMouseDown()
+    {
+        if (Player.localPlayer != null &&
+            !Utils.IsCursorOverUserInterface())
+        {
+            Player.localPlayer.useSkillWhenCloser = -1;
+            Player.localPlayer.indicator.SetViaParent(transform);
+
+            if (Player.localPlayer.target != this)
+            {
+                // target it
+                if(RPGManager.Instance.gateState == GateState.World) 
+                    Player.localPlayer.CmdSetTarget(netIdentity);
+            }
+            else
+            {
+                // call OnInteract
+                OnInteract();
+            }
+        }
+    }
+
+    protected abstract void OnInteract();
 
     // Fsm 相关
     protected IFsm<Entity> Fsm;

@@ -53,6 +53,14 @@ public partial class Player : Entity
     [Header("Movement")]
     [Range(0.1f, 1)] public float attackToMoveRangeRatio = 0.8f;
     [HideInInspector] public int useSkillWhenCloser = -1;
+
+    [Header("Interaction")]
+    public float interactionRange = 4;
+    public KeyCode cancelActionKey = KeyCode.Escape;
+    public void CmdCancelAction() { 
+        OnCancelAction.Invoke();
+        // ...
+    }
     
     void Start()
     {
@@ -62,22 +70,9 @@ public partial class Player : Entity
         }
     }
 
-
-    public KeyCode cancelActionKey = KeyCode.Escape;
-    public void CmdCancelAction() { 
-        OnCancelAction.Invoke();
-        // ...
-    }
-
-
     void LateUpdate()
     {
         if(RPGManager.Instance.gateState == GateState.World){
-            // animator.SetBool("MOVING", movement.IsMoving());
-            // animator.SetBool("CASTING", state == "CASTING");
-            // animator.SetBool("STUNNED", state == "STUNNED");
-            // animator.SetBool("DEAD", state == "DEAD");
-
             // 遍历技能动画参数
             for (int i=0;i<skillComponent.skills.Count;i++){
                 Skill skill = skillComponent.skills[i];
@@ -123,19 +118,6 @@ public partial class Player : Entity
         }
     }
 
-    /// -><summary> 是否允许移动中释放技能</summary>
-    public bool IsMovementAllowed()
-    {
-        // 有些技能允许移动中施放
-        bool castingAndAllowed = state == "CASTING" &&
-                                 skillComponent.currentSkill != -1 &&
-                                 skillComponent.skills[skillComponent.currentSkill].allowMovement;
-
-        // 是否有任何输入
-        return (state == "IDLE" || state == "MOVING" || castingAndAllowed) &&
-               !UIUtils.AnyInputActive();
-    }
-
     /// -><summary><c>GetItemCooldown</c> 获取道具的冷却时间</summary>
     public float GetItemCooldown(string cooldownCategory)
     {
@@ -151,6 +133,7 @@ public partial class Player : Entity
         // none found
         return 0;
     }
+
     /// -><summary><c>SetItemCooldown</c> 设置道具的冷却时间</summary>
     public void SetItemCooldown(string cooldownCategory, float cooldown)
     {
@@ -216,6 +199,68 @@ public partial class Player : Entity
         GetComponent<CharacterController>().enabled = false;
     }
 
+
+    public override void UpdateClient()
+    {
+       
+        if (GetComponent<NetworkIdentity>() == null) return;
+        if (!isLocalPlayer) return;
+
+        if (state == "IDLE" || state == "MOVING")
+        {
+            // 按下esc键盘，执行取消动作
+            if (Input.GetKeyDown(cancelActionKey))
+            {
+                CmdCancelAction();
+            }
+
+            // 释放命令时TryUse技能，如果还有些距离没有CmdUse,
+            // 当角色靠近并进入攻击范围时,仍然可以通过CmdUse攻击目标
+            if(useSkillWhenCloser != -1){
+                if (target!=null && CanAttack(target))
+                {
+                    if (CanAttack(target))
+                    {
+                        float range = skillComponent.skills[useSkillWhenCloser].castRange * attackToMoveRangeRatio;
+                        if (Utils.ClosestDistance(this, target) <= range)
+                        {
+                            // 然后停止移动，开始攻击
+                            ((PlayerSkills)skillComponent).CmdUse(useSkillWhenCloser);
+                                // reset
+                            useSkillWhenCloser = -1;
+                        }
+                        else
+                        {
+                            //Debug.Log("walking closer to target...");
+                            Vector3 destination = Utils.ClosestPoint(target, transform.position);
+                            movement.Navigate(destination, range);
+                        }
+                    }
+                    // otherwise reset
+                    else useSkillWhenCloser = -1;
+                }
+            }
+        }
+        else if (state == "CASTING")
+        {
+            // 保持面向目标
+            // if (target && movement.DoCombatLookAt())
+            //     movement.LookAtY(target.transform.position);
+
+            // 如果escape键被按下，取消操作
+            if (Input.GetKeyDown(cancelActionKey)) CmdCancelAction();
+        }
+        else if (state == "STUNNED")
+        {
+            // 如果escape键被按下，取消操作
+            if (Input.GetKeyDown(cancelActionKey)) CmdCancelAction();
+        }
+        else if (state == "TRADING") {}
+        else if (state == "CRAFTING") {}
+        else if (state == "DEAD") {}
+        else Debug.LogError("invalid state:" + state);
+    }
+
     /// -><summary><c>OnDeath</c> 玩家死亡时调用的方法，重写了基类方法。</summary>
     public override void OnDeath()
     {
@@ -223,6 +268,27 @@ public partial class Player : Entity
         base.OnDeath();
         //输出自己的死亡宣言
         Debug.Log("光荣战死...");
+    }
+
+    // interaction /////////////////////////////////////////////////////////////
+    protected override void OnInteract()
+    {
+        // not local player?
+        if (this != localPlayer)
+        {
+            // 是否可被攻击
+            if (localPlayer.CanAttack(this) && localPlayer.skillComponent.skills.Count > 0)
+            {
+                // 使用技能
+                ((PlayerSkills)localPlayer.skillComponent).TryUse(0);
+            }
+            // 否则只是寻路走过去
+            else
+            {
+                Vector3 destination = Utils.ClosestPoint(this, localPlayer.transform.position);
+                localPlayer.movement.Navigate(destination, localPlayer.interactionRange);
+            }
+        }
     }
 }
 
