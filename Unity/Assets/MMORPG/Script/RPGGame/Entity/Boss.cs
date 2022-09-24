@@ -23,6 +23,30 @@ public partial class Boss : Entity
         Debug.Log("你不可能战胜我，我已经侵蚀你的灵魂，你将永远成为我的奴隶，哈哈哈...");
     }
 
+    public override void UpdateClient()
+    {
+        
+    }
+
+    // interaction /////////////////////////////////////////////////////////////
+    protected override void OnInteract()
+    {
+        
+        // 是否可被攻击
+        if (Player.localPlayer.CanAttack(this) && Player.localPlayer.skillComponent.skills.Count > 0)
+        {
+            // 使用技能
+            ((PlayerSkills)Player.localPlayer.skillComponent).TryUse(0);
+        }
+        // 否则只是寻路走过去
+        else
+        {
+            Vector3 destination = Utils.ClosestPoint(this, Player.localPlayer.transform.position);
+            Player.localPlayer.movement.Navigate(destination, Player.localPlayer.interactionRange);
+        }
+        
+    }
+
     protected override void AddFsmState()
     {
         StateList.Add(EnemyMoveState.Create());

@@ -23,6 +23,30 @@ public partial class Monster : Entity
         Debug.Log("我就这么无声无息的死去了...");
     }
 
+    public override void UpdateClient()
+    {
+        
+    }
+
+    // interaction /////////////////////////////////////////////////////////////
+    protected override void OnInteract()
+    {
+        
+        // 是否可被攻击
+        if (Player.localPlayer.CanAttack(this) && Player.localPlayer.skillComponent.skills.Count > 0)
+        {
+            // 使用技能
+            ((PlayerSkills)Player.localPlayer.skillComponent).TryUse(0);
+        }
+        // 否则只是寻路走过去
+        else
+        {
+            Vector3 destination = Utils.ClosestPoint(this, Player.localPlayer.transform.position);
+            Player.localPlayer.movement.Navigate(destination, Player.localPlayer.interactionRange);
+        }
+        
+    }
+
     protected override void AddFsmState()
     {
         StateList.Add(EnemyMoveState.Create());
