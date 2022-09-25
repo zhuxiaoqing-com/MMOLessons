@@ -33,7 +33,6 @@ public partial class Player : Entity
     public Sprite portraitIcon;
 
     /// 全局本地玩
-    [SerializeField]
     public static string localName = "";
     public static Player localPlayer;
     [TextArea(1, 30)] public string toolTip; 
@@ -146,8 +145,9 @@ public partial class Player : Entity
 
 
     bool cached = false;
-    public override void OnInit(bool local = false)
+    public override void OnInit()
     {
+        bool local = SuperIsLocal();
         base.OnInit();
         if(!cached)
         {
@@ -168,8 +168,9 @@ public partial class Player : Entity
         cached = true;
     }
 
-    public override void OnShow(bool local = false)
+    public override void OnShow()
     {
+        bool local = SuperIsLocal();
         base.OnShow();
         if(local)
         {
@@ -184,8 +185,9 @@ public partial class Player : Entity
         GetComponent<CharacterController>().enabled = true;
     }
 
-    public override void OnHide(bool local = false)
+    public override void OnHide()
     {
+        bool local = SuperIsLocal();
         base.OnHide();
         Movement movement = GetComponent<Movement>();
         if(local)
@@ -197,6 +199,17 @@ public partial class Player : Entity
 
         movement.enabled = false;
         GetComponent<CharacterController>().enabled = false;
+    }
+
+    // 超前到,可在RPGManager.LocalPlayerToScene前判断是否是本地角色
+    bool SuperIsLocal()
+    {
+        string localName1 = $"{Player.localName}(Clone)";
+        string localName2 = Player.localName;
+        if(localName1 == gameObject.name || localName2 == gameObject.name)
+            return true;
+        else
+            return false;
     }
 
     [SerializeField] string _state = "IDLE";
