@@ -14,8 +14,8 @@ public abstract class Entity : NetworkBehaviourNonAlloc
 {
     [Header("Entity Property")]
     public long UnitId;
-    public string nickName;
     public string ClassName;
+    public string nickName;
 
     public Animator animator;
     new public Collider collider;
@@ -48,17 +48,11 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     public bool inbattle = false; 
 
     [SerializeField] long _gold = 0;
-    /// <summary>
-    /// 角色拥有的金币  
-    /// </summary>
     public long gold { 
         get { return _gold; } 
         set { _gold = Math.Max(value, 0); }
     }
 
-    
-    [SerializeField] string _state = "IDLE";
-    public string state => _state;
     
     GameObject _target;
     /// 角色目标 
@@ -115,17 +109,17 @@ public abstract class Entity : NetworkBehaviourNonAlloc
                 movement.SetSpeed(speed);
 
             // 角色移动状态逻辑更新
-            UpdateClient(); 
+            UpdateStateLogic(); 
         }
     }
 
-    // 更新客户端移动状态逻辑
-    public abstract void UpdateClient();
+    
+    // 更新角色状态逻辑
+    public virtual void UpdateStateLogic(){}
 
-    /// -><summary>可被调用更新角色的技能状态</summary>
-    public void RpcSkillState(string state){
-        _state = state;
-    }
+    // 选中交互逻辑
+    public abstract void OnInteract();
+
 
     /// -><summary>判断是否可攻击目标。主要是判断双方都存活，并且不是攻击自己</summary>
     public virtual bool CanAttack(Entity entity)
@@ -183,31 +177,6 @@ public abstract class Entity : NetworkBehaviourNonAlloc
         else
             return false;
     }
-
-    // 鼠标选中角色
-    void OnMouseDown()
-    {
-        if (Player.localPlayer != null &&
-            !Utils.IsCursorOverUserInterface())
-        {
-            Player.localPlayer.useSkillWhenCloser = -1;
-            Player.localPlayer.indicator.SetViaParent(transform);
-
-            if (Player.localPlayer.target != this)
-            {
-                // target it
-                if(RPGManager.Instance.gateState == GateState.World) 
-                    Player.localPlayer.CmdSetTarget(netIdentity);
-            }
-            else
-            {
-                // call OnInteract
-                OnInteract();
-            }
-        }
-    }
-
-    protected abstract void OnInteract();
 
     // Fsm 相关
     protected IFsm<Entity> Fsm;

@@ -3,7 +3,7 @@ using Mirror;
 [DisallowMultipleComponent]
 public class SelectableCharacter : MonoBehaviour
 {
-    private static Entity lastSigned;
+    private Entity lastSigned;
     public PlayerIndicator playerIndicator;
     public Entity entity;
    
@@ -11,13 +11,11 @@ public class SelectableCharacter : MonoBehaviour
     {
         if(Utils.IsCursorOverUserInterface()) return;
 
-        if (lastSigned!=null) lastSigned.gameObject.GetComponent<PlayerIndicator>().Clear();
+        if (lastSigned != null) lastSigned.gameObject.GetComponent<PlayerIndicator>().Clear();
 
         playerIndicator.SetViaParent(transform);
-        if(RPGManager.Instance.gateState == GateState.World) 
-        {
-            Player.localPlayer.CmdSetTarget(entity.netIdentity);
-        }  
+
+        // 大厅选中角色
         if(RPGManager.Instance.gateState == GateState.Lobby)
         {
             Player player = entity as Player;
@@ -27,5 +25,19 @@ public class SelectableCharacter : MonoBehaviour
         }
 
         lastSigned = entity;
+
+        if (Player.localPlayer == null ) return;
+
+        if (Player.localPlayer.target != this)
+        {
+            // target it
+            Player.localPlayer.useSkillWhenCloser = -1;
+            Player.localPlayer.CmdSetTarget(entity.netIdentity);
+        }
+        else
+        {
+            // call OnInteract
+            entity.OnInteract();
+        }
     }
 }
