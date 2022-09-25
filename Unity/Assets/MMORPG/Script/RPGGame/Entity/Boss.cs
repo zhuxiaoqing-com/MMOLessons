@@ -22,14 +22,10 @@ public partial class Boss : Entity
         //输出自己的死亡宣言
         Debug.Log("你不可能战胜我，我已经侵蚀你的灵魂，你将永远成为我的奴隶，哈哈哈...");
     }
-
-    public override void UpdateClient()
-    {
-        
-    }
+    
 
     // interaction /////////////////////////////////////////////////////////////
-    protected override void OnInteract()
+    public override void OnInteract()
     {
         
         // 是否可被攻击
