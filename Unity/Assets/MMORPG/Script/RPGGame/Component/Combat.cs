@@ -282,49 +282,7 @@ public class Combat :  NetworkBehaviourNonAlloc
         level = GetComponent<Level>();
     }
 
-    /// <summary> 根据施放的攻击技能类型返回物理或法术攻击数值 </summary>
-    public int Attack(AttackType type)
-    {
-        int damage = 0;
-        if(type == AttackType.magic){
-            damage = magicDamage;
-        }else if(type == AttackType.physical)
-        {
-            damage = attackStrength;
-        }
-        // 对伤害进行浮动
-        System.Random r1 = new System.Random();
-        System.Random r2 = new System.Random();
-        // 用两个随机值相减的方式，这样会以20%左右的damage数值上下浮动
-        float d = damage*(r1.Next(5,45)*0.01f) - damage*(r2.Next(9,25)*0.01f); 
-        return damage + (int)d;
-    }
-
-    /// <summary> 根据施放的攻击技能类型返回物理或法术防御数值 Defensive attack </summary>
-    public int DeAttack(AttackType type)
-    {
-         int defense = 0;
-        if(type == AttackType.magic){
-            defense = magicDefense;
-        }else if(type == AttackType.physical)
-        {
-            defense = physicalDefense;
-        }
-        return defense;
-    }
-
-    /// <summary> 根据施放的攻击技能类型返回物理或法术暴击数值 </summary>
-    public float AttackCritical(AttackType type){
-        float critical = 0;
-        if(type == AttackType.magic){
-            critical = magicCritical;
-        }else if(type == AttackType.physical)
-        {
-            critical = physicCritical + 30; //暂时加30暴击看效果
-        }
-        return critical;
-    }
-
+    
     /// <summary>还没有服务端这里模仿一个处理技能伤害的方法 </summary>
     public virtual void DealDamageAt(Entity caster, DamageType damageType,  int skillDamage,float stunChance=0, float stunTime=0)
     {
@@ -339,9 +297,6 @@ public class Combat :  NetworkBehaviourNonAlloc
         {
             // 处理伤害结果
             victim.health.current -= damageDealt;
-
-            // 攻击目标是否死亡
-            // ...
         }
 
         // 判断目标aggro范围,决定是否继续追击

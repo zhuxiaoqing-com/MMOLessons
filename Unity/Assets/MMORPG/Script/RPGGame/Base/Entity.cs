@@ -47,19 +47,12 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     // 角色战斗或脱战状态  
     public bool inbattle = false; 
 
-    [SerializeField] long _gold = 0;
-    public long gold { 
-        get { return _gold; } 
-        set { _gold = Math.Max(value, 0); }
-    }
-
-    
-    GameObject _target;
-    /// 角色目标 
-    public Entity target
+    [Header("State")]
+    [SerializeField] string _state = "IDLE";
+    public string state 
     {
-        get { return _target != null  ? _target.GetComponent<Entity>() : null; }
-        set { _target = value != null ? value.gameObject : null; }
+        get { return _state; }
+        set { _state = value; }
     }
 
     [Header("Speed")]
@@ -82,10 +75,20 @@ public abstract class Entity : NetworkBehaviourNonAlloc
         }
     }
 
+    [Header("Target")]
+    GameObject _target;
+    /// 角色目标 
+    public Entity target
+    {
+        get { return _target != null  ? _target.GetComponent<Entity>() : null; }
+        set { _target = value != null ? value.gameObject : null; }
+    }
+
     [Header("Events")]
     public UnityEvent OnCancelAction; 
 
-    void Awake(){
+    void Awake()
+    {
         level = GetComponent<Level>();
         health = GetComponent<Health>();
 
