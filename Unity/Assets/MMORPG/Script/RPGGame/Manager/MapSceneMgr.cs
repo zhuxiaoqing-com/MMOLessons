@@ -131,8 +131,8 @@ public partial class RPGManager : MonoBehaviour,IRPGManager
         PlayerSkills.RpcFinishSkill(skillId,damage);
     }
 
-    public void RpcSynSkillState(GameObject go,string state){
-        go.GetComponent<Player>().RpcSkillState(state);
+    public void RpcSyncPlayerState(GameObject go,string state){
+        go.GetComponent<Player>().RpcSyncPlayerState(state);
     }
 
 }

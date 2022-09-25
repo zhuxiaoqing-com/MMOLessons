@@ -66,7 +66,7 @@ public class CreateRolePanel : BasePanel
         // 自定义tab属性
         for(int i=0;i<list.Length;i++){
             UIRoleClassSlot slot = list[i].GetComponent<UIRoleClassSlot>();
-            slot.nameText.text = classes[i].CNName;
+            slot.nameText.text = classes[i].nickName;
             slot.image.sprite = classes[i].portraitIcon;
         }
 

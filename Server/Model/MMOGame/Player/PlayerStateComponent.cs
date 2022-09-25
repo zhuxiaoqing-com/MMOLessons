@@ -1,11 +1,34 @@
-﻿// 所有的brain中都有一些共同的事件。
-// 不是必须继承CommonBrain,不需要这些事件可以直接继承ScriptableBrain
-using UnityEngine;
+﻿using UnityEngine;
 using ET;
 namespace MMOGame
 {
-    public abstract class CommonBrain : ET.Entity
+    public class PlayerStateComponent : ET.Entity, IUpdate
     {
+        public bool continueCastAfterStunned = true;
+
+        // events //////////////////////////////////////////////////////////////////
+        public bool EventCancelAction(Player player)
+        {
+            bool result = player.cancelActionRequested;
+            player.cancelActionRequested = false; // reset
+            return result;
+        }
+        public bool EventRespawn(Player player)
+        {
+            bool result = player.respawnRequested;
+            player.respawnRequested = false; // reset
+            return result;
+        }
+
+        public void UseNextTargetIfAny(Player player)
+        {
+            if (player.nextTarget != null)
+            {
+                player.target = player.nextTarget;
+                player.nextTarget = null;
+            }
+        }
+
         public bool EventAggro(Entity entity) =>
             entity.target != null && entity.target.health.current > 0;
 

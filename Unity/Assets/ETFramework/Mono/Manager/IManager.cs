@@ -23,7 +23,7 @@ namespace Mirror
 
         void RpcSyncUnitState(GameObject go,UnitState UnitState);
 
-        void RpcSynSkillState(GameObject go,string state);
+        void RpcSyncPlayerState(GameObject go,string state);
 
         void RpcSelectTarget(GameObject go,int targetNetId);
 
