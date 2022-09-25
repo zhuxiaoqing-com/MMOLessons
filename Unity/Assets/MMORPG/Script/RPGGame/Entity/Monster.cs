@@ -23,13 +23,9 @@ public partial class Monster : Entity
         Debug.Log("我就这么无声无息的死去了...");
     }
 
-    public override void UpdateClient()
-    {
-        
-    }
 
     // interaction /////////////////////////////////////////////////////////////
-    protected override void OnInteract()
+    public override void OnInteract()
     {
         
         // 是否可被攻击

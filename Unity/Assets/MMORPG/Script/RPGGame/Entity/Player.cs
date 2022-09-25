@@ -199,10 +199,16 @@ public partial class Player : Entity
         GetComponent<CharacterController>().enabled = false;
     }
 
+    [SerializeField] string _state = "IDLE";
+    public string state => _state;
 
-    public override void UpdateClient()
+    /// -><summary>可被调用同步玩家角色状态</summary>
+    public void RpcSyncPlayerState(string state){
+        _state = state;
+    }
+
+    public override void UpdateStateLogic()
     {
-       
         if (GetComponent<NetworkIdentity>() == null) return;
         if (!isLocalPlayer) return;
 
@@ -261,17 +267,9 @@ public partial class Player : Entity
         else Debug.LogError("invalid state:" + state);
     }
 
-    /// -><summary><c>OnDeath</c> 玩家死亡时调用的方法，重写了基类方法。</summary>
-    public override void OnDeath()
-    {
-        //调用基类方法
-        base.OnDeath();
-        //输出自己的死亡宣言
-        Debug.Log("光荣战死...");
-    }
 
     // interaction /////////////////////////////////////////////////////////////
-    protected override void OnInteract()
+    public override void OnInteract()
     {
         // not local player?
         if (this != localPlayer)
@@ -290,5 +288,15 @@ public partial class Player : Entity
             }
         }
     }
+
+    /// -><summary><c>OnDeath</c> 玩家死亡时调用的方法，重写了基类方法。</summary>
+    public override void OnDeath()
+    {
+        //调用基类方法
+        base.OnDeath();
+        //输出自己的死亡宣言
+        Debug.Log("光荣战死...");
+    }
+
 }
 

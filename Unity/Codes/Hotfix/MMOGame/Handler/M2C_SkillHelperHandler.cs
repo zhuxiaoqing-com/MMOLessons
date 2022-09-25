@@ -51,8 +51,8 @@ namespace MMOGame
 
             if(unit == null || unit.GameObject == null ) return;
 
-            // Log.Info($"同步技能状态：{message.State}-----");
-            Mgr.RPG.RpcSynSkillState(unit.GameObject,message.State);
+            // Log.Info($"同步玩家角色状态：{message.State}-----");
+            Mgr.RPG.RpcSyncPlayerState(unit.GameObject,message.State);
 
 			await ETTask.CompletedTask;
 		}

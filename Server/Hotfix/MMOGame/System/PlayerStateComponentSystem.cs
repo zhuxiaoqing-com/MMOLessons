@@ -6,18 +6,18 @@ namespace MMOGame
 {
 
     [ObjectSystem]
-    public class PlayerBrainComponentUpdateSystem : UpdateSystem<PlayerBrainComponent>
+    public class PlayerStateComponentUpdateSystem : UpdateSystem<PlayerStateComponent>
     {
-        public override void Update(PlayerBrainComponent self)
+        public override void Update(PlayerStateComponent self)
         {
             self.FixedUpdate();
         }
     }
 
-    public static class PlayerBrainComponentSystem
+    public static class PlayerStateComponentSystem
     {
         // states //////////////////////////////////////////////////////////////////
-        public static string UpdateServer_IDLE(this PlayerBrainComponent self,Player player)
+        public static string UpdateServer_IDLE(this PlayerStateComponent self,Player player)
         {
             if (self.EventDied(player))
             {
@@ -61,7 +61,7 @@ namespace MMOGame
             return "IDLE";
         }
 
-        public static string UpdateServer_MOVING(this PlayerBrainComponent self,Player player)
+        public static string UpdateServer_MOVING(this PlayerStateComponent self,Player player)
         {
             if (self.EventDied(player))
             {
@@ -93,7 +93,7 @@ namespace MMOGame
             return "MOVING"; 
         }
 
-        public static string UpdateServer_CASTING(this PlayerBrainComponent self,Player player)
+        public static string UpdateServer_CASTING(this PlayerStateComponent self,Player player)
         {
             // 保持面向目标
             // if (player.target && player.movement.DoCombatLookAt())
@@ -158,7 +158,7 @@ namespace MMOGame
             return "CASTING"; 
         }
 
-        public static string UpdateServer_DEAD(this PlayerBrainComponent self,Player player)
+        public static string UpdateServer_DEAD(this PlayerStateComponent self,Player player)
         {
             // 死亡后出生点复活
             if (self.EventRespawn(player))
@@ -172,7 +172,7 @@ namespace MMOGame
             return "DEAD"; 
         }
 
-        public static  string UpdateState(this PlayerBrainComponent self,Entity entity)
+        public static  string UpdateState(this PlayerStateComponent self,Entity entity)
         {
             Player player = (Player)entity;
 
@@ -189,7 +189,7 @@ namespace MMOGame
             return "IDLE";
         }
 
-        public static void FixedUpdate(this PlayerBrainComponent self)
+        public static void FixedUpdate(this PlayerStateComponent self)
         {
                 Player player = (Player) self.GetParent<Entity>();
 
