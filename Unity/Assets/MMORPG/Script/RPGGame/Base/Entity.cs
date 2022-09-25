@@ -99,7 +99,7 @@ public abstract class Entity : NetworkBehaviourNonAlloc
         else if(GetComponent<Rage>()!=null) skillAbility = GetComponent<Rage>();
         else if(GetComponent<Energy>()!=null) skillAbility = GetComponent<Energy>();
 
-        OnInit(SupIsLocal());
+        OnInit();
     }
 
     void Update()
@@ -141,42 +141,31 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     }
 
     // Revive 
-    public void Revive(float healthPercentage = 1,float manaPercentage = 1)
+    public void Revive(float healthPercentage = 1,float skillPercentage = 1)
     {
         health.current = Mathf.RoundToInt(health.max * healthPercentage);
-        skillAbility.current = Mathf.RoundToInt(health.max * manaPercentage);
+        skillAbility.current = Mathf.RoundToInt(skillAbility.max * skillPercentage);
     }
 
     // 显示与隐藏相关
     void OnEnable()
     {
-        OnShow(SupIsLocal());
+        OnShow();
     }
 
     void OnDisable()
     {
-        OnHide(SupIsLocal());
+        OnHide();
     }
 
-    public virtual void OnInit(bool local = false) {
-        
+    public virtual void OnInit()
+    {   
     }
-    public virtual void OnShow(bool local = false)
+    public virtual void OnShow()
     {
     }
-    public virtual void OnHide(bool local = false)
+    public virtual void OnHide()
     {
-    }
-
-    // 超前在RPGManager.LocalPlayerToScene前判断是否是本地角色
-    bool SupIsLocal()
-    {
-        string localName1 = $"{Player.localName}(Clone)";
-        string localName2 = Player.localName;
-        if(localName1 == gameObject.name || localName2 == gameObject.name)
-            return true;
-        else
-            return false;
     }
 
     // Fsm 相关
