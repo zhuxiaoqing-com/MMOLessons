@@ -43,7 +43,7 @@ namespace MMOGame
             player.level.current                          = Mathf.Min(row.Level, player.level.max); 
             player.experience.current                     = row.Experience;
             player.skillComponent.skillExperience         = row.SkillExperience;
-            player.gold                                   = row.Money;
+            // player.gold                                   = row.Money;
 
             // 加载装备数据到角色装备组件中
             LoadEquipment(player,row);
