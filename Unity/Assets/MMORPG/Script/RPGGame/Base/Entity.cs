@@ -48,6 +48,14 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     // 角色战斗或脱战状态  
     public bool inbattle = false; 
 
+    [Header("State")]
+    [SerializeField] string _state = "IDLE";
+    public string state 
+    {
+        get { return _state; }
+        set { _state = value; }
+    }
+
     [Header("Speed")]
     [SerializeField] protected LinearFloat _speed = new LinearFloat{baseValue=5};
     public virtual float speed

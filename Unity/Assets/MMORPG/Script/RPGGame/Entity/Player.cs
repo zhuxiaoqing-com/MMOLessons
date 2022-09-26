@@ -207,12 +207,11 @@ public partial class Player : Entity
             return false;
     }
 
-    [SerializeField] string _state = "IDLE";
-    public string state => _state;
+    
 
     /// -><summary>可被调用同步玩家角色状态</summary>
     public void RpcSyncPlayerState(string state){
-        _state = state;
+        this.state = state;
     }
 
     public override void UpdateStateLogic()
