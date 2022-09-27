@@ -4,6 +4,7 @@ using UnityEngine;
 using Mirror;
 using PlatformCharacterController;
 using MTAssets.EasyMinimapSystem;
+using UnityEngine.Events;
 
 public partial class Player : Entity
 {
@@ -11,6 +12,7 @@ public partial class Player : Entity
     public long CharaId;
     
     /// 绑定经验组件
+    [NonSerialized]
     public Experience experience;
 
     /// 获取基类绑定的背包组件
@@ -56,17 +58,19 @@ public partial class Player : Entity
     [Header("Interaction")]
     public float interactionRange = 4;
     public KeyCode cancelActionKey = KeyCode.Escape;
+    [Header("Events")]
+    public UnityEvent OnCancelAction; 
     public void CmdCancelAction() { 
         OnCancelAction.Invoke();
         // ...
     }
-    
-    void Start()
+
+    new void Awake()
     {
-        Animator ani = GetComponent<Animator>();
-        foreach(AnimatorControllerParameter p in ani.parameters){
-           // Debug.Log(p.name);
-        }
+        base.Awake();
+
+        // 可选组件
+        if(GetComponent<Experience>()!=null) experience = GetComponent<Experience>();
     }
 
     void LateUpdate()
@@ -174,6 +178,7 @@ public partial class Player : Entity
         base.OnShow();
         if(local)
         {
+            localPlayer = this;
             CharacterMovement localMovement = movement as CharacterMovement;
             GetComponent<PlayerInput>().enabled = true;
             GetComponent<MinimapItem>().enabled = true;
@@ -192,8 +197,8 @@ public partial class Player : Entity
         Movement movement = GetComponent<Movement>();
         if(local)
         {
+            localPlayer = null;
             GetComponent<PlayerInput>().enabled = false;
-            GetComponent<CharacterController>().enabled = false;
             GetComponent<MinimapItem>().enabled = false;
         }
 
@@ -201,7 +206,7 @@ public partial class Player : Entity
         GetComponent<CharacterController>().enabled = false;
     }
 
-    // 超前到,可在RPGManager.LocalPlayerToScene前判断是否是本地角色
+    // 超前到,可在角色预制体创建实例前判断是否是本地角色
     bool SuperIsLocal()
     {
         string localName1 = $"{Player.localName}(Clone)";
