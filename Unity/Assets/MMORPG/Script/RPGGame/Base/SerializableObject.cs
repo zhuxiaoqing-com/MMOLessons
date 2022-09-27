@@ -40,12 +40,8 @@ public class ChannelInfo
     }
 }
 
-[Serializable]
-public struct RPlayer{
-    public string nickName {get;set;}
-    public Player player {get;set;}
-}
 
+public class SyncListItemSlot : SyncList<ItemSlot> {}
 
 public class SyncDictionaryIntDouble : SyncDictionary<int, double> {}
 

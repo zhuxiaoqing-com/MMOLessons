@@ -52,6 +52,3 @@ public partial struct ItemSlot
         return tip.ToString();
     }
 }
-
-// 背包道具数据容器对象
-public class SyncListItemSlot : SyncList<ItemSlot> {}
