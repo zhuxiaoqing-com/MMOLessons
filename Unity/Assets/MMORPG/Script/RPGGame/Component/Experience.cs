@@ -10,7 +10,8 @@ public class Experience : NetworkBehaviourNonAlloc
     /// <summary>
     /// 绑定角色等级组件
     /// </summary>
-    [HideInInspector]public Level level;
+    [NonSerialized]
+    public Level level;
 
     /// <summary>
     /// 角色当前等级下的现有经验值 current

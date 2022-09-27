@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
 using Mirror;
 using PlatformCharacterController;
 using GameFramework;
@@ -17,9 +16,12 @@ public abstract class Entity : NetworkBehaviourNonAlloc
     public string ClassName;
     public string nickName;
 
+    [NonSerialized]
     public Animator animator;
+    [NonSerialized]
     new public Collider collider;
-    [HideInInspector] public AudioSource audioSource;
+    [NonSerialized]
+    public AudioSource audioSource;
 
     /// 基类绑定背包组件  
     public Inventory baseInventory;
@@ -84,18 +86,19 @@ public abstract class Entity : NetworkBehaviourNonAlloc
         set { _target = value != null ? value.gameObject : null; }
     }
 
-    [Header("Events")]
-    public UnityEvent OnCancelAction; 
 
-    void Awake()
+    protected void Awake()
     {
+        // 必要组件
         level = GetComponent<Level>();
         health = GetComponent<Health>();
+        animator = GetComponent<Animator>();
+        collider = GetComponent<Collider>();
+        abilitys = GetComponents<BaseAbility>();
 
+        // 可选组件
         if(GetComponent<Movement>()!=null) movement = GetComponent<Movement>();
         if(GetComponent<Combat>()!=null) combat = GetComponent<Combat>();
-
-        abilitys = GetComponents<BaseAbility>();
         
         if(GetComponent<Mana>()!=null) skillAbility = GetComponent<Mana>();
         else if(GetComponent<Rage>()!=null) skillAbility = GetComponent<Rage>();
