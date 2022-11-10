@@ -11769,10 +11769,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0bc931eeec1e044f8ad07635cbdec8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canStandInWaterCheckLayers:
-    serializedVersion: 2
-    m_Bits: 4294967291
-  underwaterThreshold: 0.7
   state: 0
   animator: {fileID: 0}
   RunningSpeed: 5
@@ -11800,6 +11796,10 @@ MonoBehaviour:
   DragForce: {x: 8, y: 0, z: 8}
   HoldingObject: 0
   Swimming: 0
+  canStandInWaterCheckLayers:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  underwaterThreshold: 0.7
   LowZonePosition: {fileID: 7445518176797615976}
   JumpEffect: {fileID: 1451354923681886, guid: d2c6feae2c3c4d74c8e1e3553d99644e, type: 3}
   DashEffect: {fileID: 1451354923681886, guid: d2c6feae2c3c4d74c8e1e3553d99644e, type: 3}
@@ -11820,11 +11820,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   UnitId: 0
-  nickName: "\u9AB7\u9AC5\u6218\u58EB"
   ClassName: SkeletonWarrior
-  animator: {fileID: 3983742242988334867}
-  collider: {fileID: 0}
-  audioSource: {fileID: 7007157974107245349}
+  nickName: "\u9AB7\u9AC5\u6218\u58EB"
   baseInventory: {fileID: 5340402137284538415}
   baseEquipment: {fileID: 9059293419318225979}
   skillComponent: {fileID: 7727485606276285088}
@@ -11834,18 +11831,12 @@ MonoBehaviour:
   health: {fileID: 0}
   skillAbility: {fileID: 0}
   abilitys: []
-  brain: {fileID: 11400000, guid: 7976e1f43938ec742982275ef268ab40, type: 2}
   inbattle: 0
-  _gold: 0
   _state: IDLE
   _speed:
     baseValue: 5
     bonusPerLevel: 0
-  OnCancelAction:
-    m_PersistentCalls:
-      m_Calls: []
   CharaId: 0
-  experience: {fileID: 2717548704373455050}
   skillbar: {fileID: 8886458991757108285}
   indicator: {fileID: 753294454179782743}
   classIcon: {fileID: 0}
@@ -11854,7 +11845,11 @@ MonoBehaviour:
     \u7531\u4EA1\u7075\u65CF\u5DEB\u5E08\u53EC\u5524\u51FA\u7684\u5355\u4F4D\uFF0C\u5355\u5175\u6218\u6597\u529B\u6781\u5F3A\uFF0C\u53EF\u4EE5\u83B7\u5F97\u90AA\u6076\u529B\u91CF\u3001\u90AA\u6076\u88C5\u7532\u3001\u9AA8\u8D28\u589E\u5F3A\u672F\u7684\u5347\u7EA7\uFF0C\u6709\u6218\u672F\u9AB7\u9AC5\u6D77\u3002"
   attackToMoveRangeRatio: 0.8
   useSkillWhenCloser: -1
+  interactionRange: 4
   cancelActionKey: 27
+  OnCancelAction:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &7080113285787823481
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11887,6 +11882,7 @@ MonoBehaviour:
   level: {fileID: 0}
   timeRate: 2
   battleTimeRate: 5
+  target: {fileID: 0}
   abilitySlot: {fileID: 5401048321281281341, guid: b177bf0115354cb4ca238a63730da37d,
     type: 3}
   reduce: 0
@@ -11914,10 +11910,11 @@ MonoBehaviour:
   level: {fileID: 0}
   timeRate: 2
   battleTimeRate: 5
+  target: {fileID: 0}
   abilitySlot: {fileID: 5401048321281281341, guid: 24dcfb7c3b1aaff459af15444e7e717e,
     type: 3}
   reduce: 1
-  baseOnLevel: 0
+  baseOnLevel: 1
   baseAbility:
     baseValue: 100
     bonusPerLevel: 0
@@ -11934,7 +11931,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a0606d4803396f4cba91e68b80daf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  level: {fileID: 0}
   _current: 55
   _max:
     multiplier: 100

@@ -5,5 +5,9 @@ public interface IAbility
     float GetFloatBonus(ItemValueType type);
 }
 
+public interface ICombat : IAbility
+{
+}
+
 
 

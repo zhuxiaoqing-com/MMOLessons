@@ -1,6 +1,27 @@
+using UnityEngine;
+
 // 从其它组件获得的额外能力值
+public class Ability<T> where T : BaseAbility
+{
+    public T m_ability;
+    public int bonus;
+    public Ability(T ability, int bonus)
+    {
+        this.m_ability = ability;
+        this.bonus = bonus;
+    }
+
+    // public static Ability<T> Create(T obj)
+    // {
+    //     Ability<T> internalObject = ReferencePool.Acquire<Object<T>>();
+    //     internalObject.m_ability = obj;
+    //     return internalObject;
+    // }
+}
+
 public abstract class BaseAbility : Ability
 {
+    public GameObject target;
     // 能力值的UI预制体组件
     public UIAbilitySlot abilitySlot;
     

@@ -24,6 +24,8 @@ namespace MMOGame
         public int battleState;
 
         public long pickingsId;
+
+        public override void OnInteract(){}
 #if NOT_UNITY
 		public override void Start(){
             //movement = Unit.GetComponent<CharacterMoveComponent>();
