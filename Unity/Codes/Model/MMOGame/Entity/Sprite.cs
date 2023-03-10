@@ -36,7 +36,6 @@ namespace MMOGame
 			health.baseHealth = new LinearInt(){baseValue = 2000,bonusPerLevel = 50};
 			level.max = 50;
             level.current = 20;
-            base.childrenStart();
         }
 #endif
 

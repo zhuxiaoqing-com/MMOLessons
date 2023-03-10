@@ -17,10 +17,10 @@ namespace MMOGame
     public static class CombatComponentSystem
     {
         /// <summary>还没有服务端这里模仿一个处理技能伤害的方法 </summary>
-        public static void DealDamageAt(this CombatComponent self, Entity caster, AttackType type,
+        public static void DealDamageAt(this CombatComponent self, RoleBase caster, AttackType type,
              out int d,int skillDamage,  float stunChance=0, float stunTime=0)
         {
-            Entity victim = caster.target; // 目标实体
+            RoleBase victim = caster.target; // 目标实体
             CombatComponent vCombat = victim.combat; // 目标的Combat组件
             
 

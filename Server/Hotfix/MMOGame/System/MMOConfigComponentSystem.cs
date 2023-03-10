@@ -37,7 +37,7 @@ namespace MMOGame
 
                 // 从配置文件加载地图怪物数据
                 Room room = roomComponent.GetMapRoom(mapId); 
-                room.LoadMapSprites(mapId);
+                room.LoadMapRoles(mapId);
                 // 其它需要加载初始的地图数据
                 // ...
             }

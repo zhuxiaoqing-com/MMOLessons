@@ -8,34 +8,34 @@ namespace MMOGame
     {
 #if NOT_UNITY
         public static void SendSprits(this Room self,Unit unit){
-            CreateSprites_M2C createSprites = new CreateSprites_M2C();
-            if(self.mapSprites.TryGetValue(self.roomId,out List<Sprite> sprites)){
-                foreach (Sprite sprite in sprites){
-                    createSprites.SpriteInfos.Add(sprite.ToSpriteInfo());
+            CreateSprites_M2C createRoles = new CreateSprites_M2C();
+            if(self.mapRoles.TryGetValue(self.roomId,out List<RoleBase> roles)){
+                foreach (RoleBase role in roles){
+                    createRoles.SpriteInfos.Add(role.ToRoleInfo());
                 }
             }
             
             // 向进入地图的玩家发送初始场景中的网络实体（小怪，npc等）
-            if(createSprites.SpriteInfos.Count>0){
-                MessageHelper.SendActor(unit.CActorId,createSprites);
+            if(createRoles.SpriteInfos.Count>0){
+                MessageHelper.SendActor(unit.CActorId,createRoles);
             }
         }
 
-        public static void LoadMapSprites(this Room self,int mapId){
+        public static void LoadMapRoles(this Room self,int mapId){
             var spriteConfigs = SpriteConfigCategory.Instance.GetAll();
             
-            List<Sprite> roomSprites = new List<Sprite>();
+            List<RoleBase> roomRoles = new List<RoleBase>();
             foreach (var config in spriteConfigs)
             {
-                Sprite sprite = DataHelper.SpriteFormat(self,config.Value);
+                RoleBase role = DataHelper.RoleFormat(self,config.Value);
                 // 组件包装
-                MapHelper.WrapSprite(sprite); 
+                MapHelper.WrapRole(role); 
 
                 // 各地图的精灵（npc,怪物）添加到对应mapId的集合中
-                if(sprite.mapId == mapId) roomSprites.Add(sprite);
+                if(role.mapId == mapId) roomRoles.Add(role);
             }
             
-            self.mapSprites.Add(mapId,roomSprites);
+            self.mapRoles.Add(mapId,roomRoles);
         }
 
         /// 向整个房间广播消息

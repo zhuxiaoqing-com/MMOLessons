@@ -21,7 +21,7 @@ namespace MMOGame
         /// 角色是否无敌不可战胜
         public bool invincible = false;
 
-        public Entity entity;
+        public RoleBase entity;
 
         /// 获取角色的Level组件
         public Level level;
@@ -32,7 +32,7 @@ namespace MMOGame
         // 获取及缓存 角色上的装备，技能，宠物坐骑等组件实例
         ICombat[] _bonusComponents;
         ICombat[] bonusComponents =>
-            _bonusComponents ?? (_bonusComponents = this.GetParent<Entity>().GetComponents<ICombat>());
+            _bonusComponents ?? (_bonusComponents = this.GetParent<RoleBase>().GetComponents<ICombat>());
 
         // 获取角色的护甲与闪避
         public LinearInt baseArmor = new LinearInt{baseValue=10};
@@ -274,8 +274,8 @@ namespace MMOGame
 
         public override void Start()
         {
-            entity = GetParent<Entity>();
-            level = GetParent<Entity>().GetComponent<Level>();
+            entity = GetParent<RoleBase>();
+            level = GetParent<RoleBase>().GetComponent<Level>();
         }
         
     }

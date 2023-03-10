@@ -29,20 +29,19 @@ namespace MMOGame
             };
         }
 
-        public static SpriteInfo ToSpriteInfo(this Sprite sprite)
+        public static SpriteInfo ToRoleInfo(this RoleBase role)
         {
             return new SpriteInfo()
             {
-                Class = sprite.Class,
-                Name = sprite.Name,
-                Type = sprite.type,
-                Position = sprite.Position.ToV3Info(),
-                Rotation = sprite.Rotation.ToYF(),
-                MapId = sprite.mapId,
-                TaskId = sprite.taskId,
-                BattleState = sprite.battleState,
-                PickingsId = sprite.pickingsId,
-                NetId =  (int)sprite.netId
+                Class = role.Class,
+                Name = role.Name,
+                Type = role.type,
+                Position = role.Position.ToV3Info(),
+                Rotation = role.Rotation.ToYF(),
+                MapId = role.mapId,
+                TaskId = role.taskId,
+                PickingsId = role.pickingsId,
+                NetId =  (int)role.netId
             };
         }
 
@@ -56,9 +55,9 @@ namespace MMOGame
             return Quaternion.QuaternionToEuler(rotation).y;
         }
 
-        public static Sprite ToSprite(this SpriteInfo info)
+        public static RoleBase ToRole(this SpriteInfo info)
         {
-            return new Sprite()
+            return new RoleBase()
             {
                 Class = info.Class,
                 Name = info.Name,
@@ -67,7 +66,6 @@ namespace MMOGame
                 Rotation = info.Rotation.ToYQ(),
                 mapId = info.MapId,
                 taskId = info.TaskId,
-                battleState = info.BattleState,
                 pickingsId = info.PickingsId,
                 netId = (uint)info.NetId
             };

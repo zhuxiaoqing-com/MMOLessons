@@ -13,7 +13,7 @@ namespace MMOGame
             self.Awake(id);
         }
     }
-    public partial class Player : Entity,IAwake<long>
+    public partial class Player : RoleBase,IAwake<long>
     {
         public long UserId { get;set; }
         public long CharaId { get; set; }
@@ -32,7 +32,7 @@ namespace MMOGame
         public bool isOffline { get; set; }
 
 
-        public Entity nextTarget { get; set; }
+        public RoleBase nextTarget { get; set; }
 
         internal bool respawnRequested;
         public void CmdRespawn() { 
@@ -60,8 +60,6 @@ namespace MMOGame
             movement = Unit.GetComponent<MoveComponent>();
             skillsComponent = GetComponent<PlayerSkillsComponent>();
             combat = GetComponent<CombatComponent>();
-            
-            base.childrenStart();
         }
 
         

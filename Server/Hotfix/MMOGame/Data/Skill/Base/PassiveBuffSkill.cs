@@ -5,13 +5,13 @@ namespace MMOGame
 {
     public class PassiveBuffSkill : BuffSkill
     {
-        public override bool CheckTarget(Entity caster) { return false; }
-        public override bool CheckDistance(Entity caster, int skillLevel, out Vector3 destination)
+        public override bool CheckTarget(RoleBase caster) { return false; }
+        public override bool CheckDistance(RoleBase caster, int skillLevel, out Vector3 destination)
         {
             destination = caster.Position;
             return true;
         }
-        public override void Apply(Entity caster,int damage, int skillLevel) {
+        public override void Apply(RoleBase caster,int damage, int skillLevel) {
             Buff buff = new Buff(this, skillLevel);
             bool hasBuff = caster.skillsComponent.HasPassiveBuff(buff);
 

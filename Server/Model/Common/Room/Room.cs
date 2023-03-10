@@ -65,7 +65,7 @@ namespace MMOGame
  #if NOT_UNITY
         
         /// 地图房间的怪物
-        public Dictionary<long, List<Sprite>> mapSprites = new Dictionary<long, List<Sprite>>();
+        public Dictionary<long, List<RoleBase>> mapRoles = new Dictionary<long, List<RoleBase>>();
 #endif
         
         /// 房间中玩家的数量

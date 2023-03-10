@@ -6,15 +6,6 @@ using ET;
 namespace MMOGame
 {
     [ObjectSystem]
-    public class HealthAwakeSystem : AwakeSystem<Health>
-    {
-        public override void Awake(Health self)
-        {
-            
-        }
-    }
-
-    [ObjectSystem]
     public class HealthUpdateComponent : UpdateSystem<Health>
     {
         public override void Update(Health self)

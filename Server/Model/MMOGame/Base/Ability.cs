@@ -55,7 +55,7 @@ namespace MMOGame
         /// <summary>
         /// 能力组件中获取所属角色Entity组件
         /// </summary>
-        Entity entity;
+        RoleBase entity;
         /// <summary>
         /// 获取所属角色的Health组件,public但不序列化
         /// </summary>
@@ -96,7 +96,7 @@ namespace MMOGame
         public TimeInvokeComponent TC;
 
         public override void Start(){
-            entity = GetParent<Entity>();
+            entity = GetParent<RoleBase>();
             health = entity.GetComponent<Health>();
             level = entity.GetComponent<Level>();
             mana = entity.GetComponent<Mana>();

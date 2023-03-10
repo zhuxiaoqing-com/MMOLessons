@@ -12,27 +12,27 @@ namespace MMOGame
             return chara;
         }
 
-        public static Sprite SpriteFormat(Room room,SpriteConfig spriteConfig)
+        public static RoleBase RoleFormat(Room room,SpriteConfig roleConfig)
 		{
             Assembly assem = typeof(DataHelper).Assembly;
-            SpriteComponent spriteComponent = room.GetComponent<SpriteComponent>();
+            RoleComponent roleComponent = room.GetComponent<RoleComponent>();
 
-            Type t = assem.GetType("MMOGame." + spriteConfig.Class);
+            Type t = assem.GetType("MMOGame." + roleConfig.Class);
             // Type转类型参数,创建Sprite
             // MethodInfo mi = spriteComponent.GetType().GetMethod("AddChildForType").MakeGenericMethod(new Type[] { t });
             // Sprite sprite = (Sprite)mi.Invoke(spriteComponent,new object[] { false });
             
-            Sprite sprite = spriteComponent.AddChildForType<Sprite>(t);
-            spriteComponent.Add(sprite);
+            RoleBase role = roleComponent.AddChildForType<RoleBase>(t);
+            roleComponent.Add(role);
 
-            sprite.Class = spriteConfig.Class;
-            sprite.Name = spriteConfig.Name;
-            sprite.type = spriteConfig.Type;
-            sprite.mapId = spriteConfig.MapId;
-            sprite.Position = new Vector3(spriteConfig.X,spriteConfig.Y,spriteConfig.Z);
-            sprite.Rotation = Quaternion.Euler(new Vector3(0,spriteConfig.Rotation,0));
+            role.Class = roleConfig.Class;
+            role.Name = roleConfig.Name;
+            role.type = roleConfig.Type;
+            role.mapId = roleConfig.MapId;
+            role.Position = new Vector3(roleConfig.X,roleConfig.Y,roleConfig.Z);
+            role.Rotation = Quaternion.Euler(new Vector3(0,roleConfig.Rotation,0));
             // ...
-            return sprite;
+            return role;
         }
 
         public static SkillData SKillFormat(SkillConfig skillConfig)

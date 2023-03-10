@@ -5,15 +5,6 @@ using ET;
 namespace MMOGame
 {
     [ObjectSystem]
-    public class ManaAwakeSystem : AwakeSystem<Mana>
-    {
-        public override void Awake(Mana self)
-        {
-            self.Start();
-        }
-    }
-
-    [ObjectSystem]
     public class ManaUpdateComponent : UpdateSystem<Mana>
     {
         public override void Update(Mana self)
@@ -69,7 +60,7 @@ namespace MMOGame
         }
 
         // 如果设置为非重生满能力值，这里设置重生蓝量为10
-        public new void Start(){
+        public override void Start(){
             base.Start();
             if(!spawnFull) current = 50;
         }

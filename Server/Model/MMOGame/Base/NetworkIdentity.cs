@@ -15,9 +15,9 @@ namespace MMOGame
         }
     }
 
-    public sealed class NetworkIdentity : ET.Entity
+    public sealed class NetworkIdentity : Entity
     {
-        public Entity entity;
+        public RoleBase entity;
         public uint netId { get; internal set; }
         public bool hasAuthority { get; internal set; }
 
@@ -25,7 +25,7 @@ namespace MMOGame
 
         public override void Start()
         {
-            entity = this.GetParent<Entity>();
+            entity = this.GetParent<RoleBase>();
         }
 
         public static NetworkIdentity Get(uint netid){

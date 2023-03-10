@@ -53,14 +53,14 @@ namespace MMOGame
         public int upgradeRequiredLevel => data.requiredLevel.Get(level+1);
         public long upgradeRequiredSkillExperience => data.requiredExperience.Get(level+1);
 
-        public bool CheckSelf(Entity caster, bool checkSkillReady=true)
+        public bool CheckSelf(RoleBase caster, bool checkSkillReady=true)
         {
             return (!checkSkillReady || IsReady()) &&
                 data.CheckSelf(caster, level);
         }
-        public bool CheckTarget(Entity caster) { return data.CheckTarget(caster); }
-        public bool CheckDistance(Entity caster, out Vector3 destination) { return data.CheckDistance(caster, level, out destination); }
-        public void Apply(Entity caster) { data.Apply(caster,skillId, level); }
+        public bool CheckTarget(RoleBase caster) { return data.CheckTarget(caster); }
+        public bool CheckDistance(RoleBase caster, out Vector3 destination) { return data.CheckDistance(caster, level, out destination); }
+        public void Apply(RoleBase caster) { data.Apply(caster,skillId, level); }
 
     
         // 离技能施放时间结束还有多少时间

@@ -16,7 +16,7 @@ namespace MMOGame
                 // 判断是否活着
                 if (skillsComponent.health.current > 0)
                 {
-                    MMOGame.Entity entity = skillsComponent.GetParent<MMOGame.Entity>();
+                    MMOGame.RoleBase entity = skillsComponent.GetParent<MMOGame.RoleBase>();
                     SkillStartCast_M2C msg = new SkillStartCast_M2C{
                         UnitId = unit.Id,
                         TargetNetId = entity.target.GetComponent<NetworkIdentity>().netId,

@@ -42,7 +42,7 @@ namespace MMOGame
         
         public bool showCastBar; 
 
-        bool CheckWeapon(Entity caster)
+        bool CheckWeapon(RoleBase caster)
         {
 
             // 对武器的要求
@@ -63,7 +63,7 @@ namespace MMOGame
         }
 
 
-        public virtual bool CheckSelf(Entity caster, int skillLevel)
+        public virtual bool CheckSelf(RoleBase caster, int skillLevel)
         {
             // 有武器,hp, mp?
             return caster.health.current > 0 &&
@@ -72,13 +72,13 @@ namespace MMOGame
         }
 
         // 2. 目标检查
-        public abstract bool CheckTarget(Entity caster);
+        public abstract bool CheckTarget(RoleBase caster);
 
         // 3. 距离检查
-        public abstract bool CheckDistance(Entity caster, int skillLevel, out Vector3 destination);
+        public abstract bool CheckDistance(RoleBase caster, int skillLevel, out Vector3 destination);
 
         // 4. 执行技能: deal damage, heal, launch projectiles, etc.
-        public abstract void Apply(Entity caster,int skillId, int skillLevel);
+        public abstract void Apply(RoleBase caster,int skillId, int skillLevel);
 
 
         // caching /////////////////////////////////////////////////////////////////

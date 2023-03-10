@@ -33,7 +33,7 @@ namespace MMOGame
         //   |     |      |     |
         //   |     |x====x|     |
         //   |_____|      |_____|
-        public static float ClosestDistance(Entity a, Entity b)
+        public static float ClosestDistance(RoleBase a, RoleBase b)
         {
             float distance = Vector3.Distance(a.Position, b.Position);
 
@@ -51,7 +51,7 @@ namespace MMOGame
         (bounds.extents.x + bounds.extents.z) / 2;
 
         // // 从实体的碰撞器到另一个点的最近点
-        public static Vector3 ClosestPoint(Entity entity, Vector3 point)
+        public static Vector3 ClosestPoint(RoleBase entity, Vector3 point)
         {
             float radius = BoundsRadius(entity.bounds);
 

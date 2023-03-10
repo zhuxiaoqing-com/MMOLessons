@@ -6,28 +6,27 @@ namespace MMOGame
 {
     public static class MapHelper
     {
-        public static void WrapSprite(Sprite sprite){
-            sprite.AddComponent<NetworkIdentity>();
-            sprite.GetComponent<NetworkIdentity>().OnSpawned();
-            sprite.identity = sprite.GetComponent<NetworkIdentity>();
-            sprite.netId = sprite.identity.netId;
+        public static void WrapRole(RoleBase role){
+            role.AddComponent<NetworkIdentity>();
+            role.GetComponent<NetworkIdentity>().OnSpawned();
+            role.netId = role.GetComponent<NetworkIdentity>().netId;
 
             // 组件
-            sprite.AddComponent<Level>();
-            sprite.AddComponent<Mana>();
-            sprite.AddComponent<Health>();
-            sprite.AddComponent<CombatComponent>();
-            sprite.Start();
+            role.AddComponent<Level>();
+            role.AddComponent<Mana>();
+            role.AddComponent<Health>();
+            role.AddComponent<CombatComponent>();
+            role.Start();
 
             // 属性
-            sprite.GetComponent<Mana>().canRecover = false;
-            sprite.GetComponent<Health>().canRecover = false;
-            sprite.level = sprite.GetComponent<Level>();
-			sprite.mana = sprite.GetComponent<Mana>();
-			sprite.health = sprite.GetComponent<Health>();
+            role.GetComponent<Mana>().canRecover = false;
+            role.GetComponent<Health>().canRecover = false;
+            role.level = role.GetComponent<Level>();
+			role.mana = role.GetComponent<Mana>();
+			role.health = role.GetComponent<Health>();
 			
-            //sprite.combat = sprite.GetComponent<CombatComponent>();
-            //sprite.AddComponent<CharacterMoveComponent>();
+            //role.combat = role.GetComponent<CombatComponent>();
+            //role.AddComponent<CharacterMoveComponent>();
         }
 
         /// <summary>

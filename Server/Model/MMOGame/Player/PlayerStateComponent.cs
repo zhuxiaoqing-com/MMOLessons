@@ -29,33 +29,33 @@ namespace MMOGame
             }
         }
 
-        public bool EventAggro(Entity entity) =>
+        public bool EventAggro(RoleBase entity) =>
             entity.target != null && entity.target.health.current > 0;
 
-        public bool EventDied(Entity entity) =>
+        public bool EventDied(RoleBase entity) =>
             entity.health.current == 0;
 
-        public bool EventMoveEnd(Entity entity) =>
+        public bool EventMoveEnd(RoleBase entity) =>
             entity.state == "MOVING" && !entity.movement.IsMoving;
 
-        public bool EventMoveStart(Entity entity) =>
+        public bool EventMoveStart(RoleBase entity) =>
             entity.state != "MOVING" && entity.movement.IsMoving;
 
-        public bool EventSkillFinished(Entity entity) =>
+        public bool EventSkillFinished(RoleBase entity) =>
             0 <= entity.skillsComponent.currentSkill && entity.skillsComponent.currentSkill < entity.skillsComponent.skills.Count &&
             entity.skillsComponent.skills[entity.skillsComponent.currentSkill].CastTimeRemaining() == 0;
 
-        public bool EventSkillRequest(Entity entity) =>
+        public bool EventSkillRequest(RoleBase entity) =>
             0 <= entity.skillsComponent.currentSkill && entity.skillsComponent.currentSkill < entity.skillsComponent.skills.Count;
 
 
-        public bool EventTargetDied(Entity entity) =>
+        public bool EventTargetDied(RoleBase entity) =>
             entity.target != null && entity.target.health.current == 0;
 
-        public bool EventTargetDisappeared(Entity entity) =>
+        public bool EventTargetDisappeared(RoleBase entity) =>
             entity.target == null;
             
-        public bool EventTargetTooFarToAttack(Entity entity) =>
+        public bool EventTargetTooFarToAttack(RoleBase entity) =>
             entity.target != null &&
             0 <= entity.skillsComponent.currentSkill && entity.skillsComponent.currentSkill < entity.skillsComponent.skills.Count &&
             !entity.skillsComponent.CastCheckDistance(entity.skillsComponent.skills[entity.skillsComponent.currentSkill], out Vector3 destination);

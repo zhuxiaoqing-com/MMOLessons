@@ -8,7 +8,7 @@ namespace MMOGame
 		protected override async ETTask Run(Unit unit, SelectTarget_C2M message)
 		{
             if(message.TargetNetId>0){
-                Entity target = NetworkIdentity.Get((uint)message.TargetNetId).entity;
+                RoleBase target = NetworkIdentity.Get((uint)message.TargetNetId).entity;
                 unit.player.target = target;
             }else{
                 unit.player.target = null;

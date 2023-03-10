@@ -8,7 +8,7 @@ namespace MMOGame
 {
     public abstract class SkillsComponent : ET.Entity, ICombat
     {
-        public Entity entity;
+        public RoleBase entity;
         public Level level;
         public Health health;
         public Mana mana;
@@ -41,7 +41,7 @@ namespace MMOGame
         // public SyncListBuff buffs = new SyncListBuff(); 
 
         public override void Start(){
-            entity = GetParent<Entity>();
+            entity = GetParent<RoleBase>();
             health = entity.GetComponent<Health>();
             level = entity.GetComponent<Level>();
             mana = entity.GetComponent<Mana>();

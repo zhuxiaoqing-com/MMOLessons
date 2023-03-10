@@ -25,7 +25,7 @@ namespace MMOGame
             room.AddComponent<UnitComponent>();
 #if NOT_UNITY
             room.AddComponent<PlayerComponent>();
-            room.AddComponent<SpriteComponent>();
+            room.AddComponent<RoleComponent>();
 #endif
             self.mapRooms.Add(room.Id, room);
 

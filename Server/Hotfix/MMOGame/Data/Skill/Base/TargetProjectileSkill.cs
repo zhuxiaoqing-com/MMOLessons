@@ -11,7 +11,7 @@ namespace MMOGame
         public ProjectileSkillEffect effect; // 箭射击打,子弹炮弹，远程法术火球冰箭等 ...
 
         /// 远程技能对对武器弹药的检查
-        bool HasRequiredWeaponAndAmmo(Entity caster)
+        bool HasRequiredWeaponAndAmmo(RoleBase caster)
         {
             Player player = caster as Player;
 
@@ -31,7 +31,7 @@ namespace MMOGame
         }
 
         /// 消耗所需武器弹药
-        void ConsumeRequiredWeaponsAmmo(Entity caster)
+        void ConsumeRequiredWeaponsAmmo(RoleBase caster)
         {
             Player player = caster as Player;
 
@@ -57,19 +57,19 @@ namespace MMOGame
             // }
         }
 
-        public override bool CheckSelf(Entity caster, int skillLevel)
+        public override bool CheckSelf(RoleBase caster, int skillLevel)
         {
             return base.CheckSelf(caster, skillLevel) &&
                 HasRequiredWeaponAndAmmo(caster);
         }
 
-        public override bool CheckTarget(Entity caster)
+        public override bool CheckTarget(RoleBase caster)
         {
             // 目标存在, 存活, not self, 可攻击?
             return caster.target != null && caster.CanAttack(caster.target);
         }
 
-        public override bool CheckDistance(Entity caster, int skillLevel, out Vector3 destination)
+        public override bool CheckDistance(RoleBase caster, int skillLevel, out Vector3 destination)
         {
             // 目标还在附近?
             if (caster.target != null)
@@ -81,7 +81,7 @@ namespace MMOGame
             return false;
         }
 
-        public override void Apply(Entity caster,int skillId, int skillLevel)
+        public override void Apply(RoleBase caster,int skillId, int skillLevel)
         {
             // 是否需要则减少弹药数量
             ConsumeRequiredWeaponsAmmo(caster);

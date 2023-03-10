@@ -5,13 +5,13 @@ namespace MMOGame
 {
     public class TargetDamageSkill : DamageSkill
     {
-        public override bool CheckTarget(Entity caster)
+        public override bool CheckTarget(RoleBase caster)
         {
             // 目标存在, 存活, not self, 可攻击?
             return caster.target != null && caster.CanAttack(caster.target);
         }
 
-        public override bool CheckDistance(Entity caster, int skillLevel, out Vector3 destination)
+        public override bool CheckDistance(RoleBase caster, int skillLevel, out Vector3 destination)
         {
             // 目标还在附近?
             if (caster.target != null)
@@ -23,7 +23,7 @@ namespace MMOGame
             return false;
         }
 
-        public override void Apply(Entity caster,int skillId, int skillLevel)
+        public override void Apply(RoleBase caster,int skillId, int skillLevel)
         {
             // damage.Get(skillLevel)为技能等级基础伤害
             // d 为外传总伤害

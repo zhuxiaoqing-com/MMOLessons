@@ -51,7 +51,7 @@ namespace MMOGame
 			player.AddComponent<PlayerSkillsComponent>();
 			player.AddComponent<CombatComponent>();
 			player.AddComponent<PlayerStateComponent>();
-			player.Start();
+			player.AwakeFinished();
 			
 			// 更新unit的entity与room
 			unit.player = player;

@@ -5,73 +5,42 @@ using MongoDB.Bson.Serialization.Attributes;
 using ET;
 namespace MMOGame
 {
-    public abstract class Entity : ET.Entity
+    public class RoleBase : Entity
     {
         public Unit Unit;
-        public Entity target { get; set; }
+        public RoleBase entity;
+        public RoleBase target;
+		public uint netId;
 
+        // 角色配置信息
+        public string Name;
+        public string Class;
+        public string type;
+		public int mapId;
+        public int taskId;
+        public long pickingsId;
+
+
+        // 角色能力相关
         public MoveComponent movement;
-
         public SkillsComponent skillsComponent;
         public CombatComponent combat;
-
-        // public Inventory baseInventory;
-        // public Equipment baseEquipment;
-        // public Experience experience;
-
-
-        [BsonIgnore]
-        public Bounds bounds;
-
-        /// <summary>
-        /// 角色等级  
-        /// </summary>
         public Level level;
-        /// <summary>
-        /// 角色血量
-        /// </summary>
         public Health health;
-        /// <summary>
-        /// 角色蓝量  
-        /// </summary>
         public Mana mana;
 
-        /// <summary>
-        /// 角色眩晕结束时间
-        /// </summary>
+        /// 角色状态相关
         public double stunTimeEnd;
-
-        /// <summary>
-        /// 角色是否在安全区
-        /// </summary>
-        public bool inSafeZone;
-
-        /// <summary>
-        /// 角色战斗或脱战状态  
-        /// </summary>
         public bool inbattle = false; 
-
-        long _gold = 0;
-        /// <summary>
-        /// 角色拥有的金币  
-        /// </summary>
-        public long gold { 
-            get { return _gold; } 
-            set { _gold = Math.Max(value, 0); }
-        }
-
-        /// <summary>
-        /// 角色动作状态
-        /// </summary>
         string _state = "IDLE";
         public string state{
             get { return _state; } 
             set { _state = value; }
         }
 
-        public float attackToMoveRangeRatio = 0.8f;
-        public int useSkillWhenCloser = -1;
-
+        // 角色变换相关
+        [BsonIgnore]
+        public Bounds bounds;
         [BsonIgnore]
         public Vector3 Position { get; set; }
         [BsonIgnore]
@@ -79,7 +48,7 @@ namespace MMOGame
 
         // CanAttack /////////////////////////////////////////////////////////////
         /// -><summary>判断是否可攻击目标。主要是判断双方都存活，并且不是攻击自己</summary>
-        public virtual bool CanAttack(Entity entity)
+        public virtual bool CanAttack(RoleBase entity)
         {
             if(entity.health.current<=0){
                 Log.Info("目标死亡");
@@ -105,6 +74,11 @@ namespace MMOGame
         {
             health.current = Mathf.RoundToInt(health.max * healthPercentage);
             mana.current = Mathf.RoundToInt(health.max * manaPercentage);
+        }
+
+        public void AwakeFinished(){
+            this.Start();
+            this.childrenStart();
         }
     }
 }

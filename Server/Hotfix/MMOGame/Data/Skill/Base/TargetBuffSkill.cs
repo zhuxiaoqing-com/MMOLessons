@@ -10,7 +10,7 @@ namespace MMOGame
         public bool canBuffEnemies = false;  
 
         // helper function 
-        Entity CorrectedTarget(Entity caster)
+        RoleBase CorrectedTarget(RoleBase caster)
         {
             // 没有目标？那就试着释放给自己
             if (caster.target == null)
@@ -46,13 +46,13 @@ namespace MMOGame
             return canBuffSelf ? caster : null;
         }
 
-        public override bool CheckTarget(Entity caster)
+        public override bool CheckTarget(RoleBase caster)
         {
             caster.target = CorrectedTarget(caster);
             return caster.target != null && caster.target.health.current > 0;
         }
 
-        public override bool CheckDistance(Entity caster, int skillLevel, out Vector3 destination)
+        public override bool CheckDistance(RoleBase caster, int skillLevel, out Vector3 destination)
         {
             // 目标还在附近?
             if (caster.target != null)
@@ -64,7 +64,7 @@ namespace MMOGame
             return false;
         }
 
-        public override void Apply(Entity caster,int skillId, int skillLevel)
+        public override void Apply(RoleBase caster,int skillId, int skillLevel)
         {
             if (caster.target != null && caster.target.health.current > 0)
             {

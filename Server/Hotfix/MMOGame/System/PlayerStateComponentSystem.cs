@@ -172,7 +172,7 @@ namespace MMOGame
             return "DEAD"; 
         }
 
-        public static  string UpdateState(this PlayerStateComponent self,Entity entity)
+        public static  string UpdateState(this PlayerStateComponent self,RoleBase entity)
         {
             Player player = (Player)entity;
 
@@ -191,7 +191,7 @@ namespace MMOGame
 
         public static void FixedUpdate(this PlayerStateComponent self)
         {
-                Player player = (Player) self.GetParent<Entity>();
+                Player player = (Player) self.GetParent<RoleBase>();
 
                 // 角色动画状态更新
                 player.state = self.UpdateState(player);
