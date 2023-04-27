@@ -56,10 +56,6 @@ namespace MMOGame
             health = GetComponent<Health>();
             mana = GetComponent<Mana>();
             health.spawnFull = true;
-
-            movement = Unit.GetComponent<MoveComponent>();
-            skillsComponent = GetComponent<PlayerSkillsComponent>();
-            combat = GetComponent<CombatComponent>();
             
             base.childrenStart();
         }

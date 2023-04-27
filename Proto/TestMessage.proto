@@ -2,26 +2,6 @@ syntax = "proto3";
 package ET;
 import "google/protobuf/struct.proto";
 
-
-message C2M_FrameCmd // IActorLocationMessage
-{
-  int32 RpcId = 90;
-  int64 ActorId = 93;
-  
-  ALSF_Cmd CmdContent = 92;
-}
-
-message M2C_FrameCmd // IActorMessage
-{
-  int32 RpcId = 90;
-  int64 ActorId = 93;
-  
-  int64 ServerTimeSnap = 94;
-  
-  ALSF_Cmd CmdContent = 92;
-}
-
-
 enum StateInfo // ushort
 {
 	IDLE = 0;

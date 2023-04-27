@@ -57,9 +57,6 @@ namespace ET
                 {
                     Unit unit = CreateUnit(room, id);
                     unit.Position = new Vector3(-10, 0, -10);
-
-                    unit.AddComponent<LSF_TickComponent>();
-                    unit.AddComponent<MoveComponent>();
 			
                     NumericComponent numericComponent = unit.AddComponent<NumericComponent>();
                     numericComponent.Set(NumericType.Speed, 6f); // 速度是6米每秒

@@ -20,10 +20,6 @@ namespace ET
 		 public const ushort ExitMap_C2M = 10015;
 		 public const ushort ExitMap_M2C = 10016;
 		 public const ushort ExitMap_M2G = 10017;
-		 public const ushort SaveEquipment_C2M = 10018;
-		 public const ushort SaveEquipment_M2C = 10019;
-		 public const ushort SaveInventory_C2M = 10020;
-		 public const ushort SaveInventory_M2C = 10021;
 		 public const ushort CreateUnits_M2C = 10022;
 		 public const ushort SelectTarget_C2M = 10023;
 		 public const ushort SelectTarget_M2C = 10024;
