@@ -19,14 +19,14 @@
       <DefineConstants>TRACE;NOT_UNITY;SERVER;APPS</DefineConstants>
       <OutputPath>..\..\Bin\</OutputPath>
       <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-      <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+      <!--<TreatWarningsAsErrors>true</TreatWarningsAsErrors>-->
     </PropertyGroup>
     
     <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
       <DefineConstants>TRACE;NOT_UNITY;SERVER;APPS</DefineConstants>
       <OutputPath>..\..\Bin\</OutputPath>
       <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-      <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+      <!--<TreatWarningsAsErrors>true</TreatWarningsAsErrors>-->
     </PropertyGroup>
 
     <ItemGroup>

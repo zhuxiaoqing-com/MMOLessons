@@ -13,7 +13,7 @@ namespace ET
             await ETTask.CompletedTask;
         }
 
-        public static async ETTask<IResponse> GateCall<IResponse>(Scene scene,IRequest request)
+        public static async ETTask<IResponse> GateCall/*<IResponse>*/(Scene scene,IRequest request)
         {
             IResponse response;
             StartSceneConfig config = StartSceneConfigCategory.Instance.GetBySceneName(scene.Zone,scene.Name);
