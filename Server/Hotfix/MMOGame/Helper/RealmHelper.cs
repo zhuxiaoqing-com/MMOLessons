@@ -25,5 +25,14 @@ namespace MMOGame
                     scene.InstanceId,new KickOutPlayer_R2G() { UserId= userId });
             }
         }
+
+        public static async ETTask KickOutPlayer1(Scene scene, long userId)
+        {
+            string gateApp = scene.GetComponent<OnlineComponent>().GetGateApp(userId);
+            //通知Gate服务器移除指定User
+            StartSceneConfig config = RealmGateAddressHelper.GetGate(scene.DomainZone(), gateApp);
+            KickOutPlayer_G2R message = (KickOutPlayer_G2R)await MessageHelper.CallActor(
+                config.InstanceId,new KickOutPlayer_R2G() { UserId= userId });
+        }
     }
 }

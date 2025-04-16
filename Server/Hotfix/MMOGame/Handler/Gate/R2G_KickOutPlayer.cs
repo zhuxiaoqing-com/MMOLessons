@@ -10,9 +10,17 @@ namespace MMOGame
         protected override async ETTask Run(Scene scene, KickOutPlayer_R2G request, KickOutPlayer_G2R response,Action reply)
         {
             //获取UserComponent
+            KickOutPlayer.kick(scene, request.UserId);
+            reply();
+            await ETTask.CompletedTask;
+        }
+        
+        public static void kick(Scene scene, long userId)
+        {
+            //获取UserComponent
             User user = null;
             var userComponent = scene.GetComponent<UserComponent>();
-            if(userComponent!=null) user =  userComponent.Get(request.UserId);
+            if(userComponent!=null) user =  userComponent.Get(userId);
 
             if(user!=null) 
             {
@@ -38,8 +46,6 @@ namespace MMOGame
 
                 Log.Info($"完成旧的组件和对象移除.........|||");
             }
-            reply();
-            await ETTask.CompletedTask;
         }
     }
 }

@@ -36,11 +36,12 @@ namespace MMOGame
 
             // 已验证通过，可能存在其它地方有登录，要先踢下线
             // 判断用户是否在线，在线则踢下线
+            /*
             string gateApp = session.DomainScene().GetComponent<OnlineComponent>().GetGateApp(account.Id);
             if (!string.IsNullOrEmpty(gateApp)){
-                Scene scene = NetMgr.GetScene(config.Name);
-                await RealmHelper.KickOutPlayer(scene,account.Id); //User以account.Id为UserId
+                await RealmHelper.KickOutPlayer1(session.DomainScene(),account.Id); //User以account.Id为UserId
             }
+            */
 
             
             GetLoginKey_G2R message = (GetLoginKey_G2R) await MessageHelper.CallActor(config.InstanceId,

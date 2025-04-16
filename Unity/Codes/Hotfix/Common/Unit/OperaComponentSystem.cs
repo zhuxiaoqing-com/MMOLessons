@@ -23,6 +23,7 @@ namespace ET
 		}
 	}
 
+#pragma warning disable ET0005
 	public class OperaComponent: Entity,IUpdate
     {
         public Vector3 ClickPoint;
@@ -47,8 +48,10 @@ namespace ET
 		{
 			unit.Position = state.Position;
             unit.Rotation = state.Rotation;
+#pragma warning disable ET0002
             unit.MoveSpeed = state.MoveSpeed;
             unit.MoveState = state.MoveState;
+#pragma warning restore ET0002
 		}
 
 		public void Update()
@@ -92,5 +95,6 @@ namespace ET
 			NetMgr.Gate.Send(msg);
 		}
     }
+#pragma warning restore ET0005
 }
 #endif

@@ -16,7 +16,7 @@ namespace MMOGame
         protected async ETTask RunAsync(Session session, Logout_C2G message)
         {
             //玩家退出登录
-            await RealmHelper.KickOutPlayer(session.DomainScene(),message.UserId);
+            await RealmHelper.KickOutPlayer1(session.DomainScene(),message.UserId);
         }
     }
 }

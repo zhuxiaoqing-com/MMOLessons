@@ -22,6 +22,12 @@ namespace MMOGame
 			List<StartSceneConfig> zoneGates = StartSceneConfigCategory.Instance.Gates[zone];
 			return zoneGates[gateId];
 		}
+		
+		public static StartSceneConfig GetGate(int zone, string gateName)
+		{
+			List<StartSceneConfig> zoneGates = StartSceneConfigCategory.Instance.Gates[zone];
+			return zoneGates.Find(a => a.Name == gateName);
+		}
 
 		// 获取此区随机realm
 		public static StartSceneConfig GetRealm(int zone)

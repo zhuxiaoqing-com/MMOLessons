@@ -2336,7 +2336,7 @@ Animator:
   m_GameObject: {fileID: 6515859526209149746}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: b45b0d0ff0042f540aa5457187056d1d, type: 3}
-  m_Controller: {fileID: 9100000, guid: c495b6bd5af6f7646a3a51b03b164490, type: 2}
+  m_Controller: {fileID: 0}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -2363,6 +2363,7 @@ MonoBehaviour:
   level: {fileID: 0}
   timeRate: 2
   battleTimeRate: 5
+  target: {fileID: 0}
   abilitySlot: {fileID: 5401048321281281341, guid: b177bf0115354cb4ca238a63730da37d,
     type: 3}
   reduce: 0
@@ -2399,11 +2400,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   UnitId: 0
-  nickName: "\u5200\u950B\u6218\u58EB"
   ClassName: Bandit
-  animator: {fileID: 560425266112306162}
-  collider: {fileID: -7350409152582607451}
-  audioSource: {fileID: -6523941501235259412}
+  nickName: "\u5200\u950B\u6218\u58EB"
   baseInventory: {fileID: 0}
   baseEquipment: {fileID: 0}
   skillComponent: {fileID: 0}
@@ -2413,16 +2411,11 @@ MonoBehaviour:
   health: {fileID: 0}
   skillAbility: {fileID: 0}
   abilitys: []
-  brain: {fileID: 0}
   inbattle: 0
-  _gold: 0
   _state: IDLE
   _speed:
     baseValue: 5
     bonusPerLevel: 0
-  OnCancelAction:
-    m_PersistentCalls:
-      m_Calls: []
   classIcon: {fileID: 0}
   portraitIcon: {fileID: 0}
 --- !u!114 &7611975354359200401

@@ -26,11 +26,13 @@ namespace ET
         public Vector3 LastPosition;
         public GameObject GameObject;
 
+#pragma warning disable ET0006
         public void Awake(GameObject gameObject)
 		{
 			this.GameObject = gameObject;
 			this.GameObject.AddComponent<ComponentView>().Component = this;
 		}
+#pragma warning restore ET0006
 #endif
 		public Room room {get;set;}
 

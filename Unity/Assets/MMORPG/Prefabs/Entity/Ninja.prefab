@@ -58,7 +58,7 @@ Animator:
   m_GameObject: {fileID: 1401641456665926}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 76d9eb76cf8ae1a4fa2deacfc4e8237a, type: 3}
-  m_Controller: {fileID: 9100000, guid: 429a017dcea2e094fbd224c678610865, type: 2}
+  m_Controller: {fileID: 0}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -97,10 +97,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d0bc931eeec1e044f8ad07635cbdec8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  canStandInWaterCheckLayers:
-    serializedVersion: 2
-    m_Bits: 4294967291
-  underwaterThreshold: 0.7
   state: 0
   animator: {fileID: 0}
   RunningSpeed: 5
@@ -128,6 +124,10 @@ MonoBehaviour:
   DragForce: {x: 8, y: 0, z: 8}
   HoldingObject: 0
   Swimming: 0
+  canStandInWaterCheckLayers:
+    serializedVersion: 2
+    m_Bits: 4294967291
+  underwaterThreshold: 0.7
   LowZonePosition: {fileID: 1905367044989669444}
   JumpEffect: {fileID: 1451354923681886, guid: d2c6feae2c3c4d74c8e1e3553d99644e, type: 3}
   DashEffect: {fileID: 1451354923681886, guid: d2c6feae2c3c4d74c8e1e3553d99644e, type: 3}
@@ -148,11 +148,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   UnitId: 0
-  nickName: "\u5FCD\u8005\u4E00\u53F7"
   ClassName: Ninja
-  animator: {fileID: 2275283872238035576}
-  collider: {fileID: 0}
-  audioSource: {fileID: 0}
+  nickName: "\u5FCD\u8005\u4E00\u53F7"
   baseInventory: {fileID: 1693507645997648068}
   baseEquipment: {fileID: 3063605154552615033}
   skillComponent: {fileID: 4029519605942099618}
@@ -162,18 +159,12 @@ MonoBehaviour:
   health: {fileID: 0}
   skillAbility: {fileID: 0}
   abilitys: []
-  brain: {fileID: 11400000, guid: 7976e1f43938ec742982275ef268ab40, type: 2}
   inbattle: 0
-  _gold: 0
   _state: IDLE
   _speed:
     baseValue: 5
     bonusPerLevel: 0
-  OnCancelAction:
-    m_PersistentCalls:
-      m_Calls: []
   CharaId: 0
-  experience: {fileID: 7107527794665788926}
   skillbar: {fileID: 2275372109120486528}
   indicator: {fileID: 7525277193822431932}
   classIcon: {fileID: 0}
@@ -181,7 +172,11 @@ MonoBehaviour:
   toolTip: "\u5FCD\u8005\u4E00\u53F7ninja\u662F\u4E00\u4F4D\u7075\u6D3B\u578B\u82F1\u96C4\uFF0C\u8FD9\u4F4D\u6765\u81EA\u4E1C\u65B9\u7684\u8D85\u654F\u6377\u6597\u58EB\uFF0C\u5177\u6709\u5F3A\u5927\u7684\u610F\u5FD7\u3002"
   attackToMoveRangeRatio: 0.8
   useSkillWhenCloser: -1
+  interactionRange: 4
   cancelActionKey: 27
+  OnCancelAction:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!114 &6057990174029711665
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -214,6 +209,7 @@ MonoBehaviour:
   level: {fileID: 0}
   timeRate: 2
   battleTimeRate: 5
+  target: {fileID: 0}
   abilitySlot: {fileID: 5401048321281281341, guid: b177bf0115354cb4ca238a63730da37d,
     type: 3}
   reduce: 0
@@ -241,6 +237,7 @@ MonoBehaviour:
   level: {fileID: 0}
   timeRate: 2
   battleTimeRate: 5
+  target: {fileID: 0}
   abilitySlot: {fileID: 5401048321281281341, guid: 5e3d04b53e8c1f347a7ec85c0ed22966,
     type: 3}
   reduce: 0
@@ -262,7 +259,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a0606d4803396f4cba91e68b80daf13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  level: {fileID: 0}
   _current: 0
   _max:
     multiplier: 100
@@ -5197,7 +5193,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4948758f8ede2fb4aa764ecac592172d, type: 2}
+  - {fileID: 0}
   - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -5291,9 +5287,9 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a3e8092064d5b30428b8fd6da8ca1f98, type: 2}
-  - {fileID: 2100000, guid: c69ecbda2c11a6748beceb3361a29c0c, type: 2}
-  - {fileID: 2100000, guid: 2bb65fbbae3203c45b798e72a57b2843, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -5595,7 +5591,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 16047dcd618fe9c408edefe7f483c2f0, type: 2}
+  - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -10554,7 +10550,7 @@ ParticleSystemRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 4948758f8ede2fb4aa764ecac592172d, type: 2}
+  - {fileID: 0}
   - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
@@ -11001,7 +10997,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 54b1d1d9dea123a4ab5c5cad7dec0350, type: 2}
+  - {fileID: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
