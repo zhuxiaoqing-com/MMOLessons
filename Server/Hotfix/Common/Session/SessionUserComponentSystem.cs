@@ -12,7 +12,8 @@ namespace MMOGame
 					ActorLocationSenderComponent.Instance.Send(self.User.UnitId, new G2M_SessionDisconnect());
 				}
 				
-				self.Domain.GetComponent<UserComponent>()?.Remove(self.User.Id);
+				KickOutPlayer.kick(self.DomainScene(), self.User.Id);
+				//self.Domain.GetComponent<UserComponent>()?.Remove(self.User.Id);
 			}
 		}
 

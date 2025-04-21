@@ -44,6 +44,7 @@ namespace MMOGame
                     session.Dispose();
                 }
 
+                userComponent.Remove(userId);
                 Log.Info($"完成旧的组件和对象移除.........|||");
             }
         }

@@ -9,7 +9,7 @@ namespace MMOGame
         protected override async ETTask Run(Scene scene, GetLoginKey_R2G request, GetLoginKey_G2R response,Action reply)
         {
 
-            KickOutPlayer.kick(scene, request.Account);
+           // KickOutPlayer.kick(scene, request.Account);
             
             long key = RandomHelper.RandInt64();
             scene.GetComponent<SessionKeyComponent>().Add(key, request.Account);
